@@ -1,4 +1,4 @@
-import { state, data, saveState } from "./state.js";
+import { state, data, saveState, foldUmlauts } from "./state.js";
 import { log, renderHud } from "./ui.js";
 
 const panel = () => document.getElementById("minigame-panel");
@@ -19,9 +19,38 @@ export function startMinigame(zoneId) {
     totalGold: 0,
     answered: 0
   };
-  log(`📚 Übung gestartet in ${zone.name} (${zone.cefr}). Beantworte 5 Fragen für Gold und Serien-Boni!`, "log-system");
+  log(`📚 Übung gestartet in ${zone.name} (${zone.cefr}). Beantworte 5 Fragen für Gold und Serien-Boni! (Tipp: 1–3 oder klicken, 'abbrechen' zum Beenden)`, "log-system");
   renderMinigame();
   renderHud();
+}
+
+export function handleMinigameCommand(rawInput) {
+  const mg = state.minigame;
+  if (!mg || mg.queue.length === 0) return false;
+  const cmd = foldUmlauts(rawInput);
+
+  if (["abbrechen", "stopp", "ende", "quit", "exit"].includes(cmd)) {
+    finishMinigame(true);
+    return true;
+  }
+
+  const q = mg.queue[0];
+  if (/^[1-9]$/.test(cmd)) {
+    const idx = parseInt(cmd, 10) - 1;
+    if (idx >= 0 && idx < q.options.length) {
+      submitAnswer(q.options[idx]);
+      return true;
+    }
+  }
+
+  const matched = q.options.find((opt) => foldUmlauts(opt) === cmd);
+  if (matched) {
+    submitAnswer(matched);
+    return true;
+  }
+
+  log(`Du bist gerade in einer Übung. Wähle 1–${q.options.length} (oder klicke auf eine Antwort) oder tippe 'abbrechen'.`, "log-warn");
+  return true;
 }
 
 function renderMinigame() {
@@ -36,20 +65,24 @@ function renderMinigame() {
   const mult = mg.streak >= 4 ? 2 : mg.streak >= 2 ? 1.5 : 1;
 
   el.classList.remove("hidden");
-  el.innerHTML = `
-    <div class="mg-header">
-      <span>${mg.zoneName} (${mg.cefr}) • Übrige Fragen: ${mg.queue.length}</span>
-      <span>Serie: ${mg.streak} (×${mult}) • Verdient: ${mg.totalGold} Gold</span>
-    </div>
-    <div class="mg-prompt">${q.prompt}</div>
-    <div class="mg-options"></div>
-  `;
+  el.innerHTML = "";
 
-  const optBox = el.querySelector(".mg-options");
-  q.options.forEach(opt => {
+  const header = document.createElement("div");
+  header.className = "mg-header";
+  header.innerHTML = `<span>${mg.zoneName} (${mg.cefr}) • Übrige Fragen: ${mg.queue.length}</span><span>Serie: ${mg.streak} (×${mult}) • Verdient: ${mg.totalGold} Gold</span>`;
+  el.appendChild(header);
+
+  const promptEl = document.createElement("div");
+  promptEl.className = "mg-prompt";
+  promptEl.textContent = q.prompt;
+  el.appendChild(promptEl);
+
+  const optBox = document.createElement("div");
+  optBox.className = "mg-options";
+  q.options.forEach((opt, idx) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.textContent = opt;
+    btn.textContent = `[${idx + 1}] ${opt}`;
     btn.addEventListener("click", () => submitAnswer(opt));
     optBox.appendChild(btn);
   });
@@ -60,6 +93,8 @@ function renderMinigame() {
   quitBtn.style.marginLeft = "auto";
   quitBtn.addEventListener("click", () => finishMinigame(true));
   optBox.appendChild(quitBtn);
+
+  el.appendChild(optBox);
 }
 
 function submitAnswer(choice) {
@@ -81,7 +116,6 @@ function submitAnswer(choice) {
   } else {
     mg.streak = 0;
     log(`❌ Nicht ganz. Richtig wäre „${q.answer}“. ${q.explain} (Frage kommt später noch einmal!)`, "log-warn");
-    // Adaptive re-queue
     mg.queue.splice(Math.min(2, mg.queue.length), 0, q);
   }
 
@@ -95,9 +129,12 @@ function finishMinigame(aborted = false) {
   panel().classList.add("hidden");
   panel().innerHTML = "";
   if (mg) {
-    log(aborted
-      ? `Übung beendet. Du hast ${mg.totalGold} Gold verdient.`
-      : `🎉 Schicht abgeschlossen! Gesamtgewinn: ${mg.totalGold} Gold.`, "log-success");
+    log(
+      aborted
+        ? `Übung beendet. Du hast ${mg.totalGold} Gold verdient.`
+        : `🎉 Schicht abgeschlossen! Gesamtgewinn: ${mg.totalGold} Gold.`,
+      "log-success"
+    );
   }
   state.minigame = null;
   saveState();

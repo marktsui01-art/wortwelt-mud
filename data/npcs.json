@@ -1,0 +1,36 @@
+{
+  "konrad": {
+    "id": "konrad",
+    "name": "Konrad",
+    "greeting": "Willkommen in meiner Schmiede! Schau dir meine Waffen mit `laden` an. Wenn du Glimmererz aus der Mine findest, kann ich deine Klinge schärfen.",
+    "topics": {
+      "waffen": "Jede Waffe hat zwei deutsche Kampfbefehle. Schwert & Schild blockt und kontert, der Streithammer bricht Rüstungen.",
+      "glimmererz": "In der tiefen Mine glitzert reines Glimmererz. Bring es mir, dann verbessere ich deine Ausrüstung dauerhaft!"
+    }
+  },
+  "clara": {
+    "id": "clara",
+    "name": "Clara",
+    "greeting": "Guten Tag! Ich sortiere frische Waren für das Dorf. Mit `üben` kannst du mir helfen und dir direkt Gold verdienen.",
+    "topics": {
+      "markt": "Hier auf dem Marktstand gibt es Äpfel, Stoffe und Gewürze—wenn die Lieferungen nur pünktlich ankämen!"
+    }
+  },
+  "bram": {
+    "id": "bram",
+    "name": "Bram",
+    "greeting": "Vorsicht in den Stollen! Nimm unbedingt eine Fackel vom Dorfplatz mit und hab immer ein Gegengift in der Tasche.",
+    "topics": {
+      "spinnen": "Die Höhlenspinnen spucken giftige Säure. Wenn du getroffen wirst, hilft nur `gegengift`.",
+      "mine": "Die alte Mine ist dunkel und voller alter Schienen. Schau dich genau um und lies alte Notizen mit `untersuchen`."
+    }
+  },
+  "helena": {
+    "id": "helena",
+    "name": "Helena",
+    "greeting": "Der Steinturm birgt uraltes Wissen. Wenn du dein B1-Deutsch testen willst, tippe `üben`.",
+    "topics": {
+      "turm": "Oben wartet der Steingolem. Beobachte seine Bewegungen genau und wähle das richtige Verb."
+    }
+  }
+}

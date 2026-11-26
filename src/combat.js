@@ -1,5 +1,16 @@
-import { state, data, addXp, saveState } from "./state.js";
+import { state, data, addXp, saveState, foldUmlauts } from "./state.js";
 import { log, renderHud } from "./ui.js";
+
+function isDarkWithoutTorch() {
+  const room = data.rooms[state.roomId];
+  return !!(room?.dark && !state.inventory.includes("fackel"));
+}
+
+function isCounterVerb(telegraph, cmd) {
+  if (!telegraph?.counters) return true;
+  const target = foldUmlauts(cmd);
+  return telegraph.counters.some((c) => foldUmlauts(c) === target);
+}
 
 export function startCombat(enemyId) {
   const tpl = data.enemies[enemyId];
@@ -13,6 +24,7 @@ export function startCombat(enemyId) {
     gold: tpl.gold,
     xp: tpl.xp,
     isBoss: !!tpl.isBoss,
+    repeatable: !!tpl.repeatable,
     poisonTurns: 0,
     burnTurns: 0,
     stunned: false,
@@ -20,11 +32,16 @@ export function startCombat(enemyId) {
     telegraph: null,
     playerBlocking: false,
     playerDodging: false,
+    lastDodged: false,
     counterReady: false,
     taunted: false
   };
   log(`⚔️ Kampf begonnen gegen ${tpl.name} (${tpl.maxHp} HP)!`, "log-danger");
+  if (isDarkWithoutTorch()) {
+    log("🌑 Es ist stockdunkel ohne Fackel! (-2 eigener Schaden, +3 gegnerischer Schaden)", "log-warn");
+  }
   rollTelegraph();
+  saveState();
   renderHud();
 }
 
@@ -34,26 +51,51 @@ function rollTelegraph() {
   const tpl = data.enemies[c.enemyId];
   if (tpl.telegraphs?.length && Math.random() < 0.65) {
     c.telegraph = tpl.telegraphs[Math.floor(Math.random() * tpl.telegraphs.length)];
-    log(`⚠️ WARNUNG: ${c.telegraph.warn}`, "log-warn");
+    if (c.telegraph.grantsShield) {
+      c.shielded = true;
+      log(`⚠️ WARNUNG: ${c.telegraph.warn} (Schild aktiv!)`, "log-warn");
+    } else {
+      log(`⚠️ WARNUNG: ${c.telegraph.warn}`, "log-warn");
+    }
   } else {
     c.telegraph = null;
   }
 }
 
-export function handleCombatAction(verb) {
+function consumeFoodInCombat(foodId) {
+  const idx = state.inventory.indexOf(foodId);
+  if (idx === -1) return false;
+  const item = data.items[foodId];
+  state.inventory.splice(idx, 1);
+  if (item.heal) {
+    state.hp = Math.min(state.maxHp, state.hp + item.heal);
+  }
+  if (item.stamina) {
+    state.stamina = Math.min(state.maxStamina, state.stamina + item.stamina);
+  }
+  const parts = [];
+  if (item.heal) parts.push(`+${item.heal} HP`);
+  if (item.stamina) parts.push(`+${item.stamina} Ausdauer`);
+  log(`Du isst ${item.name} (${parts.join(", ")}).`, "log-success");
+  return true;
+}
+
+export function handleCombatAction(rawVerb) {
   const c = state.combat;
   if (!c) return false;
+  const verb = foldUmlauts(rawVerb);
   const weapon = data.items[state.weaponId];
 
-  // Check companion order
+  // Companion order
   if (state.companionId) {
     const comp = data.companions[state.companionId];
     const order = comp.order;
-    if (verb === order.cmd || order.aliases.includes(verb)) {
+    if (verb === foldUmlauts(order.cmd) || order.aliases.some((a) => foldUmlauts(a) === verb)) {
       if (state.companionCooldown > 0) {
         log(`${comp.name} braucht noch ${state.companionCooldown} Runde(n) zum Erholen.`, "log-system");
         return true;
       }
+      c.lastDodged = false;
       log(order.echo, "log-companion");
       log(order.result, "log-companion");
       if (order.effect === "taunt") c.taunted = true;
@@ -69,16 +111,18 @@ export function handleCombatAction(verb) {
   if (verb === "fliehen" || verb === "flee") {
     log("Du ziehst dich vorsichtig aus dem Kampf zurück.", "log-system");
     state.combat = null;
+    saveState();
     renderHud();
     return true;
   }
 
-  if (verb === "trinken" || verb === "heiltrank" || verb === "benutze heiltrank") {
+  if (verb === "trinken" || verb === "heiltrank" || verb === "benutze heiltrank" || verb === "trinke heiltrank") {
     const idx = state.inventory.indexOf("heiltrank");
     if (idx === -1) {
       log("Du hast keinen Heiltrank in deiner Tasche.", "log-warn");
       return true;
     }
+    c.lastDodged = false;
     state.inventory.splice(idx, 1);
     state.hp = Math.min(state.maxHp, state.hp + 30);
     log("Du trinkst einen Heiltrank und gewinnst +30 HP!", "log-success");
@@ -86,11 +130,48 @@ export function handleCombatAction(verb) {
     return true;
   }
 
+  if (verb === "gegengift" || verb === "benutze gegengift" || verb === "trinke gegengift" || verb === "antidote") {
+    const idx = state.inventory.findIndex((id) => id === "gegengift" || id === "gegenden_gift");
+    if (idx === -1) {
+      log("Du hast kein Gegengift in deiner Tasche.", "log-warn");
+      return true;
+    }
+    c.lastDodged = false;
+    state.inventory.splice(idx, 1);
+    state.playerPoisonTurns = 0;
+    state.hp = Math.min(state.maxHp, state.hp + 10);
+    log("Du trinkst Gegengift! Die Vergiftung ist geheilt (+10 HP).", "log-success");
+    endPlayerTurn();
+    return true;
+  }
+
+  if (verb === "apfelkuchen" || verb === "essen apfelkuchen" || verb === "iss apfelkuchen" || verb === "benutze apfelkuchen") {
+    if (!consumeFoodInCombat("apfelkuchen")) {
+      log("Du hast keinen Apfelkuchen dabei.", "log-warn");
+      return true;
+    }
+    c.lastDodged = false;
+    endPlayerTurn();
+    return true;
+  }
+
+  if (verb === "brezel" || verb === "essen brezel" || verb === "iss brezel" || verb === "benutze brezel") {
+    if (!consumeFoodInCombat("brezel")) {
+      log("Du hast keine Brezel dabei.", "log-warn");
+      return true;
+    }
+    c.lastDodged = false;
+    endPlayerTurn();
+    return true;
+  }
+
   if (verb === "angreifen" || verb === "attack") {
-    let dmg = weapon.atk + state.level;
+    c.lastDodged = false;
+    const darkPenalty = isDarkWithoutTorch() ? 2 : 0;
+    let dmg = Math.max(1, weapon.atk + state.level + (state.bonusAtk || 0) - darkPenalty);
     if (c.shielded) {
       dmg = Math.max(2, Math.floor(dmg * 0.35));
-      log(`Dein Angriff trifft ${c.name}, aber die Rüstung dämpft den Schaden (${dmg} Schaden).`, "log-system");
+      log(`Dein Angriff trifft ${c.name}, aber der Schild dämpft den Schaden (${dmg} Schaden).`, "log-system");
     } else {
       log(`Du greifst ${c.name} mit ${weapon.name} an (${dmg} Schaden).`, "log-room");
     }
@@ -100,13 +181,18 @@ export function handleCombatAction(verb) {
     return true;
   }
 
-  const ability = weapon.abilities.find(a => a.cmd === verb);
+  const ability = weapon.abilities.find((a) => foldUmlauts(a.cmd) === verb);
   if (ability) {
+    if (ability.effect === "dodge" && c.lastDodged) {
+      log("Du brauchst erst wieder festen Stand, bevor du erneut ausweichen kannst!", "log-warn");
+      return true;
+    }
     if (state.stamina < ability.stamina) {
       log(`Nicht genug Ausdauer! Du brauchst ${ability.stamina} Ausdauer (nutze 'angreifen', um +1 Ausdauer zu sammeln).`, "log-warn");
       return true;
     }
     state.stamina -= ability.stamina;
+    c.lastDodged = ability.effect === "dodge";
     executePlayerAbility(ability, weapon);
     endPlayerTurn();
     return true;
@@ -117,14 +203,19 @@ export function handleCombatAction(verb) {
 
 function executePlayerAbility(ab, weapon) {
   const c = state.combat;
+  const darkPenalty = isDarkWithoutTorch() ? 2 : 0;
+  const atkPower = weapon.atk + (state.bonusAtk || 0);
+  const countered = isCounterVerb(c.telegraph, ab.cmd);
+
   switch (ab.effect) {
     case "block":
       c.playerBlocking = true;
-      log("Du hebst deinen Schild und gehst in perfekte Abwehrstellung!", "log-success");
+      log("Du hebst deinen Schild und gehst in Abwehrstellung!", "log-success");
       break;
     case "counter": {
       const mult = c.counterReady ? 2.2 : 1.2;
-      const dmg = Math.round((weapon.atk + state.level) * mult);
+      let dmg = Math.max(1, Math.round((atkPower + state.level) * mult) - darkPenalty);
+      if (c.shielded) dmg = Math.max(2, Math.floor(dmg * 0.5));
       c.counterReady = false;
       c.hp -= dmg;
       log(`Du konterst blitzschnell für ${dmg} Schaden!`, "log-success");
@@ -132,48 +223,64 @@ function executePlayerAbility(ab, weapon) {
     }
     case "dodge":
       c.playerDodging = true;
-      state.stamina = Math.min(state.maxStamina, state.stamina + 2);
-      log("Du weichst geschmeidig aus und sammelst +2 Ausdauer!", "log-success");
+      log("Du gehst in die Knie und bereitest ein Ausweichmanöver vor!", "log-success");
       break;
     case "poison": {
-      const dmg = Math.round(weapon.atk * 0.8);
+      const dmg = Math.max(1, Math.round(atkPower * 0.8) - darkPenalty);
       c.hp -= dmg;
       c.poisonTurns = 3;
       log(`Deine Dolche treffen für ${dmg} Schaden und vergiften ${c.name} (3 Runden)!`, "log-success");
       break;
     }
     case "stun": {
-      const dmg = Math.round(weapon.atk * 0.9);
+      const dmg = Math.max(1, Math.round(atkPower * 0.9) - darkPenalty);
       c.hp -= dmg;
-      c.stunned = true;
-      c.telegraph = null;
-      log(`Wuchtiger Treffer (${dmg} Schaden)! ${c.name} ist betäubt und verliert den nächsten Zug!`, "log-success");
+      if (c.telegraph && !countered) {
+        log(`Wuchtiger Treffer (${dmg} Schaden), aber ${c.name} lässt sich davon nicht unterbrechen!`, "log-warn");
+      } else {
+        c.stunned = true;
+        c.telegraph = null;
+        log(`🎯 Wuchtiger Treffer (${dmg} Schaden)! ${c.name} ist betäubt und verliert den nächsten Zug!`, "log-success");
+      }
       break;
     }
     case "shatter": {
       const hadShield = c.shielded;
       c.shielded = false;
-      const dmg = Math.round((weapon.atk + state.level) * (hadShield ? 1.8 : 1.3));
+      const dmg = Math.max(1, Math.round((atkPower + state.level) * (hadShield ? 1.8 : 1.3)) - darkPenalty);
       c.hp -= dmg;
-      log(hadShield
-        ? `Du zerschmetterst die Rüstung von ${c.name} und verursachst ${dmg} Schaden!`
-        : `Du schlägst hart zu und verursachst ${dmg} Schaden!`, "log-success");
+      log(
+        hadShield
+          ? `🎯 Du zerschmetterst den Schild von ${c.name} und verursachst ${dmg} Schaden!`
+          : `Du schlägst hart zu und verursachst ${dmg} Schaden!`,
+        "log-success"
+      );
       break;
     }
     case "freeze": {
-      const dmg = Math.round(weapon.atk * 0.7);
+      const dmg = Math.max(1, Math.round(atkPower * 0.7) - darkPenalty);
       c.hp -= dmg;
-      c.stunned = true;
-      c.telegraph = null;
-      log(`Eisige Runen frieren ${c.name} ein (${dmg} Schaden, Zug unterbrochen)!`, "log-success");
+      if (c.telegraph && !countered) {
+        log(`Eisige Runen treffen (${dmg} Schaden), aber ${c.name} bricht durch das Eis!`, "log-warn");
+      } else {
+        c.stunned = true;
+        c.telegraph = null;
+        log(`🎯 Eisige Runen frieren ${c.name} ein (${dmg} Schaden, Zug unterbrochen)!`, "log-success");
+      }
       break;
     }
     case "burn": {
-      const dmg = Math.round(weapon.atk * 0.9);
+      const dmg = Math.max(1, Math.round(atkPower * 0.9) - darkPenalty);
+      const hadShield = c.shielded;
       c.hp -= dmg;
       c.burnTurns = 3;
       c.shielded = false;
-      log(`Flammen erfassen ${c.name} (${dmg} Schaden, brennt 3 Runden, Schilde geschmolzen)!`, "log-success");
+      log(
+        hadShield
+          ? `🎯 Flammen schmelzen den Schild von ${c.name} (${dmg} Schaden, brennt 3 Runden)!`
+          : `Flammen erfassen ${c.name} (${dmg} Schaden, brennt 3 Runden)!`,
+        "log-success"
+      );
       break;
     }
   }
@@ -193,7 +300,7 @@ function endPlayerTurn() {
     }
   }
 
-  // Status damage
+  // Enemy status damage
   if (c.poisonTurns > 0 && c.hp > 0) {
     c.hp -= 6;
     c.poisonTurns -= 1;
@@ -215,22 +322,52 @@ function endPlayerTurn() {
     log(`${c.name} kann sich in dieser Runde nicht bewegen!`, "log-success");
     c.stunned = false;
   } else {
-    const incoming = c.telegraph ? c.telegraph.damage : c.atk;
-    if (c.telegraph?.grantsShield) c.shielded = true;
+    const darkExtra = isDarkWithoutTorch() ? 3 : 0;
+    const incoming = (c.telegraph ? c.telegraph.damage : c.atk) + darkExtra;
 
     if (c.taunted) {
-      log(`Lukas fängt den Angriff von ${c.name} mit seinem Schild ab! Du nimmst 0 Schaden.`, "log-companion");
+      const compName = data.companions[state.companionId]?.name || "Dein Begleiter";
+      log(`${compName} fängt den Angriff von ${c.name} ab! Du nimmst 0 Schaden.`, "log-companion");
       c.taunted = false;
     } else if (c.playerBlocking) {
-      log(`Du blockst den Angriff von ${c.name} perfekt ab! Dein Konter ist bereit.`, "log-success");
-      c.counterReady = true;
+      if (isCounterVerb(c.telegraph, "blocken")) {
+        log(`🎯 Du blockst den Angriff von ${c.name} perfekt ab! Dein Konter ist bereit.`, "log-success");
+        c.counterReady = true;
+      } else {
+        const partial = Math.max(1, Math.floor(incoming * 0.5));
+        state.hp -= partial;
+        log(`Du blockst teilweise, aber ${c.name} durchbricht deine Deckung (-${partial} HP).`, "log-warn");
+      }
     } else if (c.playerDodging) {
-      log(`Du weichst dem Angriff von ${c.name} elegant aus!`, "log-success");
+      if (isCounterVerb(c.telegraph, "ausweichen")) {
+        if (c.telegraph) {
+          state.stamina = Math.min(state.maxStamina, state.stamina + 1);
+          log(`🎯 Du weichst ${c.name} perfekt aus! (+1 Ausdauer zurück)`, "log-success");
+        } else {
+          log(`Du weichst dem Angriff von ${c.name} elegant aus!`, "log-success");
+        }
+      } else {
+        const partial = Math.max(1, Math.floor(incoming * 0.5));
+        state.hp -= partial;
+        log(`Du weichst halb aus, wirst aber noch gestreift (-${partial} HP).`, "log-warn");
+      }
     } else {
       const reduced = state.companionId && state.companionStance === "defensive" ? Math.max(1, incoming - 3) : incoming;
       state.hp -= reduced;
       log(`${c.telegraph ? c.telegraph.hitText : `${c.name} greift dich an!`} (-${reduced} HP)`, "log-danger");
+      if (c.telegraph?.appliesPoison) {
+        state.playerPoisonTurns = 3;
+        log("☠️ Du wurdest vergiftet (3 Runden)! Nutze `gegengift`, um das Gift zu heilen.", "log-danger");
+      }
     }
+  }
+
+  // Player poison damage at end of round
+  if (state.playerPoisonTurns > 0 && state.hp > 0) {
+    state.hp -= 4;
+    state.playerPoisonTurns -= 1;
+    const suffix = state.playerPoisonTurns > 0 ? `noch ${state.playerPoisonTurns} Runde(n)` : "abgeklungen";
+    log(`☠️ Das Gift schwächt dich (-4 HP, ${suffix}).`, "log-danger");
   }
 
   c.playerBlocking = false;
@@ -239,6 +376,7 @@ function endPlayerTurn() {
 
   if (state.hp <= 0) {
     state.hp = Math.ceil(state.maxHp * 0.6);
+    state.playerPoisonTurns = 0;
     state.roomId = "taverne";
     state.combat = null;
     log("Du wurdest besiegt und wachst sicher in der Taverne wieder auf.", "log-danger");
@@ -255,6 +393,24 @@ function endPlayerTurn() {
 
 function winCombat() {
   const c = state.combat;
+  if (c.repeatable) {
+    if (!state.flags.sparringCleared) {
+      state.flags.sparringCleared = true;
+      state.gold += c.gold;
+      log(`🏆 Erste Übung geschafft! Du erhältst ${c.gold} Gold und ${c.xp} XP.`, "log-success");
+      const gained = addXp(c.xp);
+      if (gained > 0) {
+        log(`✨ LEVEL UP! Du bist jetzt Level ${state.level} (Max HP: ${state.maxHp}, Ausdauer: ${state.maxStamina}).`, "log-success");
+      }
+    } else {
+      log(`🏆 Gute Trainingsrunde gegen ${c.name}!`, "log-success");
+    }
+    state.combat = null;
+    saveState();
+    renderHud();
+    return;
+  }
+
   state.gold += c.gold;
   if (!state.defeatedEnemies.includes(state.roomId)) {
     state.defeatedEnemies.push(state.roomId);
@@ -263,7 +419,8 @@ function winCombat() {
   if (c.isBoss) {
     log("🎉 GLÜCKWUNSCH! Du hast den Steingolem besiegt und die aktuelle Welt von Wortwelt MUD gemeistert!", "log-success");
   }
-  if (addXp(c.xp)) {
+  const gained = addXp(c.xp);
+  if (gained > 0) {
     log(`✨ LEVEL UP! Du bist jetzt Level ${state.level} (Max HP: ${state.maxHp}, Ausdauer: ${state.maxStamina}).`, "log-success");
   }
   state.combat = null;

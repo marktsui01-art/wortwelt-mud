@@ -10,16 +10,17 @@ async function loadJson(path) {
 
 async function boot() {
   try {
-    const [zones, rooms, items, enemies, companions, grammarDecks, dictionary] = await Promise.all([
+    const [zones, rooms, items, enemies, companions, npcs, grammarDecks, dictionary] = await Promise.all([
       loadJson("data/zones.json"),
       loadJson("data/rooms.json"),
       loadJson("data/items.json"),
       loadJson("data/enemies.json"),
       loadJson("data/companions.json"),
+      loadJson("data/npcs.json"),
       loadJson("data/grammar_decks.json"),
       loadJson("data/dictionary.json")
     ]);
-    Object.assign(data, { zones, rooms, items, enemies, companions, grammarDecks, dictionary });
+    Object.assign(data, { zones, rooms, items, enemies, companions, npcs, grammarDecks, dictionary });
   } catch (err) {
     log("Fehler beim Laden der JSON-Daten. Bitte starte einen lokalen HTTP-Server (z.B. `python3 -m http.server 8000`).", "log-danger");
     console.error(err);
@@ -31,11 +32,37 @@ async function boot() {
 
   const form = document.getElementById("cmd-form");
   const input = document.getElementById("cmd-input");
+  const cmdHistory = [];
+  let historyIdx = -1;
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const val = input.value;
     input.value = "";
+    if (val.trim()) {
+      cmdHistory.push(val.trim());
+      if (cmdHistory.length > 50) cmdHistory.shift();
+      historyIdx = cmdHistory.length;
+    }
     parseCommand(val);
+  });
+
+  input.addEventListener("keydown", (e) => {
+    if (!cmdHistory.length) return;
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (historyIdx > 0) historyIdx -= 1;
+      input.value = cmdHistory[historyIdx] || "";
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (historyIdx < cmdHistory.length - 1) {
+        historyIdx += 1;
+        input.value = cmdHistory[historyIdx] || "";
+      } else {
+        historyIdx = cmdHistory.length;
+        input.value = "";
+      }
+    }
   });
 
   document.getElementById("log").addEventListener("click", (e) => {
@@ -75,7 +102,7 @@ async function boot() {
     renderHud();
   });
 
-  log("⚔️ Willkommen in Wortwelt MUD v2! Klicke auf jedes deutsche Wort für das Wörterbuch oder tippe 'hilfe'.", "log-system");
+  log("⚔️ Willkommen in Wortwelt MUD v2! Klicke auf jedes deutsche Wort für das Wörterbuch oder tippe `hilfe`.", "log-system");
   describeRoom();
   renderHud();
 }

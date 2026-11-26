@@ -6,9 +6,20 @@ export const data = {
   items: {},
   enemies: {},
   companions: {},
+  npcs: {},
   grammarDecks: {},
   dictionary: {}
 };
+
+export function foldUmlauts(str) {
+  return String(str || "")
+    .trim()
+    .toLowerCase()
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss");
+}
 
 export function createInitialState() {
   return {
@@ -21,22 +32,29 @@ export function createInitialState() {
     level: 1,
     xp: 0,
     gold: 25,
+    bonusAtk: 0,
+    playerPoisonTurns: 0,
     weaponId: "schwert_schild",
     ownedWeapons: ["schwert_schild"],
     inventory: ["heiltrank"],
+    quests: {},
     flags: {
-      mineShortcutOpen: false
+      mineShortcutOpen: false,
+      mineCartCleared: false,
+      tiefschachtChestOpen: false,
+      weaponSharpened: false,
+      sparringCleared: false
     },
     defeatedEnemies: [],
     takenItems: {},
     companionId: null,
     companionStance: "defensive",
     companionCooldown: 0,
-    pendingPrompt: null, // e.g., { type: "companion_heal", amount: 15 }
+    pendingPrompt: null,
     combat: null,
     minigame: null,
     immersionMode: false,
-    vocabBook: {} // word -> { lemma, en, simpleDe }
+    vocabBook: {}
   };
 }
 
@@ -47,7 +65,25 @@ export function loadState() {
     const raw = localStorage.getItem(SAVE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      state = { ...createInitialState(), ...parsed, combat: null, minigame: null };
+      const init = createInitialState();
+      state = {
+        ...init,
+        ...parsed,
+        flags: { ...init.flags, ...(parsed.flags || {}) },
+        quests: { ...(parsed.quests || {}) },
+        combat: null,
+        minigame: null
+      };
+      state.inventory = (state.inventory || []).map((id) =>
+        id === "gegenden_gift" ? "gegengift" : id
+      );
+      if (state.vocabBook && typeof state.vocabBook === "object") {
+        const deduped = {};
+        for (const entry of Object.values(state.vocabBook)) {
+          if (entry?.lemma) deduped[entry.lemma] = entry;
+        }
+        state.vocabBook = deduped;
+      }
     }
   } catch {
     state = createInitialState();
@@ -70,22 +106,26 @@ export function resetState() {
 
 export function addXp(amount) {
   state.xp += amount;
-  const needed = state.level * 50;
-  if (state.xp >= needed) {
-    state.xp -= needed;
+  let levelsGained = 0;
+  while (state.xp >= state.level * 50) {
+    state.xp -= state.level * 50;
     state.level += 1;
     state.maxHp += 12;
     state.hp = state.maxHp;
     state.maxStamina = Math.min(6, state.maxStamina + 1);
     state.stamina = state.maxStamina;
-    return true;
+    levelsGained += 1;
   }
-  return false;
+  return levelsGained;
 }
 
 export function exportAnkiTsv() {
-  const entries = Object.values(state.vocabBook);
-  if (!entries.length) return null;
-  const rows = entries.map(e => `${e.lemma}\t${e.en} — ${e.simpleDe}`);
-  return rows.join("\n");
+  const unique = new Map();
+  for (const entry of Object.values(state.vocabBook)) {
+    if (entry?.lemma && !unique.has(entry.lemma)) {
+      unique.set(entry.lemma, `${entry.lemma}\t${entry.en} — ${entry.simpleDe}`);
+    }
+  }
+  if (!unique.size) return null;
+  return Array.from(unique.values()).join("\n");
 }

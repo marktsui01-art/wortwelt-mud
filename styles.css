@@ -111,6 +111,28 @@ button:hover { border-color: var(--accent); }
   padding-left: 10px;
 }
 
+.inline-cmd {
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+.status-effects {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--red);
+  font-weight: 600;
+}
+.status-effects.hidden { display: none; }
+.inline-equip {
+  font-size: 11px;
+  padding: 2px 6px;
+  margin-left: 4px;
+  border-radius: 4px;
+}
+
 .gloss-word {
   cursor: pointer;
   border-bottom: 1px dotted rgba(139, 155, 176, 0.45);
@@ -235,7 +257,9 @@ button:hover { border-color: var(--accent); }
   color: var(--muted);
   font-family: var(--mono);
 }
-.map-cell.visited { background: var(--panel-alt); border: 1px solid var(--border); cursor: pointer; }
+.map-cell.visited { background: var(--panel-alt); border: 1px solid var(--border); cursor: default; }
+.map-cell.visited.clickable { cursor: pointer; }
+.map-cell.visited.clickable:hover { border-color: var(--accent); }
 .map-cell.current { background: var(--accent); color: #082f49; font-weight: 700; border-color: #fff; }
 .map-cell.boss { border-color: var(--purple); }
 
