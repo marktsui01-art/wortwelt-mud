@@ -25,6 +25,7 @@ It prioritizes **genuine game mechanics first**—tactical telegraphed combat, w
 ```text
 wortwelt-mud-v2/
 ├── AGENTS.md              # This design & architecture specification
+├── ISSUES.md              # Prioritized bug tracker and feature backlog
 ├── README.md              # Quickstart instructions (local HTTP server)
 ├── index.html             # App shell & semantic layout
 ├── styles.css             # Retro-modern terminal theme
