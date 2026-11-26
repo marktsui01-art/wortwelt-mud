@@ -1,0 +1,167 @@
+{
+  "dorfplatz": {
+    "lemma": "der Dorfplatz, -plätze",
+    "en": "village square",
+    "simpleDe": "Der zentrale Platz in einem Dorf."
+  },
+  "brunnen": {
+    "lemma": "der Brunnen, -",
+    "en": "fountain / well",
+    "simpleDe": "Ein Bauwerk mit Wasser in der Mitte eines Platzes."
+  },
+  "taverne": {
+    "lemma": "die Taverne, -n",
+    "en": "tavern / inn",
+    "simpleDe": "Ein gemütliches Gasthaus zum Essen und Ausruhen."
+  },
+  "schmiede": {
+    "lemma": "die Schmiede, -n",
+    "en": "smithy / forge",
+    "simpleDe": "Die Werkstatt, wo Waffen und Metall gemacht werden."
+  },
+  "marktstand": {
+    "lemma": "der Marktstand, -stände",
+    "en": "market stall",
+    "simpleDe": "Ein kleiner Laden draußen auf dem Markt."
+  },
+  "fackel": {
+    "lemma": "die Fackel, -n",
+    "en": "torch",
+    "simpleDe": "Ein Holzstock mit Feuer für Licht."
+  },
+  "schlüssel": {
+    "lemma": "der Schlüssel, -",
+    "en": "key",
+    "simpleDe": "Ein Metallteil zum Öffnen von Türen."
+  },
+  "schwert": {
+    "lemma": "das Schwert, -er",
+    "en": "sword",
+    "simpleDe": "Eine lange Waffe aus Metall."
+  },
+  "schild": {
+    "lemma": "der Schild, -e",
+    "en": "shield",
+    "simpleDe": "Ein Schutz, um Angriffe zu blocken."
+  },
+  "heiltrank": {
+    "lemma": "der Heiltrank, -tränke",
+    "en": "healing potion",
+    "simpleDe": "Ein magisches Getränk, das dich wieder gesund macht."
+  },
+  "ausdauer": {
+    "lemma": "die Ausdauer (Sg.)",
+    "en": "stamina / endurance",
+    "simpleDe": "Die Energie, die du für Spezialangriffe brauchst."
+  },
+  "begleiter": {
+    "lemma": "der Begleiter, -",
+    "en": "companion",
+    "simpleDe": "Eine Person, die mit dir reist und kämpft."
+  },
+  "hebel": {
+    "lemma": "der Hebel, -",
+    "en": "lever",
+    "simpleDe": "Ein Griff an der Wand, den man ziehen kann."
+  },
+  "abkürzung": {
+    "lemma": "die Abkürzung, -en",
+    "en": "shortcut",
+    "simpleDe": "Ein schnellerer Weg zwischen zwei Orten."
+  },
+  "stollen": {
+    "lemma": "der Stollen, -",
+    "en": "mine tunnel",
+    "simpleDe": "Ein langer Gang tief im Berg."
+  },
+  "kiefern": {
+    "lemma": "der Kiefer, -",
+    "en": "jaw / mandibles",
+    "simpleDe": "Der Mundbereich eines Tieres zum Beißen."
+  },
+  "gift": {
+    "lemma": "das Gift, -e",
+    "en": "poison",
+    "simpleDe": "Eine gefährliche Substanz, die schadet."
+  },
+  "keule": {
+    "lemma": "die Keule, -n",
+    "en": "club (weapon)",
+    "simpleDe": "Eine schwere Waffe aus Holz oder Stein."
+  },
+  "pergamente": {
+    "lemma": "das Pergament, -e",
+    "en": "parchment / scroll",
+    "simpleDe": "Altes Schreibpapier aus früherer Zeit."
+  },
+  "wendeltreppe": {
+    "lemma": "die Wendeltreppe, -n",
+    "en": "spiral staircase",
+    "simpleDe": "Eine Treppe, die sich im Kreis nach oben dreht."
+  },
+  "inschrift": {
+    "lemma": "die Inschrift, -en",
+    "en": "inscription",
+    "simpleDe": "Text, der in Stein geschrieben wurde."
+  },
+  "erdbeben": {
+    "lemma": "das Erdbeben, -",
+    "en": "earthquake",
+    "simpleDe": "Wenn die Erde stark wackelt."
+  },
+  "verhärtet": {
+    "lemma": "verhärten",
+    "en": "to harden",
+    "simpleDe": "Sehr hart und fest machen."
+  },
+  "blocken": {
+    "lemma": "blocken",
+    "en": "to block",
+    "simpleDe": "Einen Angriff mit dem Schild stoppen."
+  },
+  "kontern": {
+    "lemma": "kontern",
+    "en": "to counterattack",
+    "simpleDe": "Sofort nach einer Abwehr zurückschlagen."
+  },
+  "ausweichen": {
+    "lemma": "ausweichen",
+    "en": "to dodge / evade",
+    "simpleDe": "Schnell zur Seite gehen, damit man nicht getroffen wird."
+  },
+  "betäuben": {
+    "lemma": "betäuben",
+    "en": "to stun",
+    "simpleDe": "Den Gegner kurz bewegungsunfähig machen."
+  },
+  "zerschmettern": {
+    "lemma": "zerschmettern",
+    "en": "to shatter / smash",
+    "simpleDe": "Etwas Hartes mit viel Kraft kaputtmachen."
+  },
+  "einfrieren": {
+    "lemma": "einfrieren",
+    "en": "to freeze",
+    "simpleDe": "Mit Kälte festmachen, sodass sich nichts bewegt."
+  },
+  "entzünden": {
+    "lemma": "entzünden",
+    "en": "to ignite / set on fire",
+    "simpleDe": "Etwas zum Brennen bringen."
+  },
+  "vorsichtig": {
+    "lemma": "vorsichtig",
+    "en": "careful / cautious",
+    "simpleDe": "Langsam und sicher handeln, kein Risiko eingehen."
+  },
+  "obwohl": {
+    "lemma": "obwohl",
+    "en": "although / even though",
+    "simpleDe": "Ein Wort für einen Gegensatz (trotzdem)."
+  },
+  "weil": {
+    "lemma": "weil",
+    "en": "because",
+    "simpleDe": "Ein Wort, das einen Grund nennt."
+  }
+}

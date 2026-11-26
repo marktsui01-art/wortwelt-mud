@@ -1,0 +1,29 @@
+{
+  "dorf": {
+    "id": "dorf",
+    "name": "Das Dorf",
+    "cefr": "A2",
+    "color": "#4ade80",
+    "trainerNpc": "clara",
+    "baseGold": 8,
+    "description": "Ein ruhiges Dorf mit Marktstand, Taverne und Schmiede. Ideal für A2-Grundlagen."
+  },
+  "mine": {
+    "id": "mine",
+    "name": "Die alte Mine",
+    "cefr": "A2+/B1",
+    "color": "#fbbf24",
+    "trainerNpc": "bram",
+    "baseGold": 18,
+    "description": "Dunkle Stollen voller Kreaturen und altem Erz. Trennbare Verben, Perfekt und Wechselpräpositionen."
+  },
+  "turm": {
+    "id": "turm",
+    "name": "Der Steinturm",
+    "cefr": "B1/B1+",
+    "color": "#a78bfa",
+    "trainerNpc": "helena",
+    "baseGold": 35,
+    "description": "Ein alter Turm voller Schriften und Gefahren. Nebensätze, Adjektivendungen und der Steingolem."
+  }
+}

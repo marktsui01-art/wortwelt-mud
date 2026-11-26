@@ -1,0 +1,89 @@
+{
+  "lukas": {
+    "id": "lukas",
+    "name": "Lukas",
+    "role": "Minenwächter (Tank)",
+    "cefr": "A2",
+    "recruitText": "Lukas klopft auf seinen Schild: „Alles klar, ich komme mit! Wenn ein Gegner zu stark ist, ruf einfach **lenk ihn ab**. Und sag **sei vorsichtig** oder **gib alles**, um meinen Stil zu ändern.“",
+    "order": {
+      "cmd": "lenk ihn ab",
+      "aliases": [
+        "lukas lenk ihn ab",
+        "lenk ab",
+        "ablenken"
+      ],
+      "label": "Lukas: lenk ihn ab",
+      "cooldown": 2,
+      "effect": "taunt",
+      "echo": "Du rufst: „Lukas, lenk ihn ab!“",
+      "result": "Lukas schlägt laut auf seinen Schild! Der Gegner verliert den Fokus und richtet seinen nächsten Angriff gegen Lukas' Rüstung."
+    },
+    "stances": {
+      "defensive": "Lukas nickt: „Verstanden, ich bin vorsichtig und decke dich.“",
+      "aggressive": "Lukas grinst: „Gut, ich gebe alles!“"
+    },
+    "lowHpPrompt": "Lukas schaut dich besorgt an: „Du blutest stark. Soll ich dir schnell einen Verband anlegen (+15 HP)?“ (ja/nein)",
+    "lowHpHeal": 15,
+    "roomBanter": {
+      "mineneingang": "Lukas schnuppert die Luft: „Ich kenne diese Mine. Pass auf die Spinnen auf!“",
+      "dunkler_stollen": "Lukas hebt seine Laterne: „Hier drinnen ist es eng. Bleib hinter meinem Schild.“",
+      "turmvorhof": "Lukas blickt nach oben: „Hohe Mauern... hier wird es ernst.“"
+    },
+    "clues": {
+      "verlassene_kammer": {
+        "topic": "hebel",
+        "label": "Hebel",
+        "answer": "Lukas zeigt auf die Westwand: „Ich kenne diesen alten Mechanismus. Wenn du `hebel ziehen` tippst, öffnest du das Tor direkt zum Dorfausgang!“"
+      },
+      "tiefschacht": {
+        "topic": "minentroll",
+        "label": "Minentroll",
+        "answer": "Lukas flüstert: „Der Troll ist langsam, aber seine Keule bricht Knochen. Wenn er weit ausholt, musst du unbedingt `blocken` oder `ausweichen`!“"
+      }
+    }
+  },
+  "mira": {
+    "id": "mira",
+    "name": "Mira",
+    "role": "Alchemistin (Heilerin)",
+    "cefr": "B1",
+    "recruitText": "Mira ordnet ihre Phiolen: „Gerne begleite ich dich, weil man allein im Turm kaum eine Chance hat. Wenn deine Kraft nachlässt, ruf einfach **heil mich**. Mit **sei vorsichtig** oder **gib alles** steuerst du, ob ich Tränke spare.“",
+    "order": {
+      "cmd": "heil mich",
+      "aliases": [
+        "mira heil mich",
+        "heil",
+        "heilen"
+      ],
+      "label": "Mira: heil mich",
+      "cooldown": 2,
+      "effect": "heal",
+      "healAmount": 24,
+      "echo": "Du rufst: „Mira, heil mich!“",
+      "result": "Mira wirft dir eine leuchtende Phiole zu. Du fängst sie auf und gewinnst +24 HP!"
+    },
+    "stances": {
+      "defensive": "Mira nickt ruhig: „In Ordnung, ich bin vorsichtig und spare meine Tränke für Notfälle.“",
+      "aggressive": "Mira lächelt entschlossen: „Alles klar, ich gebe alles und nutze meine Feuerphiolen!“"
+    },
+    "lowHpPrompt": "Mira runzelt die Stirn: „Du siehst ziemlich erschöpft aus. Soll ich dir sofort einen kleinen Heiltrank mischen (+18 HP)?“ (ja/nein)",
+    "lowHpHeal": 18,
+    "roomBanter": {
+      "mineneingang": "Mira winkt Bram zu: „Bram arbeitet hier an seltenen Extrakten. Seine Übungen lohnen sich.“",
+      "bibliothek": "Mira streicht über ein Buch: „Obwohl die Runen hier alt sind, kann man ihre Muster noch gut lesen.“",
+      "wendeltreppe": "Mira liest die Inschrift laut vor und nickt nachdenklich."
+    },
+    "clues": {
+      "dunkler_stollen": {
+        "topic": "hoehlenspinne",
+        "label": "Höhlenspinne",
+        "answer": "Mira erklärt: „Achte genau auf die Kiefer der Spinne! Sobald sie Gift sammelt, solltest du sie `betäuben`, `einfrieren` oder rechtzeitig `ausweichen`.“"
+      },
+      "wendeltreppe": {
+        "topic": "steingolem",
+        "label": "Steingolem",
+        "answer": "Mira analysiert die Runen: „Der Steingolem hat zwei gefährliche Muster: Bei seinem Erdbeben musst du `blocken` oder `ausweichen`. Wenn er seine Haut verhärtet, hilft nur `zerschmettern` oder `entzünden`!“"
+      }
+    }
+  }
+}

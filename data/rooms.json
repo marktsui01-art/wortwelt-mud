@@ -1,0 +1,245 @@
+{
+  "marktplatz": {
+    "id": "marktplatz",
+    "name": "Dorfplatz",
+    "zone": "dorf",
+    "x": 1,
+    "y": 2,
+    "desc": "Du stehst auf dem kleinen Dorfplatz. Ein alter Brunnen plätschert in der Mitte. Im Westen liegt die gemütliche Taverne, im Norden die Schmiede, im Süden der Marktstand und im Osten führt ein Pfad aus dem Dorf.",
+    "exits": {
+      "n": "schmiede",
+      "s": "marktstand",
+      "w": "taverne",
+      "o": "dorfausgang"
+    },
+    "items": [
+      "fackel"
+    ],
+    "npcs": [],
+    "enemy": null
+  },
+  "taverne": {
+    "id": "taverne",
+    "name": "Die Taverne",
+    "zone": "dorf",
+    "x": 0,
+    "y": 2,
+    "desc": "Es riecht nach warmem Brot und Holzfeuer. An einem Tisch sitzen zwei Abenteurer: Lukas (ein erfahrener Minenwächter, A2) und Mira (eine kluge Alchemistin, B1). Hier kannst du dich ausruhen (`ruhen`) oder einen Begleiter rekrutieren (`rekrutiere lukas` / `rekrutiere mira`).",
+    "exits": {
+      "o": "marktplatz"
+    },
+    "safeRest": true,
+    "items": [],
+    "npcs": [
+      "lukas",
+      "mira"
+    ],
+    "enemy": null
+  },
+  "schmiede": {
+    "id": "schmiede",
+    "name": "Konrads Schmiede",
+    "zone": "dorf",
+    "x": 1,
+    "y": 1,
+    "desc": "Heiße Funken fliegen durch die Luft. Schmied Konrad hämmert an einer Klinge. An der Wand hängen Waffen für verschiedene Kampfstile. Tippe `laden` oder `kaufen [waffe]`.",
+    "exits": {
+      "s": "marktplatz"
+    },
+    "shop": [
+      "zwillingsdolche",
+      "streithammer",
+      "runenstab",
+      "heiltrank",
+      "gegenden_gift"
+    ],
+    "items": [],
+    "npcs": [
+      "konrad"
+    ],
+    "enemy": null
+  },
+  "marktstand": {
+    "id": "marktstand",
+    "name": "Marktstand",
+    "zone": "dorf",
+    "x": 1,
+    "y": 3,
+    "desc": "Bunte Kisten voller Äpfel, Werkzeug und Stoffe stehen hier. Händlerin Clara sucht Hilfe beim Sortieren der Waren. Tippe `üben`, um mit A2-Aufgaben Gold zu verdienen.",
+    "exits": {
+      "n": "marktplatz"
+    },
+    "trainer": "dorf",
+    "items": [],
+    "npcs": [
+      "clara"
+    ],
+    "enemy": null
+  },
+  "dorfausgang": {
+    "id": "dorfausgang",
+    "name": "Dorfausgang",
+    "zone": "dorf",
+    "x": 2,
+    "y": 2,
+    "desc": "Ein hölzernes Schild zeigt nach Osten zur alten Mine. Ein schweres Eisentor im Norden ist von der anderen Seite verriegelt—vielleicht gibt es einen Hebel in der Mine?",
+    "exits": {
+      "w": "marktplatz",
+      "o": "mineneingang"
+    },
+    "lockedExits": {
+      "n": {
+        "target": "verlassene_kammer",
+        "flag": "mineShortcutOpen",
+        "desc": "Das Eisentor ist verschlossen."
+      }
+    },
+    "items": [],
+    "npcs": [],
+    "enemy": "waldratte"
+  },
+  "mineneingang": {
+    "id": "mineneingang",
+    "name": "Mineneingang",
+    "zone": "mine",
+    "x": 3,
+    "y": 2,
+    "desc": "Kalte Luft strömt aus dem dunklen Berg. Alchemist Bram hat hier ein kleines Feldlabor aufgebaut. Er braucht Hilfe bei Rezepten (`üben` für A2+/B1-Aufgaben, mehr Gold und Bonus-Heiltränke). Nach Norden führt ein Pfad zum Steinturm, nach Osten geht es tief in den Stollen.",
+    "exits": {
+      "w": "dorfausgang",
+      "o": "dunkler_stollen",
+      "n": "turmvorhof"
+    },
+    "trainer": "mine",
+    "items": [],
+    "npcs": [
+      "bram"
+    ],
+    "enemy": null
+  },
+  "dunkler_stollen": {
+    "id": "dunkler_stollen",
+    "name": "Dunkler Stollen",
+    "zone": "mine",
+    "x": 4,
+    "y": 2,
+    "desc": "Alte Holzstützen knarren leise. Schienen führen nach Süden in den Tiefschacht und nach Norden in eine verlassene Kammer. Auf dem Boden liegen glänzende Erzbrocken.",
+    "exits": {
+      "w": "mineneingang",
+      "n": "verlassene_kammer",
+      "s": "tiefschacht"
+    },
+    "items": [
+      "heiltrank"
+    ],
+    "npcs": [],
+    "enemy": "hoehlenspinne"
+  },
+  "verlassene_kammer": {
+    "id": "verlassene_kammer",
+    "name": "Verlassene Kammer",
+    "zone": "mine",
+    "x": 4,
+    "y": 1,
+    "desc": "Eine alte Wachkammer mit zerbrochenen Kisten. An der Westwand sitzt ein großer rostiger Hebel (`hebel ziehen`), der das Abkürzungstor zum Dorfausgang öffnet.",
+    "exits": {
+      "s": "dunkler_stollen"
+    },
+    "lockedExits": {
+      "w": {
+        "target": "dorfausgang",
+        "flag": "mineShortcutOpen",
+        "desc": "Das Eisentor nach Westen ist noch zu. Zieh zuerst den Hebel!"
+      }
+    },
+    "lever": {
+      "flag": "mineShortcutOpen",
+      "text": "Du ziehst kräftig am rostigen Hebel. Mit einem lauten Quietschen öffnet sich das Eisentor! Du hast eine Abkürzung zum Dorfausgang freigeschaltet."
+    },
+    "items": [
+      "rostiger_schluessel"
+    ],
+    "npcs": [],
+    "enemy": "minen_kobold"
+  },
+  "tiefschacht": {
+    "id": "tiefschacht",
+    "name": "Tiefschacht",
+    "zone": "mine",
+    "x": 4,
+    "y": 3,
+    "desc": "Hier unten tropft Wasser von der Decke. Ein mächtiger Minentroll bewacht eine alte Schatzkiste voller Gold und Ausrüstung.",
+    "exits": {
+      "n": "dunkler_stollen"
+    },
+    "items": [
+      "heiltrank"
+    ],
+    "npcs": [],
+    "enemy": "minentroll"
+  },
+  "turmvorhof": {
+    "id": "turmvorhof",
+    "name": "Turmvorhof",
+    "zone": "turm",
+    "x": 3,
+    "y": 1,
+    "desc": "Hohe Steinmauern ragen in den grauen Himmel. Schreiberin Helena sitzt an einem Pult und restauriert beschädigte Pergamente (`üben` für B1/B1+-Aufgaben und hohe Goldbelohnungen). Im Norden führt eine schwere Tür in die Bibliothek.",
+    "exits": {
+      "s": "mineneingang",
+      "n": "bibliothek"
+    },
+    "trainer": "turm",
+    "items": [],
+    "npcs": [
+      "helena"
+    ],
+    "enemy": null
+  },
+  "bibliothek": {
+    "id": "bibliothek",
+    "name": "Alte Bibliothek",
+    "zone": "turm",
+    "x": 3,
+    "y": 0,
+    "desc": "Staubige Bücherregale reichen bis zur Decke. Zwischen den Regalen schweben leuchtende Runen. Ein eiserner Wächter patrouilliert zwischen den Tischen. Im Osten beginnt eine enge Wendeltreppe.",
+    "exits": {
+      "s": "turmvorhof",
+      "o": "wendeltreppe"
+    },
+    "items": [
+      "heiltrank"
+    ],
+    "npcs": [],
+    "enemy": "runenwaechter"
+  },
+  "wendeltreppe": {
+    "id": "wendeltreppe",
+    "name": "Wendeltreppe",
+    "zone": "turm",
+    "x": 4,
+    "y": 0,
+    "desc": "Die steilen Steinstufen winden sich nach oben. Durch schmale Fenster pfeift der Wind. Auf einer Inschrift steht: „Wer den schweren Schlag des Golems nicht blockt oder ausweicht, fällt.“ Nach Osten liegt die Turmspitze.",
+    "exits": {
+      "w": "bibliothek",
+      "o": "turmspitze"
+    },
+    "items": [],
+    "npcs": [],
+    "enemy": null
+  },
+  "turmspitze": {
+    "id": "turmspitze",
+    "name": "Turmspitze",
+    "zone": "turm",
+    "x": 5,
+    "y": 0,
+    "desc": "Unter dem offenen Himmel thront der gewaltige Steingolem. Seine Runen glühen blau. Wenn du ihn besiegst, gehört der Schatz des Steinturms dir!",
+    "exits": {
+      "w": "wendeltreppe"
+    },
+    "items": [],
+    "npcs": [],
+    "enemy": "steingolem"
+  }
+}

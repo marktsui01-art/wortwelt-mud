@@ -1,0 +1,164 @@
+{
+  "waldratte": {
+    "id": "waldratte",
+    "name": "Große Waldratte",
+    "zone": "dorf",
+    "maxHp": 26,
+    "atk": 6,
+    "gold": 12,
+    "xp": 15,
+    "telegraphs": [
+      {
+        "type": "heavy",
+        "warn": "Die Waldratte duckt sich tief und holt für einen Sprungbiss aus!",
+        "counters": [
+          "blocken",
+          "ausweichen",
+          "betäuben",
+          "einfrieren"
+        ],
+        "damage": 12,
+        "hitText": "Die Waldratte beißt kräftig zu!"
+      }
+    ]
+  },
+  "hoehlenspinne": {
+    "id": "hoehlenspinne",
+    "name": "Höhlenspinne",
+    "zone": "mine",
+    "maxHp": 44,
+    "atk": 9,
+    "gold": 25,
+    "xp": 30,
+    "telegraphs": [
+      {
+        "type": "charge",
+        "warn": "Die Höhlenspinne sammelt grünes Gift in ihren Kiefern!",
+        "counters": [
+          "betäuben",
+          "ausweichen",
+          "einfrieren",
+          "blocken"
+        ],
+        "damage": 16,
+        "appliesPoison": true,
+        "hitText": "Die Spinne spuckt brennendes Gift auf dich!"
+      }
+    ]
+  },
+  "minen_kobold": {
+    "id": "minen_kobold",
+    "name": "Minenkobold",
+    "zone": "mine",
+    "maxHp": 48,
+    "atk": 10,
+    "gold": 30,
+    "xp": 35,
+    "telegraphs": [
+      {
+        "type": "shield",
+        "warn": "Der Minenkobold hebt seinen Eisenschild und geht in Deckung!",
+        "counters": [
+          "zerschmettern",
+          "entzünden",
+          "vergiften"
+        ],
+        "damage": 8,
+        "grantsShield": true,
+        "hitText": "Der Kobold stößt dich mit dem Schild zurück!"
+      }
+    ]
+  },
+  "minentroll": {
+    "id": "minentroll",
+    "name": "Minentroll",
+    "zone": "mine",
+    "maxHp": 72,
+    "atk": 13,
+    "gold": 55,
+    "xp": 60,
+    "telegraphs": [
+      {
+        "type": "heavy",
+        "warn": "Der Minentroll hebt seine gewaltige Keule für einen schweren Schlag!",
+        "counters": [
+          "blocken",
+          "ausweichen",
+          "betäuben",
+          "einfrieren"
+        ],
+        "damage": 24,
+        "hitText": "Die Keule des Trolls trifft dich mit voller Wucht!"
+      }
+    ]
+  },
+  "runenwaechter": {
+    "id": "runenwaechter",
+    "name": "Runenwächter",
+    "zone": "turm",
+    "maxHp": 85,
+    "atk": 14,
+    "gold": 65,
+    "xp": 75,
+    "telegraphs": [
+      {
+        "type": "shield",
+        "warn": "Der Runenwächter erschafft eine schimmernde Runenbarriere!",
+        "counters": [
+          "zerschmettern",
+          "entzünden",
+          "einfrieren"
+        ],
+        "damage": 12,
+        "grantsShield": true,
+        "hitText": "Die Runenbarriere entlädt sich mit einem Blitz!"
+      },
+      {
+        "type": "charge",
+        "warn": "Die Klinge des Runenwächters lädt sich mit blauer Energie auf!",
+        "counters": [
+          "betäuben",
+          "einfrieren",
+          "ausweichen",
+          "blocken"
+        ],
+        "damage": 26,
+        "hitText": "Ein blauer Energiestrahl trifft dich!"
+      }
+    ]
+  },
+  "steingolem": {
+    "id": "steingolem",
+    "name": "Der Steingolem",
+    "zone": "turm",
+    "isBoss": true,
+    "maxHp": 130,
+    "atk": 17,
+    "gold": 200,
+    "xp": 150,
+    "telegraphs": [
+      {
+        "type": "heavy",
+        "warn": "Der Steingolem hebt beide Fäuste für ein verheerendes Erdbeben!",
+        "counters": [
+          "blocken",
+          "ausweichen",
+          "einfrieren"
+        ],
+        "damage": 32,
+        "hitText": "Der Boden zittert—der Schlag des Golems trifft dich hart!"
+      },
+      {
+        "type": "shield",
+        "warn": "Der Steingolem verhärtet seine steinerne Haut zu einer Rüstung!",
+        "counters": [
+          "zerschmettern",
+          "entzünden"
+        ],
+        "damage": 14,
+        "grantsShield": true,
+        "hitText": "Deine normalen Schläge prallen am Stein ab!"
+      }
+    ]
+  }
+}

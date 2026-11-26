@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wortwelt MUD v2</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⚔️ WORTWELT MUD</span>
+      <span class="version">v2 Modular</span>
+      <span id="zone-badge" class="zone-badge">Das Dorf (A2)</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-immersion" class="btn-toggle" title="Trainings-Chips ausblenden">Immersion: AUS</button>
+      <button id="btn-anki" class="btn-secondary" title="Vokabelbuch als Anki TSV exportieren">Anki TSV</button>
+      <button id="btn-reset" class="btn-danger" title="Spielstand zurücksetzen">Reset</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left Column: Terminal & Input -->
+    <section class="terminal-pane">
+      <div id="log" class="terminal-log" aria-live="polite"></div>
+
+      <div id="minigame-panel" class="minigame-panel hidden"></div>
+
+      <div id="action-chips" class="action-chips"></div>
+
+      <form id="cmd-form" class="cmd-bar" autocomplete="off">
+        <span class="prompt-glyph">&gt;</span>
+        <input id="cmd-input" type="text" placeholder="Befehl eingeben (z.B. n, schauen, üben, angreifen, hilfe)..." autofocus />
+        <button type="submit" class="btn-primary">Senden</button>
+      </form>
+    </section>
+
+    <!-- Right Column: HUD, Map, Companion, Gloss -->
+    <aside class="sidebar">
+      <section class="card stats-card">
+        <h3>Status</h3>
+        <div class="stat-row"><span>HP</span><span id="stat-hp">60 / 60</span></div>
+        <div class="bar"><div id="bar-hp" class="bar-fill hp"></div></div>
+        <div class="stat-row"><span>Ausdauer</span><span id="stat-stamina">4 / 4</span></div>
+        <div class="bar"><div id="bar-stamina" class="bar-fill stamina"></div></div>
+        <div class="meta-grid">
+          <div><small>Level</small><strong id="stat-level">1</strong></div>
+          <div><small>Gold</small><strong id="stat-gold">25</strong></div>
+          <div><small>Waffe</small><strong id="stat-weapon">Schwert & Schild</strong></div>
+        </div>
+        <div id="stat-inventory" class="inventory-line"></div>
+      </section>
+
+      <section class="card companion-card">
+        <h3>Begleiter</h3>
+        <div id="companion-box" class="muted">Kein Begleiter. Besuche die Taverne im Westen!</div>
+      </section>
+
+      <section class="card map-card">
+        <h3>Karte</h3>
+        <div id="mini-map" class="mini-map"></div>
+      </section>
+
+      <section class="card gloss-card">
+        <h3>Wörterbuch <span id="vocab-count" class="pill">0</span></h3>
+        <div id="gloss-box" class="muted">Klicke auf ein beliebiges deutsches Wort im Text, um es nachzuschlagen.</div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

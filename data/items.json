@@ -1,0 +1,133 @@
+{
+  "schwert_schild": {
+    "id": "schwert_schild",
+    "name": "Schwert & Schild",
+    "type": "weapon",
+    "style": "Defensiv / Konter",
+    "atk": 8,
+    "price": 0,
+    "desc": "Ausgewogener Stil. Schaltet `blocken` und `kontern` frei.",
+    "abilities": [
+      {
+        "cmd": "blocken",
+        "label": "Blocken",
+        "stamina": 1,
+        "effect": "block",
+        "desc": "Blockt schwere Angriffe komplett ab und bereitet einen Konter vor."
+      },
+      {
+        "cmd": "kontern",
+        "label": "Kontern",
+        "stamina": 2,
+        "effect": "counter",
+        "desc": "Starker Gegenschlag (doppelter Schaden nach einem Block)."
+      }
+    ]
+  },
+  "zwillingsdolche": {
+    "id": "zwillingsdolche",
+    "name": "Zwillingsdolche",
+    "type": "weapon",
+    "style": "Tempo / Gift",
+    "atk": 11,
+    "price": 60,
+    "desc": "Schneller Stil. Schaltet `ausweichen` und `vergiften` frei.",
+    "abilities": [
+      {
+        "cmd": "ausweichen",
+        "label": "Ausweichen",
+        "stamina": 1,
+        "effect": "dodge",
+        "desc": "Weicht Angriffen aus und stellt +2 Ausdauer wieder her."
+      },
+      {
+        "cmd": "vergiften",
+        "label": "Vergiften",
+        "stamina": 2,
+        "effect": "poison",
+        "desc": "Trifft den Gegner und verursacht 3 Runden lang Giftschaden."
+      }
+    ]
+  },
+  "streithammer": {
+    "id": "streithammer",
+    "name": "Streithammer",
+    "type": "weapon",
+    "style": "Schwer / Kontrolle",
+    "atk": 14,
+    "price": 110,
+    "desc": "Wuchtiger Stil. Schaltet `betäuben` und `zerschmettern` frei.",
+    "abilities": [
+      {
+        "cmd": "betäuben",
+        "label": "Betäuben",
+        "stamina": 2,
+        "effect": "stun",
+        "desc": "Unterbricht aufgeladene Angriffe und betäubt den Gegner für 1 Runde."
+      },
+      {
+        "cmd": "zerschmettern",
+        "label": "Zerschmettern",
+        "stamina": 2,
+        "effect": "shatter",
+        "desc": "Zerbricht gegnerische Schilde und verursacht hohen Schaden."
+      }
+    ]
+  },
+  "runenstab": {
+    "id": "runenstab",
+    "name": "Runenstab",
+    "type": "weapon",
+    "style": "Magie / Taktik",
+    "atk": 13,
+    "price": 150,
+    "desc": "Taktischer Stil. Schaltet `einfrieren` und `entzünden` frei.",
+    "abilities": [
+      {
+        "cmd": "einfrieren",
+        "label": "Einfrieren",
+        "stamina": 2,
+        "effect": "freeze",
+        "desc": "Friert den Gegner ein und unterbricht seinen nächsten Zug."
+      },
+      {
+        "cmd": "entzünden",
+        "label": "Entzünden",
+        "stamina": 2,
+        "effect": "burn",
+        "desc": "Entzündet den Gegner (brennt 3 Runden lang, durchdringt Schilde)."
+      }
+    ]
+  },
+  "heiltrank": {
+    "id": "heiltrank",
+    "name": "Heiltrank",
+    "type": "consumable",
+    "heal": 30,
+    "price": 20,
+    "desc": "Stellt sofort 30 HP wieder her (`benutze heiltrank` oder `trinken`)."
+  },
+  "gegenden_gift": {
+    "id": "gegenden_gift",
+    "name": "Gegengift",
+    "type": "consumable",
+    "cure": true,
+    "heal": 10,
+    "price": 25,
+    "desc": "Heilt Vergiftung und gibt +10 HP."
+  },
+  "fackel": {
+    "id": "fackel",
+    "name": "Fackel",
+    "type": "utility",
+    "price": 10,
+    "desc": "Spendet warmes Licht in dunklen Stollen."
+  },
+  "rostiger_schluessel": {
+    "id": "rostiger_schluessel",
+    "name": "Rostiger Schlüssel",
+    "type": "utility",
+    "price": 0,
+    "desc": "Ein alter Eisenschlüssel aus der verlassenen Kammer."
+  }
+}
