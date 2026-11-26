@@ -50,7 +50,7 @@
     "id": "alter_dachs",
     "name": "Wütender Dachs",
     "zone": "dorf",
-    "maxHp": 34,
+    "maxHp": 30,
     "atk": 7,
     "gold": 20,
     "xp": 25,
@@ -64,7 +64,7 @@
           "betäuben",
           "einfrieren"
         ],
-        "damage": 14,
+        "damage": 12,
         "hitText": "Der Dachs rammt dich mit voller Wucht!"
       },
       {
@@ -224,9 +224,10 @@
         "counters": [
           "ausweichen",
           "blocken",
+          "betäuben",
           "einfrieren"
         ],
-        "damage": 23,
+        "damage": 20,
         "hitText": "Ein blendender Lichtblitz trifft dich!"
       }
     ]

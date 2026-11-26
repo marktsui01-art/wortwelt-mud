@@ -66,5 +66,5 @@ When adding content, **prefer editing JSON files in `data/`** rather than hardco
 
 ## Conventions & Constraints
 - **Zero Build Step:** Uses native ES Modules (`<script type="module" src="src/main.js">`). Serve over any static HTTP server (`python3 -m http.server`) because browsers block `fetch()` for local JSON over `file://`.
-- **State Persistence:** Saved automatically to `localStorage` under `wortwelt_mud_v2_save`.
+- **State Persistence:** Auto-saved to `localStorage` under `wortwelt_mud_v2_save` (v2 `{ version, savedAt, label, meta, state }` envelope) with 3 manual slots (`wortwelt_mud_v2_slot_1..3`) and portable JSON export/import.
 - **German Localization:** Keep prose modern and idiomatic (avoid archaic fantasy pronouns like *Ihr/Euch*). Whenever introducing advanced B1+/B2 phrasing, pair it with a Simple German gloss in `dictionary.json` or NPC dialogue.

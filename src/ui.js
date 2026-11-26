@@ -48,7 +48,7 @@ function wrapAndEscapeWords(plainText) {
 }
 
 function tokenizeToGlossHtml(text) {
-  const tokens = String(text).split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
+  const tokens = String(text).split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g);
   return tokens
     .map((tok) => {
       if (tok.startsWith("`") && tok.endsWith("`") && tok.length >= 2) {
@@ -56,6 +56,9 @@ function tokenizeToGlossHtml(text) {
       }
       if (tok.startsWith("**") && tok.endsWith("**") && tok.length >= 4) {
         return `<strong>${wrapAndEscapeWords(tok.slice(2, -2))}</strong>`;
+      }
+      if (tok.startsWith("*") && tok.endsWith("*") && tok.length >= 2) {
+        return `<em>${wrapAndEscapeWords(tok.slice(1, -1))}</em>`;
       }
       return wrapAndEscapeWords(tok);
     })
@@ -334,13 +337,16 @@ function renderChips() {
       addChip(`${ab.label} (${ab.stamina} Ausd.)`, ab.cmd, "combat");
     }
     if (state.inventory.includes("heiltrank")) {
-      addChip("Heiltrank trinken", "trinken", "combat");
+      addChip("Heiltrank (+30 HP)", "trinken", "combat");
     }
     if (state.inventory.some((id) => id === "gegengift" || id === "gegenden_gift")) {
       addChip("Gegengift", "gegengift", "combat");
     }
     if (state.inventory.includes("apfelkuchen")) {
-      addChip("Apfelkuchen", "apfelkuchen", "combat");
+      addChip("Apfelkuchen (+20 HP)", "apfelkuchen", "combat");
+    }
+    if (state.inventory.includes("brezel")) {
+      addChip("Brezel (+10 HP/+1 Ausd.)", "brezel", "combat");
     }
     if (state.companionId && state.companionCooldown === 0) {
       const comp = data.companions[state.companionId];
@@ -380,6 +386,9 @@ function renderChips() {
     const npcName = data.npcs[npcId]?.name || data.companions[npcId]?.name || npcId;
     if (data.npcs[npcId]) {
       addChip(`Sprich mit ${npcName}`, `sprich mit ${npcName}`);
+    }
+    if (data.companions[npcId] && state.companionId !== npcId) {
+      addChip(`Rekrutiere ${npcName}`, `rekrutiere ${npcId}`, "companion");
     }
   }
   if (room.enemy && !state.defeatedEnemies.includes(room.id)) addChip("Angreifen", "angreifen", "combat");

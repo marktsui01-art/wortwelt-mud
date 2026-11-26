@@ -33,6 +33,7 @@ export function startCombat(enemyId) {
     playerBlocking: false,
     playerDodging: false,
     lastDodged: false,
+    poisonImmuneThisTurn: false,
     counterReady: false,
     taunted: false
   };
@@ -137,10 +138,11 @@ export function handleCombatAction(rawVerb) {
       return true;
     }
     c.lastDodged = false;
+    c.poisonImmuneThisTurn = true;
     state.inventory.splice(idx, 1);
     state.playerPoisonTurns = 0;
     state.hp = Math.min(state.maxHp, state.hp + 10);
-    log("Du trinkst Gegengift! Die Vergiftung ist geheilt (+10 HP).", "log-success");
+    log("Du trinkst Gegengift! Die Vergiftung ist geheilt (+10 HP, diese Runde immun gegen Gift).", "log-success");
     endPlayerTurn();
     return true;
   }
@@ -355,9 +357,11 @@ function endPlayerTurn() {
       const reduced = state.companionId && state.companionStance === "defensive" ? Math.max(1, incoming - 3) : incoming;
       state.hp -= reduced;
       log(`${c.telegraph ? c.telegraph.hitText : `${c.name} greift dich an!`} (-${reduced} HP)`, "log-danger");
-      if (c.telegraph?.appliesPoison) {
+      if (c.telegraph?.appliesPoison && !c.poisonImmuneThisTurn) {
         state.playerPoisonTurns = 3;
         log("☠️ Du wurdest vergiftet (3 Runden)! Nutze `gegengift`, um das Gift zu heilen.", "log-danger");
+      } else if (c.telegraph?.appliesPoison && c.poisonImmuneThisTurn) {
+        log("🛡️ Dein Gegengift schützt dich in dieser Runde vor neuem Gift!", "log-success");
       }
     }
   }
@@ -372,6 +376,7 @@ function endPlayerTurn() {
 
   c.playerBlocking = false;
   c.playerDodging = false;
+  c.poisonImmuneThisTurn = false;
   if (state.companionCooldown > 0) state.companionCooldown -= 1;
 
   if (state.hp <= 0) {
