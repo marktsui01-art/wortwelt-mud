@@ -7,7 +7,7 @@ It prioritizes **genuine game mechanics first**—tactical telegraphed combat, w
 ---
 
 ## Core Design Principles (Do Not Violate)
-1. **Density Over Raw Size:** Every room should have purpose—an NPC, a puzzle, a shortcut, a clue, or a meaningful encounter. Avoid filler corridors.
+1. **Purpose or Atmosphere (No Generic Filler):** Most rooms should have a clear gameplay hook (an NPC, puzzle, shortcut, clue, or encounter), while occasional transitional/scenic rooms are welcome when they give the world scale and offer rich German reading (examinable landmarks, signs, ambient details, or companion banter). Avoid generic copy-paste corridors.
 2. **Zone-Based Difficulty Scaling:** Grammar complexity, ambient narration, and mini-game rewards scale by **zone**, not strictly by player level, giving the player agency over cognitive load.
    - Zone 1 (`dorf`): **A2** — Short present-tense sentences, genders (`der/die/das`), plurals, basic *Akkusativ*.
    - Zone 2 (`mine`): **A2+ / Early B1** — Separable verbs, *Perfekt*, *Wechselpräpositionen*.
