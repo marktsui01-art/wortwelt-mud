@@ -2,91 +2,319 @@
   "marktplatz": {
     "id": "marktplatz",
     "name": "Dorfplatz",
+    "mapCode": "PL",
     "zone": "dorf",
     "x": 1,
     "y": 2,
-    "desc": "Du stehst auf dem kleinen Dorfplatz. Ein alter Brunnen plätschert in der Mitte. Im Westen liegt die gemütliche Taverne, im Norden die Schmiede, im Süden der Marktstand und im Osten führt ein Pfad aus dem Dorf.",
+    "desc": "Du stehst auf dem sonnigen Dorfplatz. Ein alter Brunnen plätschert in der Mitte. Im Westen liegt die gemütliche Taverne, im Norden die Schmiede, im Süden der Marktstand und im Osten führt eine alte Holzbrücke über den Dorfbach.",
     "exits": {
       "n": "schmiede",
       "s": "marktstand",
       "w": "taverne",
-      "o": "dorfausgang"
+      "o": "holzbruecke"
     },
     "items": [
       "fackel"
     ],
     "npcs": [],
+    "examine": {
+      "brunnen": {
+        "label": "Brunnen",
+        "text": "Klares Bergwasser fällt in das runde Steinbecken. Auf dem Rand liegen ein paar alte Kupfermünzen."
+      },
+      "anschlagbrett": {
+        "label": "Anschlagbrett",
+        "text": "Ein Zettel hängt hier: „Dorfbewohner suchen Hilfe! Sprich mit Otto (Bäckerei), Clara (Marktstand), Anneliese (Kräutergarten) und Konrad (Schmiede). Vergiss für die Mine keine Fackel!“"
+      }
+    },
     "enemy": null
   },
   "taverne": {
     "id": "taverne",
     "name": "Die Taverne",
+    "mapCode": "TA",
     "zone": "dorf",
     "x": 0,
     "y": 2,
-    "desc": "Es riecht nach warmem Brot und Holzfeuer. An einem Tisch sitzen zwei Abenteurer: Lukas (ein erfahrener Minenwächter, A2) und Mira (eine kluge Alchemistin, B1). Hier kannst du dich ausruhen (`ruhen`) oder einen Begleiter rekrutieren (`rekrutiere lukas` / `rekrutiere mira`).",
+    "desc": "Es riecht nach warmem Brot und Holzfeuer. Wirtin Greta wischt Gläser ab, während am Holztisch zwei Abenteurer sitzen: Lukas (Minenwächter, A2) und Mira (Alchemistin, B1). Hier kannst du dich ausruhen (`ruhen`) oder einen Begleiter rekrutieren (`rekrutiere lukas` / `rekrutiere mira`). Im Süden riecht es nach der Bäckerei.",
     "exits": {
-      "o": "marktplatz"
+      "o": "marktplatz",
+      "s": "baeckerei"
     },
     "safeRest": true,
     "items": [],
     "npcs": [
+      "greta",
       "lukas",
       "mira"
     ],
+    "examine": {
+      "kamin": {
+        "label": "Kamin",
+        "text": "Ein knisterndes Buchenfeuer wärmt den ganzen Raum. Über dem Kamin hängt eine alte Karte der Mine."
+      }
+    },
+    "enemy": null
+  },
+  "baeckerei": {
+    "id": "baeckerei",
+    "name": "Ottos Bäckerei",
+    "mapCode": "BA",
+    "zone": "dorf",
+    "x": 0,
+    "y": 3,
+    "desc": "Warme Luft strömt aus dem großen Steinofen. Bäcker Otto knetet Teig auf einem bemehlten Tisch. Auf dem Tresen liegen frische Brezeln und Bleche für Apfelkuchen (`laden` für das Angebot, `sprich mit otto`).",
+    "exits": {
+      "n": "taverne",
+      "o": "marktstand"
+    },
+    "shopName": "Ottos Bäckerei — Gebäck",
+    "shop": [
+      "apfelkuchen",
+      "brezel"
+    ],
+    "items": [],
+    "npcs": [
+      "otto"
+    ],
+    "examine": {
+      "ofen": {
+        "label": "Steinofen",
+        "text": "Im Inneren glüht Holz, und eine goldbraune Kruste duftet herrlich nach Zimt und Butter."
+      }
+    },
     "enemy": null
   },
   "schmiede": {
     "id": "schmiede",
     "name": "Konrads Schmiede",
+    "mapCode": "SM",
     "zone": "dorf",
     "x": 1,
     "y": 1,
-    "desc": "Heiße Funken fliegen durch die Luft. Schmied Konrad hämmert an einer Klinge. An der Wand hängen Waffen für verschiedene Kampfstile. Tippe `laden` oder `kaufen [waffe]`.",
+    "desc": "Heiße Funken fliegen durch die Luft. Schmied Konrad hämmert an einer Klinge. An der Wand hängen Waffen für verschiedene Kampfstile (`laden`, `kaufen [name]`). Im Norden duftet ein Kräutergarten, im Osten führt ein ruhiger Dorfweg entlang.",
     "exits": {
-      "s": "marktplatz"
+      "n": "kraeutergarten",
+      "s": "marktplatz",
+      "o": "dorfweg"
     },
+    "shopName": "Konrads Schmiede — Waffen & Tränke",
     "shop": [
       "zwillingsdolche",
       "streithammer",
       "runenstab",
       "heiltrank",
-      "gegenden_gift"
+      "gegengift"
     ],
     "items": [],
     "npcs": [
       "konrad"
     ],
+    "examine": {
+      "amboss": {
+        "label": "Amboss",
+        "text": "Der schwere Eisenamboss zeigt tausend Kerben. Daneben liegt ein Wetzstein zum Schärfen von Klingen."
+      }
+    },
+    "enemy": null
+  },
+  "kraeutergarten": {
+    "id": "kraeutergarten",
+    "name": "Kräutergarten",
+    "mapCode": "KR",
+    "zone": "dorf",
+    "x": 1,
+    "y": 0,
+    "desc": "Hinter der Schmiede blühen ordentliche Beete mit Salbei, Minze und Lavendel. Bienen summen leise über den Holzzäunen. Kräuterfrau Anneliese sortiert getrocknete Bündel unter einem Vordach. Im Osten steht eine alte Scheune.",
+    "exits": {
+      "s": "schmiede",
+      "o": "alte_scheune"
+    },
+    "items": [],
+    "npcs": [
+      "anneliese"
+    ],
+    "examine": {
+      "beete": {
+        "label": "Kräuterbeete",
+        "text": "Kleine Holzschilder benennen jede Pflanze: Pfefferminze, Salbei, Thymian und Johanniskraut."
+      },
+      "schild": {
+        "label": "Holzschild",
+        "text": "Auf dem Schild steht sauber geschrieben: „Kamille hilft gegen Müdigkeit, Gegengift rettet in der Mine.“"
+      }
+    },
     "enemy": null
   },
   "marktstand": {
     "id": "marktstand",
     "name": "Marktstand",
+    "mapCode": "MK",
     "zone": "dorf",
     "x": 1,
     "y": 3,
-    "desc": "Bunte Kisten voller Äpfel, Werkzeug und Stoffe stehen hier. Händlerin Clara sucht Hilfe beim Sortieren der Waren. Tippe `üben`, um mit A2-Aufgaben Gold zu verdienen.",
+    "desc": "Bunte Kisten voller Äpfel, Werkzeug und Stoffe stehen hier. Händlerin Clara sucht Hilfe beim Sortieren der Waren (`üben` für A2-Aufgaben und Gold). Im Westen liegt die Bäckerei, im Süden der Übungsplatz und im Osten ein grüner Obstgarten.",
     "exits": {
-      "n": "marktplatz"
+      "n": "marktplatz",
+      "w": "baeckerei",
+      "s": "trainingsplatz",
+      "o": "obstgarten"
     },
     "trainer": "dorf",
     "items": [],
     "npcs": [
       "clara"
     ],
+    "examine": {
+      "kisten": {
+        "label": "Marktkisten",
+        "text": "Saubere Stoffballen und Körbe stapeln sich hier, nur das Fach für Gewürze ist noch ganz leer."
+      }
+    },
     "enemy": null
+  },
+  "trainingsplatz": {
+    "id": "trainingsplatz",
+    "name": "Übungsplatz",
+    "mapCode": "TP",
+    "zone": "dorf",
+    "x": 1,
+    "y": 4,
+    "desc": "Auf einem festgetretenen Sandplatz stehen Holzständer und eine bewegliche Strohpuppe. Wächter Jonas beobachtet dich aufmerksam. Hier kannst du jederzeit deine Kampfbefehle üben (`angreifen`), bevor du das Dorf verlässt.",
+    "exits": {
+      "n": "marktstand"
+    },
+    "items": [],
+    "npcs": [
+      "jonas"
+    ],
+    "examine": {
+      "tafel": {
+        "label": "Übungstafel",
+        "text": "Auf der Kreidetafel steht: „1. Angriff lädt +1 Ausdauer auf. 2. Lies jede Warnung! 3. Nutze `blocken`, dann `kontern`.“"
+      }
+    },
+    "enemy": "strohpuppe"
+  },
+  "dorfweg": {
+    "id": "dorfweg",
+    "name": "Stiller Dorfweg",
+    "mapCode": "DW",
+    "zone": "dorf",
+    "x": 2,
+    "y": 1,
+    "desc": "Ein ruhiger Sandweg schlängelt sich zwischen alten Linden hindurch. Bunte Blumen wachsen am Wegesrand, und aus dem Dorf hört man leises Hämmern und Vogelgesang. Im Norden steht eine verfallene Scheune, im Süden plätschert der Bach unter der Holzbrücke.",
+    "exits": {
+      "w": "schmiede",
+      "n": "alte_scheune",
+      "s": "holzbruecke"
+    },
+    "items": [],
+    "npcs": [],
+    "examine": {
+      "wegweiser": {
+        "label": "Wegweiser",
+        "text": "Die verwitterten Holzpfeile zeigen: „Norden: Alte Scheune • Westen: Schmiede • Süden: Holzbrücke zur Mine“."
+      },
+      "linden": {
+        "label": "Linden",
+        "text": "Die breiten Kronen der alten Linden spenden angenehmen Schatten. Ein Specht klopft hoch oben am Stamm."
+      }
+    },
+    "enemy": null
+  },
+  "alte_scheune": {
+    "id": "alte_scheune",
+    "name": "Alte Scheune",
+    "mapCode": "SC",
+    "zone": "dorf",
+    "x": 2,
+    "y": 0,
+    "desc": "Durch die schiefen Holzbretter der alten Scheune fallen schmale Sonnenstrahlen auf trockenes Heu. In einer Ecke stehen vergessene Frachtkisten—und zwischen den Balken huscht ein flinkes Tier umher.",
+    "exits": {
+      "w": "kraeutergarten",
+      "s": "dorfweg"
+    },
+    "items": [
+      "gewuerzkiste"
+    ],
+    "npcs": [],
+    "examine": {
+      "heu": {
+        "label": "Heuhaufen",
+        "text": "Im trockenen Heu glänzen kleine Nagespuren. Jemand hat hier Vorräte versteckt."
+      }
+    },
+    "enemy": "steinmarder"
+  },
+  "holzbruecke": {
+    "id": "holzbruecke",
+    "name": "Alte Holzbrücke",
+    "mapCode": "BR",
+    "zone": "dorf",
+    "x": 2,
+    "y": 2,
+    "desc": "Eine breite Brücke aus dunklem Eichenholz überspannt den klaren Dorfbach. Am Geländer blühen weiße Gänseblümchen, und unten schimmern glatte Kieselsteine im Wasser. Im Osten führt der Pfad aus dem Dorf hinaus, im Süden liegt der Obstgarten.",
+    "exits": {
+      "w": "marktplatz",
+      "n": "dorfweg",
+      "s": "obstgarten",
+      "o": "dorfausgang"
+    },
+    "items": [],
+    "npcs": [],
+    "examine": {
+      "bach": {
+        "label": "Dorfbach",
+        "text": "Kleine silberne Fische schwimmen gegen die Strömung. Das Wasser ist eiskalt und spiegelklar."
+      },
+      "gelaender": {
+        "label": "Geländer",
+        "text": "Jemand hat vor vielen Jahren die Worte „Gute Reise, Bergmann!“ ins Holz geschnitzt."
+      }
+    },
+    "enemy": null
+  },
+  "obstgarten": {
+    "id": "obstgarten",
+    "name": "Obstgarten",
+    "mapCode": "OB",
+    "zone": "dorf",
+    "x": 2,
+    "y": 3,
+    "desc": "Alte Apfelbäume biegen sich unter schweren, roten Früchten. Im hohen Gras wachsen weiße Kamillenblüten. Zwischen den Wurzeln des größten Baumes schnüffelt ein schlecht gelaunter Dachs.",
+    "exits": {
+      "n": "holzbruecke",
+      "w": "marktstand"
+    },
+    "items": [
+      "rote_aepfel",
+      "kamille"
+    ],
+    "npcs": [],
+    "examine": {
+      "apfelbaum": {
+        "label": "Apfelbaum",
+        "text": "Die unteren Zweige hängen so tief, dass man die leuchtend roten Äpfel bequem pflücken kann."
+      }
+    },
+    "enemy": "alter_dachs"
   },
   "dorfausgang": {
     "id": "dorfausgang",
     "name": "Dorfausgang",
+    "mapCode": "AU",
     "zone": "dorf",
-    "x": 2,
+    "x": 3,
     "y": 2,
     "desc": "Ein hölzernes Schild zeigt nach Osten zur alten Mine. Ein schweres Eisentor im Norden ist von der anderen Seite verriegelt—vielleicht gibt es einen Hebel in der Mine?",
     "exits": {
-      "w": "marktplatz",
+      "w": "holzbruecke",
       "o": "mineneingang"
     },
+    "blocksExits": [
+      "o"
+    ],
     "lockedExits": {
       "n": {
         "target": "verlassene_kammer",
@@ -96,15 +324,22 @@
     },
     "items": [],
     "npcs": [],
+    "examine": {
+      "schild": {
+        "label": "Holzschild",
+        "text": "„Achtung: Hinter diesem Tor beginnt die alte Mine! Fackel und Gegengift empfohlen.“"
+      }
+    },
     "enemy": "waldratte"
   },
   "mineneingang": {
     "id": "mineneingang",
     "name": "Mineneingang",
+    "mapCode": "ME",
     "zone": "mine",
-    "x": 3,
-    "y": 2,
-    "desc": "Kalte Luft strömt aus dem dunklen Berg. Alchemist Bram hat hier ein kleines Feldlabor aufgebaut. Er braucht Hilfe bei Rezepten (`üben` für A2+/B1-Aufgaben, mehr Gold und Bonus-Heiltränke). Nach Norden führt ein Pfad zum Steinturm, nach Osten geht es tief in den Stollen.",
+    "x": 0,
+    "y": 1,
+    "desc": "Kalte Luft strömt aus dem dunklen Berg. Alchemist Bram hat hier ein kleines Feldlabor aufgebaut (`üben` für A2+/B1-Aufgaben, mehr Gold und Bonus-Heiltränke). Nach Norden führt ein Pfad zum Steinturm, nach Osten geht es tief in den dunklen Stollen.",
     "exits": {
       "w": "dorfausgang",
       "o": "dunkler_stollen",
@@ -115,35 +350,59 @@
     "npcs": [
       "bram"
     ],
+    "examine": {
+      "labor": {
+        "label": "Feldlabor",
+        "text": "Bunte Flaschen blubbern über einem kleinen Brenner. Ein Zettel nennt die Formel für Gegengift."
+      }
+    },
     "enemy": null
   },
   "dunkler_stollen": {
     "id": "dunkler_stollen",
     "name": "Dunkler Stollen",
+    "mapCode": "DS",
     "zone": "mine",
-    "x": 4,
-    "y": 2,
-    "desc": "Alte Holzstützen knarren leise. Schienen führen nach Süden in den Tiefschacht und nach Norden in eine verlassene Kammer. Auf dem Boden liegen glänzende Erzbrocken.",
+    "x": 1,
+    "y": 1,
+    "dark": true,
+    "desc": "Alte Holzstützen knarren leise im Licht deiner Fackel. Schienen führen nach Osten zur Lorenkreuzung, nach Norden in eine verlassene Kammer und nach Süden in einen feuchten, gefluteten Gang.",
     "exits": {
       "w": "mineneingang",
       "n": "verlassene_kammer",
-      "s": "tiefschacht"
+      "s": "gefluteter_gang",
+      "o": "lorenkreuzung"
     },
+    "blocksExits": [
+      "o"
+    ],
     "items": [
       "heiltrank"
     ],
     "npcs": [],
+    "examine": {
+      "schienen": {
+        "label": "Schienen",
+        "text": "Die alten Eisenschienen sind rostig, führen aber geradewegs tiefer in den Berg nach Osten."
+      },
+      "stuetzen": {
+        "label": "Holzstützen",
+        "text": "Dicke Eichenbalken tragen die Felsdecke. Dazwischen kleben klebrige Spinnenfäden."
+      }
+    },
     "enemy": "hoehlenspinne"
   },
   "verlassene_kammer": {
     "id": "verlassene_kammer",
     "name": "Verlassene Kammer",
+    "mapCode": "VK",
     "zone": "mine",
-    "x": 4,
-    "y": 1,
-    "desc": "Eine alte Wachkammer mit zerbrochenen Kisten. An der Westwand sitzt ein großer rostiger Hebel (`hebel ziehen`), der das Abkürzungstor zum Dorfausgang öffnet.",
+    "x": 1,
+    "y": 0,
+    "desc": "Eine alte Wachkammer mit zerbrochenen Kisten. An der Westwand sitzt ein großer rostiger Hebel (`hebel ziehen`), der das Abkürzungstor zum Dorfausgang öffnet. Im Osten führt eine Tür zum alten Schlafsaal.",
     "exits": {
-      "s": "dunkler_stollen"
+      "s": "dunkler_stollen",
+      "o": "schlafsaal"
     },
     "lockedExits": {
       "w": {
@@ -160,29 +419,212 @@
       "rostiger_schluessel"
     ],
     "npcs": [],
+    "examine": {
+      "wandinschrift": {
+        "label": "Wandinschrift",
+        "text": "Mit Kreide wurde notiert: „Der alte Schlüssel gehört zur großen Eisenkiste ganz unten im Tiefschacht.“"
+      }
+    },
     "enemy": "minen_kobold"
   },
-  "tiefschacht": {
-    "id": "tiefschacht",
-    "name": "Tiefschacht",
+  "schlafsaal": {
+    "id": "schlafsaal",
+    "name": "Verlassener Schlafsaal",
+    "mapCode": "VS",
     "zone": "mine",
-    "x": 4,
-    "y": 3,
-    "desc": "Hier unten tropft Wasser von der Decke. Ein mächtiger Minentroll bewacht eine alte Schatzkiste voller Gold und Ausrüstung.",
+    "x": 2,
+    "y": 0,
+    "dark": true,
+    "desc": "Reihen aus schiefen Holzbetten stehen still im Staub. Auf einem kleinen Tisch liegt ein aufgeschlagenes Tagebuch neben alten Laternen. Im Süden geht es hinunter zur Lorenkreuzung.",
     "exits": {
-      "n": "dunkler_stollen"
+      "w": "verlassene_kammer",
+      "s": "lorenkreuzung"
+    },
+    "items": [
+      "gegengift"
+    ],
+    "npcs": [],
+    "examine": {
+      "tagebuch": {
+        "label": "Tagebuch",
+        "text": "Du liest den letzten Eintrag: „Wir haben an der Lorenkreuzung die Weiche verstellt, damit niemand in die Kristallhöhle fährt. Ein kräftiger Ruck mit `weiche stellen` öffnet die Schienen wieder.“"
+      },
+      "betten": {
+        "label": "Holzbetten",
+        "text": "Graue Wolldecken liegen ordentlich gefaltet, als wollten die Arbeiter bald zurückkehren."
+      }
+    },
+    "enemy": null
+  },
+  "lorenkreuzung": {
+    "id": "lorenkreuzung",
+    "name": "Lorenkreuzung",
+    "mapCode": "LK",
+    "zone": "mine",
+    "x": 2,
+    "y": 1,
+    "dark": true,
+    "desc": "Drei Schienenwege treffen in dieser hohen Halle aufeinander. Eine umgekippte Erz-Lore versperrt den Durchgang nach Osten hinter einer eisernen Weiche. Nach Norden geht es in den Schlafsaal, nach Süden hinab in den Tiefschacht.",
+    "exits": {
+      "w": "dunkler_stollen",
+      "n": "schlafsaal",
+      "s": "tiefschacht"
+    },
+    "lockedExits": {
+      "o": {
+        "target": "kristallhoehle",
+        "flag": "mineCartCleared",
+        "desc": "Die schwere Erz-Lore versperrt den Tunnel nach Osten! Stelle zuerst die Weiche (`weiche stellen`)."
+      }
+    },
+    "trackSwitch": {
+      "flag": "mineCartCleared",
+      "text": "Du drückst mit voller Kraft gegen die Weiche! Die alte Erz-Lore rollt auf das Nebengleis und gibt den Weg nach Osten zur Kristallhöhle frei."
+    },
+    "items": [],
+    "npcs": [],
+    "examine": {
+      "lore": {
+        "label": "Erz-Lore",
+        "text": "Die rostige Lore steht schief auf dem Hauptgleis, lässt sich aber über die Weiche zur Seite lenken."
+      },
+      "weiche": {
+        "label": "Weiche",
+        "text": "Ein langer Eisenhebel am Boden steuert die Schienen Richtung Osten (`weiche stellen`)."
+      }
+    },
+    "enemy": "grubenfledermaus"
+  },
+  "gefluteter_gang": {
+    "id": "gefluteter_gang",
+    "name": "Gefluteter Gang",
+    "mapCode": "FG",
+    "zone": "mine",
+    "x": 1,
+    "y": 2,
+    "dark": true,
+    "desc": "Knöcheltiefes Wasser spiegelt das Licht deiner Fackel an der rauen Felsdecke. Eine alte Wasserpumpe schweigt am Rand des Stegs. Im Norden liegt der dunkle Stollen, im Osten fällt der Gang weiter ab zum Tiefschacht.",
+    "exits": {
+      "n": "dunkler_stollen",
+      "o": "tiefschacht"
     },
     "items": [
       "heiltrank"
     ],
     "npcs": [],
+    "examine": {
+      "wasser": {
+        "label": "Wasser",
+        "text": "Das Wasser ist erstaunlich klar und kalt. Es tropft stetig aus feinen Rissen im Gestein."
+      },
+      "pumpenrad": {
+        "label": "Pumpenrad",
+        "text": "Das große Holzrad ist mit Moos bedeckt, dreht sich aber nicht mehr."
+      }
+    },
+    "enemy": null
+  },
+  "tiefschacht": {
+    "id": "tiefschacht",
+    "name": "Tiefschacht",
+    "mapCode": "TS",
+    "zone": "mine",
+    "x": 2,
+    "y": 2,
+    "dark": true,
+    "desc": "Hier unten tropft Wasser von der hohen Decke. Ein mächtiger Minentroll bewacht eine schwere eiserne Schatzkiste. Im Osten schimmert eine enge Passage zur Erzader.",
+    "exits": {
+      "n": "lorenkreuzung",
+      "w": "gefluteter_gang",
+      "o": "erzader"
+    },
+    "blocksExits": [
+      "o"
+    ],
+    "chest": {
+      "flag": "tiefschachtChestOpen",
+      "label": "Schatzkiste",
+      "requireItem": "rostiger_schluessel",
+      "gold": 50,
+      "items": [
+        "heiltrank",
+        "silberamulett"
+      ],
+      "openText": "Der rostige Schlüssel passt genau! In der Schatzkiste findest du 50 Gold, einen Heiltrank und das Silberamulett (+12 Max HP)!"
+    },
+    "items": [
+      "heiltrank"
+    ],
+    "npcs": [],
+    "examine": {
+      "schatzkiste": {
+        "label": "Schatzkiste",
+        "text": "Die schwere Kiste hat ein altes Eisenschloss. Mit dem rostigen Schlüssel (`öffne kiste`) kannst du sie öffnen."
+      }
+    },
     "enemy": "minentroll"
+  },
+  "erzader": {
+    "id": "erzader",
+    "name": "Glitzernde Erzader",
+    "mapCode": "EA",
+    "zone": "mine",
+    "x": 3,
+    "y": 2,
+    "dark": true,
+    "desc": "In den dunklen Felswänden ziehen sich breite silbrig-goldene Linien entlang. Alte Spitzhacken lehnen am Stein. Hier ruht reines Glimmererz, das jeder Schmied begehrt.",
+    "exits": {
+      "w": "tiefschacht"
+    },
+    "items": [
+      "glimmererz"
+    ],
+    "npcs": [],
+    "examine": {
+      "erzader": {
+        "label": "Erzader",
+        "text": "Im Fackelschein funkelt das harte Glimmererz metallisch—genau das, was Konrad für deine Klinge sucht."
+      },
+      "spitzhacke": {
+        "label": "Spitzhacke",
+        "text": "Eine stumpfe Spitzhacke liegt neben frischen Erzbrocken auf dem Boden."
+      }
+    },
+    "enemy": null
+  },
+  "kristallhoehle": {
+    "id": "kristallhoehle",
+    "name": "Kristallhöhle",
+    "mapCode": "KH",
+    "zone": "mine",
+    "x": 3,
+    "y": 1,
+    "desc": "Riesige blaue und violette Kristalle tauchen diese natürliche Grotte in sanftes Licht. Eine stille Quelle plätschert über glatten Fels. Zwischen den leuchtenden Säulen schwebt ein funkelnder Kristallgeist.",
+    "exits": {
+      "w": "lorenkreuzung"
+    },
+    "items": [
+      "kristallsalz"
+    ],
+    "npcs": [],
+    "examine": {
+      "kristalle": {
+        "label": "Kristalle",
+        "text": "Die Säulen summen leise wie gestimmte Gläser, wenn du ihnen nahe kommst."
+      },
+      "quelle": {
+        "label": "Quelle",
+        "text": "Am Rand der Quelle hat sich feines, leuchtendes Kristallsalz abgesetzt."
+      }
+    },
+    "enemy": "kristallgeist"
   },
   "turmvorhof": {
     "id": "turmvorhof",
     "name": "Turmvorhof",
+    "mapCode": "TV",
     "zone": "turm",
-    "x": 3,
+    "x": 0,
     "y": 1,
     "desc": "Hohe Steinmauern ragen in den grauen Himmel. Schreiberin Helena sitzt an einem Pult und restauriert beschädigte Pergamente (`üben` für B1/B1+-Aufgaben und hohe Goldbelohnungen). Im Norden führt eine schwere Tür in die Bibliothek.",
     "exits": {
@@ -199,14 +641,18 @@
   "bibliothek": {
     "id": "bibliothek",
     "name": "Alte Bibliothek",
+    "mapCode": "BI",
     "zone": "turm",
-    "x": 3,
+    "x": 0,
     "y": 0,
     "desc": "Staubige Bücherregale reichen bis zur Decke. Zwischen den Regalen schweben leuchtende Runen. Ein eiserner Wächter patrouilliert zwischen den Tischen. Im Osten beginnt eine enge Wendeltreppe.",
     "exits": {
       "s": "turmvorhof",
       "o": "wendeltreppe"
     },
+    "blocksExits": [
+      "o"
+    ],
     "items": [
       "heiltrank"
     ],
@@ -216,10 +662,11 @@
   "wendeltreppe": {
     "id": "wendeltreppe",
     "name": "Wendeltreppe",
+    "mapCode": "WT",
     "zone": "turm",
-    "x": 4,
+    "x": 1,
     "y": 0,
-    "desc": "Die steilen Steinstufen winden sich nach oben. Durch schmale Fenster pfeift der Wind. Auf einer Inschrift steht: „Wer den schweren Schlag des Golems nicht blockt oder ausweicht, fällt.“ Nach Osten liegt die Turmspitze.",
+    "desc": "Die steilen Steinstufen winden sich nach oben. Durch schmale Fenster pfeift der Wind. Auf einer Inschrift steht: „Wer den schweren Schlag des Golems nicht blockt oder ihm nicht ausweicht, fällt.“ Nach Osten liegt die Turmspitze.",
     "exits": {
       "w": "bibliothek",
       "o": "turmspitze"
@@ -231,8 +678,9 @@
   "turmspitze": {
     "id": "turmspitze",
     "name": "Turmspitze",
+    "mapCode": "TZ",
     "zone": "turm",
-    "x": 5,
+    "x": 2,
     "y": 0,
     "desc": "Unter dem offenen Himmel thront der gewaltige Steingolem. Seine Runen glühen blau. Wenn du ihn besiegst, gehört der Schatz des Steinturms dir!",
     "exits": {

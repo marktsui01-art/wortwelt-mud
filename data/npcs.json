@@ -1,36 +1,133 @@
 {
-  "konrad": {
-    "id": "konrad",
-    "name": "Konrad",
-    "greeting": "Willkommen in meiner Schmiede! Schau dir meine Waffen mit `laden` an. Wenn du Glimmererz aus der Mine findest, kann ich deine Klinge schärfen.",
+  "greta": {
+    "id": "greta",
+    "name": "Wirtin Greta",
+    "greeting": "Setz dich ans Feuer! In meiner Taverne kannst du jederzeit `ruhen`, bis deine Kraft zurückkehrt. Wenn du einen Gefährten suchst, sprich mit Lukas oder Mira.",
     "topics": {
-      "waffen": "Jede Waffe hat zwei deutsche Kampfbefehle. Schwert & Schild blockt und kontert, der Streithammer bricht Rüstungen.",
-      "glimmererz": "In der tiefen Mine glitzert reines Glimmererz. Bring es mir, dann verbessere ich deine Ausrüstung dauerhaft!"
+      "dorf": "Unser Dorf ist klein, aber lebendig: Im Norden schmiedet Konrad, im Süden backt Otto frischen Kuchen und hinter der Holzbrücke beginnt der Weg zur alten Mine.",
+      "taverne": "Lukas kennt jeden Stollen der Mine. Mira dagegen versteht viel von Tränken und alten Schriften."
+    }
+  },
+  "otto": {
+    "id": "otto",
+    "name": "Bäcker Otto",
+    "greeting": "Willkommen in meiner Backstube! Der Duft von frischem Teig liegt in der Luft.",
+    "quest": {
+      "id": "ottos_aepfel",
+      "title": "Äpfel für den Bäcker",
+      "summary": "Bringe Otto rote Äpfel aus dem Obstgarten im Osten.",
+      "requireItem": "rote_aepfel",
+      "rewardGold": 25,
+      "rewardItems": ["apfelkuchen", "apfelkuchen"],
+      "rewardXp": 25,
+      "offerText": "Mir sind die Äpfel ausgegangen! Im Obstgarten hinter dem Marktstand hängen reife rote Äpfel—aber dort streunt ein alter Dachs herum. Bringst du mir welche?",
+      "reminderText": "Schau im Obstgarten östlich vom Marktstand nach den roten Äpfeln. Pass auf den Dachs auf!",
+      "completeText": "Wunderbar, die Äpfel sind perfekt! Hier sind 25 Gold und zwei frische Apfelkuchen für deine Reise.",
+      "afterText": "Meine Öfen sind heiß—schau dir mein Angebot gern mit `laden` an!"
+    },
+    "topics": {
+      "kuchen": "Mein Apfelkuchen gibt dir sofort +20 HP, und eine Laugenbrezel bringt dir +10 HP und +1 Ausdauer."
     }
   },
   "clara": {
     "id": "clara",
-    "name": "Clara",
-    "greeting": "Guten Tag! Ich sortiere frische Waren für das Dorf. Mit `üben` kannst du mir helfen und dir direkt Gold verdienen.",
+    "name": "Händlerin Clara",
+    "greeting": "Guten Tag! Mit `üben` kannst du mir beim Sortieren der Waren helfen und dabei Gold verdienen.",
+    "quest": {
+      "id": "claras_gewuerze",
+      "title": "Die verlorene Gewürzkiste",
+      "summary": "Finde Claras Gewürzkiste in der alten Scheune im Nordosten.",
+      "requireItem": "gewuerzkiste",
+      "rewardGold": 35,
+      "rewardItems": ["heiltrank"],
+      "rewardXp": 30,
+      "offerText": "Meine letzte Lieferung aus der alten Scheune fehlt noch! Ein frecher Steinmarder hat sich dort eingenistet. Holst du mir die Gewürzkiste zurück?",
+      "reminderText": "Die alte Scheune liegt im Nordosten des Dorfes, hinter dem Dorfweg.",
+      "completeText": "Tausend Dank! Endlich duftet der Stand wieder nach Zimt und Pfeffer. Nimm diese 35 Gold und einen Heiltrank!",
+      "afterText": "Wenn du noch mehr Gold brauchst, tippe einfach wieder `üben`."
+    },
     "topics": {
-      "markt": "Hier auf dem Marktstand gibt es Äpfel, Stoffe und Gewürze—wenn die Lieferungen nur pünktlich ankämen!"
+      "ueben": "Bei mir übst du A2-Grundlagen: Artikel, Akkusativ, Plural und einfache Verben."
+    }
+  },
+  "konrad": {
+    "id": "konrad",
+    "name": "Schmied Konrad",
+    "greeting": "Willkommen in meiner Schmiede! Tippe `laden`, um meine Waffen und Tränke zu sehen.",
+    "quest": {
+      "id": "konrads_erz",
+      "title": "Glänzendes Glimmererz",
+      "summary": "Finde Glimmererz tief in der Mine und bring es Konrad.",
+      "requireItem": "glimmererz",
+      "rewardGold": 40,
+      "rewardBonusAtk": 3,
+      "rewardXp": 50,
+      "offerText": "Deine Waffe ist ordentlich, aber mit echtem Glimmererz aus der tiefen Mine könnte ich deine Klinge meisterhaft schärfen (+3 Schaden dauerhaft)!",
+      "reminderText": "Tief hinter dem Tiefschacht der Mine liegt eine reiche Erzader. Vergiss deine Fackel nicht!",
+      "completeText": "Was für ein Prachtstück! *Kling! Kling!* So—deine Waffen richten ab jetzt dauerhaft +3 Schaden mehr an. Dazu bekommst du 40 Gold!",
+      "afterText": "Eine gut geschärfte Waffe öffnet selbst den härtesten Panzer."
+    },
+    "topics": {
+      "waffen": "Die Zwillingsdolche sind schnell, der Streithammer bricht Schilde, und der Runenstab nutzt Eis und Feuer."
+    }
+  },
+  "anneliese": {
+    "id": "anneliese",
+    "name": "Kräuterfrau Anneliese",
+    "greeting": "Riechst du den Salbei und die Minze? Pflanzen heilen fast alles, wenn man sie richtig kennt.",
+    "quest": {
+      "id": "annelieses_kamille",
+      "title": "Wilde Kamille",
+      "summary": "Pflücke wilde Kamille im Obstgarten für Anneliese.",
+      "requireItem": "kamille",
+      "rewardGold": 20,
+      "rewardItems": ["gegengift"],
+      "rewardXp": 25,
+      "offerText": "Für meinen Vorrat an Gegengift fehlt mir noch wilde Kamille. Im Obstgarten im Südosten wächst sie unter den Bäumen. Hilfst du mir?",
+      "reminderText": "Die wilde Kamille wächst im Obstgarten, südöstlich vom Dorfplatz.",
+      "completeText": "Wie frisch sie duftet! Als Dank bekommst du 20 Gold und eine Flasche von meinem besten Gegengift—in der Mine wirst du es brauchen!",
+      "afterText": "Bleib wachsam bei den Spinnen in der Mine—ihr Gift brennt lange."
+    },
+    "topics": {
+      "gift": "Wenn dich eine Höhlenspinne vergiftet, verlierst du jede Runde Kraft. Ein `gegengift` stoppt das Gift sofort."
+    }
+  },
+  "jonas": {
+    "id": "jonas",
+    "name": "Wächter Jonas",
+    "greeting": "Hier am Übungsplatz trainieren neue Abenteurer. Greif ruhig die alte Strohpuppe an (`angreifen`), um Blocken und Kontern zu testen!",
+    "topics": {
+      "kampf": "Lies immer genau die Warnung des Gegners! Wenn er weit ausholt, hilft `blocken` oder `ausweichen`. Baut er einen Schild auf, hilft `zerschmettern` oder `entzünden`."
     }
   },
   "bram": {
     "id": "bram",
-    "name": "Bram",
-    "greeting": "Vorsicht in den Stollen! Nimm unbedingt eine Fackel vom Dorfplatz mit und hab immer ein Gegengift in der Tasche.",
+    "name": "Alchemist Bram",
+    "greeting": "Vorsicht in den Stollen! Nimm unbedingt eine Fackel vom Dorfplatz mit und übe mit `üben` deine A2+/B1-Sätze für Gold und Bonus-Tränke.",
+    "quest": {
+      "id": "brams_kristallsalz",
+      "title": "Kristalle aus der Tiefe",
+      "summary": "Stelle die Weiche an der Lorenkreuzung und hole Kristallsalz aus der Kristallhöhle.",
+      "requireItem": "kristallsalz",
+      "rewardGold": 60,
+      "rewardItems": ["heiltrank", "heiltrank", "gegengift"],
+      "rewardXp": 60,
+      "offerText": "Hinter der Lorenkreuzung liegt eine verborgene Kristallhöhle. Wenn du mir echtes Kristallsalz bringst, bezahle ich dich fürstlich mit Gold und Tränken!",
+      "reminderText": "Suche im Schlafsaal der Mine nach dem Tagebuch—oder untersuche an der Lorenkreuzung die alte Weiche!",
+      "completeText": "Unglaublich, es leuchtet sogar im Schatten! Hier sind 60 Gold, zwei Heiltränke und ein Gegengift für den Steinturm.",
+      "afterText": "Mit diesen Tränken bist du gut für den Steinturm im Norden gerüstet."
+    },
     "topics": {
-      "spinnen": "Die Höhlenspinnen spucken giftige Säure. Wenn du getroffen wirst, hilft nur `gegengift`.",
-      "mine": "Die alte Mine ist dunkel und voller alter Schienen. Schau dich genau um und lies alte Notizen mit `untersuchen`."
+      "fackel": "Ohne `Fackel` vom Dorfplatz siehst du in den tiefen Stollen fast nichts und machst weniger Schaden.",
+      "schluessel": "In der verlassenen Kammer im Norden liegt ein rostiger Schlüssel. Er passt zur alten Schatzkiste im Tiefschacht!"
     }
   },
   "helena": {
     "id": "helena",
-    "name": "Helena",
-    "greeting": "Der Steinturm birgt uraltes Wissen. Wenn du dein B1-Deutsch testen willst, tippe `üben`.",
+    "name": "Schreiberin Helena",
+    "greeting": "Der Steinturm birgt uraltes Wissen. Mit `üben` stellst du dich B1-Nebensätzen und Adjektivendungen.",
     "topics": {
-      "turm": "Oben wartet der Steingolem. Beobachte seine Bewegungen genau und wähle das richtige Verb."
+      "golem": "Oben wartet der Steingolem. Gegen sein Erdbeben hilft nur `blocken`, `ausweichen` oder `einfrieren`."
     }
   }
 }

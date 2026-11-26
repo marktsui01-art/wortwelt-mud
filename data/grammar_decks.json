@@ -2,485 +2,389 @@
   "dorf": [
     {
       "prompt": "Welcher Artikel passt? ___ Schlüssel ist rostig.",
-      "options": [
-        "Der",
-        "Die",
-        "Das"
-      ],
+      "options": ["Der", "Die", "Das"],
       "answer": "Der",
       "explain": "Es heißt 'der Schlüssel' (maskulin)."
     },
     {
       "prompt": "Welcher Artikel passt? ___ Taverne ist warm.",
-      "options": [
-        "Der",
-        "Die",
-        "Das"
-      ],
+      "options": ["Der", "Die", "Das"],
       "answer": "Die",
       "explain": "Es heißt 'die Taverne' (feminin)."
     },
     {
       "prompt": "Welcher Artikel passt? ___ Schwert ist scharf.",
-      "options": [
-        "Der",
-        "Die",
-        "Das"
-      ],
+      "options": ["Der", "Die", "Das"],
       "answer": "Das",
       "explain": "Es heißt 'das Schwert' (neutrum)."
     },
     {
       "prompt": "Akkusativ: Ich kaufe ___ Apfel (der Apfel).",
-      "options": [
-        "ein",
-        "einen",
-        "einem"
-      ],
+      "options": ["ein", "einen", "einem"],
       "answer": "einen",
       "explain": "'kaufen' verlangt Akkusativ; maskulin 'der' wird zu 'einen'."
     },
     {
       "prompt": "Akkusativ: Du nimmst ___ Fackel (die Fackel).",
-      "options": [
-        "der",
-        "den",
-        "die"
-      ],
+      "options": ["der", "den", "die"],
       "answer": "die",
       "explain": "Feminin bleibt im Akkusativ 'die'."
     },
     {
       "prompt": "Akkusativ: Konrad schmiedet ___ Hammer (der Hammer).",
-      "options": [
-        "der",
-        "den",
-        "dem"
-      ],
+      "options": ["der", "den", "dem"],
       "answer": "den",
       "explain": "Maskulin im Akkusativ ist 'den Hammer'."
     },
     {
       "prompt": "Plural: Ein Heiltrank, zwei ___.",
-      "options": [
-        "Heiltranke",
-        "Heiltränke",
-        "Heiltränken"
-      ],
+      "options": ["Heiltranke", "Heiltränke", "Heiltränken"],
       "answer": "Heiltränke",
       "explain": "Der Plural von Trank ist 'die Tränke' (mit Umlaut)."
     },
     {
       "prompt": "Plural: Eine Kiste, viele ___.",
-      "options": [
-        "Kisten",
-        "Kistes",
-        "Kister"
-      ],
+      "options": ["Kisten", "Kistes", "Kister"],
       "answer": "Kisten",
       "explain": "Die meisten femininen Nomen auf -e bilden den Plural auf -n."
     },
     {
       "prompt": "Verb: Wir ___ heute in das Dorf.",
-      "options": [
-        "gehe",
-        "geht",
-        "gehen"
-      ],
+      "options": ["gehe", "geht", "gehen"],
       "answer": "gehen",
       "explain": "'wir' verwendet die Infinitivform: wir gehen."
     },
     {
       "prompt": "Verb: Du ___ einen schweren Schild.",
-      "options": [
-        "trägst",
-        "tragst",
-        "tragt"
-      ],
+      "options": ["trägst", "tragst", "tragt"],
       "answer": "trägst",
       "explain": "'tragen' hat bei du/er/sie/es einen Umlaut: du trägst."
     },
     {
       "prompt": "Welcher Artikel passt? ___ Brunnen ist alt.",
-      "options": [
-        "Der",
-        "Die",
-        "Das"
-      ],
+      "options": ["Der", "Die", "Das"],
       "answer": "Der",
       "explain": "Es heißt 'der Brunnen' (maskulin)."
     },
     {
       "prompt": "Welcher Artikel passt? ___ Gold glänzt.",
-      "options": [
-        "Der",
-        "Die",
-        "Das"
-      ],
+      "options": ["Der", "Die", "Das"],
       "answer": "Das",
       "explain": "Metalle sind meistens neutrum: 'das Gold'."
     },
     {
       "prompt": "Negation: Ich habe ___ Zeit.",
-      "options": [
-        "nicht",
-        "kein",
-        "keine"
-      ],
+      "options": ["nicht", "kein", "keine"],
       "answer": "keine",
       "explain": "Vor femininen Nomen ohne Artikel steht 'keine' (die Zeit)."
     },
     {
       "prompt": "Negation: Der Weg ist ___ weit.",
-      "options": [
-        "kein",
-        "keine",
-        "nicht"
-      ],
+      "options": ["kein", "keine", "nicht"],
       "answer": "nicht",
       "explain": "Vor Adjektiven ('weit') verwendet man 'nicht'."
     },
     {
-      "prompt": "Akkusativ: Sie sieht ___ Hund (der Hund).",
-      "options": [
-        "der",
-        "den",
-        "dem"
-      ],
+      "prompt": "Akkusativ: Sie sieht ___ Dachs (der Dachs).",
+      "options": ["der", "den", "dem"],
       "answer": "den",
-      "explain": "'sehen' verlangt Akkusativ: den Hund."
+      "explain": "'sehen' verlangt Akkusativ: den Dachs."
     },
     {
       "prompt": "Imperativ (du): ___ mir bitte!",
-      "options": [
-        "Hilf",
-        "Helfe",
-        "Helft"
-      ],
+      "options": ["Hilf", "Helfe", "Helft"],
       "answer": "Hilf",
       "explain": "Starke Verben mit e→i behalten das i im du-Imperativ: Hilf!"
+    },
+    {
+      "prompt": "Welcher Artikel passt? ___ Bäckerei duftet gut.",
+      "options": ["Der", "Die", "Das"],
+      "answer": "Die",
+      "explain": "Nomen auf '-ei' sind immer feminin: die Bäckerei."
+    },
+    {
+      "prompt": "Plural: Ein Apfel, viele ___.",
+      "options": ["Apfels", "Äpfel", "Äpfeln"],
+      "answer": "Äpfel",
+      "explain": "Der Plural von 'der Apfel' ist 'die Äpfel'."
+    },
+    {
+      "prompt": "Verb: Otto ___ frisches Brot (backen).",
+      "options": ["backt", "bäckt", "backen"],
+      "answer": "bäckt",
+      "explain": "Traditionell mit Umlaut bei er/sie/es: Otto bäckt."
+    },
+    {
+      "prompt": "Präposition: Ich spreche ___ der Händlerin.",
+      "options": ["mit", "durch", "für"],
+      "answer": "mit",
+      "explain": "'mit' verlangt den Dativ: sprechen mit + Dativ."
+    },
+    {
+      "prompt": "Possessivartikel: Das ist ___ Fackel (ich, feminin).",
+      "options": ["mein", "meine", "meinen"],
+      "answer": "meine",
+      "explain": "Feminin Nominativ: meine Fackel."
+    },
+    {
+      "prompt": "Modalverb: Du ___ hier sicher ausruhen.",
+      "options": ["kannst", "könnt", "kann"],
+      "answer": "kannst",
+      "explain": "2. Person Singular von 'können': du kannst."
+    },
+    {
+      "prompt": "Welcher Artikel passt? ___ Holzbrücke ist stabil.",
+      "options": ["Der", "Die", "Das"],
+      "answer": "Die",
+      "explain": "Das Grundwort bestimmt den Artikel: die Brücke → die Holzbrücke."
+    },
+    {
+      "prompt": "Imperativ (du): ___ den Apfelkuchen!",
+      "options": ["Esse", "Iss", "Isst"],
+      "answer": "Iss",
+      "explain": "'essen' wechselt im du-Imperativ von e zu i: Iss!"
     }
   ],
   "mine": [
     {
       "prompt": "Trennbares Verb: Ich ___ das Tor ___. (aufmachen)",
-      "options": [
-        "mache ... auf",
-        "aufmache ... -",
-        "macht ... auf"
-      ],
+      "options": ["mache ... auf", "aufmache ... -", "macht ... auf"],
       "answer": "mache ... auf",
       "explain": "Bei trennbaren Verben steht das Präfix 'auf' am Satzende."
     },
     {
       "prompt": "Trennbares Verb: Lukas ___ eine Fackel ___. (mitnehmen)",
-      "options": [
-        "mitnimmt ... -",
-        "nimmt ... mit",
-        "nehmt ... mit"
-      ],
+      "options": ["mitnimmt ... -", "nimmt ... mit", "nehmt ... mit"],
       "answer": "nimmt ... mit",
       "explain": "'mitnehmen' trennt sich: er nimmt ... mit."
     },
     {
       "prompt": "Perfekt: Gestern ___ ich in der Mine ___. (sein)",
-      "options": [
-        "habe ... gewesen",
-        "bin ... gewesen",
-        "bin ... gesein"
-      ],
+      "options": ["habe ... gewesen", "bin ... gewesen", "bin ... gesein"],
       "answer": "bin ... gewesen",
       "explain": "'sein' bildet das Perfekt mit 'sein': ich bin gewesen."
     },
     {
       "prompt": "Perfekt: Wir ___ den Schlüssel ___. (finden)",
-      "options": [
-        "haben ... gefunden",
-        "sind ... gefunden",
-        "haben ... gefindet"
-      ],
+      "options": ["haben ... gefunden", "sind ... gefunden", "haben ... gefindet"],
       "answer": "haben ... gefunden",
       "explain": "'finden' ist unregelmäßig: gefunden."
     },
     {
       "prompt": "Perfekt: Bram ___ einen Trank ___. (kochen)",
-      "options": [
-        "ist ... gekocht",
-        "hat ... gekocht",
-        "hat ... gekochen"
-      ],
+      "options": ["ist ... gekocht", "hat ... gekocht", "hat ... gekochen"],
       "answer": "hat ... gekocht",
       "explain": "'kochen' ist regelmäßig: hat gekocht."
     },
     {
       "prompt": "Wechselpräposition (Wohin?): Ich lege das Erz auf ___ Tisch (der Tisch).",
-      "options": [
-        "dem",
-        "den",
-        "der"
-      ],
+      "options": ["dem", "den", "der"],
       "answer": "den",
       "explain": "Wohin (Bewegung) → Akkusativ: auf den Tisch."
     },
     {
       "prompt": "Wechselpräposition (Wo?): Das Erz liegt auf ___ Tisch (der Tisch).",
-      "options": [
-        "dem",
-        "den",
-        "des"
-      ],
+      "options": ["dem", "den", "des"],
       "answer": "dem",
       "explain": "Wo (Position) → Dativ: auf dem Tisch."
     },
     {
       "prompt": "Wechselpräposition (Wohin?): Wir gehen in ___ Mine (die Mine).",
-      "options": [
-        "der",
-        "die",
-        "den"
-      ],
+      "options": ["der", "die", "den"],
       "answer": "die",
       "explain": "Wohin → Akkusativ feminin: in die Mine."
     },
     {
       "prompt": "Wechselpräposition (Wo?): Wir sind in ___ Mine (die Mine).",
-      "options": [
-        "der",
-        "die",
-        "dem"
-      ],
+      "options": ["der", "die", "dem"],
       "answer": "der",
       "explain": "Wo → Dativ feminin: in der Mine."
     },
     {
       "prompt": "Dativ nach 'mit': Ich kämpfe mit ___ Hammer (der Hammer).",
-      "options": [
-        "den",
-        "dem",
-        "der"
-      ],
+      "options": ["den", "dem", "der"],
       "answer": "dem",
       "explain": "'mit' verlangt immer Dativ: mit dem Hammer."
     },
     {
       "prompt": "Dativ nach 'aus': Kalte Luft kommt aus ___ Stollen (der Stollen).",
-      "options": [
-        "den",
-        "dem",
-        "der"
-      ],
+      "options": ["den", "dem", "der"],
       "answer": "dem",
       "explain": "'aus' verlangt immer Dativ: aus dem Stollen."
     },
     {
       "prompt": "Trennbares Verb (Perfekt): Du hast das Tor ___. (aufmachen)",
-      "options": [
-        "geaufmacht",
-        "aufgemacht",
-        "aufmacht"
-      ],
+      "options": ["geaufmacht", "aufgemacht", "aufmacht"],
       "answer": "aufgemacht",
       "explain": "Bei trennbaren Verben steht 'ge-' zwischen Präfix und Stamm: auf-ge-macht."
     },
     {
       "prompt": "Modalverb: Wir ___ vorsichtig sein.",
-      "options": [
-        "müssen",
-        "müsst",
-        "musst"
-      ],
+      "options": ["müssen", "müsst", "musst"],
       "answer": "müssen",
       "explain": "1. Person Plural: wir müssen."
     },
     {
       "prompt": "Dativ + Akkusativ: Gib ___ Krieger (der) ___ Schild (der)!",
-      "options": [
-        "dem ... den",
-        "den ... dem",
-        "der ... den"
-      ],
+      "options": ["dem ... den", "den ... dem", "der ... den"],
       "answer": "dem ... den",
       "explain": "Empfänger im Dativ (dem Krieger), Objekt im Akkusativ (den Schild)."
     },
     {
       "prompt": "Präposition: Der Hebel hängt an ___ Wand (die Wand).",
-      "options": [
-        "die",
-        "der",
-        "dem"
-      ],
+      "options": ["die", "der", "dem"],
       "answer": "der",
       "explain": "Wo hängt er? Dativ feminin: an der Wand."
     },
     {
       "prompt": "Perfekt: Die Spinne ___ plötzlich ___. (wegrennen)",
-      "options": [
-        "hat ... weggerannt",
-        "ist ... weggerannt",
-        "ist ... wegrennt"
-      ],
+      "options": ["hat ... weggerannt", "ist ... weggerannt", "ist ... wegrennt"],
       "answer": "ist ... weggerannt",
       "explain": "Bewegungsverb → Perfekt mit 'sein': ist weggerannt."
+    },
+    {
+      "prompt": "Trennbares Verb: Wir ___ die Weiche ___. (umstellen)",
+      "options": ["stellen ... um", "umstellen ... -", "stellt ... um"],
+      "answer": "stellen ... um",
+      "explain": "'umstellen' (Veränderung) trennt sich: wir stellen ... um."
+    },
+    {
+      "prompt": "Perfekt: Der Bergmann ___ ein Tagebuch ___. (schreiben)",
+      "options": ["hat ... geschreibt", "hat ... geschrieben", "ist ... geschrieben"],
+      "answer": "hat ... geschrieben",
+      "explain": "'schreiben' ist unregelmäßig: hat geschrieben."
+    },
+    {
+      "prompt": "Wechselpräposition (Wohin?): Die Lore rollt auf ___ Nebengleis (das Nebengleis).",
+      "options": ["dem", "das", "den"],
+      "answer": "das",
+      "explain": "Richtung (Wohin?) → Akkusativ Neutrum: auf das Nebengleis."
+    },
+    {
+      "prompt": "Wechselpräposition (Wo?): Die Kiste steht in ___ Ecke (die Ecke).",
+      "options": ["die", "der", "dem"],
+      "answer": "der",
+      "explain": "Position (Wo?) → Dativ Feminin: in der Ecke."
+    },
+    {
+      "prompt": "Reflexivverb: Du ___ vor der Fledermaus. (erschrecken)",
+      "options": ["erschreckst dich", "erschrickst dich", "erschrickt sich"],
+      "answer": "erschrickst dich",
+      "explain": "Starkes Verb: du erschrickst dich."
+    },
+    {
+      "prompt": "Dativ Plural: Zwischen den ___ (der Kristall) glüht eine Quelle.",
+      "options": ["Kristalle", "Kristallen", "Kristalls"],
+      "answer": "Kristallen",
+      "explain": "Im Dativ Plural bekommen die meisten Nomen ein '-n': den Kristallen."
+    },
+    {
+      "prompt": "Perfekt: Du ___ das Gegengift schnell ___. (trinken)",
+      "options": ["bist ... getrunken", "hast ... getrunken", "hast ... getrinkt"],
+      "answer": "hast ... getrunken",
+      "explain": "'trinken' bildet Perfekt mit 'haben' + 'getrunken'."
+    },
+    {
+      "prompt": "Präposition 'ohne': ___ eine Fackel siehst du hier kaum etwas.",
+      "options": ["Mit", "Ohne", "Seit"],
+      "answer": "Ohne",
+      "explain": "'ohne' drückt das Fehlen von etwas aus (+ Akkusativ)."
     }
   ],
   "turm": [
     {
       "prompt": "Nebensatz (weil): Ich nehme den Schild, weil der Golem stark ___.",
-      "options": [
-        "ist",
-        "bin",
-        "sein"
-      ],
+      "options": ["ist", "bin", "sein"],
       "answer": "ist",
       "explain": "Nach 'weil' steht das konjugierte Verb am Satzende."
     },
     {
       "prompt": "Nebensatz (obwohl): Wir gehen weiter, obwohl wir müde ___.",
-      "options": [
-        "sind",
-        "seid",
-        "ist"
-      ],
+      "options": ["sind", "seid", "ist"],
       "answer": "sind",
       "explain": "Nach 'obwohl' wandert das Verb ans Ende: obwohl wir müde sind."
     },
     {
       "prompt": "Nebensatz (dass): Mira glaubt, dass die Rune uns ___ kann.",
-      "options": [
-        "hilft",
-        "helfen",
-        "geholfen"
-      ],
+      "options": ["hilft", "helfen", "geholfen"],
       "answer": "helfen",
       "explain": "Modalverb 'kann' am Ende, Infinitiv 'helfen' direkt davor."
     },
     {
       "prompt": "Adjektivendung: Das ist ein ___ Buch (das Buch).",
-      "options": [
-        "alte",
-        "altes",
-        "alter"
-      ],
+      "options": ["alte", "altes", "alter"],
       "answer": "altes",
       "explain": "Nach unbestimmtem Artikel 'ein' im Nominativ Neutrum: ein altes Buch."
     },
     {
       "prompt": "Adjektivendung: Ich lese das ___ Buch (das Buch).",
-      "options": [
-        "alte",
-        "altes",
-        "alten"
-      ],
+      "options": ["alte", "altes", "alten"],
       "answer": "alte",
       "explain": "Nach bestimmtem Artikel 'das' im Akkusativ Neutrum: das alte Buch."
     },
     {
       "prompt": "Adjektivendung: Er trägt einen ___ Hammer (der Hammer).",
-      "options": [
-        "schwere",
-        "schwerer",
-        "schweren"
-      ],
+      "options": ["schwere", "schwerer", "schweren"],
       "answer": "schweren",
       "explain": "Akkusativ Maskulin endet beim Adjektiv immer auf -en: einen schweren Hammer."
     },
     {
       "prompt": "Untrennbares Verb: Helena ___ die alte Schrift. (verstehen)",
-      "options": [
-        "versteht",
-        "steht ... ver",
-        "geversteht"
-      ],
+      "options": ["versteht", "steht ... ver", "geversteht"],
       "answer": "versteht",
       "explain": "Präfixe wie ver-, be-, ent- sind untrennbar: sie versteht."
     },
     {
       "prompt": "Untrennbares Verb (Perfekt): Ich habe die Falle ___. (bemerken)",
-      "options": [
-        "gebemerkt",
-        "bemerkt",
-        "begemerkt"
-      ],
+      "options": ["gebemerkt", "bemerkt", "begemerkt"],
       "answer": "bemerkt",
       "explain": "Untrennbare Verben bilden das Perfekt ohne 'ge-': bemerkt."
     },
     {
       "prompt": "Präteritum: Früher ___ hier ein mächtiger Magier. (leben)",
-      "options": [
-        "lebt",
-        "lebte",
-        "gelebt"
-      ],
+      "options": ["lebt", "lebte", "gelebt"],
       "answer": "lebte",
       "explain": "Regelmäßiges Präteritum: er lebte."
     },
     {
       "prompt": "Präteritum: Der Golem ___ nicht aufzuhalten. (sein)",
-      "options": [
-        "war",
-        "ist",
-        "wurde"
-      ],
+      "options": ["war", "ist", "wurde"],
       "answer": "war",
       "explain": "Präteritum von 'sein': er war."
     },
     {
       "prompt": "Relativsatz: Das ist der Wächter, ___ die Tür bewacht.",
-      "options": [
-        "der",
-        "den",
-        "dem"
-      ],
+      "options": ["der", "den", "dem"],
       "answer": "der",
       "explain": "Maskulin Nominativ im Relativsatz: der."
     },
     {
       "prompt": "Relativsatz: Das ist die Waffe, ___ ich gekauft habe.",
-      "options": [
-        "der",
-        "die",
-        "das"
-      ],
+      "options": ["der", "die", "das"],
       "answer": "die",
       "explain": "Feminin Akkusativ im Relativsatz: die."
     },
     {
       "prompt": "Konjunktiv II: Wenn ich mehr Gold ___, würde ich den Runenstab kaufen.",
-      "options": [
-        "habe",
-        "hätte",
-        "hatte"
-      ],
+      "options": ["habe", "hätte", "hatte"],
       "answer": "hätte",
       "explain": "Irrealer Bedingungssatz mit 'wenn' nutzt Konjunktiv II: hätte."
     },
     {
       "prompt": "Wortstellung: Trotzdem ___ wir die Treppe hinauf.",
-      "options": [
-        "gehen",
-        "wir gehen",
-        "gegangen"
-      ],
+      "options": ["gehen", "wir gehen", "gegangen"],
       "answer": "gehen",
       "explain": "'Trotzdem' steht auf Position 1, daher folgt das Verb direkt auf Position 2."
     },
     {
       "prompt": "Adjektivendung (Dativ): Mit dem ___ Schlüssel öffnest du das Tor.",
-      "options": [
-        "rostige",
-        "rostiger",
-        "rostigen"
-      ],
+      "options": ["rostige", "rostiger", "rostigen"],
       "answer": "rostigen",
       "explain": "Nach bestimmtem Artikel im Dativ endet das Adjektiv auf -en."
     },
     {
       "prompt": "Nebensatz (wenn): Wenn der Golem ausholt, ___ du sofort blocken.",
-      "options": [
-        "musst",
-        "du musst",
-        "müssen"
-      ],
+      "options": ["musst", "du musst", "müssen"],
       "answer": "musst",
       "explain": "Wenn der Nebensatz auf Position 1 steht, beginnt der Hauptsatz direkt mit dem Verb."
     }

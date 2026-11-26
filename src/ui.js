@@ -75,14 +75,25 @@ export function lookupWord(rawWord) {
   const key = rawWord.toLowerCase();
   if (data.dictionary[key]) return data.dictionary[key];
 
+  const deUmlaut = (s) => s.replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u");
+  const tryBase = (b) => {
+    for (const form of [b, deUmlaut(b)]) {
+      for (const cand of [form, `${form}en`, `${form}n`, `${form}e`]) {
+        if (data.dictionary[cand]) return data.dictionary[cand];
+      }
+    }
+    return null;
+  };
+
+  const direct = tryBase(key);
+  if (direct) return direct;
+
   // Basic inflection fallback for German nouns, adjectives, and verbs
   const suffixes = ["ten", "test", "tet", "est", "end", "en", "er", "es", "em", "st", "te", "e", "n", "s", "t"];
   for (const suf of suffixes) {
     if (key.length - suf.length >= 3 && key.endsWith(suf)) {
-      const stem = key.slice(0, -suf.length);
-      for (const cand of [stem, `${stem}en`, `${stem}n`, `${stem}e`]) {
-        if (data.dictionary[cand]) return data.dictionary[cand];
-      }
+      const hit = tryBase(key.slice(0, -suf.length));
+      if (hit) return hit;
     }
   }
   return null;

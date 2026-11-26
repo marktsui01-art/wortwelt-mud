@@ -3,6 +3,7 @@
     "id": "schwert_schild",
     "name": "Schwert & Schild",
     "type": "weapon",
+    "gender": "n",
     "style": "Defensiv / Konter",
     "atk": 8,
     "price": 0,
@@ -13,7 +14,7 @@
         "label": "Blocken",
         "stamina": 1,
         "effect": "block",
-        "desc": "Blockt schwere Angriffe komplett ab und bereitet einen Konter vor."
+        "desc": "Blockt angesagte Angriffe ab und bereitet einen Konter vor."
       },
       {
         "cmd": "kontern",
@@ -28,6 +29,7 @@
     "id": "zwillingsdolche",
     "name": "Zwillingsdolche",
     "type": "weapon",
+    "gender": "f",
     "style": "Tempo / Gift",
     "atk": 11,
     "price": 60,
@@ -38,7 +40,7 @@
         "label": "Ausweichen",
         "stamina": 1,
         "effect": "dodge",
-        "desc": "Weicht Angriffen aus und stellt +2 Ausdauer wieder her."
+        "desc": "Weicht Angriffen aus (gibt +1 Ausdauer zurück bei gutem Timing; nicht zweimal direkt hintereinander)."
       },
       {
         "cmd": "vergiften",
@@ -53,6 +55,7 @@
     "id": "streithammer",
     "name": "Streithammer",
     "type": "weapon",
+    "gender": "m",
     "style": "Schwer / Kontrolle",
     "atk": 14,
     "price": 110,
@@ -63,7 +66,7 @@
         "label": "Betäuben",
         "stamina": 2,
         "effect": "stun",
-        "desc": "Unterbricht aufgeladene Angriffe und betäubt den Gegner für 1 Runde."
+        "desc": "Unterbricht passende Angriffe und betäubt den Gegner für 1 Runde."
       },
       {
         "cmd": "zerschmettern",
@@ -78,6 +81,7 @@
     "id": "runenstab",
     "name": "Runenstab",
     "type": "weapon",
+    "gender": "m",
     "style": "Magie / Taktik",
     "atk": 13,
     "price": 150,
@@ -88,14 +92,14 @@
         "label": "Einfrieren",
         "stamina": 2,
         "effect": "freeze",
-        "desc": "Friert den Gegner ein und unterbricht seinen nächsten Zug."
+        "desc": "Friert den Gegner ein und unterbricht passende Züge."
       },
       {
         "cmd": "entzünden",
         "label": "Entzünden",
         "stamina": 2,
         "effect": "burn",
-        "desc": "Entzündet den Gegner (brennt 3 Runden lang, durchdringt Schilde)."
+        "desc": "Entzündet den Gegner (brennt 3 Runden lang, schmilzt Schilde)."
       }
     ]
   },
@@ -103,31 +107,103 @@
     "id": "heiltrank",
     "name": "Heiltrank",
     "type": "consumable",
+    "gender": "m",
     "heal": 30,
     "price": 20,
-    "desc": "Stellt sofort 30 HP wieder her (`benutze heiltrank` oder `trinken`)."
+    "desc": "Stellt sofort 30 HP wieder her (`trinken`)."
   },
-  "gegenden_gift": {
-    "id": "gegenden_gift",
+  "gegengift": {
+    "id": "gegengift",
     "name": "Gegengift",
     "type": "consumable",
+    "gender": "n",
     "cure": true,
     "heal": 10,
     "price": 25,
-    "desc": "Heilt Vergiftung und gibt +10 HP."
+    "desc": "Heilt Vergiftung sofort und gibt +10 HP (`gegengift`)."
+  },
+  "apfelkuchen": {
+    "id": "apfelkuchen",
+    "name": "Apfelkuchen",
+    "type": "consumable",
+    "gender": "m",
+    "heal": 20,
+    "price": 14,
+    "desc": "Warmer Kuchen von Otto. Gibt +20 HP (`essen apfelkuchen`)."
+  },
+  "brezel": {
+    "id": "brezel",
+    "name": "Laugenbrezel",
+    "type": "consumable",
+    "gender": "f",
+    "heal": 10,
+    "stamina": 1,
+    "price": 10,
+    "desc": "Knusprige Brezel. Gibt +10 HP und +1 Ausdauer (`essen brezel`)."
   },
   "fackel": {
     "id": "fackel",
     "name": "Fackel",
     "type": "utility",
+    "gender": "f",
     "price": 10,
-    "desc": "Spendet warmes Licht in dunklen Stollen."
+    "desc": "Spendet warmes Licht in dunklen Stollen der Mine."
   },
   "rostiger_schluessel": {
     "id": "rostiger_schluessel",
     "name": "Rostiger Schlüssel",
     "type": "utility",
+    "gender": "m",
     "price": 0,
-    "desc": "Ein alter Eisenschlüssel aus der verlassenen Kammer."
+    "desc": "Ein alter Eisenschlüssel für die Schatzkiste im Tiefschacht."
+  },
+  "rote_aepfel": {
+    "id": "rote_aepfel",
+    "name": "Rote Äpfel",
+    "type": "quest",
+    "gender": "f",
+    "price": 0,
+    "desc": "Frische, süße Äpfel für Bäcker Otto."
+  },
+  "kamille": {
+    "id": "kamille",
+    "name": "Wilde Kamille",
+    "type": "quest",
+    "gender": "f",
+    "price": 0,
+    "desc": "Heilkräftige Blüten für Kräuterfrau Anneliese."
+  },
+  "gewuerzkiste": {
+    "id": "gewuerzkiste",
+    "name": "Gewürzkiste",
+    "type": "quest",
+    "gender": "f",
+    "price": 0,
+    "desc": "Eine schwere Holzkiste mit Zimt und Pfeffer für Clara."
+  },
+  "glimmererz": {
+    "id": "glimmererz",
+    "name": "Glimmererz",
+    "type": "quest",
+    "gender": "n",
+    "price": 0,
+    "desc": "Seltenes, hartes Erz aus der Tiefe für Schmied Konrad."
+  },
+  "kristallsalz": {
+    "id": "kristallsalz",
+    "name": "Kristallsalz",
+    "type": "quest",
+    "gender": "n",
+    "price": 0,
+    "desc": "Leuchtendes Mineralsalz aus der Kristallhöhle für Alchemist Bram."
+  },
+  "silberamulett": {
+    "id": "silberamulett",
+    "name": "Silberamulett",
+    "type": "relic",
+    "gender": "n",
+    "maxHpBonus": 12,
+    "price": 0,
+    "desc": "Ein altes Schutzamulett aus dem Tiefschacht (+12 Max HP)."
   }
 }

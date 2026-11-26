@@ -1,12 +1,94 @@
 {
+  "strohpuppe": {
+    "id": "strohpuppe",
+    "name": "Alte Strohpuppe",
+    "zone": "dorf",
+    "repeatable": true,
+    "maxHp": 22,
+    "atk": 3,
+    "gold": 10,
+    "xp": 15,
+    "telegraphs": [
+      {
+        "type": "heavy",
+        "warn": "Die Feder unter der Strohpuppe spannt sich für einen Rückschlag!",
+        "counters": [
+          "blocken",
+          "ausweichen",
+          "betäuben",
+          "einfrieren"
+        ],
+        "damage": 7,
+        "hitText": "Der Holzarm der Strohpuppe schwingt gegen deine Schulter!"
+      }
+    ]
+  },
+  "steinmarder": {
+    "id": "steinmarder",
+    "name": "Flinker Steinmarder",
+    "zone": "dorf",
+    "maxHp": 28,
+    "atk": 6,
+    "gold": 16,
+    "xp": 20,
+    "telegraphs": [
+      {
+        "type": "heavy",
+        "warn": "Der Steinmarder springt hoch auf einen Balken und stürzt sich auf dich!",
+        "counters": [
+          "blocken",
+          "ausweichen",
+          "betäuben",
+          "einfrieren"
+        ],
+        "damage": 12,
+        "hitText": "Der Steinmarder kratzt dich im Sprung!"
+      }
+    ]
+  },
+  "alter_dachs": {
+    "id": "alter_dachs",
+    "name": "Wütender Dachs",
+    "zone": "dorf",
+    "maxHp": 34,
+    "atk": 7,
+    "gold": 20,
+    "xp": 25,
+    "telegraphs": [
+      {
+        "type": "heavy",
+        "warn": "Der Dachs scharrt im Gras und stürmt mit gesenktem Kopf los!",
+        "counters": [
+          "blocken",
+          "ausweichen",
+          "betäuben",
+          "einfrieren"
+        ],
+        "damage": 14,
+        "hitText": "Der Dachs rammt dich mit voller Wucht!"
+      },
+      {
+        "type": "shield",
+        "warn": "Der Dachs zieht sich zwischen dichte Wurzeln zurück und deckt seine Flanke!",
+        "counters": [
+          "zerschmettern",
+          "entzünden",
+          "vergiften"
+        ],
+        "damage": 6,
+        "grantsShield": true,
+        "hitText": "Die harten Wurzeln fangen deinen Schlag ab!"
+      }
+    ]
+  },
   "waldratte": {
     "id": "waldratte",
     "name": "Große Waldratte",
     "zone": "dorf",
-    "maxHp": 26,
+    "maxHp": 28,
     "atk": 6,
-    "gold": 12,
-    "xp": 15,
+    "gold": 14,
+    "xp": 18,
     "telegraphs": [
       {
         "type": "heavy",
@@ -40,7 +122,7 @@
           "einfrieren",
           "blocken"
         ],
-        "damage": 16,
+        "damage": 14,
         "appliesPoison": true,
         "hitText": "Die Spinne spuckt brennendes Gift auf dich!"
       }
@@ -69,6 +151,29 @@
       }
     ]
   },
+  "grubenfledermaus": {
+    "id": "grubenfledermaus",
+    "name": "Riesige Grubenfledermaus",
+    "zone": "mine",
+    "maxHp": 52,
+    "atk": 11,
+    "gold": 32,
+    "xp": 38,
+    "telegraphs": [
+      {
+        "type": "charge",
+        "warn": "Die Grubenfledermaus kreischt schrill und stürzt von der Decke herab!",
+        "counters": [
+          "ausweichen",
+          "blocken",
+          "einfrieren",
+          "betäuben"
+        ],
+        "damage": 18,
+        "hitText": "Die scharfen Flügel der Fledermaus treffen dich im Sturzflug!"
+      }
+    ]
+  },
   "minentroll": {
     "id": "minentroll",
     "name": "Minentroll",
@@ -89,6 +194,40 @@
         ],
         "damage": 24,
         "hitText": "Die Keule des Trolls trifft dich mit voller Wucht!"
+      }
+    ]
+  },
+  "kristallgeist": {
+    "id": "kristallgeist",
+    "name": "Leuchtender Kristallgeist",
+    "zone": "mine",
+    "maxHp": 78,
+    "atk": 13,
+    "gold": 65,
+    "xp": 70,
+    "telegraphs": [
+      {
+        "type": "shield",
+        "warn": "Der Kristallgeist zieht scharfe Quarzscherben wie einen Panzer um sich!",
+        "counters": [
+          "zerschmettern",
+          "entzünden",
+          "vergiften"
+        ],
+        "damage": 10,
+        "grantsShield": true,
+        "hitText": "Die Kristallsplitter schneiden durch die Luft!"
+      },
+      {
+        "type": "charge",
+        "warn": "Blaues Licht sammelt sich im Kern des Kristallgeists!",
+        "counters": [
+          "ausweichen",
+          "blocken",
+          "einfrieren"
+        ],
+        "damage": 23,
+        "hitText": "Ein blendender Lichtblitz trifft dich!"
       }
     ]
   },
