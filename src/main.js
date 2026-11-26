@@ -1,4 +1,17 @@
-import { state, data, loadState, saveState, resetState, exportAnkiTsv } from "./state.js";
+import {
+  state,
+  data,
+  loadState,
+  saveState,
+  resetState,
+  saveToSlot,
+  loadFromSlot,
+  deleteSlot,
+  getSlotSummaries,
+  exportSaveJson,
+  importSaveJson,
+  exportAnkiTsv
+} from "./state.js";
 import { log, showGloss, renderHud, setCommandHandler } from "./ui.js";
 import { parseCommand, describeRoom } from "./parser.js";
 
@@ -6,6 +19,110 @@ async function loadJson(path) {
   const res = await fetch(path);
   if (!res.ok) throw new Error(`Failed to load ${path}`);
   return res.json();
+}
+
+function formatTimestamp(iso) {
+  if (!iso) return "—";
+  try {
+    return new Date(iso).toLocaleString("de-DE", {
+      day: "2-digit",
+      month: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  } catch {
+    return iso;
+  }
+}
+
+function renderSaveModal() {
+  const { auto, slots } = getSlotSummaries();
+  const autoEl = document.getElementById("save-auto-summary");
+  const listEl = document.getElementById("save-slots-list");
+  if (!autoEl || !listEl) return;
+
+  autoEl.innerHTML = "";
+  const autoInfo = document.createElement("div");
+  autoInfo.className = "slot-info";
+  const autoTitle = document.createElement("strong");
+  autoTitle.textContent = "Auto-Save (aktuell)";
+  const autoSub = document.createElement("small");
+  autoSub.textContent = auto
+    ? `${auto.meta.roomName} • Level ${auto.meta.level} • ${auto.meta.gold} Gold (${formatTimestamp(auto.savedAt)})`
+    : `${data.rooms[state.roomId]?.name || state.roomId} • Level ${state.level} • ${state.gold} Gold`;
+  autoInfo.append(autoTitle, autoSub);
+  autoEl.appendChild(autoInfo);
+
+  listEl.innerHTML = "";
+  for (const slot of slots) {
+    const row = document.createElement("div");
+    row.className = "slot-row";
+
+    const info = document.createElement("div");
+    info.className = "slot-info";
+    const title = document.createElement("strong");
+    title.textContent = `Slot ${slot.id}`;
+    const sub = document.createElement("small");
+    sub.textContent = slot.empty
+      ? "Leer"
+      : `${slot.meta.roomName} • Level ${slot.meta.level} • ${slot.meta.gold} Gold (${formatTimestamp(slot.savedAt)})`;
+    info.append(title, sub);
+
+    const actions = document.createElement("div");
+    actions.className = "slot-actions";
+
+    const saveBtn = document.createElement("button");
+    saveBtn.type = "button";
+    saveBtn.textContent = "Speichern";
+    saveBtn.addEventListener("click", () => {
+      const saved = saveToSlot(slot.id);
+      if (saved) {
+        log(`💾 Spielstand in Slot ${slot.id} gespeichert (${saved.meta.roomName}).`, "log-success");
+        renderSaveModal();
+      }
+    });
+    actions.appendChild(saveBtn);
+
+    if (!slot.empty) {
+      const loadBtn = document.createElement("button");
+      loadBtn.type = "button";
+      loadBtn.className = "btn-primary";
+      loadBtn.textContent = "Fortsetzen";
+      loadBtn.addEventListener("click", () => {
+        const res = loadFromSlot(slot.id);
+        if (res.ok) {
+          closeSaveModal();
+          document.getElementById("log").innerHTML = "";
+          log(`💾 Spielstand aus Slot ${slot.id} fortgesetzt (Level ${res.meta.level}, ${res.meta.gold} Gold).`, "log-success");
+          describeRoom();
+          renderHud();
+        }
+      });
+      actions.appendChild(loadBtn);
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn-danger";
+      delBtn.textContent = "Löschen";
+      delBtn.addEventListener("click", () => {
+        deleteSlot(slot.id);
+        renderSaveModal();
+      });
+      actions.appendChild(delBtn);
+    }
+
+    row.append(info, actions);
+    listEl.appendChild(row);
+  }
+}
+
+function openSaveModal() {
+  renderSaveModal();
+  document.getElementById("save-modal")?.classList.remove("hidden");
+}
+
+function closeSaveModal() {
+  document.getElementById("save-modal")?.classList.add("hidden");
 }
 
 async function boot() {
@@ -27,7 +144,7 @@ async function boot() {
     return;
   }
 
-  loadState();
+  const loadInfo = loadState();
   setCommandHandler(parseCommand);
 
   const form = document.getElementById("cmd-form");
@@ -71,6 +188,48 @@ async function boot() {
     }
   });
 
+  document.getElementById("btn-save").addEventListener("click", openSaveModal);
+  document.getElementById("btn-save-close").addEventListener("click", closeSaveModal);
+  document.getElementById("save-modal-backdrop").addEventListener("click", closeSaveModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeSaveModal();
+  });
+
+  document.getElementById("btn-save-export").addEventListener("click", () => {
+    const json = exportSaveJson();
+    const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const day = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `wortwelt_save_${day}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    log(`💾 Spielstand als JSON exportiert (wortwelt_save_${day}.json).`, "log-success");
+  });
+
+  const fileInput = document.getElementById("save-file-input");
+  document.getElementById("btn-save-import").addEventListener("click", () => {
+    fileInput.value = "";
+    fileInput.click();
+  });
+
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    const res = importSaveJson(text);
+    if (!res.ok) {
+      log(`❌ ${res.error}`, "log-danger");
+      return;
+    }
+    closeSaveModal();
+    document.getElementById("log").innerHTML = "";
+    log(`💾 Spielstand aus Datei geladen (${res.meta.roomName}, Level ${res.meta.level}, ${res.meta.gold} Gold).`, "log-success");
+    describeRoom();
+    renderHud();
+  });
+
   document.getElementById("btn-immersion").addEventListener("click", () => {
     state.immersionMode = !state.immersionMode;
     saveState();
@@ -103,6 +262,10 @@ async function boot() {
   });
 
   log("⚔️ Willkommen in Wortwelt MUD v2! Klicke auf jedes deutsche Wort für das Wörterbuch oder tippe `hilfe`.", "log-system");
+  if (loadInfo.restored) {
+    const roomName = data.rooms[state.roomId]?.name || state.roomId;
+    log(`💾 Spielstand fortgesetzt — Level ${state.level}, ${state.gold} Gold, Ort: ${roomName}.`, "log-success");
+  }
   describeRoom();
   renderHud();
 }

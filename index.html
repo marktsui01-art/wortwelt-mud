@@ -14,9 +14,11 @@
       <span id="zone-badge" class="zone-badge">Das Dorf (A2)</span>
     </div>
     <div class="topbar-actions">
+      <button id="btn-save" class="btn-secondary" title="Spielstand speichern, fortsetzen oder als JSON sichern">Spielstand</button>
       <button id="btn-immersion" class="btn-toggle" title="Trainings-Chips ausblenden">Immersion: AUS</button>
       <button id="btn-anki" class="btn-secondary" title="Vokabelbuch als Anki TSV exportieren">Anki TSV</button>
       <button id="btn-reset" class="btn-danger" title="Spielstand zurücksetzen">Reset</button>
+      <input id="save-file-input" type="file" accept=".json,application/json" hidden />
     </div>
   </header>
 
@@ -71,6 +73,23 @@
       </section>
     </aside>
   </main>
+
+  <div id="save-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="save-modal-title">
+    <div id="save-modal-backdrop" class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="save-modal-title">💾 Spielstand speichern &amp; fortsetzen</h2>
+        <button id="btn-save-close" type="button" class="btn-secondary" aria-label="Schließen">✕</button>
+      </div>
+      <p class="muted" style="margin:0 0 10px">Dein Fortschritt wird automatisch gespeichert. Nutze feste Speicherplätze oder sichere eine JSON-Datei.</p>
+      <div id="save-auto-summary" class="slot-row auto-row"></div>
+      <div id="save-slots-list" class="slots-list"></div>
+      <div class="modal-footer">
+        <button id="btn-save-export" type="button" class="btn-primary">Als JSON exportieren</button>
+        <button id="btn-save-import" type="button" class="btn-secondary">Aus JSON laden</button>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="src/main.js"></script>
 </body>

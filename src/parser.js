@@ -1,4 +1,13 @@
-import { state, data, addXp, saveState, foldUmlauts } from "./state.js";
+import {
+  state,
+  data,
+  addXp,
+  saveState,
+  saveToSlot,
+  loadFromSlot,
+  getSlotSummaries,
+  foldUmlauts
+} from "./state.js";
 import { log, renderHud } from "./ui.js";
 import { startCombat, handleCombatAction } from "./combat.js";
 import { startMinigame, handleMinigameCommand } from "./minigame.js";
@@ -164,9 +173,57 @@ export function parseCommand(rawInput) {
 
   if (["hilfe", "help", "?"].includes(folded)) {
     log(
-      "Befehle: `n`/`s`/`o`/`w` (gehen), `schauen`, `untersuchen [ziel]`, `sprich mit [name]`, `frag [name] nach [thema]`, `nimm [ding]`, `öffne kiste`, `laden`, `kaufen [ding]`, `rüste [waffe]`, `üben`, `ruhen`, `rekrutiere [lukas/mira]`, `angreifen`, `trinken`, `gegengift`, `inventar`, `aufgaben`, `hebel ziehen`, `weiche stellen`.",
+      "Befehle: `n`/`s`/`o`/`w` (gehen), `schauen`, `untersuchen [ziel]`, `sprich mit [name]`, `frag [name] nach [thema]`, `nimm [ding]`, `öffne kiste`, `laden`, `kaufen [ding]`, `rüste [waffe]`, `üben`, `ruhen`, `rekrutiere [lukas/mira]`, `angreifen`, `trinken`, `gegengift`, `inventar`, `aufgaben`, `speichern [1-3]`, `fortsetzen [1-3]`, `spielstand`, `hebel ziehen`, `weiche stellen`.",
       "log-system"
     );
+    return;
+  }
+
+  if (folded === "speichern" || folded === "save") {
+    saveState();
+    log("💾 Aktueller Spielstand automatisch gespeichert. Mit `speichern 1`–`3` legst du einen festen Slot an.", "log-success");
+    return;
+  }
+
+  if (/^speichern\s+[123]$/.test(folded)) {
+    const slotId = folded.split(/\s+/)[1];
+    const saved = saveToSlot(slotId);
+    if (saved) {
+      log(`💾 Spielstand in Slot ${slotId} gespeichert (${saved.meta.roomName}, Level ${saved.meta.level}).`, "log-success");
+    } else {
+      log("Spielstand konnte nicht gespeichert werden.", "log-warn");
+    }
+    return;
+  }
+
+  if (/^(fortsetzen|spielstand laden)\s+[123]$/.test(folded)) {
+    const slotId = folded.split(/\s+/).pop();
+    const res = loadFromSlot(slotId);
+    if (!res.ok) {
+      log(`Slot ${slotId} ist leer oder ungültig.`, "log-warn");
+      return;
+    }
+    log(`💾 Spielstand aus Slot ${slotId} fortgesetzt (Level ${res.meta.level}, ${res.meta.gold} Gold).`, "log-success");
+    describeRoom();
+    renderHud();
+    return;
+  }
+
+  if (["spielstand", "spielstaende", "fortsetzen"].includes(folded)) {
+    const { auto, slots } = getSlotSummaries();
+    const lines = [];
+    if (auto) {
+      lines.push(`• Auto-Save: ${auto.meta.roomName} (Level ${auto.meta.level}, ${auto.meta.gold} Gold)`);
+    }
+    for (const s of slots) {
+      lines.push(
+        s.empty
+          ? `• Slot ${s.id}: leer (\`speichern ${s.id}\`)`
+          : `• Slot ${s.id}: ${s.meta.roomName} (Level ${s.meta.level}, ${s.meta.gold} Gold) — \`fortsetzen ${s.id}\``
+      );
+    }
+    lines.push("Tipp: Über den Button **Spielstand** oben kannst du auch JSON-Dateien exportieren & laden.");
+    log("💾 Speicherstände:\n" + lines.join("\n"), "log-system");
     return;
   }
 
