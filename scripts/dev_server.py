@@ -48,11 +48,11 @@ def summarize_events(path: pathlib.Path) -> dict:
             if ev.get("roomId"):
                 rooms.add(ev["roomId"])
             etype = ev.get("type")
-            d = ev.get("data") or {}
+            d = ev.get("data") if isinstance(ev.get("data"), dict) else {}
             if etype == "command" and d.get("unknown"):
-                unknown_cmds[d.get("raw", "")] += 1
+                unknown_cmds[d.get("raw") or ""] += 1
             elif etype == "gloss_lookup" and not d.get("hit"):
-                gloss_misses[d.get("word", "").lower()] += 1
+                gloss_misses[(d.get("word") or "").lower()] += 1
             elif etype == "combat_start":
                 combat["starts"] += 1
             elif etype == "combat_action" and d.get("timedOut"):

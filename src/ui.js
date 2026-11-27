@@ -1,7 +1,7 @@
 import { state, data, saveState, hasLight } from "./state.js";
 import { track } from "./telemetry.js";
 import { pauseCombatTimer } from "./combat.js";
-import { getEffectiveEnemyId, getActiveNpcs, getActiveExamine, isRoomConditionMet } from "./parser.js";
+import { getEffectiveEnemyId, getActiveNpcs, getActiveExamine, isRoomConditionMet, isRoomItemAvailable } from "./parser.js";
 
 const el = {
   log: () => document.getElementById("log"),
@@ -469,11 +469,7 @@ function renderChips() {
   if (!isDark) {
     if (!lootGuarded) {
       for (const itemId of room.items || []) {
-        const available =
-          room.id === "bachquelle" && itemId === "quellwasser"
-            ? !state.inventory.includes("quellwasser")
-            : !state.takenItems[`${room.id}:${itemId}`];
-        if (available) {
+        if (isRoomItemAvailable(room, itemId)) {
           const name = data.items[itemId]?.name || itemId;
           addChip(`Nimm ${name}`, `nimm ${name}`);
         }

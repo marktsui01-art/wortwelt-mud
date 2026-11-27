@@ -376,12 +376,14 @@ export function applyPlayerCommand(rawVerb) {
     stopCombatTimer();
     state.stamina -= ability.stamina;
     c.lastDodged = ability.effect === "dodge";
+    const hadTelegraph = !!c.telegraph;
+    const countered = hadTelegraph && isCounterVerb(c.telegraph, ability.cmd);
     executePlayerAbility(ability, weapon);
     track("combat_action", {
       enemyId: c.enemyId,
       action: ability.cmd,
-      hadTelegraph: !!c.telegraph,
-      countered: isCounterVerb(c.telegraph, ability.cmd),
+      hadTelegraph,
+      countered,
       responseMs
     });
     resolveEnemyTurn();

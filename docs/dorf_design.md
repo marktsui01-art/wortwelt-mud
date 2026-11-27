@@ -77,10 +77,10 @@ y=1: [SK 0,1] ------------------ [UK 1,1]          [SZ 2,1]
 
 ### B. Multi-Step Mystery Quest: *„Das Geheimnis der verschollenen Dorfglocke“*
 1. **Hook (`kapelle` / `glockenturm`):** Küster Anton asks for help recovering the stolen bronze village bell and points to **Rathaus** and **Dorfbücherei**.
-2. **Split Witness Clues (`rathaus` = Where, `dorfbuecherei` = Sequence, `kapelle` = When):**
+2. **Split Witness Clues (`rathaus` = Abends/Where, `dorfbuecherei` = Mitternacht/Key, `kapelle` = Morgens):**
    - *Rathaus* ledger: *„**Abends** um 20 Uhr trugen zwei Männer eine Kiste **über die Holzbrücke** zur Taverne.“*
    - *Dorfbücherei* chronicle: *„**Um Mitternacht** versenkten sie den Schlüssel **im stillen Mühlenteich**.“*
-   - *Kapelle* diary: *„**Morgens** um 7 Uhr war die Glocke noch im Turm—der Mechanismus folgt **Morgen → Abend → Mitternacht**.“*
+   - *Kapelle* diary: *„**Morgens** um 7 Uhr hing unsere Bronzeglocke noch im Turm.“* (no mechanism spoiler — chime order is deduced later from the `schmugglerkammer` *Kritzelei*).
 3. **Wechselpräpositionen Dock Check (`muehlenteich`):**
    - By `Tag`: `untersuchen bootssteg` sees glare on the water and hints at `warten`.
    - At `Nacht`: *„Im Mondlicht glänzt etwas **unter dem alten Holzsteg**—nicht im Schilf und nicht auf dem Stein.“* Only `untersuche steg` reveals `kellerschluessel` (`soulbound`).

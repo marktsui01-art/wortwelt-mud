@@ -30,6 +30,7 @@ def analyze(path: pathlib.Path) -> dict:
     bounties = []
     time_shifts = 0
     shop_buys = []
+    total_spent = 0
     weapon_equips = []
     gold_series = []
     telegraph_checks = 0
@@ -49,27 +50,27 @@ def analyze(path: pathlib.Path) -> dict:
             total += 1
             if ev.get("sessionId"):
                 sessions.add(ev["sessionId"])
-            if isinstance(ev.get("gold"), (int, float)):
+            if isinstance(ev.get("gold"), (int, float)) and not isinstance(ev.get("gold"), bool):
                 gold_series.append(int(ev["gold"]))
             etype = ev.get("type", "unknown")
             event_types[etype] += 1
-            d = ev.get("data") or {}
+            d = ev.get("data") if isinstance(ev.get("data"), dict) else {}
 
             if etype == "room_enter":
                 rooms[d.get("to") or ev.get("roomId")] += 1
             elif etype == "command" and d.get("unknown"):
-                unknown_cmds[d.get("raw", "")] += 1
+                unknown_cmds[d.get("raw") or ""] += 1
             elif etype == "gloss_lookup":
                 if d.get("hit"):
                     gloss_hits += 1
                 else:
-                    gloss_misses[d.get("word", "").lower()] += 1
+                    gloss_misses[(d.get("word") or "").lower()] += 1
             elif etype == "combat_start":
                 combat_starts += 1
             elif etype == "combat_action":
                 if d.get("timedOut"):
                     combat_timeouts += 1
-                if isinstance(d.get("responseMs"), (int, float)):
+                if isinstance(d.get("responseMs"), (int, float)) and not isinstance(d.get("responseMs"), bool):
                     combat_response_ms.append(d["responseMs"])
                 if d.get("hadTelegraph"):
                     telegraph_checks += 1
@@ -81,7 +82,7 @@ def analyze(path: pathlib.Path) -> dict:
                 eid = d.get("enemyId", "unknown")
                 st = enemy_stats.setdefault(eid, {"win": 0, "defeat": 0, "flee": 0, "turns": []})
                 st[outcome] = st.get(outcome, 0) + 1
-                if isinstance(d.get("turns"), (int, float)):
+                if isinstance(d.get("turns"), (int, float)) and not isinstance(d.get("turns"), bool):
                     st["turns"].append(d["turns"])
             elif etype == "minigame_answer":
                 if d.get("correct"):
@@ -95,14 +96,14 @@ def analyze(path: pathlib.Path) -> dict:
             elif etype == "time_shift":
                 time_shifts += 1
             elif etype == "shop_buy":
-                shop_buys.append(f"{d.get('itemId')}({d.get('price', 0)}g)")
+                price = d.get("price")
+                p_num = int(price) if isinstance(price, (int, float)) and not isinstance(price, bool) else 0
+                total_spent += p_num
+                shop_buys.append(f"{d.get('itemId')}({p_num}g)")
             elif etype == "weapon_equip":
                 weapon_equips.append(f"{d.get('fromWeaponId')}->{d.get('weaponId')}")
 
     avg_ms = round(sum(combat_response_ms) / len(combat_response_ms)) if combat_response_ms else 0
-    total_spent = sum(
-        int(x.split("(")[1].rstrip("g)")) for x in shop_buys if "(" in x
-    )
     gold_summary = (
         f"{gold_series[0]} -> max {max(gold_series)} -> {gold_series[-1]}"
         if gold_series

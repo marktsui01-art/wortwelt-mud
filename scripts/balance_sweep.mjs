@@ -14,7 +14,7 @@ const MATCHUPS = [
   { enemyId: "hoehlenspinne", level: 3, maxHpBonus: 12, bonusAtk: 0, roomId: "dunkler_stollen" },
   { enemyId: "minentroll", level: 4, maxHpBonus: 12, bonusAtk: 0, roomId: "tiefschacht" },
   { enemyId: "kristallgeist", level: 4, maxHpBonus: 12, bonusAtk: 0, roomId: "kristallhoehle" },
-  { enemyId: "runenwaechter", level: 5, maxHpBonus: 24, bonusAtk: 3, roomId: "halle_der_runen" },
+  { enemyId: "runenwaechter", level: 5, maxHpBonus: 24, bonusAtk: 3, roomId: "bibliothek" },
   { enemyId: "steingolem", level: 6, maxHpBonus: 24, bonusAtk: 3, roomId: "turmspitze" }
 ];
 

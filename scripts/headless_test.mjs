@@ -54,7 +54,8 @@ run("nimm fackel");
 check("Picked up fackel", game.state.inventory.includes("fackel"));
 
 run("w"); // taverne
-check("Tavern fireplace mine map examinable", run("untersuchen karte").includes("Minenkarte") && run("untersuchen karte").includes("Lorenkreuzung"));
+const mineMap = run("untersuchen karte");
+check("Tavern fireplace mine map matches true Mine layout", mineMap.includes("[Stollen (Fackel!)] ── [Lorenkreuzung (Weiche!)]") && mineMap.includes("[Wachkammer (Hebel)]"));
 const lukasIntro = run("sprich mit lukas");
 check("Lukas introduces himself", lukasIntro.includes("Minenwächter") && lukasIntro.includes("lenk ihn ab"));
 const miraIntro = run("sprich mit mira");
@@ -379,6 +380,22 @@ check("hilfe rekrutiere prints companion help", run("hilfe rekrutiere").includes
 check("bare rekrutiere prompts cleanly", run("rekrutiere").includes("Wen möchtest du"));
 check("bare NPC name konrad routes to talk", run("konrad").includes("Konrad"));
 check("Typo suggestion triggers for angriefen", run("angriefen").includes("angreifen"));
+check("Pre-#26 save with Mira preserves miraUnlocked on load", (() => {
+  const legacyRes = game.importSaveJson(JSON.stringify({ roomId: "taverne", companionId: "mira", level: 2, gold: 40 }));
+  return legacyRes.ok && game.state.world.roomFlags.miraUnlocked === true;
+})());
+check("Combat stun ability records hadTelegraph=true before clearing telegraph", (() => {
+  game.state.weaponId = "streithammer";
+  game.state.ownedWeapons.push("streithammer");
+  game.state.stamina = 4;
+  game.startCombat("waldratte");
+  game.state.combat.telegraph = game.data.enemies.waldratte.telegraphs[0];
+  const before = game.getTelemetryEvents().length;
+  run("betäuben");
+  const stunEv = game.getTelemetryEvents().slice(before).find((e) => e.type === "combat_action" && e.data?.action === "betäuben");
+  if (game.state.combat) run("fliehen");
+  return !!stunEv && stunEv.data.hadTelegraph === true && stunEv.data.countered === true;
+})());
 
 // 8. Log & telemetry integrity
 const badUndef = logs.filter((l) => /\bundefined\b|\bNaN\b/.test(l.text));

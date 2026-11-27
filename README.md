@@ -44,6 +44,6 @@ With `dev_server.py --port 8765` and headless Chromium running, verify live DOM/
 - **Recruitable Companions:** Recruit **Lukas** (A2) or **Mira** (B1) in *Die Taverne* for combat orders, stances, room banter, and signposted `frag` clues.
 - **Zone-Based Grammar Mini-Games:** Practice 64 handcrafted questions (24 Dorf, 24 Mine, 16 Turm) with streak multipliers, keyboard `1`–`3` shortcuts, and adaptive mistake re-queuing.
 - **Save & Continue (`Spielstand`):** Automatic continuation on reload, 3 local save slots (`speichern 1–3` / `fortsetzen 1–3` or the **Spielstand** button), and portable JSON export/import.
-- **Click-to-Gloss & Anki Export:** 1,212-entry local dictionary with inflection fallback and lemma-deduplicated Anki `.tsv` export.
+- **Click-to-Gloss & Anki Export:** 1,635-entry local dictionary with inflection fallback and lemma-deduplicated Anki `.tsv` export.
 
 See [AGENTS.md](./AGENTS.md), [docs/dorf_design.md](./docs/dorf_design.md), [ISSUES.md](./ISSUES.md), and [PLAYTEST_LOG.md](./PLAYTEST_LOG.md).

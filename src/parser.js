@@ -84,6 +84,17 @@ export function getEffectiveEnemyId(room) {
   return state.defeatedEnemies.includes(room.id) ? null : baseEnemyId;
 }
 
+export function isRoomItemAvailable(room, itemId) {
+  if (!room) return false;
+  if (room.id === "bachquelle" && itemId === "quellwasser") {
+    return !state.inventory.includes("quellwasser");
+  }
+  if (room.id === "wassermuehle" && itemId === "mehl") {
+    return !state.inventory.includes("mehl");
+  }
+  return !state.takenItems[`${room.id}:${itemId}`];
+}
+
 export function getActiveNpcs(room) {
   if (!room) return [];
   if (state.world.timeOfDay === "nacht" && Array.isArray(room.nightNpcs)) {
@@ -180,11 +191,7 @@ export function describeRoom(full = false) {
     log(`Personen hier: ${npcLabels.join(", ")} (tippe \`sprich mit [name]\`)`, "log-system");
   }
 
-  const availableItems = (room.items || []).filter((i) =>
-    room.id === "bachquelle" && i === "quellwasser"
-      ? !state.inventory.includes("quellwasser")
-      : !state.takenItems[`${room.id}:${i}`]
-  );
+  const availableItems = (room.items || []).filter((i) => isRoomItemAvailable(room, i));
   if (availableItems.length && !isDark) {
     const names = availableItems.map((i) => data.items[i]?.name || i).join(", ");
     log(`Hier liegt: ${names} (tippe \`nimm [gegenstand]\`).`, "log-system");
@@ -658,8 +665,9 @@ export function parseCommand(rawInput) {
       log("Die Schatzkiste ist bereits leer.", "log-system");
       return;
     }
-    if (getEffectiveEnemyId(room)) {
-      log(`⚠️ ${data.enemies[getEffectiveEnemyId(room)].name} bewacht die Kiste noch! Besiege den Gegner zuerst.`, "log-warn");
+    const chestGuard = getEffectiveEnemyId(room);
+    if (chestGuard && !data.enemies[chestGuard]?.repeatable) {
+      log(`⚠️ ${data.enemies[chestGuard].name} bewacht die Kiste noch! Besiege den Gegner zuerst.`, "log-warn");
       return;
     }
     const keyId = room.chest.requireItem;
@@ -876,11 +884,7 @@ export function parseCommand(rawInput) {
     const target = folded
       .replace(/^(nimm|take|pfluecke|pflueck|sammle|sammel|hebe|heb|hole|hol)\s+/, "")
       .replace(/\s+auf$/, "");
-    const available = (room.items || []).filter((i) =>
-      room.id === "bachquelle" && i === "quellwasser"
-        ? !state.inventory.includes("quellwasser")
-        : !state.takenItems[`${room.id}:${i}`]
-    );
+    const available = (room.items || []).filter((i) => isRoomItemAvailable(room, i));
     const foundId = available.find(
       (i) => foldUmlauts(data.items[i]?.name || "").includes(target) || foldUmlauts(i).includes(target)
     );
@@ -892,7 +896,10 @@ export function parseCommand(rawInput) {
       log("Das kannst du hier nicht mitnehmen.", "log-warn");
       return;
     }
-    if (!(room.id === "bachquelle" && foundId === "quellwasser")) {
+    const isRepeatableSupply =
+      (room.id === "bachquelle" && foundId === "quellwasser") ||
+      (room.id === "wassermuehle" && foundId === "mehl");
+    if (!isRepeatableSupply) {
       state.takenItems[`${room.id}:${foundId}`] = true;
     }
     state.inventory.push(foundId);
@@ -1092,9 +1099,9 @@ export function parseCommand(rawInput) {
 
 const KNOWN_COMMANDS = [
   "schauen", "untersuchen", "sprich mit", "frag", "brett", "auftrag", "nimm",
-  "kaufen", "laden", "rueste", "ueben", "ruhen", "warten", "rekrutiere",
-  "entlasse", "angreifen", "trinken", "gegengift", "inventar", "aufgaben",
-  "spielstand", "speichern", "fortsetzen", "hilfe"
+  "oeffne", "essen", "kaufen", "laden", "rueste", "ueben", "ruhen", "warten",
+  "rekrutiere", "entlasse", "angreifen", "trinken", "gegengift", "inventar",
+  "aufgaben", "spielstand", "speichern", "fortsetzen", "hilfe"
 ];
 
 function editDistance(a, b) {
@@ -1119,7 +1126,7 @@ function suggestCommand(folded) {
   let bestDist = 3;
   for (const cmd of KNOWN_COMMANDS) {
     const dist = editDistance(word, cmd.split(/\s+/)[0]);
-    if (dist < bestDist) {
+    if (dist > 0 && dist < bestDist) {
       bestDist = dist;
       best = cmd;
     }

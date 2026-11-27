@@ -160,6 +160,16 @@ function normalizeLoadedState(parsed) {
     merged.combatSpeed = "relaxed";
   }
 
+  if (Object.keys(data.items).length > 0 && !data.items[merged.weaponId]) {
+    merged.weaponId = "schwert_schild";
+  }
+  if (merged.companionId && Object.keys(data.companions).length > 0 && !data.companions[merged.companionId]) {
+    merged.companionId = null;
+  }
+  if (merged.companionId === "mira") {
+    merged.world.roomFlags.miraUnlocked = true;
+  }
+
   if (Object.keys(data.rooms).length > 0 && !data.rooms[merged.roomId]) {
     merged.roomId = "marktplatz";
   }

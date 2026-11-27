@@ -65,7 +65,7 @@
       },
       "karte": {
         "label": "Alte Minenkarte",
-        "text": "Eine verblasste Kohlezeichnung der Alten Mine:\n[Eingang] ── [Stollen (Fackel!)] ── [Wachkammer (Hebel)] ── [Schlafsaal]\n                     │                        │\n              [Gefluteter Gang] ── [Tiefschacht (Troll!)] ── [???]\n                                              │\n                                        [Lorenkreuzung (Weiche!)] ── [???]\nMit roter Tinte steht am Rand: „Vergiss im Stollen niemals dein Licht!“"
+        "text": "Eine verblasste Kohlezeichnung der Alten Mine:\n               [Wachkammer (Hebel)] ── [Schlafsaal]\n                        │                   │\n[Eingang] ── [Stollen (Fackel!)] ── [Lorenkreuzung (Weiche!)] ── [???]\n                        │                   │\n               [Gefluteter Gang] ── [Tiefschacht (Troll!)] ── [???]\nMit roter Tinte steht am Rand: „Vergiss im Stollen niemals dein Licht!“"
       },
       "falltuer": {
         "label": "Falltür",
