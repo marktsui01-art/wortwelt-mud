@@ -1,12 +1,10 @@
-# Design Spec: Das Dorf — 34-Room Expansion & Replayability Systems
+# Design Spec: Das Dorf — 34-Room Expansion & Content Blueprint
 
-> **Scope:** Expand *Das Dorf* (CEFR A2 → A2+ bridge) from 12 to **34 handcrafted rooms** across 4 distinct districts, adding a **Day/Night cycle**, **timed hunting-zone respawns**, a **language-native multi-step mystery quest**, and a **rotating Bounty Board** (`Anschlagbrett`).
+> **Scope:** *Das Dorf*-specific blueprint expanding the starting region from 12 to **34 handcrafted rooms** across 4 districts (CEFR A2 → A2+ bridge). Universal engine invariants (`world`/`player` state split, `item.bind`, Day/Night cadence, `respawn: true`, `shortDesc`, Combat Speed Knob, and Telemetry) live in [AGENTS.md](../AGENTS.md).
 
 ---
 
-## 1. World Structure & Pedagogical Ramp (34 Rooms, 4 Districts)
-
-Each district pairs a distinct sense of place with a deliberate A2 → A2+ German domain:
+## 1. District Breakdown & Pedagogical Ramp (34 Rooms)
 
 1. **District A — Dorfkern (11 rooms | A2 Core: Town, Services & Modals)**
    - Existing (6): `marktplatz` (`PL`), `taverne` (`TA`), `baeckerei` (`BA`), `schmiede` (`SM`), `marktstand` (`MK`), `trainingsplatz` (`TP`).
@@ -49,8 +47,8 @@ y=7:                               [WL 2,7] -------- [FB 3,7] --- [ER 4,7]
 y=8:                               [BQ 2,8]
 ```
 
-- **`==(FP)==` (*Friedhofspforte*):** Locked East/West gate between `glockenturm` (`1,0`) and `alter_friedhof` (`2,0`), unlocked from the graveyard side or upon solving the mystery, creating a northern village loop.
-- **No empty pass-throughs:** Connector tiles carry micro-hooks (`westgasse` night-watch notice; `moospfad` inspectable animal tracks; `jaegerhuette` safe forest outpost with `warten`; `bachquelle` once-per-phase +15 HP/Stamina healing spring).
+- **`==(FP)==` (*Friedhofspforte*):** Locked East/West gate between `glockenturm` (`1,0`) and `alter_friedhof` (`2,0`), unlocked from the graveyard side (`tor öffnen`), creating a northern village loop.
+- **No empty pass-throughs:** Connector tiles carry micro-hooks (`westgasse` night-watch notice; `moospfad` inspectable animal tracks; `jaegerhuette` safe forest `warten` outpost with Jäger Stefan; `bachquelle` once-per-phase +15 HP/Stamina healing spring).
 
 ### Underground Grid (`zone: "dorf_gewoelbe"`, 6 rooms, `x: 0..2, y: 0..1`)
 
@@ -60,60 +58,51 @@ y=0: [WK 0,0]                    [KG 1,0] ==(CD)== [GK 2,0]
 y=1: [SK 0,1] ------------------ [UK 1,1]          [SZ 2,1]
 ```
 
-- **Vertical Exits (`u` = *unten/hinab*, `h` = *hoch/hinauf*):**
+- **Vertical Exits (`u` / `h`):**
   - `taverne` (`TA 1,3`) `--u (locked: kellerschluessel)-->` `weinkeller` (`WK 0,0`, `--h-->` `taverne`).
-  - `schatzkammer_dorf` (`SZ 2,1`) `--h (unlocked on guardian clear)-->` `kapelle` (`KA 1,1`), depositing the player right beside `glockenturm`.
-- **Anti-Skip Dungeon Loop:** `WK --(SD: smugglerDoorOpen via "fass drehen")--> SK --o--> UK --n--> KG --(CD: cryptDrained via 3-chime sluice puzzle in UK)--> GK --s--> SZ`.
+  - `schatzkammer_dorf` (`SZ 2,1`) `--h (unlocked after clearing GK guardian)-->` `kapelle` (`KA 1,1`), depositing the player right beside `glockenturm`.
+- **Anti-Skip Loop:** `WK --(SD: "fass drehen")--> SK --o--> UK --n--> KG --(CD: 3-chime + "schleuse öffnen" in UK)--> GK --s--> SZ`.
 
 ---
 
-## 3. Core Replayability Systems
+## 3. Dorf-Specific Day/Night, Mystery & Bounty Content
 
-### A. Day / Night Cycle (`Tag` ↔ `Nacht`)
-- **Pacing:** `timeOfDay: "tag" | "nacht"`, `dayCount: 1`, `phaseMoves: 0`. Auto-shifts every **24 moves** (with a 3-move dusk/dawn warning: *„🌅 Die Dämmerung beginnt – bald wird es Nacht.“*).
-- **Commands & HUD:** Topbar pill `☀️ Tag X (tagsüber)` / `🌙 Nacht X (nachts)`. Safe/scenic spots (`taverne`, `kapelle`, `marktplatz`, `jaegerhuette`, `muehlenteich`) allow **`warten`** (`warte bis nacht` / `warte bis tag`) to shift time without tedious waiting; **`ruhen`** (Taverne/Kapelle) restores full HP/Stamina and advances phase if desired.
-- **Gameplay & Routine Shifts:**
-  - Rooms support `nightDesc`, `nightExamine`, `nightNpcs`, and `nightEnemy` (e.g., *Südwald* swaps *Wildschwein* → *Nebelwolf*, *Alter Friedhof* spawns night watch / *Irrlicht*).
-  - **`nightDark: true`** on `alter_friedhof`, `muehlenteich`, and outer *Südwald* (`WL`, `FB`, `ER`, `BQ`): carrying `fackel` keeps normal visibility/combat; without it, combat is penalized, motivating torch carry outside the Mine too.
-  - **No Night Errand Lockouts:** Off-duty villagers (`otto`, `konrad`) gather in `taverne` at night (`nightNpcs`) so players can still turn in daytime errands while reading cozy evening tavern dialogue and rumors.
+### A. Dorf Day / Night Highlights
+- **`nightDark: true`:** `alter_friedhof`, `muehlenteich`, `waldlichtung`, `fuchsbaue`, `eichenring`, `bachquelle` require `fackel` or `laterne` at night to avoid combat penalties.
+- **Tavern `nightNpcs`:** At `Nacht`, `otto` and `konrad` join `greta`, `lukas`, and `mira` in `taverne` so daytime errands can still be turned in at night alongside evening tavern rumors.
+- **Encounter Shifts (`respawn: true` in *Südwald* + `alter_friedhof`):**
+  - `waldlichtung`: *Wildschwein* (Tag) ↔ *Nebelwolf* (Nacht).
+  - `fuchsbaue`: *Rotfuchs* (Tag) ↔ *Nebelwolf* (Nacht).
+  - `alter_friedhof`: peaceful by day ↔ *Irrlicht* (Nacht).
 
-### B. Timed Hunting-Zone Respawns (No Instant Re-Entry Respawn)
-- Story guards (`waldratte`, `steinmarder`, `alter_dachs`) and bosses stay permanently cleared.
-- Hunting & dungeon rooms (`respawn: true` in *Südwald* and *Altes Gewölbe* corridors) track `{ defeatedAtMove, defeatedPhase }` and respawn only after **16 moves** OR **a Day/Night transition**, never on instant room exit/re-entry.
-- **Bounty Override:** Accepting a Hunt contract immediately ensures the target (or named bounty variant) is present in its target room so timers never block contracts.
+### B. Multi-Step Mystery Quest: *„Das Geheimnis der verschollenen Dorfglocke“*
+1. **Hook (`kapelle` / `glockenturm`):** Küster Anton asks for help recovering the stolen bronze village bell and points to **Rathaus** and **Dorfbücherei**.
+2. **Split Witness Clues (`rathaus` = Where, `dorfbuecherei` = Sequence, `kapelle` = When):**
+   - *Rathaus* ledger: *„**Abends** um 20 Uhr trugen zwei Männer eine Kiste **über die Holzbrücke** zur Taverne.“*
+   - *Dorfbücherei* chronicle: *„**Um Mitternacht** versenkten sie den Schlüssel **im stillen Mühlenteich**.“*
+   - *Kapelle* diary: *„**Morgens** um 7 Uhr war die Glocke noch im Turm—der Mechanismus folgt **Morgen → Abend → Mitternacht**.“*
+3. **Wechselpräpositionen Dock Check (`muehlenteich`):**
+   - By `Tag`: `untersuchen bootssteg` sees glare on the water and hints at `warten`.
+   - At `Nacht`: *„Im Mondlicht glänzt etwas **unter dem alten Holzsteg**—nicht im Schilf und nicht auf dem Stein.“* Only `untersuche steg` reveals `kellerschluessel` (`soulbound`).
+4. **Infiltration & 3-Chime Sluice (`taverne` → `dorf_gewoelbe`):**
+   - Descend (`u`) from `taverne` to `weinkeller`, rotate barrel (`fass drehen`), traverse `schmugglerkammer` to `unterirdischer_kanal`.
+   - Ring the 3 reliefs in chronological order (`läute morgen` → `läute abend` → `läute mitternacht`) and pull `schleuse öffnen` to drain `glockenkrypta`.
+   - Defeat `kellerwaechter` in `glockenkrypta`, recover `bronzeglocke` (`soulbound`), pass through `schatzkammer_dorf`, ascend (`h`) to `kapelle`, and return the bell to Anton (`glockenturm`) for `glockenamulett` (+12 Max HP), 80 Gold, and 80 XP.
 
-### C. Multi-Step Mystery Quest: *„Das Geheimnis der verschollenen Dorfglocke“*
-A 4-step investigative chain using **core commands** (`untersuchen`, `nimm`, `sprich mit`, `öffne`, `warten`, plus `fass drehen` / `schleuse` chips) and **language-native comprehension puzzles**:
-1. **Hook (`glockenturm` / `kapelle`):** Küster Anton reports the stolen bronze village bell and points to **Rathaus** and **Dorfbücherei**.
-2. **Split Witness Clues (`rathaus` = Where, `dorfbuecherei` = How/Order, `kapelle` = When):** Three short witness notes pair time-of-day adverbs with landmarks (*„**Morgens** war die Glocke noch im Turm… **Abends** trugen zwei Männer eine Kiste **über die Holzbrücke**… **Um Mitternacht** versenkten sie den Schlüssel **im stillen Wasser**.“*).
-3. **Wechselpräpositionen Precision Check (`muehlenteich`):**
-   - By `Tag`: examining `bootssteg` hints at a faint glint under the glare and invites `warten`.
-   - At `Nacht`: *„Im Mondlicht glänzt etwas **unter dem alten Holzsteg**—nicht im Schilf und nicht auf dem Stein.“* Only `untersuche steg` (not `schilf` or `stein`) yields `kellerschluessel`!
-4. **Infiltration & 3-Chime Sluice Puzzle (`taverne` → `dorf_gewoelbe`):**
-   - Unlock `weinkeller`, rotate the marked barrel (`fass drehen`) to enter `schmugglerkammer` and `unterirdischer_kanal`.
-   - Set the three reliefs/chimes (`Morgen` → `Abend` → `Mitternacht`, or `Sonne` → `Brücke` → `Mond`) in chronological witness order and pull the sluice (`schleuse öffnen`) to drain `glockenkrypta`, defeat the cellar guardian, recover the bronze bell seal, and ascend to `kapelle` → `glockenturm`.
+### C. Dorf Rotating Bounty Board (`Anschlagbrett` on `marktplatz`)
+Displays **3 contracts** at once (refreshed on completion or Day/Night shift):
+1. **Jagdauftrag:** Hunt *Wildschwein* / *Nebelwolf* / *Rotfuchs* in *Südwald* or *Irrlicht* at *Alter Friedhof* (accepting guarantees target spawn).
+2. **Lieferung / Sammlung:** Bring `mehl` (`wassermuehle`) to Otto, `quellwasser` (`bachquelle`) to Anneliese, or `apfelkuchen` to Stefan (`jaegerhuette`).
+3. **Nachtwache / Erkundung:** Patrol `alter_friedhof` or `muehlenteich` at `Nacht` and inspect the night landmark.
 
-### D. Rotating Bounty Board (`Anschlagbrett` on `marktplatz`)
-- Displays **3 distinct contract archetypes** at once (refreshed on completion or Day/Night shift):
-  1. **Jagdauftrag** (Akkusativ target in *Südwald* / *Friedhof*, e.g. *Silberrücken-Keiler* or night *Irrlicht*).
-  2. **Lieferung / Sammlung** (Separable verbs + Dativ recipient across District B/C, e.g. *Mehl von der Wassermühle an Otto*, *Quellwasser an Anneliese*).
-  3. **Nachtwache / Erkundung** (Temporal-condition contract at `Nacht` on `alter_friedhof` or `muehlenteich`).
-- Strict **2-sentence + `Ort / Wann / Lohn`** card budget for clean A2 scannability.
-
-### E. Readability, Dictionary & Mini-Map Upgrades
-- **Text Budget & `shortDesc`:** Room `desc`/`nightDesc` capped at 2–3 sentences (~35–45 words). Revisited rooms in the same phase display a crisp 1-sentence `shortDesc` (`schauen` reprints full `desc`).
-- **100% Compound & Participle Coverage:** Every new compound noun (`Glockenkrypta`, `Kellerschlüssel`, `Friedhofspforte`) and irregular participle (`verschollen`, `versenkt`) gets an explicit entry in `dictionary.json` (showing root breakdown in `lemma`), verified by `verify_mud.mjs`.
-- **Local `5×5` Mini-Map Viewport:** Zones larger than `5×5` render a centered `5×5` grid around the player with edge arrows when visited rooms lie outside the window.
-- **Companion Sparkle Clues:** Lukas (A2) and Mira (B1) gain `💡` clues for `weinkeller`, `muehlenteich`, `dorfbuecherei`, `unterirdischer_kanal`, `alter_friedhof`, and `glockenkrypta`.
-
-### F. Deferred Ideas
-- Crafting (`brauen`, `schmieden`), Village Reputation tiers, and Weapon Skill Mastery remain deferred for a future phase.
+### D. Companion Sparkle Clues (`data/companions.json`)
+- **Lukas (A2):** Clues in `weinkeller`, `alter_friedhof`, `glockenkrypta`, `waldlichtung`.
+- **Mira (B1):** Clues in `dorfbuecherei`, `muehlenteich`, `unterirdischer_kanal`, `eichenring`.
 
 ---
 
 ## 4. Brainstorming Synthesis (Process & Decisions)
-
-Two parallel subagents reviewed the initial draft before finalizing this spec:
-- **MUD World & Mystery Designer:** Caught the ambiguous `GT–AF` ASCII edge and vertical exit gap (`u`/`h` instead of overloading `o`); proposed `jaegerhuette` as a forest `warten` outpost and `bachquelle` as a healing spring; prevented `muehlenteich` wait-frustration; added the anti-skip `WK → SK → UK → KG → GK → SZ → Kapelle` loop; moved daytime NPCs to `taverne` at night; and ensured Bounty Board contracts guarantee target spawns regardless of respawn timers.
-- **German A2 Pedagogy Designer:** Defined district-by-district A2 → A2+ grammar domains; designed the *Wechselpräpositionen* dock check (`unter dem Steg` vs. `im Schilf` / `auf dem Stein`) and 3-time-adverb witness sequence puzzle; slowed Day/Night from 16 to 24 moves with dusk warnings and `tagsüber`/`nachts` phrasing; structured Bounty Board templates around Accusative/Dative, separable verbs, and temporal clauses; added `shortDesc` for revisited rooms; and mandated 100% compound-noun dictionary verification.
-- **Intentional Trade-offs:** Kept full `ruhen` restricted to `taverne`/`kapelle` (so town remains the healing anchor while `jaegerhuette`/`muehlenteich` only offer `warten`), and stuck to core verbs (`untersuchen`, `nimm`, `sprich mit`, `warten`, `öffne`) plus chip support so Immersion Mode stays fair.
+Three parallel `research` subagents shaped this blueprint and `AGENTS.md`:
+- **MUD World & Mystery Designer:** Caught the `GT–AF` ASCII ambiguity; added vertical `u`/`h` exits, `jaegerhuette` safe `warten` outpost, `bachquelle` healing spring, `muehlenteich` glare + `warten`, anti-skip `WK → SK → UK → KG → GK → SZ` dungeon loop, `nightNpcs` in `taverne`, and Bounty Board target spawn guarantee.
+- **German A2 Pedagogy Designer:** Defined the 4-district A2 → A2+ ramp; designed the *Wechselpräpositionen* dock check and 3-adverb chime lock; slowed Day/Night to 24 moves with dusk warnings; formatted Bounty Board templates around Accusative/Dative, separable verbs, and temporal clauses; added `shortDesc` brevity; and mandated 100% compound-noun dictionary checks.
+- **Multiplayer & Bot Architect:** Defined `world` vs. `player` state separation, `item.bind` (`soulbound`/`tradeable`/`unlock`), per-player quest pickups vs. room-shared doors, decoupled `resolveEnemyTurn()` for the Combat Speed Knob + Pause-on-Gloss (solo) vs. zone-fixed windups (multiplayer), and DOM-free command routing for future API bots.

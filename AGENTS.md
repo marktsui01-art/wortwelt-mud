@@ -1,51 +1,78 @@
 # AGENTS.md — Wortwelt MUD v2 Architecture & Design Spec
 
 ## Project Overview
-**Wortwelt MUD v2** is a single-player, browser-based German-learning text dungeon crawler (MUD) targeting **CEFR A2 → B1+ (expandable to B2)**.
-It prioritizes **genuine game mechanics first**—tactical telegraphed combat, weapon-style abilities, companion synergy, and exploration—while weaving German reading comprehension, active command recall, and optional gold-earning grammar drills naturally into the loop.
+**Wortwelt MUD v2** is a modular, browser-based German-learning text dungeon crawler (MUD) targeting **CEFR A2 → B1+ (expandable to B2)**.
+It prioritizes **genuine game mechanics first**—tactical telegraphed combat, weapon-style abilities, companion synergy, exploration, and replayable world loops—while weaving German reading comprehension, active command recall, and optional gold-earning grammar drills naturally into play.
 
 ---
 
 ## Core Design Principles (Do Not Violate)
 1. **Purpose or Atmosphere (No Generic Filler):** Most rooms should have a clear gameplay hook (an NPC, puzzle, shortcut, clue, or encounter), while occasional transitional/scenic rooms are welcome when they give the world scale and offer rich German reading (examinable landmarks, signs, ambient details, or companion banter). Avoid generic copy-paste corridors.
-2. **Zone-Based Difficulty Scaling:** Grammar complexity, ambient narration, and mini-game rewards scale by **zone**, not strictly by player level, giving the player agency over cognitive load.
-   - Zone 1 (`dorf`): **A2** — Short present-tense sentences, genders (`der/die/das`), plurals, basic *Akkusativ*.
+2. **Zone-Based Difficulty Scaling:** Grammar complexity, ambient narration, combat windup pacing, and mini-game rewards scale by **zone**, giving the player agency over cognitive load.
+   - Zone 1 (`dorf` / `dorf_gewoelbe`): **A2 → A2+** — Present tense, modals, genders, plurals, *Akkusativ*, static *Wo?* Dativ, separable verbs, and short *Perfekt* notes.
    - Zone 2 (`mine`): **A2+ / Early B1** — Separable verbs, *Perfekt*, *Wechselpräpositionen*.
    - Zone 3 (`turm`): **B1 / B1+** — Subordinate clauses (`weil`, `obwohl`, `dass`), adjective endings, inseparable prefixes.
    - *(Planned Zone 4 `zitadelle`)*: **B1+ / B2** — *Konjunktiv II*, Passive voice, nuanced diplomatic riddles.
-3. **Reading Is a Combat Mechanic:** Enemies telegraph upcoming moves in German (`telegraph` state). Understanding the sentence and typing the matching counter-verb (`blocken`, `ausweichen`, `betäuben`, `zerschmettern`, `einfrieren`) yields a decisive tactical advantage.
+3. **Reading Is a Combat Mechanic:** Enemies telegraph upcoming moves in German (`telegraph` state). Understanding the sentence and typing the matching counter-verb (`blocken`, `ausweichen`, `betäuben`, `zerschmettern`, `einfrieren`, `entzünden`) yields a decisive tactical advantage.
 4. **No Silent `frag` Hunting (The "Sparkle" Rule):** Never hide silent `frag [companion] nach [topic]` triggers. Companions automatically offer room flavor on entry, and **only** show a visible clue badge (`💡 weiß etwas über: [Thema]`) when a tactical clue exists for that room/boss.
 5. **In-Character Onboarding + Immersion Mode:** Companions teach their German imperative trigger phrases in dialogue. Training-wheel command chips appear by default and can be toggled off via **Immersion Mode** for pure active recall.
-6. **Zero-Friction Lookup + Anki Export:** Every German word in the terminal log is clickable for a side-panel gloss (lemma, article/plural, Simple German, English) and auto-logged to the **Vokabelbuch** with one-click Anki `.tsv` export.
-7. **Forgiving Parser + Grammar Modeling:** Normalize umlauts (`ae/oe/ue/ss` → `ä/ö/ü/ß`), accept shorthand, gently coach English commands into German, and echo grammatically correct German in the output log.
+6. **Zero-Friction Lookup + Anki Export:** Every German word in the terminal log is clickable for a side-panel gloss (lemma, article/plural, Simple German, English) and auto-logged to the **Vokabelbuch** with one-click Anki `.tsv` export. All new compound nouns and irregular participles must be covered in `data/dictionary.json`.
+7. **Forgiving Parser + Grammar Modeling:** Fold umlauts (`ä/ö/ü/ß` ↔ `ae/oe/ue/ss`) symmetrically, accept shorthand, gently coach English commands into German, and echo grammatically correct German in the output log.
+
+---
+
+## Global Engine, Combat Clock & Multiplayer/Bot Seams
+These invariants apply across all zones and keep single-player seamless while keeping co-op multiplayer and API bots easy to add later:
+
+- **State Separation (`world` vs. `player`):**
+  - `state.world` holds shared-world simulation state (`timeOfDay`, `dayCount`, `phaseMoves`, `totalMoves`, `defeatedRespawns`, `roomFlags`, `bounties`).
+  - Player fields (`hp`, `inventory`, `ownedWeapons`, `quests`, `takenItems`, `defeatedEnemies`, `vocabBook`) stay per-actor so independent parties never softlock each other.
+  - **Item Bind Classes (`item.bind`):** Every item in `data/items.json` defines `"bind": "soulbound" | "tradeable" | "unlock"`. Quest items/keys (`soulbound`) and weapon/relic unlocks (`unlock`) cannot be `gib`-traded and are looted per player; consumables/food/gold (`tradeable`) can be shared freely.
+  - **Command Dispatch Seam:** Keep game logic decoupled from direct DOM assumptions where practical so human UI, companion AI, and future API bots can share one command router.
+- **Combat Clock & Speed Knob:**
+  - `src/combat.js` separates `applyPlayerCommand()`, `resolveEnemyTurn()`, and `advanceTelegraph()`.
+  - **Solo / Private Party:** A global **Combat Speed Knob** (`Entspannt` = turn-based; `Normal` = 10s base; `Fordernd` = 5s base) scales per-enemy/zone windup speed (`enemy.windupMult` × zone multiplier). **Pause-on-Gloss** pauses the solo countdown whenever the player clicks a word in the dictionary.
+  - **Shared Multiplayer Rooms (future):** Windup speed is fixed by Zone & Enemy (generous in A2 *Das Dorf*, tighter in B1 *Der Steinturm*) so 1–5s LLM bots and humans share one fair clock.
+- **Navigation, Time & Respawns:**
+  - **Vertical Exits:** Support `u` (*unten/hinab*) and `h` (*hoch/hinauf*) alongside `n`/`s`/`o`/`w`.
+  - **Day / Night Cycle (`Tag` ↔ `Nacht`):** Advances every 24 moves (with a 3-move dusk/dawn warning) or via `warten` / `ruhen` in safe spots. Rooms support `nightDesc`, `nightExamine`, `nightNpcs`, `nightEnemy`, and `nightDark`.
+  - **Timed Respawns (`respawn: true`):** Hunting/dungeon rooms never respawn on instant re-entry; they track `{ defeatedAtMove, defeatedPhase }` and respawn after 16 moves or a Day/Night transition (while active Hunt bounties guarantee target spawns). Story guards and bosses stay permanently cleared.
+  - **Revisited Brevity (`shortDesc`):** Revisited rooms in the same time phase print a 1-sentence `shortDesc`; `schauen` always prints the full description.
+- **Near-Realtime Telemetry:** `src/telemetry.js` logs structured events (`command`, `room_enter`, `gloss_lookup`, `combat_start/action/end`, `minigame_answer`, `quest_update`, `bounty_update`, `time_shift`) to `localStorage` and batches them to `POST /api/telemetry` when served by `scripts/dev_server.py`.
 
 ---
 
 ## Directory Structure
 ```text
 wortwelt-mud-v2/
-├── AGENTS.md              # This design & architecture specification
+├── AGENTS.md              # Universal architecture, engine invariants & process spec
 ├── ISSUES.md              # Prioritized bug tracker and feature backlog
 ├── PLAYTEST_LOG.md        # Subagent playtest findings & iteration verification
 ├── README.md              # Quickstart instructions (local HTTP server)
 ├── docs/
-│   └── dorf_design.md     # 34-room Das Dorf expansion & replayability spec
+│   └── dorf_design.md     # Das Dorf 34-room expansion & content blueprint
+├── scripts/
+│   ├── dev_server.py      # Local static + /api/telemetry ingestion server
+│   └── analyze_telemetry.py # CLI summary of NDJSON playtest telemetry
 ├── index.html             # App shell & semantic layout
 ├── styles.css             # Retro-modern terminal theme
 ├── src/
-│   ├── main.js            # Bootstrapping, JSON loader, event wiring
-│   ├── state.js           # Central game state, save/load (localStorage), Anki TSV export
-│   ├── parser.js          # Forgiving German command parser & router
-│   ├── combat.js          # Turn-based combat, weapon-style abilities, enemy telegraphs, companion AI
+│   ├── main.js            # Bootstrapping, JSON loader, modals, event wiring
+│   ├── state.js           # World/player state, multi-slot save/load, Anki TSV export
+│   ├── parser.js          # Forgiving German command parser, Day/Night & puzzle router
+│   ├── combat.js          # Decoupled combat, speed knob, pause-on-gloss, telegraphs
+│   ├── bounty.js          # Rotating Anschlagbrett contract generator & tracker
 │   ├── minigame.js        # Zone-based grammar drill engine, streaks, adaptive re-queuing
-│   └── ui.js              # Terminal renderer, click-to-gloss tokenizer, SVG/grid mini-map, HUD
+│   ├── telemetry.js       # Near-realtime playtest & learner event collector
+│   └── ui.js              # Terminal renderer, click-to-gloss, 5x5 mini-map, HUD
 └── data/
     ├── zones.json         # Zone metadata (CEFR level, theme color, gold scaling)
-    ├── rooms.json         # Room graph, coordinates, exits, NPCs, items, levers, enemies
-    ├── items.json         # Weapons (styles + abilities), consumables, utility gear
-    ├── enemies.json       # Enemy stats, loot, and German telegraphed attack patterns
-    ├── companions.json    # Recruitable companions (CEFR style, orders, stances, signposted clues)
-    ├── grammar_decks.json # 48 handcrafted questions across 3 zones (16 per zone)
+    ├── rooms.json         # Room graph, coordinates, exits (n/s/o/w/u/h), Day/Night data
+    ├── items.json         # Weapons, consumables, quest items, relics + bind classes
+    ├── enemies.json       # Enemy stats, windupMult, loot, German telegraphs
+    ├── npcs.json          # Villagers, dialogue, topics, multi-room quests
+    ├── companions.json    # Recruitable companions (orders, stances, signposted clues)
+    ├── grammar_decks.json # Handcrafted CEFR grammar questions per zone
     └── dictionary.json    # Click-to-gloss lexicon (lemma, gender/plural, simpleDe, en)
 ```
 
@@ -53,30 +80,22 @@ wortwelt-mud-v2/
 
 ## Data-First Extension Guide for Agents
 When adding content, **prefer editing JSON files in `data/`** rather than hardcoding strings in `src/`:
-- **Adding a new Zone (e.g., Zone 4 *Die hohe Zitadelle*, B1+/B2):**
-  1. Add zone entry to `data/zones.json`.
-  2. Add interconnected rooms with `(x, y)` grid coordinates to `data/rooms.json` and link an exit from `turmspitze` or `turmvorhof`.
-  3. Add new enemies with `telegraphs` to `data/enemies.json`.
-  4. Add a new deck key to `data/grammar_decks.json` and assign a trainer NPC in `data/rooms.json`.
-  5. Add key vocabulary words to `data/dictionary.json` (both inflected forms or lemmas; `ui.js` strips basic punctuation and checks lowercase).
-- **Adding a new Weapon Style:**
-  1. Define the weapon in `data/items.json` with an `abilities` array (`cmd`, `label`, `stamina`, `effect`, `desc`).
-  2. If introducing a new `effect` type, implement its handler in `src/combat.js` (`executePlayerAbility`).
-- **Adding a new Companion:**
-  1. Add companion object to `data/companions.json` with `order`, `stances`, `roomBanter`, `clues` (keyed by room ID), and `lowHpPrompt`.
+- **Adding a new Zone:** Add zone metadata in `data/zones.json`, connected `(x, y)` rooms in `data/rooms.json` (with `shortDesc`), enemies in `data/enemies.json`, grammar deck in `data/grammar_decks.json`, and 100% content/compound coverage in `data/dictionary.json`.
+- **Adding a new Item:** Define `type`, `gender` (`m`/`f`/`n`), and `bind` (`"soulbound" | "tradeable" | "unlock"`) in `data/items.json`.
+- **Adding a new Weapon Style:** Define `abilities` (`cmd`, `label`, `stamina`, `effect`, `desc`) in `data/items.json` and implement any new `effect` in `src/combat.js`.
 
 ---
 
 ## Collaborative Zone Design Process
 When designing a major zone expansion or new systemic feature:
-1. **Initial Design Doc (`docs/<zone>_design.md`):** Sketch room districts, exact non-overlapping `(x, y)` ASCII maps, core mechanics, and puzzle loops before touching `src/` or `data/`.
-2. **Dual-Angle Subagent Brainstorm & Synthesis:** Launch 2 parallel `research` subagents—one **MUD World & Mystery Designer** (spatial flow, pacing, anti-backtracking, non-cosmetic mechanics) and one **German Pedagogy Designer** (CEFR domain progression, language-native puzzles, text budget, dictionary coverage)—and fold their best ideas into the design doc with a short synthesis log.
-3. **User Review & Sign-Off:** Present the design and process trade-offs for discussion before writing engine or content code.
-4. **Engine-First Build & Subagent Playtest:** Implement core engine systems first, populate content + 100% dictionary coverage, validate with automated scripts, and run an independent browser playtest subagent to iterate on bugs and balance.
+1. **Initial Design Doc (`docs/<zone>_design.md`):** Sketch room districts, exact non-overlapping `(x, y)` ASCII maps, zone-specific mechanics, and mystery loops before touching `src/` or `data/`.
+2. **Multi-Angle Subagent Brainstorm & Synthesis:** Launch 2–3 parallel `research` subagents—**MUD World & Mystery Designer**, **German Pedagogy Designer**, and (when adding core mechanics) **Multiplayer & Bot Architect**—and synthesize their best ideas cleanly (universal rules into `AGENTS.md`, zone content into `docs/<zone>_design.md`).
+3. **User Review & Sign-Off:** Discuss design and process trade-offs before writing engine or content code.
+4. **Engine-First Build, Telemetry & Subagent Playtest:** Implement core engine seams + telemetry first, populate content + 100% dictionary coverage, validate with automated checks, run an independent browser playtest subagent, and iterate using both playtester feedback and `scripts/analyze_telemetry.py`.
 
 ---
 
 ## Conventions & Constraints
-- **Zero Build Step:** Uses native ES Modules (`<script type="module" src="src/main.js">`). Serve over any static HTTP server (`python3 -m http.server`) because browsers block `fetch()` for local JSON over `file://`.
+- **Zero Build Step:** Uses native ES Modules (`<script type="module" src="src/main.js">`). Serve via `python3 scripts/dev_server.py` (with telemetry) or `python3 -m http.server`.
 - **State Persistence:** Auto-saved to `localStorage` under `wortwelt_mud_v2_save` (v2 `{ version, savedAt, label, meta, state }` envelope) with 3 manual slots (`wortwelt_mud_v2_slot_1..3`) and portable JSON export/import.
 - **German Localization:** Keep prose modern and idiomatic (avoid archaic fantasy pronouns like *Ihr/Euch*). Whenever introducing advanced B1+/B2 phrasing, pair it with a Simple German gloss in `dictionary.json` or NPC dialogue.
