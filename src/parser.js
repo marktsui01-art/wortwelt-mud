@@ -774,6 +774,10 @@ export function parseCommand(rawInput) {
       (i) => foldUmlauts(data.items[i]?.name || "").includes(target) || foldUmlauts(i).includes(target)
     );
     if (!foundId) {
+      if (room.id === "marktplatz" && /(muenz|kupfer|geld|coin)/.test(target)) {
+        log("🪙 Hey, das sind Glücksmünzen! Wer Münzen aus dem Dorfbrunnen stiehlt, dem bringt der Dachs im Obstgarten sieben Jahre Pech. Lass sie lieber liegen!", "log-system");
+        return;
+      }
       log("Das kannst du hier nicht mitnehmen.", "log-warn");
       return;
     }

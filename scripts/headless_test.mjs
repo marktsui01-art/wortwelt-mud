@@ -299,6 +299,8 @@ check("Westgasse shortDesc uses plain German room names", !game.data.rooms.westg
 
 game.state.roomId = "erzader";
 check("gehe nach westen moves player west", run("gehe nach westen") && game.state.roomId === "tiefschacht");
+game.state.roomId = "marktplatz";
+check("Marktplatz fountain coins give cheeky response", run("nimm münzen").includes("Glücksmünzen") && run("nimm kupfermünzen").includes("sieben Jahre Pech"));
 game.state.roomId = "obstgarten";
 game.state.takenItems["obstgarten:kamille"] = false;
 game.state.inventory = game.state.inventory.filter((x) => x !== "kamille");

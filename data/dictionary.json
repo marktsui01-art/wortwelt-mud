@@ -6108,5 +6108,40 @@
     "lemma": "blitzschnell",
     "en": "lightning-fast",
     "simpleDe": "Extrem schnell, wie ein Blitz."
+  },
+  "glücksmünzen": {
+    "lemma": "die Glücksmünze, -n (Glück + Münze)",
+    "en": "lucky coin",
+    "simpleDe": "Eine Münze, die Glück bringen soll."
+  },
+  "dorfbrunnen": {
+    "lemma": "der Dorfbrunnen, - (Dorf + Brunnen)",
+    "en": "village fountain / well",
+    "simpleDe": "Der Brunnen in der Mitte des Dorfes."
+  },
+  "stehlen": {
+    "lemma": "stehlen (stiehlt, gestohlen)",
+    "en": "to steal",
+    "simpleDe": "Etwas heimlich wegnehmen, das anderen gehört."
+  },
+  "stiehlt": {
+    "lemma": "stehlen (stiehlt, gestohlen)",
+    "en": "steals",
+    "simpleDe": "Nimmt heimlich etwas weg."
+  },
+  "pech": {
+    "lemma": "das Pech (Singular)",
+    "en": "bad luck / misfortune",
+    "simpleDe": "Das Gegenteil von Glück."
+  },
+  "lieber": {
+    "lemma": "lieber",
+    "en": "rather / preferably",
+    "simpleDe": "Besser so; man macht etwas anderes gern."
+  },
+  "lass": {
+    "lemma": "lassen (lässt, ließ, gelassen)",
+    "en": "let / leave (imperative)",
+    "simpleDe": "Etwas nicht tun oder an seinem Platz belassen."
   }
 }
