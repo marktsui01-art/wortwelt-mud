@@ -3,6 +3,7 @@
     "id": "schwert_schild",
     "name": "Schwert & Schild",
     "type": "weapon",
+    "bind": "unlock",
     "gender": "n",
     "style": "Defensiv / Konter",
     "atk": 8,
@@ -29,6 +30,7 @@
     "id": "zwillingsdolche",
     "name": "Zwillingsdolche",
     "type": "weapon",
+    "bind": "unlock",
     "gender": "f",
     "style": "Tempo / Gift",
     "atk": 11,
@@ -55,6 +57,7 @@
     "id": "streithammer",
     "name": "Streithammer",
     "type": "weapon",
+    "bind": "unlock",
     "gender": "m",
     "style": "Schwer / Kontrolle",
     "atk": 14,
@@ -81,6 +84,7 @@
     "id": "runenstab",
     "name": "Runenstab",
     "type": "weapon",
+    "bind": "unlock",
     "gender": "m",
     "style": "Magie / Taktik",
     "atk": 13,
@@ -107,6 +111,7 @@
     "id": "heiltrank",
     "name": "Heiltrank",
     "type": "consumable",
+    "bind": "tradeable",
     "gender": "m",
     "heal": 30,
     "price": 20,
@@ -116,6 +121,7 @@
     "id": "gegengift",
     "name": "Gegengift",
     "type": "consumable",
+    "bind": "tradeable",
     "gender": "n",
     "cure": true,
     "heal": 10,
@@ -126,6 +132,7 @@
     "id": "apfelkuchen",
     "name": "Apfelkuchen",
     "type": "consumable",
+    "bind": "tradeable",
     "gender": "m",
     "heal": 20,
     "price": 14,
@@ -135,6 +142,7 @@
     "id": "brezel",
     "name": "Laugenbrezel",
     "type": "consumable",
+    "bind": "tradeable",
     "gender": "f",
     "heal": 10,
     "stamina": 1,
@@ -145,22 +153,70 @@
     "id": "fackel",
     "name": "Fackel",
     "type": "utility",
+    "bind": "tradeable",
     "gender": "f",
     "price": 10,
-    "desc": "Spendet warmes Licht in dunklen Stollen der Mine."
+    "desc": "Spendet warmes Licht in dunklen Stollen und bei Nacht."
+  },
+  "laterne": {
+    "id": "laterne",
+    "name": "Sturmlaterne",
+    "type": "utility",
+    "bind": "tradeable",
+    "gender": "f",
+    "price": 35,
+    "desc": "Helle Messinglaterne für Nachtwachen und tiefe Keller."
   },
   "rostiger_schluessel": {
     "id": "rostiger_schluessel",
     "name": "Rostiger Schlüssel",
     "type": "utility",
+    "bind": "soulbound",
     "gender": "m",
     "price": 0,
     "desc": "Ein alter Eisenschlüssel für die Schatzkiste im Tiefschacht."
+  },
+  "kellerschluessel": {
+    "id": "kellerschluessel",
+    "name": "Kellerschlüssel",
+    "type": "quest",
+    "bind": "soulbound",
+    "gender": "m",
+    "price": 0,
+    "desc": "Ein schwerer Messingschlüssel vom Grund des Mühlenteichs. Öffnet den alten Weinkeller unter der Taverne."
+  },
+  "bronzeglocke": {
+    "id": "bronzeglocke",
+    "name": "Alte Bronzeglocke",
+    "type": "quest",
+    "bind": "soulbound",
+    "gender": "f",
+    "price": 0,
+    "desc": "Die verschollene Dorfglocke mit feinem Relief. Bring sie zu Küster Anton!"
+  },
+  "mehl": {
+    "id": "mehl",
+    "name": "Sack Mehl",
+    "type": "quest",
+    "bind": "tradeable",
+    "gender": "m",
+    "price": 0,
+    "desc": "Frisch gemahlenes Weizenmehl aus der Wassermühle."
+  },
+  "quellwasser": {
+    "id": "quellwasser",
+    "name": "Flasche Quellwasser",
+    "type": "quest",
+    "bind": "tradeable",
+    "gender": "f",
+    "price": 0,
+    "desc": "Klares Bergquellwasser aus dem Südwald."
   },
   "rote_aepfel": {
     "id": "rote_aepfel",
     "name": "Rote Äpfel",
     "type": "quest",
+    "bind": "soulbound",
     "gender": "f",
     "price": 0,
     "desc": "Frische, süße Äpfel für Bäcker Otto."
@@ -169,6 +225,7 @@
     "id": "kamille",
     "name": "Wilde Kamille",
     "type": "quest",
+    "bind": "soulbound",
     "gender": "f",
     "price": 0,
     "desc": "Heilkräftige Blüten für Kräuterfrau Anneliese."
@@ -177,6 +234,7 @@
     "id": "gewuerzkiste",
     "name": "Gewürzkiste",
     "type": "quest",
+    "bind": "soulbound",
     "gender": "f",
     "price": 0,
     "desc": "Eine schwere Holzkiste mit Zimt und Pfeffer für Clara."
@@ -185,6 +243,7 @@
     "id": "glimmererz",
     "name": "Glimmererz",
     "type": "quest",
+    "bind": "soulbound",
     "gender": "n",
     "price": 0,
     "desc": "Seltenes, hartes Erz aus der Tiefe für Schmied Konrad."
@@ -193,6 +252,7 @@
     "id": "kristallsalz",
     "name": "Kristallsalz",
     "type": "quest",
+    "bind": "soulbound",
     "gender": "n",
     "price": 0,
     "desc": "Leuchtendes Mineralsalz aus der Kristallhöhle für Alchemist Bram."
@@ -201,9 +261,20 @@
     "id": "silberamulett",
     "name": "Silberamulett",
     "type": "relic",
+    "bind": "unlock",
     "gender": "n",
     "maxHpBonus": 12,
     "price": 0,
     "desc": "Ein altes Schutzamulett aus dem Tiefschacht (+12 Max HP)."
+  },
+  "glockenamulett": {
+    "id": "glockenamulett",
+    "name": "Glockenamulett",
+    "type": "relic",
+    "bind": "unlock",
+    "gender": "n",
+    "maxHpBonus": 12,
+    "price": 0,
+    "desc": "Ein gesegnetes Bronze-Amulett des Dorfes (+12 Max HP)."
   }
 }

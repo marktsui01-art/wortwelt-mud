@@ -2,10 +2,10 @@
   "greta": {
     "id": "greta",
     "name": "Wirtin Greta",
-    "greeting": "Setz dich ans Feuer! In meiner Taverne kannst du jederzeit `ruhen`, bis deine Kraft zurückkehrt. Wenn du einen Gefährten suchst, sprich mit Lukas oder Mira.",
+    "greeting": "Setz dich ans Feuer! In meiner Taverne kannst du jederzeit `ruhen`, bis deine Kraft zurückkehrt, oder mit `warten` auf den Abend warten.",
     "topics": {
-      "dorf": "Unser Dorf ist klein, aber lebendig: Im Norden schmiedet Konrad, im Süden backt Otto frischen Kuchen und hinter der Holzbrücke beginnt der Weg zur alten Mine.",
-      "taverne": "Lukas kennt jeden Stollen der Mine. Mira dagegen versteht viel von Tränken und alten Schriften."
+      "dorf": "Unser Dorf hat jetzt viel zu entdecken: Im Westen stehen Rathaus und Bücherei, im Norden liegt die alte Kapelle und im Süden beginnt der Südwald.",
+      "taverne": "Manchmal hört man nachts Gerüchte über einen alten Weinkeller hier unten—aber die Falltür ist seit Jahren fest verschlossen."
     }
   },
   "otto": {
@@ -42,7 +42,7 @@
       "rewardItems": ["heiltrank"],
       "rewardXp": 30,
       "offerText": "Meine letzte Lieferung aus der alten Scheune fehlt noch! Ein frecher Steinmarder hat sich dort eingenistet. Holst du mir die Gewürzkiste zurück?",
-      "reminderText": "Die alte Scheune liegt im Nordosten des Dorfes, hinter dem Dorfweg.",
+      "reminderText": "Die alte Scheune liegt im Nordosten des Dorfes, nördlich vom Dorfweg.",
       "completeText": "Tausend Dank! Endlich duftet der Stand wieder nach Zimt und Pfeffer. Nimm diese 35 Gold und einen Heiltrank!",
       "afterText": "Wenn du noch mehr Gold brauchst, tippe einfach wieder `üben`."
     },
@@ -53,7 +53,7 @@
   "konrad": {
     "id": "konrad",
     "name": "Schmied Konrad",
-    "greeting": "Willkommen in meiner Schmiede! Tippe `laden`, um meine Waffen und Tränke zu sehen.",
+    "greeting": "Willkommen in meiner Schmiede! Tippe `laden`, um meine Waffen, Tränke und die helle Sturmlaterne zu sehen.",
     "quest": {
       "id": "konrads_erz",
       "title": "Glänzendes Glimmererz",
@@ -95,9 +95,73 @@
   "jonas": {
     "id": "jonas",
     "name": "Wächter Jonas",
-    "greeting": "Hier am Übungsplatz trainieren neue Abenteurer. Greif ruhig die alte Strohpuppe an (`angreifen`), um Blocken und Kontern zu testen!",
+    "greeting": "Hier am Übungsplatz trainieren neue Abenteurer. Im Süden beginnt der Südwald—nimm dich dort vor Wildschweinen und Wölfen in Acht!",
     "topics": {
       "kampf": "Lies immer genau die Warnung des Gegners! Wenn er weit ausholt, hilft `blocken` oder `ausweichen`. Baut er einen Schild auf, hilft `zerschmettern` oder `entzünden`."
+    }
+  },
+  "anton": {
+    "id": "anton",
+    "name": "Küster Anton",
+    "greeting": "Guten Tag! Unser Dorf wirkt friedlich, doch oben im Glockenturm fehlt noch immer unsere alte Bronzeglocke.",
+    "quest": {
+      "id": "verschollene_dorfglocke",
+      "title": "Die verschollene Dorfglocke",
+      "summary": "Lies die Hinweise in Rathaus, Bücherei und Kapelle, finde den Kellerschlüssel nachts am Mühlenteich und hole die Bronzeglocke aus dem Alten Gewölbe.",
+      "requireItem": "bronzeglocke",
+      "rewardGold": 80,
+      "rewardItems": ["glockenamulett"],
+      "rewardXp": 80,
+      "setFlags": ["bellRestored"],
+      "offerText": "Vor Jahren wurde unsere alte Bronzeglocke gestohlen! Lies die alten Berichte im **Rathaus** und in der **Dorfbücherei**, und vergiss auch mein Tagebuch hier in der **Kapelle** nicht. Bringst du die Glocke zurück?",
+      "reminderText": "Prüfe zuerst die drei Hinweise in Rathaus, Bücherei und Kapelle—und schau dann nachts am Mühlenteich genau nach!",
+      "completeText": "Du hast die alte Bronzeglocke wirklich gerettet! Ihr klarer Klang wird bald wieder über das ganze Dorf läuten. Nimm 80 Gold und dieses gesegnete Glockenamulett (+12 Max HP)!",
+      "afterText": "Hörst du das leise Echo? Das Dorf dankt dir von Herzen!"
+    },
+    "topics": {
+      "glocke": "Die drei Zeugenberichte in Rathaus, Bücherei und Kapelle nennen die genaue Uhrzeit und den Ort des Verstecks."
+    }
+  },
+  "marta": {
+    "id": "marta",
+    "name": "Bürgermeisterin Marta",
+    "greeting": "Willkommen im Rathaus! Hier verwalten wir das Dorf und heben alle alten Akten auf. Schau dir ruhig das Ratsbuch auf dem Pult an (`untersuchen ratsbuch`).",
+    "topics": {
+      "akten": "Im Ratsbuch steht noch der alte Polizeibericht über den Diebstahl der Dorfglocke.",
+      "auftraege": "Auf dem Dorfplatz hängt das Anschlagbrett (`brett`). Dort suchen Bewohner regelmäßig Hilfe."
+    }
+  },
+  "heinrich": {
+    "id": "heinrich",
+    "name": "Bibliothekar Heinrich",
+    "greeting": "Psst—willkommen in der Dorfbücherei! Unsere Regale enthalten die ganze Dorfchronik. Du kannst sie gern mit `untersuchen chronik` lesen.",
+    "topics": {
+      "chronik": "In der Chronik steht genau, wohin die Schmuggler damals den Kellerschlüssel geworfen haben."
+    }
+  },
+  "fritz": {
+    "id": "fritz",
+    "name": "Müller Fritz",
+    "greeting": "Das große Mühlrad dreht sich heute fleißig! Neben der Tür stehen frische Säcke Mehl für Ottos Bäckerei.",
+    "topics": {
+      "teich": "Nördlich der Mühle liegt der stille Mühlenteich. Nachts spiegelt das ruhige Wasser dort besonders klar."
+    }
+  },
+  "helga": {
+    "id": "helga",
+    "name": "Bäuerin Helga",
+    "greeting": "Hallo! Auf unseren Feldern wächst das Korn gut, aber wilde Tiere aus dem Südwald wühlen manchmal am Zaun.",
+    "topics": {
+      "wald": "Jäger Stefan kennt sich in der Hütte im Südwald bestens aus. Wenn du nachts unterwegs bist, nimm unbedingt Licht mit!"
+    }
+  },
+  "stefan": {
+    "id": "stefan",
+    "name": "Jäger Stefan",
+    "greeting": "Willkommen in meiner Jägerhütte! Hier kannst du sicher mit `warten` bis zur Dämmerung oder bis zum Morgen pausieren.",
+    "topics": {
+      "tiere": "Tagsüber streifen Rotfüchse und Wildschweine durch den Wald. Nachts kommen graue Nebelwölfe heraus—dann brauchst du eine Fackel oder Laterne!",
+      "quelle": "Ganz im Süden sprudelt die Waldbach-Quelle. Ihr kaltes Wasser erfrischt dich einmal pro Tageszeit."
     }
   },
   "bram": {

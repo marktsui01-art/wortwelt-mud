@@ -1,4 +1,24 @@
 {
+  "abdruck": {
+    "lemma": "der Abdruck, -drücke",
+    "en": "footprint / track",
+    "simpleDe": "Eine Spur im weichen Boden."
+  },
+  "abdrücke": {
+    "lemma": "der Abdruck, -drücke",
+    "en": "footprints / tracks",
+    "simpleDe": "Spuren von Füßen oder Pfoten."
+  },
+  "abend": {
+    "lemma": "der Abend, -e",
+    "en": "evening",
+    "simpleDe": "Die Zeit am Ende des Tages."
+  },
+  "abends": {
+    "lemma": "abends",
+    "en": "in the evenings",
+    "simpleDe": "Jeden Abend oder am Abend."
+  },
   "abenteuer": {
     "lemma": "das Abenteuer, -",
     "en": "adventure",
@@ -9,10 +29,20 @@
     "en": "adventurer",
     "simpleDe": "Eine Person, die spannende Reisen macht."
   },
+  "abgelassen": {
+    "lemma": "ablassen (abgelassen)",
+    "en": "drained",
+    "simpleDe": "Wasser wurde nach unten geleitet."
+  },
   "abgesetzt": {
     "lemma": "sich absetzen",
     "en": "to settle / deposit",
     "simpleDe": "Sich am Rand oder Boden sammeln."
+  },
+  "abgestellt": {
+    "lemma": "abstellen (abgestellt)",
+    "en": "placed / parked",
+    "simpleDe": "Sicher auf den Boden gestellt."
   },
   "abkürzung": {
     "lemma": "die Abkürzung, -en",
@@ -24,15 +54,40 @@
     "en": "shortcut gate",
     "simpleDe": "Ein Tor, das einen schnellen Weg öffnet."
   },
+  "abprallen": {
+    "lemma": "abprallen",
+    "en": "to bounce off",
+    "simpleDe": "Ohne Schaden zurückspringen."
+  },
   "abwehr": {
     "lemma": "die Abwehr (Sg.)",
     "en": "defense",
     "simpleDe": "Schutz gegen einen Angriff."
   },
+  "acht": {
+    "lemma": "sich in Acht nehmen",
+    "en": "to watch out / be careful",
+    "simpleDe": "Gut aufpassen vor Gefahr."
+  },
   "achtung": {
     "lemma": "die Achtung (Sg.)",
     "en": "attention / warning",
     "simpleDe": "Ein Hinweis, gut aufzupassen."
+  },
+  "ader": {
+    "lemma": "die Ader, -n",
+    "en": "vein (ore)",
+    "simpleDe": "Eine Linie aus Metall im Felsen."
+  },
+  "ähre": {
+    "lemma": "die Ähre, -n",
+    "en": "ear of grain",
+    "simpleDe": "Der obere Teil von Korn auf dem Feld."
+  },
+  "akte": {
+    "lemma": "die Akte, -n",
+    "en": "file / record",
+    "simpleDe": "Wichtige Papiere im Rathaus."
   },
   "alchemist": {
     "lemma": "der Alchemist, -en",
@@ -53,6 +108,11 @@
     "lemma": "der Amboss, -e",
     "en": "anvil",
     "simpleDe": "Ein schwerer Metallblock zum Schmieden."
+  },
+  "anblick": {
+    "lemma": "der Anblick, -e",
+    "en": "sight / view",
+    "simpleDe": "Was man sieht."
   },
   "angebot": {
     "lemma": "das Angebot, -e",
@@ -104,6 +164,11 @@
     "en": "worker",
     "simpleDe": "Eine Person, die körperlich arbeitet."
   },
+  "arm": {
+    "lemma": "der Arm, -e",
+    "en": "arm",
+    "simpleDe": "Der Körperteil mit der Hand."
+  },
   "aufbauen": {
     "lemma": "aufbauen",
     "en": "to set up / build",
@@ -114,6 +179,11 @@
     "en": "task / quest",
     "simpleDe": "Etwas, das man für jemanden tun soll."
   },
+  "aufgebaut": {
+    "lemma": "aufbauen (aufgebaut)",
+    "en": "set up / built",
+    "simpleDe": "Fertig hingestellt."
+  },
   "aufgeschlagen": {
     "lemma": "aufgeschlagen",
     "en": "opened (book)",
@@ -123,6 +193,26 @@
     "lemma": "aufmerksam",
     "en": "attentive",
     "simpleDe": "Sehr wach und konzentriert."
+  },
+  "aufschieben": {
+    "lemma": "aufschieben",
+    "en": "to push open",
+    "simpleDe": "Ein Tor oder eine Tür aufdrücken."
+  },
+  "auftrag": {
+    "lemma": "der Auftrag, -träge",
+    "en": "contract / mission",
+    "simpleDe": "Eine bezahlte Aufgabe."
+  },
+  "aufträge": {
+    "lemma": "der Auftrag, -träge",
+    "en": "contracts / quests",
+    "simpleDe": "Mehrere Aufgaben am Brett."
+  },
+  "auge": {
+    "lemma": "das Auge, -n",
+    "en": "eye",
+    "simpleDe": "Damit sieht man."
   },
   "ausdauer": {
     "lemma": "die Ausdauer (Sg.)",
@@ -189,15 +279,60 @@
     "en": "wooden beam",
     "simpleDe": "Ein langes, dickes Stück Holz."
   },
+  "band": {
+    "lemma": "der Band, Bände",
+    "en": "volume (book)",
+    "simpleDe": "Ein dickes Buch in der Bücherei."
+  },
+  "bände": {
+    "lemma": "der Band, Bände",
+    "en": "volumes (books)",
+    "simpleDe": "Mehrere dicke Bücher."
+  },
+  "bau": {
+    "lemma": "der Bau, -e",
+    "en": "burrow / den",
+    "simpleDe": "Die Höhle von einem Fuchs oder Dachs."
+  },
+  "bäuerin": {
+    "lemma": "die Bäuerin, -nen",
+    "en": "farmer (f.)",
+    "simpleDe": "Eine Frau, die auf dem Bauernhof arbeitet."
+  },
+  "bauernhof": {
+    "lemma": "der Bauernhof, -höfe (Bauer + Hof)",
+    "en": "farm",
+    "simpleDe": "Ein Hof mit Feldern und Tieren."
+  },
   "baum": {
     "lemma": "der Baum, Bäume",
     "en": "tree",
     "simpleDe": "Eine große Pflanze mit Stamm und Blättern."
   },
+  "baumwurzel": {
+    "lemma": "die Baumwurzel, -n (Baum + Wurzel)",
+    "en": "tree root",
+    "simpleDe": "Starke Wurzeln unter einem Baum."
+  },
+  "baumwurzeln": {
+    "lemma": "die Baumwurzel, -n (Baum + Wurzel)",
+    "en": "tree roots",
+    "simpleDe": "Wurzeln großer Bäume."
+  },
   "bedeckt": {
     "lemma": "bedecken",
     "en": "covered",
     "simpleDe": "Eine Schicht liegt auf etwas."
+  },
+  "beerenstrauch": {
+    "lemma": "der Beerenstrauch, -sträucher (Beere + Strauch)",
+    "en": "berry bush",
+    "simpleDe": "Ein grüner Busch mit kleinen Früchten."
+  },
+  "beerensträucher": {
+    "lemma": "der Beerenstrauch, -sträucher",
+    "en": "berry bushes",
+    "simpleDe": "Büsche mit Beeren im Wald."
   },
   "beet": {
     "lemma": "das Beet, -e",
@@ -239,6 +374,11 @@
     "en": "to receive / get",
     "simpleDe": "Etwas geschenkt oder gegeben kriegen."
   },
+  "beleuchten": {
+    "lemma": "beleuchten",
+    "en": "to illuminate / light up",
+    "simpleDe": "Hell machen mit Lampen."
+  },
   "bemehlt": {
     "lemma": "bemehlt",
     "en": "floured",
@@ -248,6 +388,11 @@
     "lemma": "bemerken",
     "en": "to notice",
     "simpleDe": "Etwas sehen oder verstehen."
+  },
+  "bemoost": {
+    "lemma": "bemoost",
+    "en": "moss-covered",
+    "simpleDe": "Mit grünem Moos bewachsen."
   },
   "benennen": {
     "lemma": "benennen",
@@ -269,6 +414,11 @@
     "en": "mountain",
     "simpleDe": "Eine sehr hohe Erhebung aus Stein."
   },
+  "bergleute": {
+    "lemma": "die Bergleute (Pl.)",
+    "en": "miners",
+    "simpleDe": "Menschen, die im Berg arbeiten."
+  },
   "bergmann": {
     "lemma": "der Bergmann, -leute",
     "en": "miner",
@@ -279,15 +429,35 @@
     "en": "mountain water",
     "simpleDe": "Kaltes, klares Wasser aus den Bergen."
   },
+  "bericht": {
+    "lemma": "der Bericht, -e",
+    "en": "report / record",
+    "simpleDe": "Ein Text über ein Ereignis."
+  },
   "besiegen": {
     "lemma": "besiegen",
     "en": "to defeat",
     "simpleDe": "Einen Kampf gewinnen."
   },
+  "besitzen": {
+    "lemma": "besitzen",
+    "en": "to own / possess",
+    "simpleDe": "Etwas haben."
+  },
   "betäuben": {
     "lemma": "betäuben",
     "en": "to stun",
     "simpleDe": "Den Gegner kurz bewegungsunfähig machen."
+  },
+  "betreten": {
+    "lemma": "betreten (du betrittst)",
+    "en": "to enter / step onto",
+    "simpleDe": "In einen Raum oder auf einen Platz gehen."
+  },
+  "betrittst": {
+    "lemma": "betreten",
+    "en": "you enter",
+    "simpleDe": "Du gehst hinein."
   },
   "bett": {
     "lemma": "das Bett, -en",
@@ -309,6 +479,11 @@
     "en": "to guard",
     "simpleDe": "Aufpassen, damit niemand vorbeigeht."
   },
+  "bewegen": {
+    "lemma": "bewegen",
+    "en": "to move",
+    "simpleDe": "Von einem Platz wegnehmen."
+  },
   "beweglich": {
     "lemma": "beweglich",
     "en": "movable",
@@ -324,6 +499,11 @@
     "en": "library",
     "simpleDe": "Ein Raum mit sehr vielen Büchern."
   },
+  "bibliothekar": {
+    "lemma": "der Bibliothekar, -e",
+    "en": "librarian",
+    "simpleDe": "Die Person, die Bücher ordnet."
+  },
   "biegen": {
     "lemma": "biegen",
     "en": "to bend",
@@ -333,6 +513,31 @@
     "lemma": "die Biene, -n",
     "en": "bee",
     "simpleDe": "Ein kleines Insekt, das Honig macht."
+  },
+  "bilden": {
+    "lemma": "bilden",
+    "en": "to form / make",
+    "simpleDe": "Zusammen etwas formen."
+  },
+  "birgt": {
+    "lemma": "bergen (er birgt)",
+    "en": "holds / hides",
+    "simpleDe": "Enthält geheimes Wissen."
+  },
+  "bis": {
+    "lemma": "bis",
+    "en": "until / up to",
+    "simpleDe": "Zeitlich oder räumlich bis zu einem Punkt."
+  },
+  "blatt": {
+    "lemma": "das Blatt, Blätter",
+    "en": "leaf",
+    "simpleDe": "Grünes Teil am Baum."
+  },
+  "blättern": {
+    "lemma": "das Blatt, Blätter",
+    "en": "leaves",
+    "simpleDe": "Viele Blätter am Baum."
   },
   "blau": {
     "lemma": "blau",
@@ -348,6 +553,11 @@
     "lemma": "blendend",
     "en": "blinding / dazzling",
     "simpleDe": "So hell, dass man kaum sieht."
+  },
+  "blitzen": {
+    "lemma": "blitzen",
+    "en": "to flash / glint",
+    "simpleDe": "Kurz und hell leuchten."
   },
   "blocken": {
     "lemma": "blocken",
@@ -379,10 +589,25 @@
     "en": "floor / ground",
     "simpleDe": "Die Fläche, auf der man steht."
   },
+  "bogen": {
+    "lemma": "der Bogen, Bögen",
+    "en": "arch",
+    "simpleDe": "Ein runder Teil einer Steinmauer."
+  },
+  "bögen": {
+    "lemma": "der Bogen, Bögen",
+    "en": "arches",
+    "simpleDe": "Runde Öffnungen aus Stein."
+  },
   "bonus": {
     "lemma": "der Bonus, -se",
     "en": "bonus",
     "simpleDe": "Eine extra Belohnung."
+  },
+  "bootssteg": {
+    "lemma": "der Bootssteg, -e (Boot + Steg)",
+    "en": "boat dock / pier",
+    "simpleDe": "Ein schmaler Holzsteg am Wasser."
   },
   "brauchen": {
     "lemma": "brauchen",
@@ -414,6 +639,26 @@
     "en": "to bring",
     "simpleDe": "Etwas zu jemandem tragen."
   },
+  "bronzeglocke": {
+    "lemma": "die Bronzeglocke, -n (Bronze + Glocke)",
+    "en": "bronze bell",
+    "simpleDe": "Eine große Metallglocke aus Bronze."
+  },
+  "bronzerelief": {
+    "lemma": "das Bronzerelief, -s (Bronze + Relief)",
+    "en": "bronze relief",
+    "simpleDe": "Ein Metallbild an der Wand."
+  },
+  "bronzeschild": {
+    "lemma": "der Bronzeschild, -e (Bronze + Schild)",
+    "en": "bronze shield",
+    "simpleDe": "Ein harter Schild aus Bronze."
+  },
+  "bronzetafel": {
+    "lemma": "die Bronzetafel, -n (Bronze + Tafel)",
+    "en": "bronze plaque",
+    "simpleDe": "Eine Metalltafel mit Bildern."
+  },
   "brot": {
     "lemma": "das Brot, -e",
     "en": "bread",
@@ -439,6 +684,16 @@
     "en": "beechwood fire",
     "simpleDe": "Ein warmes Feuer aus hartem Holz."
   },
+  "bücherei": {
+    "lemma": "die Bücherei, -en",
+    "en": "library",
+    "simpleDe": "Ein Haus zum Lesen und Ausleihen."
+  },
+  "bücherregal": {
+    "lemma": "das Bücherregal, -e (Buch + Regal)",
+    "en": "bookshelf",
+    "simpleDe": "Ein Gestell voller Bücher."
+  },
   "bündel": {
     "lemma": "das Bündel, -",
     "en": "bundle",
@@ -449,15 +704,55 @@
     "en": "colorful",
     "simpleDe": "Mit vielen verschiedenen Farben."
   },
+  "bürgermeisterin": {
+    "lemma": "die Bürgermeisterin, -nen (Bürger + Meisterin)",
+    "en": "mayor (f.)",
+    "simpleDe": "Die Chefin eines Dorfes oder einer Stadt."
+  },
   "butter": {
     "lemma": "die Butter (Sg.)",
     "en": "butter",
     "simpleDe": "Gelbes Fett zum Backen."
   },
+  "chitinpanzer": {
+    "lemma": "der Chitinpanzer, - (Chitin + Panzer)",
+    "en": "chitin shell",
+    "simpleDe": "Der harte Panzer eines Käfers."
+  },
+  "chronik": {
+    "lemma": "die Chronik, -en",
+    "en": "chronicle / history book",
+    "simpleDe": "Ein Buch über die Geschichte eines Ortes."
+  },
+  "dach": {
+    "lemma": "das Dach, Dächer",
+    "en": "roof",
+    "simpleDe": "Der obere Teil eines Hauses."
+  },
+  "dächern": {
+    "lemma": "das Dach, Dächer",
+    "en": "roofs",
+    "simpleDe": "Die Dächer der Häuser."
+  },
   "dachs": {
     "lemma": "der Dachs, -e",
     "en": "badger",
     "simpleDe": "Ein kräftiges Waldtier mit Streifen."
+  },
+  "damit": {
+    "lemma": "damit",
+    "en": "so that",
+    "simpleDe": "Zeigt ein Ziel oder einen Grund."
+  },
+  "dämmerung": {
+    "lemma": "die Dämmerung (Sg.)",
+    "en": "dusk / twilight",
+    "simpleDe": "Wenn es langsam dunkel oder hell wird."
+  },
+  "dämpfen": {
+    "lemma": "dämpfen",
+    "en": "to cushion / soften",
+    "simpleDe": "Leiser oder weicher machen."
   },
   "daneben": {
     "lemma": "daneben",
@@ -468,6 +763,16 @@
     "lemma": "der Dank (Sg.)",
     "en": "thanks",
     "simpleDe": "Ein Wort, wenn jemand geholfen hat."
+  },
+  "dann": {
+    "lemma": "dann",
+    "en": "then",
+    "simpleDe": "Danach."
+  },
+  "darauf": {
+    "lemma": "darauf",
+    "en": "for it / on it",
+    "simpleDe": "Wartet darauf."
   },
   "dauerhaft": {
     "lemma": "dauerhaft",
@@ -489,6 +794,11 @@
     "en": "cover / guard",
     "simpleDe": "Eine schützende Position im Kampf."
   },
+  "deutlich": {
+    "lemma": "deutlich",
+    "en": "clearly",
+    "simpleDe": "Sehr klar zu sehen oder hören."
+  },
   "dicht": {
     "lemma": "dicht",
     "en": "dense / thick",
@@ -498,6 +808,11 @@
     "lemma": "dick",
     "en": "thick",
     "simpleDe": "Groß im Durchmesser."
+  },
+  "direkt": {
+    "lemma": "direkt",
+    "en": "directly / straight",
+    "simpleDe": "Ohne Umweg."
   },
   "dolch": {
     "lemma": "der Dolch, -e",
@@ -524,6 +839,21 @@
     "en": "villager",
     "simpleDe": "Ein Mensch, der im Dorf wohnt."
   },
+  "dorfbücherei": {
+    "lemma": "die Dorfbücherei, -en (Dorf + Bücherei)",
+    "en": "village library",
+    "simpleDe": "Die Bücherei im Dorf."
+  },
+  "dorfchronik": {
+    "lemma": "die Dorfchronik, -en (Dorf + Chronik)",
+    "en": "village chronicle",
+    "simpleDe": "Das Geschichtsbuch des Dorfes."
+  },
+  "dorfkapelle": {
+    "lemma": "die Dorfkapelle, -n (Dorf + Kapelle)",
+    "en": "village chapel",
+    "simpleDe": "Die kleine Kirche im Dorf."
+  },
   "dorfplatz": {
     "lemma": "der Dorfplatz, -plätze",
     "en": "village square",
@@ -534,10 +864,25 @@
     "en": "village lane",
     "simpleDe": "Ein kleiner Weg im Dorf."
   },
+  "dorfzentrum": {
+    "lemma": "das Dorfzentrum (Dorf + Zentrum)",
+    "en": "village center",
+    "simpleDe": "Die Mitte des Dorfes."
+  },
   "drehen": {
     "lemma": "sich drehen",
     "en": "to turn / spin",
     "simpleDe": "Im Kreis bewegen."
+  },
+  "drei": {
+    "lemma": "drei",
+    "en": "three",
+    "simpleDe": "Die Zahl 3."
+  },
+  "dringen": {
+    "lemma": "dringen (es dringt)",
+    "en": "to shine through / penetrate",
+    "simpleDe": "Licht oder Ton kommt durch eine Tür."
   },
   "ducken": {
     "lemma": "sich ducken",
@@ -549,6 +894,11 @@
     "en": "scent / aroma",
     "simpleDe": "Ein angenehmer Geruch."
   },
+  "duftend": {
+    "lemma": "duftend",
+    "en": "fragrant",
+    "simpleDe": "Mit sehr angenehmem Geruch."
+  },
   "duftet": {
     "lemma": "duften",
     "en": "to smell nice",
@@ -558,6 +908,11 @@
     "lemma": "dunkel",
     "en": "dark",
     "simpleDe": "Ohne Licht."
+  },
+  "dunkelheit": {
+    "lemma": "die Dunkelheit (Sg.)",
+    "en": "darkness",
+    "simpleDe": "Wenn es ganz dunkel ist."
   },
   "dunklen": {
     "lemma": "dunkel",
@@ -574,25 +929,65 @@
     "en": "corner",
     "simpleDe": "Wo zwei Wände zusammenkommen."
   },
+  "eiche": {
+    "lemma": "die Eiche, -n",
+    "en": "oak tree",
+    "simpleDe": "Ein großer, starker Baum."
+  },
   "eichenbalken": {
     "lemma": "der Eichenbalken, -",
     "en": "oak beam",
     "simpleDe": "Ein sehr starker Holzbalken."
+  },
+  "eichenfalltür": {
+    "lemma": "die Eichenfalltür, -en (Eiche + Falltür)",
+    "en": "oak trapdoor",
+    "simpleDe": "Eine Tür im Boden aus hartem Holz."
   },
   "eichenholz": {
     "lemma": "das Eichenholz (Sg.)",
     "en": "oak wood",
     "simpleDe": "Sehr hartes Holz vom Eichenbaum."
   },
+  "eichenpodest": {
+    "lemma": "das Eichenpodest, -e (Eiche + Podest)",
+    "en": "oak pedestal",
+    "simpleDe": "Ein erhöhter Platz aus Holz."
+  },
+  "eichenring": {
+    "lemma": "der Eichenring, -e (Eiche + Ring)",
+    "en": "oak ring",
+    "simpleDe": "Ein Kreis aus alten Eichen."
+  },
+  "eichenschaufel": {
+    "lemma": "die Eichenschaufel, -n (Eiche + Schaufel)",
+    "en": "oak paddle (millwheel)",
+    "simpleDe": "Ein Brett am Wasserrad."
+  },
+  "eichentür": {
+    "lemma": "die Eichentür, -en (Eiche + Tür)",
+    "en": "oak door",
+    "simpleDe": "Eine schwere Tür aus Holz."
+  },
   "einfrieren": {
     "lemma": "einfrieren",
     "en": "to freeze",
     "simpleDe": "Mit Kälte festmachen."
   },
+  "eingang": {
+    "lemma": "der Eingang, -gänge",
+    "en": "entrance",
+    "simpleDe": "Wo man hineingeht."
+  },
+  "eingeritzt": {
+    "lemma": "einritzen (eingeritzt)",
+    "en": "carved / scratched in",
+    "simpleDe": "In Holz oder Stein geschrieben."
+  },
   "einnisten": {
-    "lemma": "sich einnisten",
-    "en": "to nest / settle in",
-    "simpleDe": "Sich irgendwo ein Zuhause bauen."
+    "lemma": "sich einnisten (eingenistet)",
+    "en": "nested",
+    "simpleDe": "Hat sich dort versteckt."
   },
   "eintrag": {
     "lemma": "der Eintrag, -träge",
@@ -604,6 +999,16 @@
     "en": "iron anvil",
     "simpleDe": "Der schwere Eisenblock des Schmieds."
   },
+  "eisengitter": {
+    "lemma": "das Eisengitter, - (Eisen + Gitter)",
+    "en": "iron grate / gate",
+    "simpleDe": "Ein Tor aus Eisenstangen."
+  },
+  "eisenhaken": {
+    "lemma": "der Eisenhaken, - (Eisen + Haken)",
+    "en": "iron hook",
+    "simpleDe": "Ein gebogenes Stück Eisen zum Aufhängen."
+  },
   "eisenhebel": {
     "lemma": "der Eisenhebel, -",
     "en": "iron lever",
@@ -613,6 +1018,11 @@
     "lemma": "die Eisenkiste, -n",
     "en": "iron chest",
     "simpleDe": "Eine starke Truhe aus Metall."
+  },
+  "eisenriegel": {
+    "lemma": "der Eisenriegel, -",
+    "en": "iron bolt",
+    "simpleDe": "Ein Verschluss aus Metall am Tor."
   },
   "eisenschienen": {
     "lemma": "die Eisenschiene, -n",
@@ -633,6 +1043,11 @@
     "lemma": "eisern",
     "en": "iron (adj.)",
     "simpleDe": "Aus Eisen gemacht."
+  },
+  "eisig": {
+    "lemma": "eisig",
+    "en": "icy",
+    "simpleDe": "So kalt wie Eis."
   },
   "eiskalt": {
     "lemma": "eiskalt",
@@ -659,6 +1074,16 @@
     "en": "narrow / tight",
     "simpleDe": "Mit wenig Platz."
   },
+  "ente": {
+    "lemma": "die Ente, -n",
+    "en": "duck",
+    "simpleDe": "Ein Wasservogel auf dem Teich."
+  },
+  "enthalten": {
+    "lemma": "enthalten",
+    "en": "to contain",
+    "simpleDe": "Haben etwas in sich."
+  },
   "entlang": {
     "lemma": "entlang",
     "en": "along",
@@ -669,10 +1094,35 @@
     "en": "to ignite / burn",
     "simpleDe": "Zum Brennen bringen."
   },
+  "erdbau": {
+    "lemma": "der Erdbau, -e (Erde + Bau)",
+    "en": "earth burrow",
+    "simpleDe": "Eine gegrabene Tierhöhle."
+  },
   "erdbeben": {
     "lemma": "das Erdbeben, -",
     "en": "earthquake",
     "simpleDe": "Wenn der Boden stark zittert."
+  },
+  "erde": {
+    "lemma": "die Erde (Sg.)",
+    "en": "earth / soil",
+    "simpleDe": "Der braune Boden."
+  },
+  "erdloch": {
+    "lemma": "das Erdloch, -löcher (Erde + Loch)",
+    "en": "hole in the ground",
+    "simpleDe": "Ein Loch unter der Erde."
+  },
+  "erfrischen": {
+    "lemma": "erfrischen",
+    "en": "to refresh",
+    "simpleDe": "Neue Energie geben."
+  },
+  "erinnern": {
+    "lemma": "erinnern an",
+    "en": "to remind of",
+    "simpleDe": "An frühere Zeiten denken lassen."
   },
   "erstaunlich": {
     "lemma": "erstaunlich",
@@ -689,6 +1139,11 @@
     "en": "ore vein",
     "simpleDe": "Eine Linie aus Metall im Felsen."
   },
+  "erzählen": {
+    "lemma": "erzählen",
+    "en": "to tell (a story)",
+    "simpleDe": "Über Erlebnisse sprechen."
+  },
   "erzbrocken": {
     "lemma": "der Erzbrocken, -",
     "en": "ore chunk",
@@ -703,6 +1158,11 @@
     "lemma": "das Fach, Fächer",
     "en": "compartment / shelf",
     "simpleDe": "Ein abgetrennter Platz im Regal."
+  },
+  "fachwerkhaus": {
+    "lemma": "das Fachwerkhaus, -häuser",
+    "en": "half-timbered house",
+    "simpleDe": "Ein altes Haus mit Holzbalken."
   },
   "fackel": {
     "lemma": "die Fackel, -n",
@@ -734,6 +1194,11 @@
     "en": "falls",
     "simpleDe": "Von oben nach unten kommen."
   },
+  "falltür": {
+    "lemma": "die Falltür, -en (Fall + Tür)",
+    "en": "trapdoor",
+    "simpleDe": "Eine Tür im Fußboden."
+  },
   "falten": {
     "lemma": "falten",
     "en": "to fold",
@@ -744,20 +1209,55 @@
     "en": "to catch",
     "simpleDe": "Etwas in der Luft greifen."
   },
+  "farn": {
+    "lemma": "der Farn, -e",
+    "en": "fern",
+    "simpleDe": "Eine grüne Waldpflanze."
+  },
+  "farnkraut": {
+    "lemma": "das Farnkraut (Farn + Kraut)",
+    "en": "fern foliage",
+    "simpleDe": "Grüne Blätter am Waldboden."
+  },
+  "fass": {
+    "lemma": "das Fass, Fässer",
+    "en": "barrel",
+    "simpleDe": "Ein großer runder Behälter für Wein."
+  },
   "fast": {
     "lemma": "fast",
     "en": "almost",
     "simpleDe": "Beinahe, nur wenig fehlt."
+  },
+  "feder": {
+    "lemma": "die Feder, -n",
+    "en": "feather / spring",
+    "simpleDe": "Vom Vogel, oder ein Metallteil."
+  },
+  "fegen": {
+    "lemma": "fegen",
+    "en": "to sweep",
+    "simpleDe": "Mit einem Besen sauber machen."
   },
   "fehlen": {
     "lemma": "fehlen",
     "en": "to be missing",
     "simpleDe": "Nicht da sein."
   },
+  "feierabend": {
+    "lemma": "der Feierabend (Feier + Abend)",
+    "en": "end of the workday",
+    "simpleDe": "Die freie Zeit nach der Arbeit."
+  },
   "fein": {
     "lemma": "fein",
     "en": "fine / delicate",
     "simpleDe": "Sehr klein und dünn."
+  },
+  "feld": {
+    "lemma": "das Feld, -er",
+    "en": "field",
+    "simpleDe": "Großes Land für Korn."
   },
   "feldlabor": {
     "lemma": "das Feldlabor, -e",
@@ -778,6 +1278,11 @@
     "lemma": "die Felswand, -wände",
     "en": "rock wall",
     "simpleDe": "Eine steile Wand aus Stein."
+  },
+  "fenster": {
+    "lemma": "das Fenster, -",
+    "en": "window",
+    "simpleDe": "Glasöffnung in der Wand."
   },
   "festgetreten": {
     "lemma": "festgetreten",
@@ -804,6 +1309,11 @@
     "en": "fish",
     "simpleDe": "Ein Tier, das im Wasser schwimmt."
   },
+  "flackern": {
+    "lemma": "flackern",
+    "en": "to flicker",
+    "simpleDe": "Unruhig leuchten."
+  },
   "flamme": {
     "lemma": "die Flamme, -n",
     "en": "flame",
@@ -824,6 +1334,11 @@
     "en": "bat",
     "simpleDe": "Ein fliegendes Tier der Nacht."
   },
+  "fleißig": {
+    "lemma": "fleißig",
+    "en": "hardworking / busy",
+    "simpleDe": "Arbeitet viel und gut."
+  },
   "fliegen": {
     "lemma": "fliegen",
     "en": "to fly",
@@ -833,6 +1348,11 @@
     "lemma": "fliehen",
     "en": "to flee / escape",
     "simpleDe": "Schnell vor Gefahr weglaufen."
+  },
+  "fließen": {
+    "lemma": "fließen",
+    "en": "to flow",
+    "simpleDe": "Wie Wasser weiterströmen."
   },
   "flink": {
     "lemma": "flink",
@@ -849,6 +1369,16 @@
     "en": "to whisper",
     "simpleDe": "Sehr leise sprechen."
   },
+  "folgen": {
+    "lemma": "folgen (du folgst)",
+    "en": "to follow",
+    "simpleDe": "Hinterhergehen oder einer Regel folgen."
+  },
+  "folgst": {
+    "lemma": "folgen",
+    "en": "you follow",
+    "simpleDe": "Du gehst auf dem Weg."
+  },
   "formel": {
     "lemma": "die Formel, -n",
     "en": "formula",
@@ -864,10 +1394,30 @@
     "en": "cheeky / bold",
     "simpleDe": "Ohne Respekt, dreist."
   },
+  "friedhof": {
+    "lemma": "der Friedhof, -höfe",
+    "en": "cemetery / graveyard",
+    "simpleDe": "Ein ruhiger Ort mit Gräbern."
+  },
+  "friedhofspforte": {
+    "lemma": "die Friedhofspforte, -n (Friedhof + Pforte)",
+    "en": "cemetery gate",
+    "simpleDe": "Das Tor zum Friedhof."
+  },
+  "friedlich": {
+    "lemma": "friedlich",
+    "en": "peaceful",
+    "simpleDe": "Ruhig und ohne Streit."
+  },
   "frisch": {
     "lemma": "frisch",
     "en": "fresh",
     "simpleDe": "Gerade neu gemacht oder gepflückt."
+  },
+  "frosch": {
+    "lemma": "der Frosch, Frösche",
+    "en": "frog",
+    "simpleDe": "Ein kleines grünes Wassertier."
   },
   "frucht": {
     "lemma": "die Frucht, Früchte",
@@ -878,6 +1428,26 @@
     "lemma": "die Frucht, Früchte",
     "en": "fruits",
     "simpleDe": "Reife Früchte an Bäumen."
+  },
+  "fuchs": {
+    "lemma": "der Fuchs, Füchse",
+    "en": "fox",
+    "simpleDe": "Ein rotes Waldtier."
+  },
+  "fuchsbau": {
+    "lemma": "der Fuchsbau, -e (Fuchs + Bau)",
+    "en": "fox burrow",
+    "simpleDe": "Das Zuhause von einem Fuchs."
+  },
+  "fuchsbaue": {
+    "lemma": "der Fuchsbau, -e",
+    "en": "fox burrows",
+    "simpleDe": "Die Erdlöcher der Füchse."
+  },
+  "fuchspfote": {
+    "lemma": "die Fuchspfote, -n (Fuchs + Pfote)",
+    "en": "fox paw",
+    "simpleDe": "Der Fuß eines Fuchses."
   },
   "führen": {
     "lemma": "führen",
@@ -893,6 +1463,11 @@
     "lemma": "der Funke, -n",
     "en": "spark",
     "simpleDe": "Ein winziges Lichtteilchen vom Feuer."
+  },
+  "funkenstrahl": {
+    "lemma": "der Funkenstrahl, -en (Funke + Strahl)",
+    "en": "spark beam",
+    "simpleDe": "Ein Strahl aus hellem Licht."
   },
   "fürstlich": {
     "lemma": "fürstlich",
@@ -919,6 +1494,16 @@
     "en": "garden",
     "simpleDe": "Ein Stück Land mit Pflanzen."
   },
+  "gasse": {
+    "lemma": "die Gasse, -n",
+    "en": "alley / lane",
+    "simpleDe": "Eine schmale Straße im Dorf."
+  },
+  "gebäck": {
+    "lemma": "das Gebäck (Sg.)",
+    "en": "pastries / baked goods",
+    "simpleDe": "Brot, Brezeln und Kuchen."
+  },
   "gebäude": {
     "lemma": "das Gebäude, -",
     "en": "building",
@@ -928,6 +1513,26 @@
     "lemma": "geben",
     "en": "to give",
     "simpleDe": "Jemandem etwas reichen."
+  },
+  "gebracht": {
+    "lemma": "bringen (gebracht)",
+    "en": "brought",
+    "simpleDe": "Perfekt von bringen."
+  },
+  "gebunden": {
+    "lemma": "binden (gebunden)",
+    "en": "bound (book)",
+    "simpleDe": "Fest zu einem Buch gemacht."
+  },
+  "geduckt": {
+    "lemma": "geduckt",
+    "en": "crouched low",
+    "simpleDe": "Tief am Boden."
+  },
+  "geduldig": {
+    "lemma": "geduldig",
+    "en": "patiently",
+    "simpleDe": "Ruhig und ohne Eile."
   },
   "gefahr": {
     "lemma": "die Gefahr, -en",
@@ -974,15 +1579,40 @@
     "en": "goes",
     "simpleDe": "Führt oder läuft."
   },
+  "geist": {
+    "lemma": "der Geist, -er",
+    "en": "mind / spirit",
+    "simpleDe": "Kraft zum Denken."
+  },
   "geländer": {
     "lemma": "das Geländer, -",
     "en": "railing",
     "simpleDe": "Ein Schutz aus Holz oder Metall an einer Brücke."
   },
+  "gelangen": {
+    "lemma": "gelangen (du gelangst)",
+    "en": "to reach / get to",
+    "simpleDe": "Zu einem Ort kommen."
+  },
+  "gelangst": {
+    "lemma": "gelangen",
+    "en": "you reach",
+    "simpleDe": "Du kommst dorthin."
+  },
   "gelaunt": {
     "lemma": "gelaunt",
     "en": "in a mood",
     "simpleDe": "Schlecht gelaunt = wütend."
+  },
+  "gelb": {
+    "lemma": "gelb",
+    "en": "yellow",
+    "simpleDe": "Die Farbe der Sonne."
+  },
+  "gemauert": {
+    "lemma": "gemauert",
+    "en": "brick-lined / walled",
+    "simpleDe": "Aus festen Steinen gebaut."
   },
   "gemütlich": {
     "lemma": "gemütlich",
@@ -994,10 +1624,20 @@
     "en": "exact / carefully",
     "simpleDe": "Präzise und sorgfältig."
   },
+  "gepanzert": {
+    "lemma": "gepanzert",
+    "en": "armored",
+    "simpleDe": "Mit einer harten Schale geschützt."
+  },
   "geradewegs": {
     "lemma": "geradewegs",
     "en": "straight ahead",
     "simpleDe": "Auf dem direkten Weg."
+  },
+  "geschichte": {
+    "lemma": "die Geschichte, -n",
+    "en": "story / history",
+    "simpleDe": "Eine Erzählung."
   },
   "geschnitzt": {
     "lemma": "schnitzen",
@@ -1009,10 +1649,20 @@
     "en": "written",
     "simpleDe": "Mit Buchstaben aufgeschrieben."
   },
+  "gesegnet": {
+    "lemma": "segnen (gesegnet)",
+    "en": "blessed",
+    "simpleDe": "Mit gutem Schutz versehen."
+  },
   "gesenkt": {
     "lemma": "senken",
     "en": "lowered",
     "simpleDe": "Nach unten geneigt."
+  },
+  "gespenstisch": {
+    "lemma": "gespenstisch",
+    "en": "eerie / ghostly",
+    "simpleDe": "Unheimlich in der Nacht."
   },
   "gestein": {
     "lemma": "das Gestein, -e",
@@ -1023,6 +1673,11 @@
     "lemma": "stimmen",
     "en": "tuned",
     "simpleDe": "Mit klarem Klang wie Musik."
+  },
+  "gestohlen": {
+    "lemma": "stehlen (gestohlen)",
+    "en": "stolen",
+    "simpleDe": "Heimlich weggenommen."
   },
   "gewaltig": {
     "lemma": "gewaltig",
@@ -1049,10 +1704,20 @@
     "en": "poison",
     "simpleDe": "Ein gefährlicher Stoff, der krank macht."
   },
+  "gitter": {
+    "lemma": "das Gitter, -",
+    "en": "grate / bars",
+    "simpleDe": "Metallstangen vor einem Weg."
+  },
   "glänzen": {
     "lemma": "glänzen",
     "en": "to shine / gleam",
     "simpleDe": "Helles Licht zurückwerfen."
+  },
+  "glänzend": {
+    "lemma": "glänzen",
+    "en": "shiny / gleaming",
+    "simpleDe": "Strahlt hell im Licht."
   },
   "glas": {
     "lemma": "das Glas, Gläser",
@@ -1069,6 +1734,11 @@
     "en": "rail track",
     "simpleDe": "Metallschienen für Wagen."
   },
+  "glimmen": {
+    "lemma": "glimmen",
+    "en": "to smolder / glow faintly",
+    "simpleDe": "Leise ohne große Flamme glühen."
+  },
   "glimmererz": {
     "lemma": "das Glimmererz (Sg.)",
     "en": "glimmer ore",
@@ -1079,10 +1749,40 @@
     "en": "glittering",
     "simpleDe": "Mit hellem Licht funkelnd."
   },
+  "glocke": {
+    "lemma": "die Glocke, -n",
+    "en": "bell",
+    "simpleDe": "Ein Metallinstrument im Turm."
+  },
+  "glockenamulett": {
+    "lemma": "das Glockenamulett, -e (Glocke + Amulett)",
+    "en": "bell amulet",
+    "simpleDe": "Ein Schutzanhänger des Dorfes."
+  },
+  "glockenbalken": {
+    "lemma": "der Glockenbalken, - (Glocke + Balken)",
+    "en": "bell beam",
+    "simpleDe": "Der dicke Balken für die Glocke."
+  },
+  "glockenkrypta": {
+    "lemma": "die Glockenkrypta, -krypten (Glocke + Krypta)",
+    "en": "bell crypt",
+    "simpleDe": "Der geheime Raum unter dem Dorf."
+  },
+  "glockenturm": {
+    "lemma": "der Glockenturm, -türme (Glocke + Turm)",
+    "en": "bell tower",
+    "simpleDe": "Der hohe Turm mit der Glocke."
+  },
   "glühen": {
     "lemma": "glühen",
     "en": "to glow",
     "simpleDe": "Heiß leuchten ohne große Flamme."
+  },
+  "glut": {
+    "lemma": "die Glut (Sg.)",
+    "en": "embers",
+    "simpleDe": "Heiße, rote Holzstücke nach dem Feuer."
   },
   "gold": {
     "lemma": "das Gold (Sg.)",
@@ -1099,15 +1799,45 @@
     "en": "golden",
     "simpleDe": "Glänzend wie Gold."
   },
+  "grab": {
+    "lemma": "das Grab, Gräber",
+    "en": "grave",
+    "simpleDe": "Ein Platz auf dem Friedhof."
+  },
+  "gräber": {
+    "lemma": "das Grab, Gräber",
+    "en": "graves",
+    "simpleDe": "Viele Plätze auf dem Friedhof."
+  },
+  "grabstein": {
+    "lemma": "der Grabstein, -e (Grab + Stein)",
+    "en": "gravestone",
+    "simpleDe": "Ein Stein mit Namen auf dem Friedhof."
+  },
   "gras": {
     "lemma": "das Gras, Gräser",
     "en": "grass",
     "simpleDe": "Grüne Halme auf der Wiese."
   },
+  "grau": {
+    "lemma": "grau",
+    "en": "gray",
+    "simpleDe": "Die Farbe zwischen Schwarz und Weiß."
+  },
   "greifen": {
     "lemma": "greifen",
     "en": "to grab / attack",
     "simpleDe": "Mit der Hand packen."
+  },
+  "grell": {
+    "lemma": "grell",
+    "en": "glaring / harsh (light)",
+    "simpleDe": "Sehr hell und unangenehm."
+  },
+  "grenze": {
+    "lemma": "die Grenze, -n",
+    "en": "border / edge",
+    "simpleDe": "Wo ein Gebiet anfängt oder endet."
   },
   "groß": {
     "lemma": "groß",
@@ -1128,6 +1858,11 @@
     "lemma": "grün",
     "en": "green",
     "simpleDe": "Die Farbe von Gras und Blättern."
+  },
+  "halbkreis": {
+    "lemma": "der Halbkreis, -e (halb + Kreis)",
+    "en": "semicircle",
+    "simpleDe": "Ein halber runder Bogen."
   },
   "halle": {
     "lemma": "die Halle, -n",
@@ -1153,6 +1888,11 @@
     "lemma": "die Händlerin, -nen",
     "en": "female merchant",
     "simpleDe": "Eine Frau, die Waren verkauft."
+  },
+  "hang": {
+    "lemma": "der Hang, Hänge",
+    "en": "slope / hillside",
+    "simpleDe": "Ein schräger Berg oder Hügel."
   },
   "hängen": {
     "lemma": "hängen",
@@ -1184,6 +1924,11 @@
     "en": "to lift",
     "simpleDe": "Nach oben bewegen."
   },
+  "heften": {
+    "lemma": "heften (geheftet)",
+    "en": "pinned / tacked",
+    "simpleDe": "Einen Zettel an eine Tür machen."
+  },
   "heilen": {
     "lemma": "heilen",
     "en": "to heal",
@@ -1204,6 +1949,16 @@
     "en": "to help",
     "simpleDe": "Jemanden unterstützen."
   },
+  "hell": {
+    "lemma": "hell",
+    "en": "bright",
+    "simpleDe": "Mit viel Licht."
+  },
+  "hellebarde": {
+    "lemma": "die Hellebarde, -n",
+    "en": "halberd",
+    "simpleDe": "Eine lange Stangenwaffe."
+  },
   "herab": {
     "lemma": "herab",
     "en": "downward",
@@ -1214,10 +1969,20 @@
     "en": "wonderful / delicious",
     "simpleDe": "Sehr schön oder lecker."
   },
+  "hervor": {
+    "lemma": "hervor",
+    "en": "out / forth",
+    "simpleDe": "Von drinnen nach draußen."
+  },
   "heu": {
     "lemma": "das Heu (Sg.)",
     "en": "hay",
     "simpleDe": "Getrocknetes Gras in einer Scheune."
+  },
+  "heulen": {
+    "lemma": "heulen",
+    "en": "to howl",
+    "simpleDe": "Laut rufen wie ein Wolf."
   },
   "hilfe": {
     "lemma": "die Hilfe (Sg.)",
@@ -1229,6 +1994,16 @@
     "en": "down into",
     "simpleDe": "Weiter nach unten."
   },
+  "hinabsteigen": {
+    "lemma": "hinabsteigen",
+    "en": "to climb down",
+    "simpleDe": "Eine Treppe nach unten gehen."
+  },
+  "hinauf": {
+    "lemma": "hinauf",
+    "en": "upward",
+    "simpleDe": "Nach oben."
+  },
   "hinaus": {
     "lemma": "hinaus",
     "en": "out",
@@ -1239,15 +2014,30 @@
     "en": "through",
     "simpleDe": "Mitten durch etwas gehen."
   },
+  "hing": {
+    "lemma": "hängen (Präteritum: hing)",
+    "en": "hung",
+    "simpleDe": "War früher oben befestigt."
+  },
   "hinunter": {
     "lemma": "hinunter",
     "en": "down",
     "simpleDe": "Nach unten."
   },
+  "hinweis": {
+    "lemma": "der Hinweis, -e",
+    "en": "hint / clue",
+    "simpleDe": "Ein Tipp, der weiterhilft."
+  },
   "hoch": {
     "lemma": "hoch",
     "en": "high / tall",
     "simpleDe": "Weit nach oben."
+  },
+  "hof": {
+    "lemma": "der Hof, Höfe",
+    "en": "farmyard / courtyard",
+    "simpleDe": "Der Platz vor dem Haus."
   },
   "höhle": {
     "lemma": "die Höhle, -n",
@@ -1274,6 +2064,11 @@
     "en": "wooden arm",
     "simpleDe": "Ein Arm aus Holz."
   },
+  "holzbänke": {
+    "lemma": "die Holzbank, -bänke (Holz + Bank)",
+    "en": "wooden benches",
+    "simpleDe": "Lange Sitze aus Holz."
+  },
   "holzbrücke": {
     "lemma": "die Holzbrücke, -n",
     "en": "wooden bridge",
@@ -1289,6 +2084,16 @@
     "en": "wood fire",
     "simpleDe": "Feuer aus brennendem Holz."
   },
+  "holzhütte": {
+    "lemma": "die Holzhütte, -n (Holz + Hütte)",
+    "en": "wooden cabin",
+    "simpleDe": "Ein kleines Haus aus Holz im Wald."
+  },
+  "holzkiste": {
+    "lemma": "die Holzkiste, -n (Holz + Kiste)",
+    "en": "wooden crate",
+    "simpleDe": "Eine Kiste aus Holz."
+  },
   "holzpfeil": {
     "lemma": "der Holzpfeil, -e",
     "en": "wooden arrow / pointer",
@@ -1298,6 +2103,11 @@
     "lemma": "das Holzrad, -räder",
     "en": "wooden wheel",
     "simpleDe": "Ein rundes Rad aus Holz."
+  },
+  "holzregal": {
+    "lemma": "das Holzregal, -e (Holz + Regal)",
+    "en": "wooden shelf",
+    "simpleDe": "Ein Regal aus Holz."
   },
   "holzschild": {
     "lemma": "das Holzschild, -er",
@@ -1314,6 +2124,11 @@
     "en": "wooden stand",
     "simpleDe": "Ein Gestell aus Holz."
   },
+  "holzsteg": {
+    "lemma": "der Holzsteg, -e (Holz + Steg)",
+    "en": "wooden pier / dock",
+    "simpleDe": "Ein Steg aus Holz am Teich."
+  },
   "holzstütze": {
     "lemma": "die Holzstütze, -n",
     "en": "wooden support beam",
@@ -1329,6 +2144,11 @@
     "en": "wooden table",
     "simpleDe": "Ein Tisch aus Holz."
   },
+  "holztreppe": {
+    "lemma": "die Holztreppe, -n (Holz + Treppe)",
+    "en": "wooden stairs",
+    "simpleDe": "Eine Treppe aus Holz."
+  },
   "holzzaun": {
     "lemma": "der Holzzaun, -zäune",
     "en": "wooden fence",
@@ -1339,20 +2159,65 @@
     "en": "to hear",
     "simpleDe": "Mit den Ohren wahrnehmen."
   },
+  "hühner": {
+    "lemma": "das Huhn, Hühner",
+    "en": "chickens",
+    "simpleDe": "Vögel auf dem Bauernhof."
+  },
+  "hüllen": {
+    "lemma": "sich hüllen",
+    "en": "to wrap / shroud",
+    "simpleDe": "Sich wie mit einem Mantel umgeben."
+  },
+  "hungrig": {
+    "lemma": "hungrig",
+    "en": "hungry",
+    "simpleDe": "Möchte etwas essen."
+  },
   "huschen": {
     "lemma": "huschen",
     "en": "to scurry / dart",
     "simpleDe": "Sehr schnell und leise laufen."
+  },
+  "ihre": {
+    "lemma": "ihr",
+    "en": "their / her",
+    "simpleDe": "Gehört ihr oder ihnen."
   },
   "innere": {
     "lemma": "das Innere (Sg.)",
     "en": "inside / interior",
     "simpleDe": "Der Raum drinnen."
   },
+  "ins": {
+    "lemma": "in + das",
+    "en": "into the",
+    "simpleDe": "Kurzform von: in das."
+  },
   "inschrift": {
     "lemma": "die Inschrift, -en",
     "en": "inscription",
     "simpleDe": "Text auf Stein oder Holz."
+  },
+  "irrlicht": {
+    "lemma": "das Irrlicht, -er",
+    "en": "will-o'-the-wisp",
+    "simpleDe": "Ein kaltes, leuchtendes Nachtwesen."
+  },
+  "jagdkarte": {
+    "lemma": "die Jagdkarte, -n (Jagd + Karte)",
+    "en": "hunting map",
+    "simpleDe": "Eine kleine Karte vom Wald."
+  },
+  "jäger": {
+    "lemma": "der Jäger, -",
+    "en": "hunter",
+    "simpleDe": "Jemand, der die Tiere im Wald kennt."
+  },
+  "jägerhütte": {
+    "lemma": "die Jägerhütte, -n (Jäger + Hütte)",
+    "en": "hunter's cabin",
+    "simpleDe": "Die Hütte des Jägers im Wald."
   },
   "jahr": {
     "lemma": "das Jahr, -e",
@@ -1373,6 +2238,11 @@
     "lemma": "das Johanniskraut (Sg.)",
     "en": "St. John's wort",
     "simpleDe": "Eine gelbe Heilpflanze."
+  },
+  "kalkstein": {
+    "lemma": "der Kalkstein, -e",
+    "en": "limestone",
+    "simpleDe": "Heller, weißer Stein."
   },
   "kalt": {
     "lemma": "kalt",
@@ -1419,6 +2289,16 @@
     "en": "combat style",
     "simpleDe": "Die Art, wie man kämpft."
   },
+  "kanal": {
+    "lemma": "der Kanal, Kanäle",
+    "en": "canal / channel",
+    "simpleDe": "Ein gebauter Wasserweg."
+  },
+  "kapelle": {
+    "lemma": "die Kapelle, -n",
+    "en": "chapel",
+    "simpleDe": "Eine kleine Kirche."
+  },
   "karte": {
     "lemma": "die Karte, -n",
     "en": "map",
@@ -1428,6 +2308,31 @@
     "lemma": "kaufen",
     "en": "to buy",
     "simpleDe": "Etwas mit Gold bezahlen und nehmen."
+  },
+  "kellergewölbe": {
+    "lemma": "das Kellergewölbe, - (Keller + Gewölbe)",
+    "en": "cellar vault",
+    "simpleDe": "Ein alter Steinraum unter der Erde."
+  },
+  "kellerkäfer": {
+    "lemma": "der Kellerkäfer, - (Keller + Käfer)",
+    "en": "cellar beetle",
+    "simpleDe": "Ein großer Käfer im Keller."
+  },
+  "kellermechanismus": {
+    "lemma": "der Kellermechanismus",
+    "en": "cellar mechanism",
+    "simpleDe": "Eine alte Technik im Keller."
+  },
+  "kellerschlüssel": {
+    "lemma": "der Kellerschlüssel, - (Keller + Schlüssel)",
+    "en": "cellar key",
+    "simpleDe": "Der Schlüssel zur Falltür."
+  },
+  "kellerwächter": {
+    "lemma": "der Kellerwächter, - (Keller + Wächter)",
+    "en": "cellar guardian",
+    "simpleDe": "Der alte Wächter in der Krypta."
   },
   "kennen": {
     "lemma": "kennen",
@@ -1473,6 +2378,16 @@
     "lemma": "die Kiste, -n",
     "en": "crates / boxes",
     "simpleDe": "Mehrere Behälter für Waren."
+  },
+  "klang": {
+    "lemma": "der Klang, Klänge",
+    "en": "sound / chime",
+    "simpleDe": "Der Ton einer Glocke."
+  },
+  "klappern": {
+    "lemma": "klappern",
+    "en": "to clatter / rattle",
+    "simpleDe": "Rhythmisches Holzgeräusch machen."
   },
   "klar": {
     "lemma": "klar",
@@ -1559,6 +2474,31 @@
     "en": "basket",
     "simpleDe": "Ein Behälter für Äpfel oder Waren."
   },
+  "korn": {
+    "lemma": "das Korn (Sg.)",
+    "en": "grain",
+    "simpleDe": "Getreide für Mehl und Brot."
+  },
+  "kornfeld": {
+    "lemma": "das Kornfeld, -er (Korn + Feld)",
+    "en": "grain field",
+    "simpleDe": "Ein großes Feld mit Getreide."
+  },
+  "kornsack": {
+    "lemma": "der Kornsack, -säcke (Korn + Sack)",
+    "en": "grain sack",
+    "simpleDe": "Ein großer Sack voll Korn."
+  },
+  "körper": {
+    "lemma": "der Körper, -",
+    "en": "body",
+    "simpleDe": "Dein ganzer Körper."
+  },
+  "krabbeln": {
+    "lemma": "krabbeln",
+    "en": "to crawl",
+    "simpleDe": "Auf vielen Beinen laufen."
+  },
   "kraft": {
     "lemma": "die Kraft, Kräfte",
     "en": "strength / power",
@@ -1573,6 +2513,11 @@
     "lemma": "kratzen",
     "en": "to scratch",
     "simpleDe": "Mit Krallen verletzen."
+  },
+  "kratzspur": {
+    "lemma": "die Kratzspur, -en (kratzen + Spur)",
+    "en": "scratch mark",
+    "simpleDe": "Spur am Boden von etwas Schwerem."
   },
   "kräuter": {
     "lemma": "das Kraut, Kräuter",
@@ -1599,10 +2544,20 @@
     "en": "chalkboard",
     "simpleDe": "Eine dunkle Tafel zum Beschreiben."
   },
+  "kreis": {
+    "lemma": "der Kreis, -e",
+    "en": "circle",
+    "simpleDe": "Eine runde Form."
+  },
   "kreischen": {
     "lemma": "kreischen",
     "en": "to screech",
     "simpleDe": "Sehr laut und hoch schreien."
+  },
+  "kreuzen": {
+    "lemma": "kreuzen",
+    "en": "to cross",
+    "simpleDe": "Über einen Weg gehen."
   },
   "kreuzung": {
     "lemma": "die Kreuzung, -en",
@@ -1624,6 +2579,11 @@
     "en": "crystal cave",
     "simpleDe": "Eine Grotte mit leuchtenden Steinen."
   },
+  "kristallklar": {
+    "lemma": "kristallklar (Kristall + klar)",
+    "en": "crystal clear",
+    "simpleDe": "Ganz sauber und durchsichtig."
+  },
   "kristallsalz": {
     "lemma": "das Kristallsalz (Sg.)",
     "en": "crystal salt",
@@ -1633,6 +2593,16 @@
     "lemma": "der Kristallsplitter, -",
     "en": "crystal shard",
     "simpleDe": "Ein kleines, scharfes Stück Kristall."
+  },
+  "kritzelei": {
+    "lemma": "die Kritzelei, -en",
+    "en": "scribble",
+    "simpleDe": "Schnelle Schrift auf Holz."
+  },
+  "kritzellei": {
+    "lemma": "die Kritzelei, -en",
+    "en": "scribble",
+    "simpleDe": "Schnelle Schrift auf Holz."
   },
   "krone": {
     "lemma": "die Krone, -n",
@@ -1644,10 +2614,25 @@
     "en": "crust",
     "simpleDe": "Die knusprige Außenseite vom Brot."
   },
+  "kühl": {
+    "lemma": "kühl",
+    "en": "cool / chilly",
+    "simpleDe": "Leicht kalt, frisch."
+  },
+  "kümmern": {
+    "lemma": "sich kümmern um",
+    "en": "to look after / tend",
+    "simpleDe": "Auf etwas gut aufpassen."
+  },
   "kupfermünzen": {
     "lemma": "die Kupfermünze, -n",
     "en": "copper coins",
     "simpleDe": "Kleine braune Münzen."
+  },
+  "küster": {
+    "lemma": "der Küster, -",
+    "en": "sexton / church caretaker",
+    "simpleDe": "Der Helfer in der Kapelle."
   },
   "labor": {
     "lemma": "das Labor, -e",
@@ -1684,6 +2669,16 @@
     "en": "to lurk",
     "simpleDe": "Versteckt auf jemanden warten."
   },
+  "läute": {
+    "lemma": "läuten",
+    "en": "ring! (imperative)",
+    "simpleDe": "Einen Ton auslösen."
+  },
+  "läuten": {
+    "lemma": "läuten",
+    "en": "to ring (a bell)",
+    "simpleDe": "Eine Glocke klingen lassen."
+  },
   "lavendel": {
     "lemma": "der Lavendel (Sg.)",
     "en": "lavender",
@@ -1699,6 +2694,11 @@
     "en": "to lean",
     "simpleDe": "Schräg an einer Wand stehen."
   },
+  "leicht": {
+    "lemma": "leicht",
+    "en": "slightly / easy",
+    "simpleDe": "Ein wenig; nicht schwer."
+  },
   "leise": {
     "lemma": "leise",
     "en": "quietly",
@@ -1713,6 +2713,11 @@
     "lemma": "lesen",
     "en": "to read",
     "simpleDe": "Text verstehen."
+  },
+  "lesetisch": {
+    "lemma": "der Lesetisch, -e (lesen + Tisch)",
+    "en": "reading table",
+    "simpleDe": "Ein Tisch in der Bücherei."
   },
   "letzt": {
     "lemma": "letzt-",
@@ -1739,6 +2744,16 @@
     "en": "flash of light",
     "simpleDe": "Ein plötzliches, sehr helles Licht."
   },
+  "lichtfunke": {
+    "lemma": "der Lichtfunke, -n (Licht + Funke)",
+    "en": "spark of light",
+    "simpleDe": "Ein kleiner Punkt aus hellem Licht."
+  },
+  "lichtung": {
+    "lemma": "die Lichtung, -en",
+    "en": "clearing / glade",
+    "simpleDe": "Ein freier Platz ohne Bäume im Wald."
+  },
   "lieferung": {
     "lemma": "die Lieferung, -en",
     "en": "delivery",
@@ -1754,6 +2769,11 @@
     "en": "lies / is located",
     "simpleDe": "Befindet sich dort."
   },
+  "lies": {
+    "lemma": "lesen (Imperativ: lies)",
+    "en": "read!",
+    "simpleDe": "Befehl: Schau dir den Text an."
+  },
   "liest": {
     "lemma": "lesen",
     "en": "reads",
@@ -1768,6 +2788,11 @@
     "lemma": "die Linie, -n",
     "en": "line / vein",
     "simpleDe": "Ein langer schmaler Streifen."
+  },
+  "listig": {
+    "lemma": "listig",
+    "en": "cunning / sly",
+    "simpleDe": "Sehr schlau und vorsichtig."
   },
   "lore": {
     "lemma": "die Lore, -n",
@@ -1789,10 +2814,25 @@
     "en": "mighty / powerful",
     "simpleDe": "Sehr stark und groß."
   },
+  "mann": {
+    "lemma": "der Mann, Männer",
+    "en": "man",
+    "simpleDe": "Eine männliche Person."
+  },
+  "männer": {
+    "lemma": "der Mann, Männer",
+    "en": "men",
+    "simpleDe": "Mehrere Männer."
+  },
   "marder": {
     "lemma": "der Marder, -",
     "en": "marten",
     "simpleDe": "Ein kleines, schnelles Raubtier."
+  },
+  "markiert": {
+    "lemma": "markieren",
+    "en": "marked",
+    "simpleDe": "Auf einer Karte gezeigt."
   },
   "marktstand": {
     "lemma": "der Marktstand, -stände",
@@ -1804,10 +2844,25 @@
     "en": "wall",
     "simpleDe": "Eine hohe Wand aus Stein."
   },
+  "max": {
+    "lemma": "maximal (Max)",
+    "en": "maximum",
+    "simpleDe": "Der höchste Wert."
+  },
+  "mehl": {
+    "lemma": "das Mehl (Sg.)",
+    "en": "flour",
+    "simpleDe": "Weißes Pulver aus Korn zum Backen."
+  },
   "meisterhaft": {
     "lemma": "meisterhaft",
     "en": "masterfully",
     "simpleDe": "Wie ein echter Meister."
+  },
+  "messingschloss": {
+    "lemma": "das Messingschloss, -schlösser",
+    "en": "brass lock",
+    "simpleDe": "Ein gelbes Schloss aus Metall."
   },
   "metallisch": {
     "lemma": "metallisch",
@@ -1849,10 +2904,50 @@
     "en": "middle / center",
     "simpleDe": "Der zentrale Punkt."
   },
+  "mitternacht": {
+    "lemma": "die Mitternacht (Sg.)",
+    "en": "midnight",
+    "simpleDe": "Genau 24 Uhr in der Nacht."
+  },
+  "mond": {
+    "lemma": "der Mond, -e",
+    "en": "moon",
+    "simpleDe": "Das helle Licht am Nachthimmel."
+  },
+  "mondlicht": {
+    "lemma": "das Mondlicht (Sg.) (Mond + Licht)",
+    "en": "moonlight",
+    "simpleDe": "Das silberne Licht des Mondes."
+  },
+  "mondschatten": {
+    "lemma": "der Mondschatten (Mond + Schatten)",
+    "en": "moon shadow",
+    "simpleDe": "Schatten bei Nacht."
+  },
   "moos": {
     "lemma": "das Moos (Sg.)",
     "en": "moss",
     "simpleDe": "Grüne, weiche Pflanzen auf Steinen."
+  },
+  "moosbedeckt": {
+    "lemma": "moosbedeckt (Moos + bedeckt)",
+    "en": "moss-covered",
+    "simpleDe": "Mit grünem Moos bewachsen."
+  },
+  "moospfad": {
+    "lemma": "der Moospfad, -e (Moos + Pfad)",
+    "en": "moss path",
+    "simpleDe": "Ein weicher Weg im Wald."
+  },
+  "morgen": {
+    "lemma": "der Morgen, -",
+    "en": "morning",
+    "simpleDe": "Der Anfang des Tages."
+  },
+  "morgens": {
+    "lemma": "morgens",
+    "en": "in the mornings",
+    "simpleDe": "Jeden Morgen oder am Morgen."
   },
   "müde": {
     "lemma": "müde",
@@ -1864,10 +2959,40 @@
     "en": "fatigue / tiredness",
     "simpleDe": "Das Gefühl, schlafen zu müssen."
   },
+  "mühlenteich": {
+    "lemma": "der Mühlenteich, -e (Mühle + Teich)",
+    "en": "mill pond",
+    "simpleDe": "Ein ruhiges Wasser vor der Mühle."
+  },
+  "mühlrad": {
+    "lemma": "das Mühlrad, -räder (Mühle + Rad)",
+    "en": "mill wheel",
+    "simpleDe": "Das große Rad der Wassermühle."
+  },
+  "müller": {
+    "lemma": "der Müller, -",
+    "en": "miller",
+    "simpleDe": "Jemand, der Korn zu Mehl mahlt."
+  },
   "münzen": {
     "lemma": "die Münze, -n",
     "en": "coins",
     "simpleDe": "Runde Geldstücke aus Metall."
+  },
+  "nacht": {
+    "lemma": "die Nacht, Nächte",
+    "en": "night",
+    "simpleDe": "Die dunkle Zeit ohne Sonne."
+  },
+  "nachts": {
+    "lemma": "nachts",
+    "en": "at night",
+    "simpleDe": "Während der Nacht."
+  },
+  "nachtwächter": {
+    "lemma": "der Nachtwächter, - (Nacht + Wächter)",
+    "en": "night watchman",
+    "simpleDe": "Der Wächter, der nachts aufpasst."
   },
   "nagespuren": {
     "lemma": "die Nagespur, -en",
@@ -1888,6 +3013,21 @@
     "lemma": "natürlich",
     "en": "natural",
     "simpleDe": "Von der Natur gemacht."
+  },
+  "nebel": {
+    "lemma": "der Nebel, -",
+    "en": "fog / mist",
+    "simpleDe": "Weiße, feuchte Luft über dem Boden."
+  },
+  "nebelschwaden": {
+    "lemma": "der Nebelschwaden, -",
+    "en": "wisps of mist",
+    "simpleDe": "Dichter, kalter Nebel."
+  },
+  "nebelwolf": {
+    "lemma": "der Nebelwolf, -wölfe (Nebel + Wolf)",
+    "en": "mist wolf",
+    "simpleDe": "Ein gefährlicher Wolf in der Nacht."
   },
   "neben": {
     "lemma": "neben",
@@ -1914,6 +3054,11 @@
     "en": "new",
     "simpleDe": "Gerade erst gemacht."
   },
+  "niedrig": {
+    "lemma": "niedrig",
+    "en": "low",
+    "simpleDe": "Nicht hoch."
+  },
   "niemand": {
     "lemma": "niemand",
     "en": "nobody",
@@ -1929,10 +3074,20 @@
     "en": "north",
     "simpleDe": "Die Himmelsrichtung oben auf der Karte."
   },
+  "nördlich": {
+    "lemma": "nördlich",
+    "en": "north of",
+    "simpleDe": "In Richtung Norden."
+  },
   "notiert": {
     "lemma": "notieren",
     "en": "noted / written down",
     "simpleDe": "Kurz aufgeschrieben."
+  },
+  "notiz": {
+    "lemma": "die Notiz, -en",
+    "en": "note",
+    "simpleDe": "Eine kurze Nachricht."
   },
   "nutzen": {
     "lemma": "nutzen",
@@ -1959,20 +3114,40 @@
     "en": "oven",
     "simpleDe": "Ein heißer Platz zum Backen."
   },
+  "offen": {
+    "lemma": "offen",
+    "en": "open",
+    "simpleDe": "Nicht geschlossen."
+  },
   "öffnen": {
     "lemma": "öffnen",
     "en": "to open",
     "simpleDe": "Eine Tür oder Kiste aufmachen."
+  },
+  "orange": {
+    "lemma": "orange",
+    "en": "orange",
+    "simpleDe": "Die Farbe von Feuer."
   },
   "ordentlich": {
     "lemma": "ordentlich",
     "en": "neat / tidy",
     "simpleDe": "Schön geordnet und sauber."
   },
+  "ordnen": {
+    "lemma": "ordnen",
+    "en": "to arrange / sort",
+    "simpleDe": "An den richtigen Platz stellen."
+  },
   "osten": {
     "lemma": "der Osten (Sg.)",
     "en": "east",
     "simpleDe": "Die Himmelsrichtung rechts auf der Karte."
+  },
+  "östlich": {
+    "lemma": "östlich",
+    "en": "east of",
+    "simpleDe": "In Richtung Osten."
   },
   "paar": {
     "lemma": "ein paar",
@@ -1993,6 +3168,11 @@
     "lemma": "die Passage, -n",
     "en": "passage",
     "simpleDe": "Ein enger Durchgang."
+  },
+  "pausieren": {
+    "lemma": "pausieren",
+    "en": "to pause / wait",
+    "simpleDe": "Eine kurze Pause machen."
   },
   "perfekt": {
     "lemma": "perfekt",
@@ -2019,10 +3199,20 @@
     "en": "peppermint",
     "simpleDe": "Eine aromatische Heilpflanze."
   },
+  "pfeil": {
+    "lemma": "der Pfeil, -e",
+    "en": "arrow",
+    "simpleDe": "Ein spitzer Stab zum Jagen."
+  },
   "pflanze": {
     "lemma": "die Pflanze, -n",
     "en": "plant",
     "simpleDe": "Alles Grüne, das aus der Erde wächst."
+  },
+  "pflicht": {
+    "lemma": "die Pflicht, -en",
+    "en": "duty / mandatory",
+    "simpleDe": "Etwas, das man tun muss."
   },
   "pflücken": {
     "lemma": "pflücken",
@@ -2034,15 +3224,55 @@
     "en": "vial",
     "simpleDe": "Eine kleine Glasflasche für Tränke."
   },
+  "picken": {
+    "lemma": "picken",
+    "en": "to peck",
+    "simpleDe": "Wie Hühner mit dem Schnabel essen."
+  },
+  "planke": {
+    "lemma": "die Planke, -n",
+    "en": "plank / board",
+    "simpleDe": "Ein langes Holzbrett am Steg."
+  },
   "plätschern": {
     "lemma": "plätschern",
     "en": "to splash / ripple",
     "simpleDe": "Das leise Geräusch von Wasser."
   },
+  "podest": {
+    "lemma": "das Podest, -e",
+    "en": "pedestal / platform",
+    "simpleDe": "Ein höherer Platz für etwas Wichtiges."
+  },
   "prachtstück": {
     "lemma": "das Prachtstück, -e",
     "en": "beauty / prime specimen",
     "simpleDe": "Ein besonders schönes Stück."
+  },
+  "preisschild": {
+    "lemma": "das Preisschild, -er (Preis + Schild)",
+    "en": "price tag",
+    "simpleDe": "Zeigt, wie viel Gold etwas kostet."
+  },
+  "pro": {
+    "lemma": "pro",
+    "en": "per",
+    "simpleDe": "Für jedes einzelne Mal."
+  },
+  "prüfen": {
+    "lemma": "prüfen",
+    "en": "to check / inspect",
+    "simpleDe": "Genau kontrollieren."
+  },
+  "psst": {
+    "lemma": "psst!",
+    "en": "shh!",
+    "simpleDe": "Bitte leise sein!"
+  },
+  "pult": {
+    "lemma": "das Pult, -e",
+    "en": "desk / lectern",
+    "simpleDe": "Ein Tisch zum Schreiben und Lesen."
   },
   "pumpenrad": {
     "lemma": "das Pumpenrad, -räder",
@@ -2059,6 +3289,16 @@
     "en": "spring (water)",
     "simpleDe": "Wo frisches Wasser aus dem Boden kommt."
   },
+  "quellwasser": {
+    "lemma": "das Quellwasser (Sg.) (Quelle + Wasser)",
+    "en": "spring water",
+    "simpleDe": "Sehr sauberes Wasser aus dem Wald."
+  },
+  "ragen": {
+    "lemma": "ragen",
+    "en": "to jut / rise",
+    "simpleDe": "Weit nach oben oder vorn gehen."
+  },
   "rammen": {
     "lemma": "rammen",
     "en": "to ram",
@@ -2068,6 +3308,21 @@
     "lemma": "der Rand, Ränder",
     "en": "edge / rim",
     "simpleDe": "Die äußere Grenze von etwas."
+  },
+  "rascheln": {
+    "lemma": "rascheln",
+    "en": "to rustle",
+    "simpleDe": "Das leise Geräusch von Blättern oder Schilf."
+  },
+  "rathaus": {
+    "lemma": "das Rathaus, -häuser (Rat + Haus)",
+    "en": "town hall",
+    "simpleDe": "Das wichtigste Haus für die Verwaltung."
+  },
+  "ratsbuch": {
+    "lemma": "das Ratsbuch, -bücher (Rat + Buch)",
+    "en": "council ledger",
+    "simpleDe": "Das offizielle Buch im Rathaus."
   },
   "ratte": {
     "lemma": "die Ratte, -n",
@@ -2079,10 +3334,25 @@
     "en": "rough",
     "simpleDe": "Nicht glatt, uneben."
   },
+  "rauch": {
+    "lemma": "der Rauch (Sg.)",
+    "en": "smoke",
+    "simpleDe": "Graue Luft über einem Feuer."
+  },
   "raum": {
     "lemma": "der Raum, Räume",
     "en": "room",
     "simpleDe": "Ein Platz mit Wänden."
+  },
+  "regal": {
+    "lemma": "das Regal, -e",
+    "en": "shelf",
+    "simpleDe": "Möbel mit vielen Fächern."
+  },
+  "reichen": {
+    "lemma": "reichen",
+    "en": "to reach / stretch",
+    "simpleDe": "Bis nach oben gehen."
   },
   "reif": {
     "lemma": "reif",
@@ -2093,6 +3363,11 @@
     "lemma": "die Reihe, -n",
     "en": "row",
     "simpleDe": "Dinge nebeneinander in einer Linie."
+  },
+  "reihenfolge": {
+    "lemma": "die Reihenfolge, -n",
+    "en": "sequence / order",
+    "simpleDe": "Was zuerst und was danach kommt."
   },
   "rein": {
     "lemma": "rein",
@@ -2109,10 +3384,25 @@
     "en": "to recruit",
     "simpleDe": "Jemanden bitten, mitzukommen."
   },
+  "relief": {
+    "lemma": "das Relief, -s",
+    "en": "relief carving",
+    "simpleDe": "Ein Bild aus Stein oder Metall."
+  },
+  "restlich": {
+    "lemma": "restlich",
+    "en": "remaining",
+    "simpleDe": "Was noch übrig ist."
+  },
   "retten": {
     "lemma": "retten",
     "en": "to save / rescue",
     "simpleDe": "Vor Gefahr schützen."
+  },
+  "revier": {
+    "lemma": "das Revier, -e",
+    "en": "territory",
+    "simpleDe": "Der Bereich, in dem ein Tier wohnt."
   },
   "rezept": {
     "lemma": "das Rezept, -e",
@@ -2139,6 +3429,21 @@
     "en": "huge / gigantic",
     "simpleDe": "Extrem groß."
   },
+  "rille": {
+    "lemma": "die Rille, -n",
+    "en": "groove / rut",
+    "simpleDe": "Eine Spur im Boden."
+  },
+  "ring": {
+    "lemma": "der Ring, -e",
+    "en": "ring",
+    "simpleDe": "Eine runde Form."
+  },
+  "ringstein": {
+    "lemma": "der Ringstein, -e (Ring + Stein)",
+    "en": "ring stone",
+    "simpleDe": "Der Stein in der Mitte der Eichen."
+  },
   "riss": {
     "lemma": "der Riss, -e",
     "en": "crack",
@@ -2153,6 +3458,11 @@
     "lemma": "rot",
     "en": "red",
     "simpleDe": "Die Farbe von reifen Äpfeln."
+  },
+  "rotfuchs": {
+    "lemma": "der Rotfuchs, -füchse (rot + Fuchs)",
+    "en": "red fox",
+    "simpleDe": "Ein roter Fuchs im Wald."
   },
   "ruck": {
     "lemma": "der Ruck, -e",
@@ -2194,6 +3504,16 @@
     "en": "armor",
     "simpleDe": "Metallschutz für den Körper."
   },
+  "sack": {
+    "lemma": "der Sack, Säcke",
+    "en": "sack / bag",
+    "simpleDe": "Ein großer Beutel für Korn oder Mehl."
+  },
+  "säcke": {
+    "lemma": "der Sack, Säcke",
+    "en": "sacks",
+    "simpleDe": "Mehrere große Beutel."
+  },
   "salbei": {
     "lemma": "der Salbei (Sg.)",
     "en": "sage",
@@ -2203,6 +3523,11 @@
     "lemma": "sammeln",
     "en": "to gather / collect",
     "simpleDe": "Vieles zusammenbringen."
+  },
+  "sandig": {
+    "lemma": "sandig",
+    "en": "sandy",
+    "simpleDe": "Mit viel weichem Sand."
   },
   "sandplatz": {
     "lemma": "der Sandplatz, -plätze",
@@ -2259,10 +3584,25 @@
     "en": "shadow",
     "simpleDe": "Ein dunkler Bereich ohne direktes Licht."
   },
+  "schatz": {
+    "lemma": "der Schatz, Schätze",
+    "en": "treasure",
+    "simpleDe": "Etwas sehr Wertvolles."
+  },
   "schatzkiste": {
     "lemma": "die Schatzkiste, -n",
     "en": "treasure chest",
     "simpleDe": "Eine Kiste mit Gold und Schätzen."
+  },
+  "schau": {
+    "lemma": "schauen (Imperativ: schau)",
+    "en": "look!",
+    "simpleDe": "Sieh dir etwas an."
+  },
+  "schenken": {
+    "lemma": "schenken",
+    "en": "to give / grant",
+    "simpleDe": "Etwas kostenlos geben."
   },
   "scheune": {
     "lemma": "die Scheune, -n",
@@ -2289,10 +3629,20 @@
     "en": "rail track",
     "simpleDe": "Ein Weg aus Schienen."
   },
+  "schießen": {
+    "lemma": "schießen",
+    "en": "to shoot",
+    "simpleDe": "Schnell auf jemanden werfen oder strahlen."
+  },
   "schild": {
     "lemma": "der/das Schild",
     "en": "shield / sign",
     "simpleDe": "Der Schild schützt; das Schild zeigt den Weg."
+  },
+  "schilf": {
+    "lemma": "das Schilf (Sg.)",
+    "en": "reeds",
+    "simpleDe": "Hohes Gras am Rand eines Teichs."
   },
   "schimmern": {
     "lemma": "schimmern",
@@ -2319,6 +3669,31 @@
     "en": "bad",
     "simpleDe": "Nicht gut."
   },
+  "schleichen": {
+    "lemma": "schleichen (er schleicht)",
+    "en": "to sneak / creep",
+    "simpleDe": "Sehr leise und langsam gehen."
+  },
+  "schleicht": {
+    "lemma": "schleichen",
+    "en": "sneaks / creeps",
+    "simpleDe": "Bewegt sich leise."
+  },
+  "schleifspur": {
+    "lemma": "die Schleifspur, -en",
+    "en": "drag mark",
+    "simpleDe": "Spur von etwas Schwerem auf dem Boden."
+  },
+  "schleuse": {
+    "lemma": "die Schleuse, -n",
+    "en": "sluice / floodgate",
+    "simpleDe": "Ein Tor, das Wasser zurückhält."
+  },
+  "schluck": {
+    "lemma": "der Schluck, -e",
+    "en": "sip / gulp",
+    "simpleDe": "Einmal trinken."
+  },
   "schlüssel": {
     "lemma": "der Schlüssel, -",
     "en": "key",
@@ -2339,10 +3714,40 @@
     "en": "smithy / forge",
     "simpleDe": "Die Werkstatt des Schmieds."
   },
+  "schmiedeeisern": {
+    "lemma": "schmiedeeisern",
+    "en": "wrought-iron",
+    "simpleDe": "Kunstvoll aus Eisen geschmiedet."
+  },
+  "schmuggler": {
+    "lemma": "der Schmuggler, -",
+    "en": "smuggler",
+    "simpleDe": "Jemand, der Dinge heimlich versteckt."
+  },
+  "schmugglerkammer": {
+    "lemma": "die Schmugglerkammer, -n (Schmuggler + Kammer)",
+    "en": "smuggler chamber",
+    "simpleDe": "Ein geheimer Kellerraum."
+  },
+  "schnappen": {
+    "lemma": "schnappen",
+    "en": "to snap / bite",
+    "simpleDe": "Schnell mit dem Maul zupacken."
+  },
+  "schnauben": {
+    "lemma": "schnauben",
+    "en": "to snort",
+    "simpleDe": "Laut durch die Nase atmen."
+  },
   "schneiden": {
     "lemma": "schneiden",
     "en": "to cut",
     "simpleDe": "Mit etwas Scharfem teilen."
+  },
+  "schnitzen": {
+    "lemma": "schnitzen",
+    "en": "to carve",
+    "simpleDe": "Holz mit dem Messer formen."
   },
   "schnüffeln": {
     "lemma": "schnüffeln",
@@ -2354,15 +3759,35 @@
     "en": "scribe",
     "simpleDe": "Eine Frau, die alte Schriften pflegt."
   },
+  "schreibpult": {
+    "lemma": "das Schreibpult, -e (schreiben + Pult)",
+    "en": "writing desk",
+    "simpleDe": "Ein Tisch für Dokumente."
+  },
+  "schrift": {
+    "lemma": "die Schrift, -en",
+    "en": "writing / scripture",
+    "simpleDe": "Geschriebene Texte."
+  },
   "schrill": {
     "lemma": "schrill",
     "en": "shrill",
     "simpleDe": "Sehr hoch und laut."
   },
+  "schritt": {
+    "lemma": "der Schritt, -e",
+    "en": "footstep / step",
+    "simpleDe": "Eine Bewegung beim Gehen."
+  },
   "schulter": {
     "lemma": "die Schulter, -n",
     "en": "shoulder",
     "simpleDe": "Der Teil zwischen Arm und Hals."
+  },
+  "schützen": {
+    "lemma": "schützen",
+    "en": "to protect",
+    "simpleDe": "Vor Gefahr bewahren."
   },
   "schwach": {
     "lemma": "schwach",
@@ -2399,6 +3824,11 @@
     "en": "to swing",
     "simpleDe": "Im Bogen bewegen."
   },
+  "schwung": {
+    "lemma": "der Schwung, Schwünge",
+    "en": "swing / momentum",
+    "simpleDe": "Eine weite, schnelle Bewegung."
+  },
   "sehen": {
     "lemma": "sehen",
     "en": "to see",
@@ -2409,15 +3839,35 @@
     "en": "side",
     "simpleDe": "Links oder rechts von etwas."
   },
+  "senken": {
+    "lemma": "senken",
+    "en": "to lower",
+    "simpleDe": "Nach unten bewegen."
+  },
   "setzen": {
     "lemma": "sich setzen",
     "en": "to sit down",
     "simpleDe": "Einen Platz zum Sitzen nehmen."
   },
+  "sicher": {
+    "lemma": "sicher",
+    "en": "safe / sure",
+    "simpleDe": "Ohne Gefahr."
+  },
+  "sieben": {
+    "lemma": "sieben",
+    "en": "seven",
+    "simpleDe": "Die Zahl 7."
+  },
   "sieg": {
     "lemma": "der Sieg, -e",
     "en": "victory",
     "simpleDe": "Wenn man einen Kampf gewinnt."
+  },
+  "sieht": {
+    "lemma": "sehen (er sieht)",
+    "en": "sees",
+    "simpleDe": "Mit den Augen erkennen."
   },
   "silberamulett": {
     "lemma": "das Silberamulett, -e",
@@ -2439,10 +3889,25 @@
     "en": "to sit",
     "simpleDe": "Auf einem Stuhl oder Boden ruhen."
   },
+  "skizze": {
+    "lemma": "die Skizze, -n",
+    "en": "sketch / rough map",
+    "simpleDe": "Eine schnelle Zeichnung."
+  },
   "sogar": {
     "lemma": "sogar",
     "en": "even",
     "simpleDe": "Mehr als man erwartet."
+  },
+  "sommerwind": {
+    "lemma": "der Sommerwind, -e (Sommer + Wind)",
+    "en": "summer breeze",
+    "simpleDe": "Ein warmer Wind im Sommer."
+  },
+  "sonne": {
+    "lemma": "die Sonne, -n",
+    "en": "sun",
+    "simpleDe": "Das helle Licht am Tag."
   },
   "sonnenstrahl": {
     "lemma": "der Sonnenstrahl, -en",
@@ -2459,10 +3924,20 @@
     "en": "to sort",
     "simpleDe": "Dinge nach Art ordnen."
   },
+  "sowie": {
+    "lemma": "sowie",
+    "en": "as well as",
+    "simpleDe": "Und auch."
+  },
   "spannen": {
     "lemma": "spannen",
     "en": "to tighten / cock",
     "simpleDe": "Fest anziehen."
+  },
+  "spät": {
+    "lemma": "spät",
+    "en": "late",
+    "simpleDe": "Am späten Abend."
   },
   "specht": {
     "lemma": "der Specht, -e",
@@ -2473,6 +3948,11 @@
     "lemma": "spenden",
     "en": "to provide / give",
     "simpleDe": "Etwas Gutes geben (Schatten oder Licht)."
+  },
+  "spiegelglatt": {
+    "lemma": "spiegelglatt (Spiegel + glatt)",
+    "en": "smooth as glass",
+    "simpleDe": "Völlig ruhig ohne Wellen."
   },
   "spiegelklar": {
     "lemma": "spiegelklar",
@@ -2504,6 +3984,11 @@
     "en": "to jump / leap",
     "simpleDe": "In die Luft hüpfen."
   },
+  "sprudeln": {
+    "lemma": "sprudeln",
+    "en": "to bubble / gush",
+    "simpleDe": "Frisch aus dem Boden kommen."
+  },
   "sprung": {
     "lemma": "der Sprung, Sprünge",
     "en": "leap / jump",
@@ -2518,6 +4003,16 @@
     "lemma": "spucken",
     "en": "to spit",
     "simpleDe": "Flüssigkeit aus dem Mund werfen."
+  },
+  "spur": {
+    "lemma": "die Spur, -en",
+    "en": "track / trace",
+    "simpleDe": "Zeichen, wo jemand war."
+  },
+  "stall": {
+    "lemma": "der Stall, Ställe",
+    "en": "barn / stable",
+    "simpleDe": "Ein Haus für Tiere auf dem Hof."
   },
   "stamm": {
     "lemma": "der Stamm, Stämme",
@@ -2544,6 +4039,11 @@
     "en": "dust",
     "simpleDe": "Feiner Schmutz auf alten Dingen."
   },
+  "staubig": {
+    "lemma": "staubig",
+    "en": "dusty",
+    "simpleDe": "Mit viel Staub bedeckt."
+  },
   "steg": {
     "lemma": "der Steg, -e",
     "en": "footbridge / walkway",
@@ -2569,10 +4069,20 @@
     "en": "stone basin",
     "simpleDe": "Ein großes Becken aus Stein für Wasser."
   },
+  "steinbogen": {
+    "lemma": "der Steinbogen, -bögen (Stein + Bogen)",
+    "en": "stone arch",
+    "simpleDe": "Ein runder Bogen aus Stein."
+  },
   "steingolem": {
     "lemma": "der Steingolem, -s",
     "en": "stone golem",
     "simpleDe": "Ein riesiges Wesen aus Stein."
+  },
+  "steinhalle": {
+    "lemma": "die Steinhalle, -n (Stein + Halle)",
+    "en": "stone hall",
+    "simpleDe": "Ein großer Raum aus Stein."
   },
   "steinmarder": {
     "lemma": "der Steinmarder, -",
@@ -2583,6 +4093,16 @@
     "lemma": "der Steinofen, -öfen",
     "en": "stone oven",
     "simpleDe": "Ein großer Backofen aus Stein."
+  },
+  "steinring": {
+    "lemma": "der Steinring, -e (Stein + Ring)",
+    "en": "stone ring",
+    "simpleDe": "Ein Kreis aus Steinen."
+  },
+  "steintreppe": {
+    "lemma": "die Steintreppe, -n (Stein + Treppe)",
+    "en": "stone stairs",
+    "simpleDe": "Eine Treppe aus Stein."
   },
   "steinturm": {
     "lemma": "der Steinturm, -türme",
@@ -2634,6 +4154,26 @@
     "en": "pushes / shoves",
     "simpleDe": "Kräftig wegdrücken."
   },
+  "stoßzahn": {
+    "lemma": "der Stoßzahn, -zähne (stoßen + Zahn)",
+    "en": "tusk",
+    "simpleDe": "Die großen Zähne eines Wildschweins."
+  },
+  "strahl": {
+    "lemma": "der Strahl, -en",
+    "en": "beam / ray",
+    "simpleDe": "Gerades Licht."
+  },
+  "strauch": {
+    "lemma": "der Strauch, Sträucher",
+    "en": "bush / shrub",
+    "simpleDe": "Eine kleine Holzpflanze."
+  },
+  "streifen": {
+    "lemma": "streifen",
+    "en": "to graze / prowl",
+    "simpleDe": "Leicht berühren oder umhergehen."
+  },
   "streithammer": {
     "lemma": "der Streithammer, -hämmer",
     "en": "warhammer",
@@ -2674,6 +4214,11 @@
     "en": "to charge",
     "simpleDe": "Schnell angreifen."
   },
+  "sturmlaterne": {
+    "lemma": "die Sturmlaterne, -n (Sturm + Laterne)",
+    "en": "storm lantern",
+    "simpleDe": "Eine helle Lampe mit Glas gegen Wind."
+  },
   "stürzen": {
     "lemma": "stürzen",
     "en": "to swoop / plunge",
@@ -2683,6 +4228,11 @@
     "lemma": "der Sturzflug, -flüge",
     "en": "dive attack",
     "simpleDe": "Ein schneller Flug steil nach unten."
+  },
+  "stützen": {
+    "lemma": "stützen",
+    "en": "to support / hold up",
+    "simpleDe": "Von unten tragen."
   },
   "suchen": {
     "lemma": "suchen",
@@ -2694,10 +4244,20 @@
     "en": "south",
     "simpleDe": "Die Himmelsrichtung unten auf der Karte."
   },
+  "südlich": {
+    "lemma": "südlich",
+    "en": "south of",
+    "simpleDe": "In Richtung Süden."
+  },
   "südosten": {
     "lemma": "der Südosten (Sg.)",
     "en": "southeast",
     "simpleDe": "Zwischen Süden und Osten."
+  },
+  "südwald": {
+    "lemma": "der Südwald (Süden + Wald)",
+    "en": "South Forest",
+    "simpleDe": "Der große Wald im Süden des Dorfes."
   },
   "summen": {
     "lemma": "summen",
@@ -2719,6 +4279,16 @@
     "en": "diary / journal",
     "simpleDe": "Ein Buch für tägliche Notizen."
   },
+  "tageszeit": {
+    "lemma": "die Tageszeit, -en (Tag + Zeit)",
+    "en": "time of day",
+    "simpleDe": "Ob es Tag oder Nacht ist."
+  },
+  "tanne": {
+    "lemma": "die Tanne, -n",
+    "en": "fir / pine tree",
+    "simpleDe": "Ein immergrüner Nadelbaum."
+  },
   "tasche": {
     "lemma": "die Tasche, -n",
     "en": "bag / pocket",
@@ -2739,15 +4309,30 @@
     "en": "tavern / inn",
     "simpleDe": "Ein Gasthaus zum Ausruhen."
   },
+  "teich": {
+    "lemma": "der Teich, -e",
+    "en": "pond",
+    "simpleDe": "Ein kleines, stilles Gewässer."
+  },
   "teig": {
     "lemma": "der Teig, -e",
     "en": "dough",
     "simpleDe": "Mehl und Wasser zum Backen."
   },
+  "teppich": {
+    "lemma": "der Teppich, -e",
+    "en": "carpet / rug",
+    "simpleDe": "Ein dicker Stoff auf dem Boden."
+  },
   "testen": {
     "lemma": "testen",
     "en": "to test",
     "simpleDe": "Ausprobieren."
+  },
+  "theke": {
+    "lemma": "die Theke, -n",
+    "en": "bar / counter",
+    "simpleDe": "Der Tisch für Getränke in der Taverne."
   },
   "thymian": {
     "lemma": "der Thymian (Sg.)",
@@ -2768,6 +4353,11 @@
     "lemma": "das Tier, -e",
     "en": "animal",
     "simpleDe": "Ein Lebewesen wie Fuchs oder Vogel."
+  },
+  "tierspur": {
+    "lemma": "die Tierspur, -en (Tier + Spur)",
+    "en": "animal track",
+    "simpleDe": "Abdruck eines Tieres auf dem Weg."
   },
   "tippen": {
     "lemma": "tippen",
@@ -2804,10 +4394,20 @@
     "en": "potions",
     "simpleDe": "Mehrere Heiltränke."
   },
+  "trauerweide": {
+    "lemma": "die Trauerweide, -n",
+    "en": "weeping willow",
+    "simpleDe": "Ein Baum mit langen Zweigen nach unten."
+  },
   "treffen": {
     "lemma": "treffen",
     "en": "to meet / hit",
     "simpleDe": "Sich kreuzen oder berühren."
+  },
+  "treffpunkt": {
+    "lemma": "der Treffpunkt, -e (treffen + Punkt)",
+    "en": "meeting point",
+    "simpleDe": "Ein Ort, wo man sich trifft."
   },
   "tresen": {
     "lemma": "der Tresen, -",
@@ -2829,6 +4429,16 @@
     "en": "dry",
     "simpleDe": "Ohne Wasser."
   },
+  "trockengelegt": {
+    "lemma": "trockenlegen (trockengelegt)",
+    "en": "drained",
+    "simpleDe": "Ohne Wasser gemacht."
+  },
+  "trocknen": {
+    "lemma": "trocknen",
+    "en": "to dry",
+    "simpleDe": "Kräuter ohne Wasser aufbewahren."
+  },
   "troll": {
     "lemma": "der Troll, -e",
     "en": "troll",
@@ -2838,6 +4448,11 @@
     "lemma": "tropfen",
     "en": "to drip",
     "simpleDe": "Einzelne Wassertropfen fallen."
+  },
+  "trugen": {
+    "lemma": "tragen (Präteritum: sie trugen)",
+    "en": "they carried",
+    "simpleDe": "Vergangenheit von tragen."
   },
   "tür": {
     "lemma": "die Tür, -en",
@@ -2849,10 +4464,25 @@
     "en": "tower",
     "simpleDe": "Ein hohes Gebäude aus Stein."
   },
+  "turmkammer": {
+    "lemma": "die Turmkammer, -n (Turm + Kammer)",
+    "en": "tower chamber",
+    "simpleDe": "Ein Raum unter dem Turm."
+  },
+  "turmwächter": {
+    "lemma": "der Turmwächter, - (Turm + Wächter)",
+    "en": "tower guard",
+    "simpleDe": "Ein alter Wächter des Turms."
+  },
   "üben": {
     "lemma": "üben",
     "en": "to practice",
     "simpleDe": "Trainieren, um besser zu werden."
+  },
+  "überqueren": {
+    "lemma": "überqueren",
+    "en": "to cross (bridge/river)",
+    "simpleDe": "Über eine Brücke gehen."
   },
   "überspannen": {
     "lemma": "überspannen",
@@ -2874,6 +4504,11 @@
     "en": "practice board",
     "simpleDe": "Eine Tafel mit Tipps."
   },
+  "umgegraben": {
+    "lemma": "umgraben (umgegraben)",
+    "en": "dug up / rooted up",
+    "simpleDe": "Die Erde aufgewühlt."
+  },
   "umgekippt": {
     "lemma": "umkippen",
     "en": "tipped over",
@@ -2889,10 +4524,25 @@
     "en": "definitely / absolutely",
     "simpleDe": "Auf jeden Fall."
   },
+  "unermüdlich": {
+    "lemma": "unermüdlich",
+    "en": "tirelessly",
+    "simpleDe": "Ohne jemals müde zu werden."
+  },
   "unglaublich": {
     "lemma": "unglaublich",
     "en": "incredible",
     "simpleDe": "Kaum zu glauben."
+  },
+  "unser": {
+    "lemma": "unser",
+    "en": "our",
+    "simpleDe": "Gehört uns."
+  },
+  "unsere": {
+    "lemma": "unser",
+    "en": "our",
+    "simpleDe": "Gehört uns."
   },
   "unten": {
     "lemma": "unten",
@@ -2903,6 +4553,11 @@
     "lemma": "unter",
     "en": "under / lower",
     "simpleDe": "Darunter gelegen."
+  },
+  "unterirdisch": {
+    "lemma": "unterirdisch (unter + Erde)",
+    "en": "underground",
+    "simpleDe": "Tief unter dem Boden."
   },
   "untersuchen": {
     "lemma": "untersuchen",
@@ -2918,6 +4573,11 @@
     "lemma": "der Verband, Verbände",
     "en": "bandage",
     "simpleDe": "Ein Tuch für eine Wunde."
+  },
+  "verbinden": {
+    "lemma": "verbinden",
+    "en": "to connect",
+    "simpleDe": "Zwei Orte zusammenführen."
   },
   "verborgen": {
     "lemma": "verborgen",
@@ -2949,6 +4609,11 @@
     "en": "poisoned",
     "simpleDe": "Durch Gift verletzt."
   },
+  "vergilbt": {
+    "lemma": "vergilbt",
+    "en": "yellowed (old paper)",
+    "simpleDe": "Sehr altes Papier."
+  },
   "vergiss": {
     "lemma": "vergessen",
     "en": "do not forget!",
@@ -2974,6 +4639,21 @@
     "en": "different / various",
     "simpleDe": "Nicht gleich."
   },
+  "verschollen": {
+    "lemma": "verschollen",
+    "en": "missing / lost",
+    "simpleDe": "Seit langer Zeit verschwunden."
+  },
+  "verschüttet": {
+    "lemma": "verschüttet",
+    "en": "buried / blocked",
+    "simpleDe": "Unter Steinen versteckt."
+  },
+  "versenken": {
+    "lemma": "versenken (versenkt)",
+    "en": "to sink / submerge",
+    "simpleDe": "Tief ins Wasser werfen."
+  },
   "versperrt": {
     "lemma": "versperren",
     "en": "blocked",
@@ -2989,6 +4669,21 @@
     "en": "to shift / misalign",
     "simpleDe": "In eine andere Stellung bringen."
   },
+  "vertrag": {
+    "lemma": "der Vertrag, Verträge",
+    "en": "contract / agreement",
+    "simpleDe": "Ein wichtiges Papier mit Regeln."
+  },
+  "verwalten": {
+    "lemma": "verwalten",
+    "en": "to manage / administer",
+    "simpleDe": "Ein Dorf oder Akten leiten."
+  },
+  "verwittert": {
+    "lemma": "verwittert",
+    "en": "weathered",
+    "simpleDe": "Alt durch Regen und Wind."
+  },
   "violett": {
     "lemma": "violett",
     "en": "violet / purple",
@@ -2998,6 +4693,11 @@
     "lemma": "der Vogelgesang (Sg.)",
     "en": "birdsong",
     "simpleDe": "Die Musik der Vögel."
+  },
+  "voll": {
+    "lemma": "voll",
+    "en": "full",
+    "simpleDe": "Mit vielen Leuten oder Dingen."
   },
   "voller": {
     "lemma": "voller",
@@ -3059,20 +4759,65 @@
     "en": "while",
     "simpleDe": "Zur gleichen Zeit."
   },
+  "waldbach": {
+    "lemma": "der Waldbach, -bäche (Wald + Bach)",
+    "en": "forest stream",
+    "simpleDe": "Ein Bach im Wald."
+  },
+  "waldlichtung": {
+    "lemma": "die Waldlichtung, -en (Wald + Lichtung)",
+    "en": "forest clearing",
+    "simpleDe": "Ein sonniger Platz im Wald."
+  },
+  "waldluft": {
+    "lemma": "die Waldluft (Sg.) (Wald + Luft)",
+    "en": "forest air",
+    "simpleDe": "Frische Luft zwischen Bäumen."
+  },
+  "waldrand": {
+    "lemma": "der Waldrand, -ränder (Wald + Rand)",
+    "en": "forest edge",
+    "simpleDe": "Wo der Wald beginnt."
+  },
   "waldratte": {
     "lemma": "die Waldratte, -n",
     "en": "forest rat",
     "simpleDe": "Eine große Ratte am Dorfrand."
+  },
+  "waldschild": {
+    "lemma": "das Waldschild, -er (Wald + Schild)",
+    "en": "forest sign",
+    "simpleDe": "Ein Schild am Waldrand."
+  },
+  "waldwächter": {
+    "lemma": "der Waldwächter, - (Wald + Wächter)",
+    "en": "forest ranger",
+    "simpleDe": "Jemand, der den Wald schützt."
   },
   "wand": {
     "lemma": "die Wand, Wände",
     "en": "wall",
     "simpleDe": "Die Seite eines Raumes."
   },
+  "wandern": {
+    "lemma": "wandern",
+    "en": "to hike / walk",
+    "simpleDe": "Durch die Natur gehen."
+  },
   "wandinschrift": {
     "lemma": "die Wandinschrift, -en",
     "en": "wall inscription",
     "simpleDe": "Schrift an einer Wand."
+  },
+  "wandlaterne": {
+    "lemma": "die Wandlaterne, -n (Wand + Laterne)",
+    "en": "wall lantern",
+    "simpleDe": "Eine Lampe an einer Hauswand."
+  },
+  "wandschild": {
+    "lemma": "das Wandschild, -er (Wand + Schild)",
+    "en": "wall sign",
+    "simpleDe": "Ein Schild an einer Mauer."
   },
   "ware": {
     "lemma": "die Ware, -n",
@@ -3099,10 +4844,35 @@
     "en": "water",
     "simpleDe": "Klare Flüssigkeit zum Trinken."
   },
+  "wasserkanal": {
+    "lemma": "der Wasserkanal, -kanäle (Wasser + Kanal)",
+    "en": "water channel",
+    "simpleDe": "Ein gebauter Graben für Wasser."
+  },
+  "wassermühle": {
+    "lemma": "die Wassermühle, -n (Wasser + Mühle)",
+    "en": "watermill",
+    "simpleDe": "Eine Mühle, die Wasser antreibt."
+  },
   "wasserpumpe": {
     "lemma": "die Wasserpumpe, -n",
     "en": "water pump",
     "simpleDe": "Ein Gerät, das Wasser nach oben drückt."
+  },
+  "wasserstand": {
+    "lemma": "der Wasserstand (Wasser + Stand)",
+    "en": "water level",
+    "simpleDe": "Wie hoch das Wasser steht."
+  },
+  "waten": {
+    "lemma": "waten (du watest)",
+    "en": "to wade",
+    "simpleDe": "Durch flaches Wasser gehen."
+  },
+  "wechselnd": {
+    "lemma": "wechseln",
+    "en": "rotating / changing",
+    "simpleDe": "Immer wieder neu."
   },
   "weg": {
     "lemma": "der Weg, -e",
@@ -3114,30 +4884,65 @@
     "en": "wayside / roadside",
     "simpleDe": "Der grüne Rand eines Weges."
   },
+  "wegschaffen": {
+    "lemma": "wegschaffen",
+    "en": "to haul away",
+    "simpleDe": "Heimlich an einen anderen Ort bringen."
+  },
   "wegweiser": {
     "lemma": "der Wegweiser, -",
     "en": "signpost",
     "simpleDe": "Ein Schild, das die Richtung zeigt."
+  },
+  "wehen": {
+    "lemma": "wehen",
+    "en": "to blow (wind)",
+    "simpleDe": "Der Wind bewegt sich."
   },
   "weiche": {
     "lemma": "die Weiche, -n",
     "en": "rail switch",
     "simpleDe": "Ein Hebel zum Umleiten der Schienen."
   },
+  "weide": {
+    "lemma": "die Weide, -n",
+    "en": "willow tree",
+    "simpleDe": "Ein Baum nahe am Wasser."
+  },
   "weil": {
     "lemma": "weil",
     "en": "because",
     "simpleDe": "Nennt einen Grund."
+  },
+  "weinfass": {
+    "lemma": "das Weinfass, -fässer (Wein + Fass)",
+    "en": "wine barrel",
+    "simpleDe": "Ein großes Holzfass für Wein."
+  },
+  "weinkeller": {
+    "lemma": "der Weinkeller, - (Wein + Keller)",
+    "en": "wine cellar",
+    "simpleDe": "Ein kühler Keller unter der Taverne."
   },
   "weiß": {
     "lemma": "weiß",
     "en": "white",
     "simpleDe": "Die Farbe von Schnee."
   },
+  "weit": {
+    "lemma": "weit",
+    "en": "wide / far",
+    "simpleDe": "Groß und offen."
+  },
   "wendeltreppe": {
     "lemma": "die Wendeltreppe, -n",
     "en": "spiral staircase",
     "simpleDe": "Eine runde Treppe nach oben."
+  },
+  "werfen": {
+    "lemma": "werfen",
+    "en": "to cast / throw",
+    "simpleDe": "Schatten oder Dinge werfen."
   },
   "werkzeug": {
     "lemma": "das Werkzeug, -e",
@@ -3149,6 +4954,11 @@
     "en": "west",
     "simpleDe": "Die Himmelsrichtung links auf der Karte."
   },
+  "westgasse": {
+    "lemma": "die Westgasse (Westen + Gasse)",
+    "en": "West Alley",
+    "simpleDe": "Die Gasse im Westen des Dorfes."
+  },
   "wetzstein": {
     "lemma": "der Wetzstein, -e",
     "en": "whetstone",
@@ -3159,15 +4969,40 @@
     "en": "again",
     "simpleDe": "Noch einmal."
   },
+  "wiegen": {
+    "lemma": "sich wiegen",
+    "en": "to sway",
+    "simpleDe": "Sanft im Wind hin und her bewegen."
+  },
   "wild": {
     "lemma": "wild",
     "en": "wild",
     "simpleDe": "Wächst frei in der Natur."
   },
+  "wildschwein": {
+    "lemma": "das Wildschwein, -e (wild + Schwein)",
+    "en": "wild boar",
+    "simpleDe": "Ein starkes Tier im Wald."
+  },
   "willkommen": {
     "lemma": "willkommen",
     "en": "welcome",
     "simpleDe": "Schön, dass du da bist!"
+  },
+  "wind": {
+    "lemma": "der Wind, -e",
+    "en": "wind",
+    "simpleDe": "Bewegte Luft draußen."
+  },
+  "wirken": {
+    "lemma": "wirken",
+    "en": "to seem / appear",
+    "simpleDe": "Einen Eindruck machen."
+  },
+  "wirklich": {
+    "lemma": "wirklich",
+    "en": "really / truly",
+    "simpleDe": "Tatsächlich."
   },
   "wirtin": {
     "lemma": "die Wirtin, -nen",
@@ -3184,6 +5019,21 @@
     "en": "knowledge",
     "simpleDe": "Alles, was man gelernt hat."
   },
+  "woanders": {
+    "lemma": "woanders",
+    "en": "somewhere else",
+    "simpleDe": "An einem anderen Platz."
+  },
+  "wolf": {
+    "lemma": "der Wolf, Wölfe",
+    "en": "wolf",
+    "simpleDe": "Ein wildes, hundeähnliches Tier."
+  },
+  "wölfen": {
+    "lemma": "der Wolf, Wölfe",
+    "en": "wolves",
+    "simpleDe": "Mehrere Wölfe."
+  },
   "wolldecke": {
     "lemma": "die Wolldecke, -n",
     "en": "wool blanket",
@@ -3199,10 +5049,20 @@
     "en": "force / impact",
     "simpleDe": "Sehr starke Kraft bei einem Schlag."
   },
+  "wühlen": {
+    "lemma": "wühlen",
+    "en": "to root / dig around",
+    "simpleDe": "Im Boden nach Essen suchen."
+  },
   "wunderbar": {
     "lemma": "wunderbar",
     "en": "wonderful",
     "simpleDe": "Sehr schön und gut."
+  },
+  "wurde": {
+    "lemma": "werden (Präteritum: wurde)",
+    "en": "was / became",
+    "simpleDe": "Vergangenheit von werden (Passiv)."
   },
   "wurzel": {
     "lemma": "die Wurzel, -n",
@@ -3219,10 +5079,35 @@
     "en": "angry / furious",
     "simpleDe": "Sehr böse und aggressiv."
   },
+  "zahn": {
+    "lemma": "der Zahn, Zähne",
+    "en": "tooth",
+    "simpleDe": "Zum Beißen im Mund."
+  },
+  "zähne": {
+    "lemma": "der Zahn, Zähne",
+    "en": "teeth",
+    "simpleDe": "Scharfe Zähne."
+  },
+  "zaun": {
+    "lemma": "der Zaun, Zäune",
+    "en": "fence",
+    "simpleDe": "Eine Grenze aus Holz."
+  },
+  "zeichen": {
+    "lemma": "das Zeichen, -",
+    "en": "symbol / mark",
+    "simpleDe": "Ein eingeritztes Bild."
+  },
   "zeigen": {
     "lemma": "zeigen",
     "en": "to show / point",
     "simpleDe": "Mit dem Finger oder Schild hinweisen."
+  },
+  "zeit": {
+    "lemma": "die Zeit, -en",
+    "en": "time",
+    "simpleDe": "Morgen, Abend oder Mitternacht."
   },
   "zerbrochen": {
     "lemma": "zerbrochen",
@@ -3239,6 +5124,11 @@
     "en": "note / slip of paper",
     "simpleDe": "Ein kleines Stück Papier mit Text."
   },
+  "zeugenbericht": {
+    "lemma": "der Zeugenbericht, -e (Zeuge + Bericht)",
+    "en": "witness report",
+    "simpleDe": "Was eine Person gesehen hat."
+  },
   "ziehen": {
     "lemma": "ziehen",
     "en": "to pull",
@@ -3253,6 +5143,21 @@
     "lemma": "zurück",
     "en": "back",
     "simpleDe": "In die alte Richtung."
+  },
+  "zurückkehren": {
+    "lemma": "zurückkehren",
+    "en": "to return",
+    "simpleDe": "Wieder an einen Ort kommen."
+  },
+  "zusammen": {
+    "lemma": "zusammen",
+    "en": "together",
+    "simpleDe": "Gemeinsam."
+  },
+  "zwei": {
+    "lemma": "zwei",
+    "en": "two",
+    "simpleDe": "Die Zahl 2."
   },
   "zweig": {
     "lemma": "der Zweig, -e",

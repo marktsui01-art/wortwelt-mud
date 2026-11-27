@@ -6,7 +6,16 @@
     "color": "#4ade80",
     "trainerNpc": "clara",
     "baseGold": 8,
-    "description": "Ein ruhiges Dorf mit Marktstand, Taverne und Schmiede. Ideal für A2-Grundlagen."
+    "description": "Ein lebendiges Dorf mit Dorfkern, Feldern, Mühle, Friedhof und dem Südwald. Ideal für A2- und frühe A2+-Grundlagen."
+  },
+  "dorf_gewoelbe": {
+    "id": "dorf_gewoelbe",
+    "name": "Altes Gewölbe",
+    "cefr": "A2+",
+    "color": "#38bdf8",
+    "trainerNpc": "clara",
+    "baseGold": 14,
+    "description": "Versteckte Keller und unterirdische Kanäle unter dem Dorf. Kurze Perfekt-Notizen und ein altes Glockenrätsel."
   },
   "mine": {
     "id": "mine",

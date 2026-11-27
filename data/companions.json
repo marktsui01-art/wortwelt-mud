@@ -7,11 +7,7 @@
     "recruitText": "Lukas klopft auf seinen Schild: „Alles klar, ich komme mit! Wenn ein Gegner zu stark ist, ruf einfach **lenk ihn ab**. Und sag **sei vorsichtig** oder **gib alles**, um meinen Stil zu ändern.“",
     "order": {
       "cmd": "lenk ihn ab",
-      "aliases": [
-        "lukas lenk ihn ab",
-        "lenk ab",
-        "ablenken"
-      ],
+      "aliases": ["lukas lenk ihn ab", "lenk ab", "ablenken"],
       "label": "Lukas: lenk ihn ab",
       "cooldown": 2,
       "effect": "taunt",
@@ -28,6 +24,7 @@
       "holzbruecke": "Lukas blickt ins klare Wasser: „Früher haben wir hier nach Feierabend oft geangelt.“",
       "dorfweg": "Lukas atmet tief durch: „Unter den alten Linden riecht die Luft immer so frisch.“",
       "alte_scheune": "Lukas zeigt auf die Balken: „Pass auf, hier raschelt etwas im Heu.“",
+      "kapelle": "Lukas nimmt den Hut ab: „Hier ist es ruhig. Sprich doch mit Küster Anton.“",
       "mineneingang": "Lukas schnuppert die Luft: „Ich kenne diese Mine. Nimm unbedingt eine Fackel mit!“",
       "dunkler_stollen": "Lukas hebt seine Laterne: „Hier drinnen ist es eng. Bleib hinter meinem Schild.“",
       "gefluteter_gang": "Lukas zieht seine Stiefel hoch: „Kaltes Wasser... die alte Pumpe steht wohl still.“",
@@ -40,6 +37,26 @@
         "topic": "dachs",
         "label": "Dachs",
         "answer": "Lukas rät dir: „Wenn der Dachs sich in den Wurzeln eingräbt, musst du seinen Schutz mit `zerschmettern` oder `entzünden` brechen—oder geduldig blocken.“"
+      },
+      "alter_friedhof": {
+        "topic": "irrlicht",
+        "label": "Irrlicht",
+        "answer": "Lukas flüstert: „Nachts schwebt hier manchmal ein kaltes Irrlicht. Vergiss deine Fackel nicht und brich seinen Nebelring mit `zerschmettern` oder `entzünden`!“"
+      },
+      "waldlichtung": {
+        "topic": "wildschwein",
+        "label": "Wildschwein",
+        "answer": "Lukas warnt dich: „Wenn das Wildschwein die Stoßzähne senkt, weichst du schnell aus oder fängst den Stoß mit `blocken` ab!“"
+      },
+      "weinkeller": {
+        "topic": "fass",
+        "label": "Weinfass",
+        "answer": "Lukas zeigt auf Kratzspuren am Boden: „Schau dir das große Fass im Süden an—mit `fass drehen` öffnest du bestimmt einen geheimen Gang!“"
+      },
+      "glockenkrypta": {
+        "topic": "waechter",
+        "label": "Kellerwächter",
+        "answer": "Lukas hebt den Schild: „Der Kellerwächter schwingt weit aus (`blocken`/`ausweichen`) und stellt seinen Bronzeschild auf (`zerschmettern`/`entzünden`).“"
       },
       "verlassene_kammer": {
         "topic": "hebel",
@@ -66,11 +83,7 @@
     "recruitText": "Mira ordnet ihre Phiolen: „Gerne begleite ich dich, weil man allein im Turm kaum eine Chance hat. Wenn deine Kraft nachlässt, ruf einfach **heil mich**. Mit **sei vorsichtig** oder **gib alles** steuerst du, ob ich Tränke spare.“",
     "order": {
       "cmd": "heil mich",
-      "aliases": [
-        "mira heil mich",
-        "heil",
-        "heilen"
-      ],
+      "aliases": ["mira heil mich", "heil", "heilen"],
       "label": "Mira: heil mich",
       "cooldown": 2,
       "effect": "heal",
@@ -87,6 +100,7 @@
     "roomBanter": {
       "kraeutergarten": "Mira schnuppert an den Beeten: „Anneliese trocknet hier hervorragende Heilkräuter.“",
       "holzbruecke": "Mira schaut über das Geländer: „Dieser Bach entspringt tief oben in den Bergen.“",
+      "bachquelle": "Mira taucht eine Phiole ins klare Wasser: „So reines Quellwasser heilt fast wie ein Zaubertrank!“",
       "mineneingang": "Mira winkt Bram zu: „Bram arbeitet hier an seltenen Extrakten. Seine Übungen lohnen sich.“",
       "schlafsaal": "Mira blickt auf die alten Betten: „Hier haben die Bergleute früher übernachtet. Auf dem Tisch liegt ein Tagebuch.“",
       "kristallhoehle": "Mira hält ihre Hand ans Licht: „Die Kristalle strahlen ganz ohne Feuer—faszinierend!“",
@@ -94,6 +108,26 @@
       "wendeltreppe": "Mira liest die Inschrift laut vor und nickt nachdenklich."
     },
     "clues": {
+      "dorfbuecherei": {
+        "topic": "chronik",
+        "label": "Chronik",
+        "answer": "Mira erklärt: „Die Chronik nennt die Uhrzeiten ganz genau: zuerst der Morgen, dann der Abend, und schließlich Mitternacht am Teich!“"
+      },
+      "muehlenteich": {
+        "topic": "schluessel",
+        "label": "Mühlenteich",
+        "answer": "Mira schaut aufs dunkle Wasser: „Warte hier bis zur Nacht (`warten`) und untersuche genau **unter dem Steg** (`untersuchen steg`)—nicht das Schilf und nicht den Stein.“"
+      },
+      "unterirdischer_kanal": {
+        "topic": "schleuse",
+        "label": "Schleuse",
+        "answer": "Mira zeigt auf die drei Reliefs: „Läute sie genau in der Reihenfolge aus den Berichten: `läute morgen`, `läute abend`, `läute mitternacht`—und dann `schleuse öffnen`!“"
+      },
+      "eichenring": {
+        "topic": "eichen",
+        "label": "Eichenring",
+        "answer": "Mira flüstert: „Nachts kreist hier oft ein Nebelwolf. Mit deiner Fackel behältst du den Überblick und kannst ihm rechtzeitig `ausweichen`.“"
+      },
       "dunkler_stollen": {
         "topic": "hoehlenspinne",
         "label": "Höhlenspinne",
