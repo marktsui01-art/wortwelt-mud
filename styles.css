@@ -46,8 +46,30 @@ body {
   color: var(--green);
   border: 1px solid rgba(74, 222, 128, 0.35);
 }
+.time-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.14);
+  color: var(--amber);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+.time-badge.night {
+  background: rgba(167, 139, 250, 0.16);
+  color: #ddd6fe;
+  border-color: rgba(167, 139, 250, 0.45);
+}
+.speed-select {
+  background: var(--panel-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
 
-.topbar-actions { display: flex; gap: 8px; }
+.topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 button {
   cursor: pointer;
   border: 1px solid var(--border);
@@ -150,6 +172,31 @@ button:hover { border-color: var(--accent); }
   border-radius: 8px;
 }
 .minigame-panel.hidden { display: none; }
+.combat-timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  background: rgba(251, 191, 36, 0.08);
+  border-top: 1px solid rgba(251, 191, 36, 0.35);
+  font-size: 12px;
+  color: var(--amber);
+}
+.combat-timer.hidden { display: none; }
+.combat-timer.paused { color: var(--accent); background: rgba(56, 189, 248, 0.08); border-top-color: rgba(56, 189, 248, 0.35); }
+.combat-timer-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.combat-timer-fill {
+  height: 100%;
+  background: var(--amber);
+  transition: width 0.1s linear;
+}
+.combat-timer.paused .combat-timer-fill { background: var(--accent); }
 .mg-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--amber); margin-bottom: 8px; }
 .mg-prompt { font-size: 15px; margin-bottom: 10px; }
 .mg-options { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -262,6 +309,13 @@ button:hover { border-color: var(--accent); }
 .map-cell.visited.clickable:hover { border-color: var(--accent); }
 .map-cell.current { background: var(--accent); color: #082f49; font-weight: 700; border-color: #fff; }
 .map-cell.boss { border-color: var(--purple); }
+.map-edge-hint {
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--muted);
+  text-align: center;
+  font-family: var(--mono);
+}
 
 .pill {
   background: var(--panel-alt);

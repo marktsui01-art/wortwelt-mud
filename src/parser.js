@@ -6,11 +6,25 @@ import {
   saveToSlot,
   loadFromSlot,
   getSlotSummaries,
-  foldUmlauts
+  foldUmlauts,
+  currentPhaseKey,
+  hasLight
 } from "./state.js";
 import { log, renderHud } from "./ui.js";
-import { startCombat, handleCombatAction } from "./combat.js";
+import { startCombat, applyPlayerCommand, resumeCombatTimer } from "./combat.js";
 import { startMinigame, handleMinigameCommand } from "./minigame.js";
+import { track } from "./telemetry.js";
+import {
+  ensureBounties,
+  listBounties,
+  acceptBounty,
+  getActiveBountyEnemy,
+  onBountyExamine,
+  onBountyNpcTalk
+} from "./bounty.js";
+
+const RESPAWN_MOVES = 16;
+const PHASE_LENGTH_MOVES = 24;
 
 function getPronoun(item) {
   if (item.gender === "f") return "sie";
@@ -29,30 +43,91 @@ function getNpcStatusTag(npcId) {
   return "";
 }
 
-export function describeRoom() {
+export function getEffectiveEnemyId(room) {
+  if (!room) return null;
+  const bountyEnemy = getActiveBountyEnemy(room.id);
+  if (bountyEnemy) return bountyEnemy;
+
+  const isNight = state.world.timeOfDay === "nacht";
+  const baseEnemyId = isNight && room.nightEnemy !== undefined ? room.nightEnemy : room.enemy;
+  if (!baseEnemyId) return null;
+
+  if (room.respawn) {
+    const rec = state.world.defeatedRespawns[room.id];
+    if (!rec) return baseEnemyId;
+    if (rec.phase !== currentPhaseKey() || state.world.totalMoves - rec.atMove >= RESPAWN_MOVES) {
+      delete state.world.defeatedRespawns[room.id];
+      return baseEnemyId;
+    }
+    return null;
+  }
+
+  return state.defeatedEnemies.includes(room.id) ? null : baseEnemyId;
+}
+
+export function getActiveNpcs(room) {
+  if (!room) return [];
+  if (state.world.timeOfDay === "nacht" && Array.isArray(room.nightNpcs)) {
+    return room.nightNpcs;
+  }
+  return room.npcs || [];
+}
+
+export function getActiveExamine(room) {
+  if (!room) return {};
+  const base = room.examine || {};
+  if (state.world.timeOfDay === "nacht" && room.nightExamine) {
+    return { ...base, ...room.nightExamine };
+  }
+  return base;
+}
+
+function advanceTimePhase(reason = "moves") {
+  const w = state.world;
+  if (w.timeOfDay === "tag") {
+    w.timeOfDay = "nacht";
+    log("🌙 Die Sonne geht hinter den Bergen unter. Es wird Nacht im Dorf.", "log-system");
+  } else {
+    w.timeOfDay = "tag";
+    w.dayCount += 1;
+    log(`☀️ Ein neuer Morgen bricht an (Tag ${w.dayCount}).`, "log-system");
+  }
+  w.phaseMoves = 0;
+  ensureBounties(true);
+  track("time_shift", { timeOfDay: w.timeOfDay, dayCount: w.dayCount, reason });
+}
+
+export function describeRoom(full = false) {
   const room = data.rooms[state.roomId];
-  const isDark = !!(room.dark && !state.inventory.includes("fackel"));
+  const isNight = state.world.timeOfDay === "nacht";
+  const isDark = !!((room.dark || (room.nightDark && isNight)) && !hasLight());
+  const phaseKey = `${room.id}:${state.world.timeOfDay}`;
+  const seenThisPhase = !!state.visitedPhase[phaseKey];
+  state.visitedPhase[phaseKey] = true;
 
   log(`\n📍 ${room.name}`, "log-room-title");
   if (isDark) {
-    log("🌑 Es ist hier unten stockdunkel! Ohne eine Fackel erkennst du kaum Details und kämpfst unsicher.", "log-warn");
+    log("🌑 Es ist hier stockdunkel! Ohne Fackel oder Laterne erkennst du kaum Details und kämpfst unsicher.", "log-warn");
   } else {
-    if (room.dark && state.inventory.includes("fackel")) {
-      log("🔥 Deine Fackel wirft warmes Licht an die feuchten Felswände.", "log-system");
+    if (room.dark || (room.nightDark && isNight)) {
+      log("🔥 Dein Licht wirft einen warmen Schein über den Weg.", "log-system");
     }
-    log(room.desc, "log-room");
+    const baseDesc = isNight && room.nightDesc ? room.nightDesc : room.desc;
+    const text = !full && seenThisPhase && room.shortDesc ? room.shortDesc : baseDesc;
+    log(text, "log-room");
   }
 
-  const exits = Object.keys(room.exits).map((d) => d.toUpperCase());
+  const exits = Object.keys(room.exits || {}).map((d) => d.toUpperCase());
   if (room.lockedExits) {
     for (const [d, info] of Object.entries(room.lockedExits)) {
-      if (state.flags[info.flag]) exits.push(d.toUpperCase());
+      if (state.world.roomFlags[info.flag]) exits.push(d.toUpperCase());
     }
   }
   log(`Ausgänge: ${exits.join(", ")}`, "log-system");
 
-  if (room.npcs?.length) {
-    const npcLabels = room.npcs.map((id) => {
+  const activeNpcs = getActiveNpcs(room);
+  if (activeNpcs.length) {
+    const npcLabels = activeNpcs.map((id) => {
       const npc = data.npcs[id];
       const name = npc?.name || data.companions[id]?.name || id;
       return `${name}${getNpcStatusTag(id)}`;
@@ -66,21 +141,22 @@ export function describeRoom() {
     log(`Hier liegt: ${names} (tippe \`nimm [gegenstand]\`).`, "log-system");
   }
 
-  if (!isDark && room.examine && Object.keys(room.examine).length) {
-    const objs = Object.values(room.examine).map((e) => e.label).join(", ");
+  const activeExamine = getActiveExamine(room);
+  if (!isDark && Object.keys(activeExamine).length) {
+    const objs = Object.values(activeExamine).map((e) => e.label).join(", ");
     log(`Untersuchen: ${objs} (tippe \`untersuchen [ziel]\`).`, "log-system");
   }
 
-  if (room.trackSwitch && !state.flags[room.trackSwitch.flag]) {
+  if (room.trackSwitch && !state.world.roomFlags[room.trackSwitch.flag]) {
     log("🛤️ Eine verrostete Weiche blockiert die Gleise nach Osten (`weiche stellen`).", "log-system");
   }
-
-  if (room.chest && !state.flags[room.chest.flag]) {
+  if (room.chest && !state.world.roomFlags[room.chest.flag]) {
     log("🧰 Eine verschlossene Schatzkiste steht in der Ecke (`öffne kiste`).", "log-system");
   }
 
-  if (room.enemy && !state.defeatedEnemies.includes(room.id)) {
-    const enemy = data.enemies[room.enemy];
+  const enemyId = getEffectiveEnemyId(room);
+  if (enemyId) {
+    const enemy = data.enemies[enemyId];
     const msg = enemy.repeatable
       ? `🥊 Übungsziel: ${enemy.name} steht bereit (\`angreifen\`).`
       : `⚠️ Gefahr: ${enemy.name} lauert hier! Tippe \`angreifen\`, um den Kampf zu beginnen.`;
@@ -144,22 +220,27 @@ export function parseCommand(rawInput) {
 
   // Combat routing
   if (state.combat) {
-    if (handleCombatAction(trimmed)) return;
+    resumeCombatTimer();
+    if (applyPlayerCommand(trimmed)) return;
+    track("command", { raw: trimmed, unknown: true, inCombat: true });
     log("Im Kampf kannst du `angreifen`, deine Waffenfähigkeiten, deinen Begleiterbefehl, `trinken`, `gegengift` oder `fliehen` nutzen.", "log-warn");
     return;
   }
 
-  // Movement
+  // Movement (cardinal + vertical)
   const dirMap = {
     n: "n", nord: "n", norden: "n", north: "n",
     s: "s", sued: "s", sueden: "s", south: "s",
     o: "o", ost: "o", osten: "o", east: "o",
-    w: "w", west: "w", westen: "w"
+    w: "w", west: "w", westen: "w",
+    u: "u", unten: "u", hinab: "u", runter: "u", down: "u",
+    h: "h", hoch: "h", hinauf: "h", rauf: "h", up: "h"
   };
   if (dirMap[folded]) {
-    if (["north", "south", "east", "west"].includes(folded)) {
-      log("Tipp: Auf Deutsch kannst du einfach `n`, `s`, `o` oder `w` tippen!", "log-system");
+    if (["north", "south", "east", "west", "up", "down"].includes(folded)) {
+      log("Tipp: Auf Deutsch kannst du einfach `n`, `s`, `o`, `w`, `u` (hinab) oder `h` (hinauf) tippen!", "log-system");
     }
+    track("command", { raw: trimmed, kind: "move", dir: dirMap[folded] });
     move(dirMap[folded]);
     return;
   }
@@ -167,13 +248,15 @@ export function parseCommand(rawInput) {
   const room = data.rooms[state.roomId];
 
   if (["schauen", "look", "umsehen", "l"].includes(folded)) {
-    describeRoom();
+    track("command", { raw: trimmed, kind: "look" });
+    describeRoom(true);
     return;
   }
 
   if (["hilfe", "help", "?"].includes(folded)) {
+    track("command", { raw: trimmed, kind: "help" });
     log(
-      "Befehle: `n`/`s`/`o`/`w` (gehen), `schauen`, `untersuchen [ziel]`, `sprich mit [name]`, `frag [name] nach [thema]`, `nimm [ding]`, `öffne kiste`, `laden`, `kaufen [ding]`, `rüste [waffe]`, `üben`, `ruhen`, `rekrutiere [lukas/mira]`, `angreifen`, `trinken`, `gegengift`, `inventar`, `aufgaben`, `speichern [1-3]`, `fortsetzen [1-3]`, `spielstand`, `hebel ziehen`, `weiche stellen`.",
+      "Befehle: `n`/`s`/`o`/`w`/`u`/`h` (gehen), `schauen`, `untersuchen [ziel]`, `sprich mit [name]`, `frag [name] nach [thema]`, `brett`, `auftrag [1-3]`, `nimm [ding]`, `öffne kiste`, `laden`, `kaufen [ding]`, `rüste [waffe]`, `üben`, `ruhen`, `warten`, `rekrutiere [lukas/mira]`, `angreifen`, `trinken`, `gegengift`, `inventar`, `aufgaben`, `speichern [1-3]`, `fortsetzen [1-3]`, `spielstand`.",
       "log-system"
     );
     return;
@@ -204,7 +287,7 @@ export function parseCommand(rawInput) {
       return;
     }
     log(`💾 Spielstand aus Slot ${slotId} fortgesetzt (Level ${res.meta.level}, ${res.meta.gold} Gold).`, "log-success");
-    describeRoom();
+    describeRoom(true);
     renderHud();
     return;
   }
@@ -212,9 +295,7 @@ export function parseCommand(rawInput) {
   if (["spielstand", "spielstaende", "fortsetzen"].includes(folded)) {
     const { auto, slots } = getSlotSummaries();
     const lines = [];
-    if (auto) {
-      lines.push(`• Auto-Save: ${auto.meta.roomName} (Level ${auto.meta.level}, ${auto.meta.gold} Gold)`);
-    }
+    if (auto) lines.push(`• Auto-Save: ${auto.meta.roomName} (Level ${auto.meta.level}, ${auto.meta.gold} Gold)`);
     for (const s of slots) {
       lines.push(
         s.empty
@@ -222,7 +303,7 @@ export function parseCommand(rawInput) {
           : `• Slot ${s.id}: ${s.meta.roomName} (Level ${s.meta.level}, ${s.meta.gold} Gold) — \`fortsetzen ${s.id}\``
       );
     }
-    lines.push("Tipp: Über den Button **Spielstand** oben kannst du auch JSON-Dateien exportieren & laden.");
+    lines.push("Tipp: Über **Spielstand** oben kannst du JSON-Dateien exportieren & laden.");
     log("💾 Speicherstände:\n" + lines.join("\n"), "log-system");
     return;
   }
@@ -253,12 +334,35 @@ export function parseCommand(rawInput) {
       if (st === "active") active.push(`• ${npc.quest.title} (${npc.name}): ${npc.quest.summary}`);
       if (st === "completed") done.push(`• ✅ ${npc.quest.title}`);
     }
-    if (!active.length && !done.length) {
-      log("Du hast noch keine Aufgaben angenommen. Sprich mit den Bewohnern im Dorf (`sprich mit [name]`)!", "log-system");
+    const activeBounties = (state.world.bounties?.active || []).filter((b) => b.status === "active");
+    if (active.length) log("📜 Aktive Aufgaben:\n" + active.join("\n"), "log-system");
+    if (activeBounties.length) {
+      log(`📋 Aktive Anschlagbrett-Aufträge: ${activeBounties.length} (tippe \`brett\` auf dem Dorfplatz).`, "log-system");
+    }
+    if (done.length) log("🏆 Erledigte Aufgaben:\n" + done.join("\n"), "log-success");
+    if (!active.length && !done.length && !activeBounties.length) {
+      log("Du hast noch keine Aufgaben angenommen. Sprich mit den Bewohnern (`sprich mit [name]`) oder schau ans Anschlagbrett (`brett`)!", "log-system");
+    }
+    return;
+  }
+
+  if (["brett", "auftraege", "anschlagbrett"].includes(folded)) {
+    if (state.roomId !== "marktplatz") {
+      log("Das Anschlagbrett steht auf dem Dorfplatz (`marktplatz`).", "log-warn");
       return;
     }
-    if (active.length) log("📜 Aktive Aufgaben:\n" + active.join("\n"), "log-system");
-    if (done.length) log("🏆 Erledigte Aufgaben:\n" + done.join("\n"), "log-success");
+    track("command", { raw: trimmed, kind: "bounty_board" });
+    listBounties();
+    return;
+  }
+
+  if (/^(auftrag(\s+annehmen)?)\s+[123]$/.test(folded)) {
+    if (state.roomId !== "marktplatz") {
+      log("Aufträge kannst du direkt am Anschlagbrett auf dem Dorfplatz annehmen.", "log-warn");
+      return;
+    }
+    const num = parseInt(folded.split(/\s+/).pop(), 10);
+    acceptBounty(num);
     return;
   }
 
@@ -267,28 +371,69 @@ export function parseCommand(rawInput) {
       log("Hier gibt es keinen Trainer. Besuche Clara (Marktstand), Bram (Mineneingang) oder Helena (Turmvorhof).", "log-warn");
       return;
     }
+    track("command", { raw: trimmed, kind: "minigame_start", trainer: room.trainer });
     startMinigame(room.trainer);
     return;
   }
 
   if (folded === "ruhen" || folded === "rest") {
     if (!room.safeRest) {
-      log("Du kannst dich nur in der Taverne sicher ausruhen.", "log-warn");
+      log("Du kannst dich nur in der Taverne oder der alten Kapelle sicher ausruhen.", "log-warn");
       return;
     }
     state.hp = state.maxHp;
     state.stamina = state.maxStamina;
     state.playerPoisonTurns = 0;
-    log("Du ruhst dich am warmen Kaminfeuer aus. HP, Ausdauer und Zustand sind wieder voll hergestellt!", "log-success");
+    log("Du ruhst dich in Ruhe aus. HP, Ausdauer und Zustand sind wieder voll hergestellt!", "log-success");
+    saveState();
+    renderHud();
+    return;
+  }
+
+  if (folded === "warten" || folded === "warte" || folded === "warte bis nacht" || folded === "warte bis tag") {
+    if (!room.safeWait && !room.safeRest) {
+      log("Hier ist es nicht ruhig genug zum Warten. Warte in der Taverne, auf dem Dorfplatz, in der Kapelle, am Mühlenteich oder in der Jägerhütte.", "log-warn");
+      return;
+    }
+    if (folded === "warte bis nacht" && state.world.timeOfDay === "nacht") {
+      log("Es ist bereits Nacht.", "log-system");
+      return;
+    }
+    if (folded === "warte bis tag" && state.world.timeOfDay === "tag") {
+      log("Es ist bereits Tag.", "log-system");
+      return;
+    }
+    advanceTimePhase("wait");
+    saveState();
+    describeRoom(true);
+    renderHud();
+    return;
+  }
+
+  if (folded === "quelle trinken" || folded === "trinke quelle") {
+    if (!room.healingSpring) {
+      log("Hier gibt es keine heilende Quelle.", "log-system");
+      return;
+    }
+    const pk = currentPhaseKey();
+    if (state.springUsedPhase === pk) {
+      log("Du hast in dieser Tageszeit schon aus der Quelle getrunken. Komm später wieder!", "log-system");
+      return;
+    }
+    state.springUsedPhase = pk;
+    state.hp = Math.min(state.maxHp, state.hp + 15);
+    state.stamina = Math.min(state.maxStamina, state.stamina + 2);
+    log("💧 Du trinkst vom eiskalten Quellwasser (+15 HP, +2 Ausdauer).", "log-success");
     saveState();
     renderHud();
     return;
   }
 
   if (folded === "hebel ziehen" || folded === "hebel") {
-    if (room.lever && !state.flags[room.lever.flag]) {
-      state.flags[room.lever.flag] = true;
+    if (room.lever && !state.world.roomFlags[room.lever.flag]) {
+      state.world.roomFlags[room.lever.flag] = true;
       log(room.lever.text, "log-success");
+      track("puzzle_event", { puzzle: room.lever.flag });
       saveState();
       renderHud();
     } else {
@@ -297,10 +442,90 @@ export function parseCommand(rawInput) {
     return;
   }
 
+  if (folded === "fass drehen" || folded === "fass") {
+    if (room.barrelSwitch && !state.world.roomFlags[room.barrelSwitch.flag]) {
+      state.world.roomFlags[room.barrelSwitch.flag] = true;
+      log(room.barrelSwitch.text, "log-success");
+      track("puzzle_event", { puzzle: room.barrelSwitch.flag });
+      saveState();
+      renderHud();
+    } else {
+      log("Hier lässt sich kein Fass drehen.", "log-system");
+    }
+    return;
+  }
+
+  if (folded === "tor oeffnen" || folded === "pforte oeffnen" || folded === "oeffne tor" || folded === "oeffne pforte") {
+    if (room.gateSwitch && !state.world.roomFlags[room.gateSwitch.flag]) {
+      state.world.roomFlags[room.gateSwitch.flag] = true;
+      log(room.gateSwitch.text, "log-success");
+      track("puzzle_event", { puzzle: room.gateSwitch.flag });
+      saveState();
+      renderHud();
+    } else {
+      log("Hier gibt es kein verschlossenes Tor zu öffnen.", "log-system");
+    }
+    return;
+  }
+
+  if (folded.startsWith("laeute ") || folded.startsWith("drehe ")) {
+    if (state.roomId !== "unterirdischer_kanal") {
+      log("Hier gibt es keinen Glocken-Mechanismus.", "log-system");
+      return;
+    }
+    if (state.world.roomFlags.cryptDrained) {
+      log("Die Schleuse steht schon offen und die Krypta ist trocken.", "log-system");
+      return;
+    }
+    const note = folded.replace(/^(laeute|drehe)\s+/, "");
+    const validNotes = ["morgen", "abend", "mitternacht"];
+    if (!validNotes.includes(note)) {
+      log("Wähle eines der drei Reliefs: `morgen`, `abend` oder `mitternacht`.", "log-warn");
+      return;
+    }
+    const expected = validNotes[state.chimeSequence.length];
+    if (note === expected) {
+      state.chimeSequence.push(note);
+      if (state.chimeSequence.length === 3) {
+        log("🔔 *Klong! Kling! Dong!* Alle drei Reliefs sind richtig eingerastet! Jetzt kannst du die `schleuse öffnen`.", "log-success");
+      } else {
+        log(`🔔 Das Relief **${note}** rastet mit einem klaren Ton ein (${state.chimeSequence.length}/3).`, "log-success");
+      }
+    } else {
+      state.chimeSequence = [];
+      log("💥 Ein dumpfer Ton ertönt—die Reihenfolge stimmt nicht! Alle Reliefs springen zurück (lies die 3 Hinweise aus Rathaus, Bücherei und Kapelle).", "log-warn");
+    }
+    saveState();
+    renderHud();
+    return;
+  }
+
+  if (folded === "schleuse oeffnen" || folded === "schleuse" || folded === "oeffne schleuse") {
+    if (state.roomId !== "unterirdischer_kanal") {
+      log("Hier gibt es keine Schleuse.", "log-system");
+      return;
+    }
+    if (state.world.roomFlags.cryptDrained) {
+      log("Die Schleuse ist bereits geöffnet.", "log-system");
+      return;
+    }
+    if (state.chimeSequence.length < 3) {
+      log("Die Eisenschleuse blockiert noch! Aktiviere zuerst die drei Zeit-Reliefs in der richtigen Reihenfolge (`läute morgen`, `läute abend`, `läute mitternacht`).", "log-warn");
+      return;
+    }
+    state.world.roomFlags.cryptDrained = true;
+    log("🌊 Mit einem tiefen Rauschen öffnet sich die Schleuse! Das Wasser fließt ab und legt den Weg im Kellergewölbe nach Osten zur Glockenkrypta frei.", "log-success");
+    track("puzzle_event", { puzzle: "cryptDrained" });
+    saveState();
+    renderHud();
+    return;
+  }
+
   if (folded === "weiche stellen" || folded === "weiche" || folded === "lore schieben" || folded === "lore") {
-    if (room.trackSwitch && !state.flags[room.trackSwitch.flag]) {
-      state.flags[room.trackSwitch.flag] = true;
+    if (room.trackSwitch && !state.world.roomFlags[room.trackSwitch.flag]) {
+      state.world.roomFlags[room.trackSwitch.flag] = true;
       log(room.trackSwitch.text, "log-success");
+      track("puzzle_event", { puzzle: room.trackSwitch.flag });
       saveState();
       renderHud();
     } else {
@@ -319,12 +544,12 @@ export function parseCommand(rawInput) {
       log("Das kannst du hier nicht öffnen.", "log-warn");
       return;
     }
-    if (state.flags[room.chest.flag]) {
+    if (state.world.roomFlags[room.chest.flag]) {
       log("Die Schatzkiste ist bereits leer.", "log-system");
       return;
     }
-    if (room.enemy && !state.defeatedEnemies.includes(room.id)) {
-      log(`⚠️ ${data.enemies[room.enemy].name} bewacht die Kiste noch! Besiege den Gegner zuerst.`, "log-warn");
+    if (getEffectiveEnemyId(room)) {
+      log(`⚠️ ${data.enemies[getEffectiveEnemyId(room)].name} bewacht die Kiste noch! Besiege den Gegner zuerst.`, "log-warn");
       return;
     }
     const keyId = room.chest.requireItem;
@@ -332,7 +557,7 @@ export function parseCommand(rawInput) {
       log(`Die Kiste ist fest verschlossen. Du brauchst: ${data.items[keyId]?.name || keyId}.`, "log-warn");
       return;
     }
-    state.flags[room.chest.flag] = true;
+    state.world.roomFlags[room.chest.flag] = true;
     state.gold += room.chest.gold || 0;
     for (const itemId of room.chest.items || []) {
       const it = data.items[itemId];
@@ -343,47 +568,75 @@ export function parseCommand(rawInput) {
       state.inventory.push(itemId);
     }
     log(room.chest.openText, "log-success");
+    track("puzzle_event", { puzzle: room.chest.flag });
     saveState();
     renderHud();
     return;
   }
 
-  if (folded === "untersuchen" || folded === "u" || folded.startsWith("untersuchen ") || folded.startsWith("untersuche ") || folded.startsWith("u ") || folded.startsWith("lies ")) {
-    if (room.dark && !state.inventory.includes("fackel")) {
-      log("Es ist zu dunkel zum Untersuchen! Hol dir zuerst eine Fackel auf dem Dorfplatz.", "log-warn");
+  if (
+    folded === "untersuchen" ||
+    folded === "u_exam" ||
+    folded.startsWith("untersuchen ") ||
+    folded.startsWith("untersuche ") ||
+    folded.startsWith("lies ") ||
+    folded.startsWith("schau unter ")
+  ) {
+    const isNight = state.world.timeOfDay === "nacht";
+    const isDark = !!((room.dark || (room.nightDark && isNight)) && !hasLight());
+    if (isDark) {
+      log("Es ist zu dunkel zum Untersuchen! Hol dir zuerst eine Fackel oder Laterne.", "log-warn");
       return;
     }
-    if (!room.examine || !Object.keys(room.examine).length) {
+    const activeExamine = getActiveExamine(room);
+    if (!Object.keys(activeExamine).length) {
       log("Hier gibt es nichts Besonderes näher zu untersuchen.", "log-system");
       return;
     }
-    const target = folded.replace(/^(untersuchen|untersuche|u|lies)\s*/, "");
+    const target = folded.replace(/^(untersuchen|untersuche|lies|schau unter)\s*/, "");
     if (!target) {
-      const objs = Object.values(room.examine).map((e) => e.label).join(", ");
+      const objs = Object.values(activeExamine).map((e) => e.label).join(", ");
       log(`Was möchtest du untersuchen? Hier gibt es: ${objs}`, "log-system");
       return;
     }
-    const match = Object.entries(room.examine).find(
+    if (state.roomId === "marktplatz" && target.includes("anschlagbrett")) {
+      listBounties();
+      return;
+    }
+    const match = Object.entries(activeExamine).find(
       ([k, v]) => foldUmlauts(k).includes(target) || foldUmlauts(v.label).includes(target)
     );
     if (!match) {
       log("Das siehst du hier nicht.", "log-warn");
       return;
     }
-    log(`🔍 ${match[1].label}: ${match[1].text}`, "log-room");
+    const [exKey, exVal] = match;
+    log(`🔍 ${exVal.label}: ${exVal.text}`, "log-room");
+    onBountyExamine(state.roomId, exKey);
+
+    if (exVal.grantItem && !state.takenItems[`${room.id}:${exVal.grantItem}`]) {
+      state.takenItems[`${room.id}:${exVal.grantItem}`] = true;
+      state.inventory.push(exVal.grantItem);
+      const it = data.items[exVal.grantItem];
+      log(`🔑 Du findest **${it?.name || exVal.grantItem}** und steckst ${getPronoun(it || {})} ein!`, "log-success");
+      track("puzzle_event", { puzzle: "dock_key_found", item: exVal.grantItem });
+      saveState();
+      renderHud();
+    }
     return;
   }
 
   if (folded.startsWith("sprich ") || folded.startsWith("rede ")) {
     const whoRaw = folded.replace(/^(sprich|rede)\s+(mit\s+)?/, "");
-    const npcId = (room.npcs || []).find((id) => {
+    const activeNpcs = getActiveNpcs(room);
+    const npcId = activeNpcs.find((id) => {
       const npc = data.npcs[id];
       const comp = data.companions[id];
       const name = npc?.name || comp?.name || id;
       return foldUmlauts(id) === whoRaw || foldUmlauts(name).includes(whoRaw);
     });
     if (!npcId) {
-      log("Diese Person ist nicht hier.", "log-warn");
+      log("Diese Person ist gerade nicht hier.", "log-warn");
       return;
     }
     handleNpcTalk(npcId);
@@ -391,8 +644,9 @@ export function parseCommand(rawInput) {
   }
 
   if (folded === "angreifen" || folded === "attack") {
-    if (room.enemy && !state.defeatedEnemies.includes(room.id)) {
-      startCombat(room.enemy);
+    const enemyId = getEffectiveEnemyId(room);
+    if (enemyId) {
+      startCombat(enemyId);
     } else {
       log("Hier gibt es keinen Gegner.", "log-system");
     }
@@ -471,8 +725,9 @@ export function parseCommand(rawInput) {
   }
 
   if (folded.startsWith("nimm ") || folded.startsWith("take ")) {
-    if (room.dark && !state.inventory.includes("fackel")) {
-      log("Es ist zu dunkel, um hier etwas zu finden! Hol dir zuerst eine Fackel auf dem Dorfplatz.", "log-warn");
+    const isDark = !!((room.dark || (room.nightDark && state.world.timeOfDay === "nacht")) && !hasLight());
+    if (isDark) {
+      log("Es ist zu dunkel, um hier etwas zu finden! Hol dir zuerst eine Fackel oder Laterne.", "log-warn");
       return;
     }
     const target = folded.replace(/^(nimm|take)\s+/, "");
@@ -492,9 +747,26 @@ export function parseCommand(rawInput) {
     return;
   }
 
+  if (folded.startsWith("gib ") || folded.startsWith("give ")) {
+    const parts = folded.replace(/^(gib|give)\s+/, "").split(/\s+/);
+    const itemQuery = parts.slice(1).join(" ") || parts[0];
+    const invId = state.inventory.find((id) => foldUmlauts(data.items[id]?.name || id).includes(itemQuery));
+    if (!invId) {
+      log("Diesen Gegenstand hast du nicht dabei.", "log-warn");
+      return;
+    }
+    const item = data.items[invId];
+    if (item?.bind === "soulbound" || item?.bind === "unlock") {
+      log("Dieser Gegenstand ist für deine eigene Aufgabe bestimmt und kann nicht weitergegeben werden.", "log-warn");
+      return;
+    }
+    log("Im Einzelspielermodus ist kein anderer Spieler zum Tauschen hier.", "log-system");
+    return;
+  }
+
   if (folded.startsWith("rekrutiere ")) {
     const who = folded.replace(/^rekrutiere\s+/, "");
-    if (!room.npcs?.includes(who) || !data.companions[who]) {
+    if (!getActiveNpcs(room).includes(who) || !data.companions[who]) {
       log("Diese Person kannst du hier nicht rekrutieren. Besuche die Taverne!", "log-warn");
       return;
     }
@@ -523,7 +795,7 @@ export function parseCommand(rawInput) {
         return;
       }
     }
-    for (const npcId of room.npcs || []) {
+    for (const npcId of getActiveNpcs(room)) {
       const npc = data.npcs[npcId];
       if (!npc?.topics) continue;
       if (folded.includes(foldUmlauts(npc.name)) || folded.includes(foldUmlauts(npcId))) {
@@ -591,10 +863,12 @@ export function parseCommand(rawInput) {
     return;
   }
 
+  track("command", { raw: trimmed, unknown: true, inCombat: false });
   log("Diesen Befehl kenne ich nicht. Tippe `hilfe` für eine Übersicht.", "log-warn");
 }
 
 function handleNpcTalk(npcId) {
+  onBountyNpcTalk(npcId);
   const npc = data.npcs[npcId];
   if (!npc) {
     const comp = data.companions[npcId];
@@ -614,14 +888,23 @@ function handleNpcTalk(npcId) {
       state.inventory.splice(idx, 1);
       state.quests[q.id] = "completed";
       if (q.rewardGold) state.gold += q.rewardGold;
-      if (q.rewardItems) {
-        for (const it of q.rewardItems) state.inventory.push(it);
+      for (const it of q.rewardItems || []) {
+        const itemObj = data.items[it];
+        if (itemObj?.maxHpBonus) {
+          state.maxHp += itemObj.maxHpBonus;
+          state.hp = Math.min(state.maxHp, state.hp + itemObj.maxHpBonus);
+        }
+        state.inventory.push(it);
       }
       if (q.rewardBonusAtk) {
         state.bonusAtk = (state.bonusAtk || 0) + q.rewardBonusAtk;
-        state.flags.weaponSharpened = true;
+        state.world.roomFlags.weaponSharpened = true;
+      }
+      if (q.setFlags) {
+        for (const fl of q.setFlags) state.world.roomFlags[fl] = true;
       }
       log(`💬 ${npc.name}: „${q.completeText}“`, "log-success");
+      track("quest_update", { questId: q.id, status: "completed" });
       if (q.rewardXp) {
         const gained = addXp(q.rewardXp);
         if (gained > 0) {
@@ -634,6 +917,7 @@ function handleNpcTalk(npcId) {
       state.quests[q.id] = "active";
       log(`💬 ${npc.name}: „${q.offerText}“`, "log-room");
       log(`📜 Neue Aufgabe: ${q.title} — ${q.summary}`, "log-success");
+      track("quest_update", { questId: q.id, status: "active" });
       saveState();
       renderHud();
     } else {
@@ -651,11 +935,16 @@ function handleNpcTalk(npcId) {
 
 export function move(dir) {
   const room = data.rooms[state.roomId];
-  let nextId = room.exits[dir];
+  let nextId = room.exits?.[dir];
 
   if (!nextId && room.lockedExits?.[dir]) {
     const lock = room.lockedExits[dir];
-    if (state.flags[lock.flag]) {
+    if (lock.flag === "cellarUnlocked" && !state.world.roomFlags.cellarUnlocked && state.inventory.includes("kellerschluessel")) {
+      state.world.roomFlags.cellarUnlocked = true;
+      log("🔑 Der alte Kellerschlüssel passt! Du schließt die schwere Falltür zum Weinkeller auf.", "log-success");
+      track("puzzle_event", { puzzle: "cellarUnlocked" });
+    }
+    if (state.world.roomFlags[lock.flag]) {
       nextId = lock.target;
     } else {
       log(lock.desc, "log-warn");
@@ -668,15 +957,37 @@ export function move(dir) {
     return;
   }
 
-  if (room.enemy && !state.defeatedEnemies.includes(room.id) && room.blocksExits?.includes(dir)) {
-    const enemy = data.enemies[room.enemy];
+  const blockingEnemy = getEffectiveEnemyId(room);
+  if (blockingEnemy && room.blocksExits?.includes(dir)) {
+    const enemy = data.enemies[blockingEnemy];
     log(`⚠️ ${enemy.name} versperrt dir den Weg nach ${dir.toUpperCase()}! Besiege den Gegner zuerst (\`angreifen\`) oder zieh dich in eine andere Richtung zurück.`, "log-warn");
     return;
   }
 
+  const fromId = state.roomId;
   state.pendingPrompt = null;
   state.roomId = nextId;
   if (!state.visited.includes(nextId)) state.visited.push(nextId);
+
+  // Unlock crypt return shortcut automatically once reaching schatzkammer_dorf
+  if (nextId === "schatzkammer_dorf" && !state.world.roomFlags.cryptShortcutOpen) {
+    state.world.roomFlags.cryptShortcutOpen = true;
+  }
+
+  state.world.totalMoves += 1;
+  state.world.phaseMoves += 1;
+  if (state.world.phaseMoves === PHASE_LENGTH_MOVES - 3) {
+    log(
+      state.world.timeOfDay === "tag"
+        ? "🌅 Die Dämmerung beginnt—bald wird es Nacht."
+        : "🌄 Der Horizont wird heller—bald bricht der Tag an.",
+      "log-system"
+    );
+  } else if (state.world.phaseMoves >= PHASE_LENGTH_MOVES) {
+    advanceTimePhase("moves");
+  }
+
+  track("room_enter", { from: fromId, to: nextId, dir });
   saveState();
   describeRoom();
   renderHud();

@@ -12,8 +12,14 @@
       <span class="logo">⚔️ WORTWELT MUD</span>
       <span class="version">v2 Modular</span>
       <span id="zone-badge" class="zone-badge">Das Dorf (A2)</span>
+      <span id="time-badge" class="time-badge">☀️ Tag 1 (tagsüber)</span>
     </div>
     <div class="topbar-actions">
+      <select id="speed-select" class="speed-select" title="Kampftempo wählen">
+        <option value="relaxed">Tempo: Entspannt</option>
+        <option value="normal">Tempo: Normal (10s)</option>
+        <option value="fast">Tempo: Fordernd (5s)</option>
+      </select>
       <button id="btn-save" class="btn-secondary" title="Spielstand speichern, fortsetzen oder als JSON sichern">Spielstand</button>
       <button id="btn-immersion" class="btn-toggle" title="Trainings-Chips ausblenden">Immersion: AUS</button>
       <button id="btn-anki" class="btn-secondary" title="Vokabelbuch als Anki TSV exportieren">Anki TSV</button>
@@ -28,6 +34,11 @@
       <div id="log" class="terminal-log" aria-live="polite"></div>
 
       <div id="minigame-panel" class="minigame-panel hidden"></div>
+
+      <div id="combat-timer" class="combat-timer hidden">
+        <span id="combat-timer-label">⏳ Gegnerzug</span>
+        <div class="combat-timer-bar"><div id="combat-timer-fill" class="combat-timer-fill"></div></div>
+      </div>
 
       <div id="action-chips" class="action-chips"></div>
 
@@ -85,6 +96,7 @@
       <div id="save-auto-summary" class="slot-row auto-row"></div>
       <div id="save-slots-list" class="slots-list"></div>
       <div class="modal-footer">
+        <button id="btn-telemetry-export" type="button" class="btn-secondary" title="Telemetrie als JSONL laden">Telemetrie</button>
         <button id="btn-save-export" type="button" class="btn-primary">Als JSON exportieren</button>
         <button id="btn-save-import" type="button" class="btn-secondary">Aus JSON laden</button>
       </div>

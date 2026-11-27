@@ -1,15 +1,156 @@
-import { state, data, addXp, saveState, foldUmlauts } from "./state.js";
+import { state, data, addXp, saveState, foldUmlauts, currentPhaseKey, hasLight } from "./state.js";
 import { log, renderHud } from "./ui.js";
+import { track } from "./telemetry.js";
+import { onBountyKill } from "./bounty.js";
 
-function isDarkWithoutTorch() {
+const SPEED_BASE_MS = {
+  relaxed: 0,
+  normal: 10000,
+  fast: 5000
+};
+
+const ZONE_SPEED_MULT = {
+  dorf: 1.15,
+  dorf_gewoelbe: 1.0,
+  mine: 1.0,
+  turm: 0.85
+};
+
+let combatInterval = null;
+let timerTotalMs = 0;
+let timerRemainingMs = 0;
+let timerPausedReason = null;
+let lastTickAt = 0;
+let turnStartedAt = 0;
+
+function isDarkWithoutLight() {
   const room = data.rooms[state.roomId];
-  return !!(room?.dark && !state.inventory.includes("fackel"));
+  if (!room) return false;
+  const darkNow = room.dark || (room.nightDark && state.world.timeOfDay === "nacht");
+  return !!(darkNow && !hasLight());
 }
 
 function isCounterVerb(telegraph, cmd) {
   if (!telegraph?.counters) return true;
   const target = foldUmlauts(cmd);
   return telegraph.counters.some((c) => foldUmlauts(c) === target);
+}
+
+function getWindupDurationMs(combat) {
+  const base = SPEED_BASE_MS[state.combatSpeed] || 0;
+  if (!base) return 0;
+  const room = data.rooms[state.roomId];
+  const zoneMult = ZONE_SPEED_MULT[room?.zone] ?? 1.0;
+  const tpl = data.enemies[combat.enemyId];
+  const enemyMult = tpl?.windupMult ?? 1.0;
+  return Math.max(2500, Math.round(base * zoneMult * enemyMult));
+}
+
+export function getCombatTimerState() {
+  if (!state.combat || !timerTotalMs) return null;
+  return {
+    totalMs: timerTotalMs,
+    remainingMs: Math.max(0, timerRemainingMs),
+    pausedReason: timerPausedReason
+  };
+}
+
+function updateTimerUi() {
+  const box = document.getElementById("combat-timer");
+  const label = document.getElementById("combat-timer-label");
+  const fill = document.getElementById("combat-timer-fill");
+  if (!box || !label || !fill) return;
+  if (!state.combat || !timerTotalMs) {
+    box.classList.add("hidden");
+    return;
+  }
+  box.classList.remove("hidden");
+  const pct = Math.max(0, Math.min(100, (timerRemainingMs / timerTotalMs) * 100));
+  fill.style.width = `${pct}%`;
+  const secs = (Math.max(0, timerRemainingMs) / 1000).toFixed(1);
+  label.textContent = timerPausedReason
+    ? `⏸️ Pausiert (${timerPausedReason}) • ${secs}s`
+    : `⏳ Gegnerzug in ${secs}s`;
+  box.classList.toggle("paused", !!timerPausedReason);
+}
+
+export function stopCombatTimer() {
+  if (combatInterval) {
+    clearInterval(combatInterval);
+    combatInterval = null;
+  }
+  timerTotalMs = 0;
+  timerRemainingMs = 0;
+  timerPausedReason = null;
+  updateTimerUi();
+}
+
+export function pauseCombatTimer(reason = "Wörterbuch") {
+  if (!state.combat || !timerTotalMs || timerPausedReason) return;
+  timerPausedReason = reason;
+  updateTimerUi();
+}
+
+export function resumeCombatTimer() {
+  if (!state.combat || !timerTotalMs || !timerPausedReason) return;
+  timerPausedReason = null;
+  lastTickAt = Date.now();
+  updateTimerUi();
+}
+
+function startTurnTimer() {
+  stopCombatTimer();
+  const c = state.combat;
+  if (!c) return;
+  turnStartedAt = Date.now();
+  const duration = getWindupDurationMs(c);
+  if (!duration) return;
+
+  timerTotalMs = duration;
+  timerRemainingMs = duration;
+  timerPausedReason = null;
+  lastTickAt = Date.now();
+  updateTimerUi();
+
+  combatInterval = setInterval(() => {
+    if (!state.combat) {
+      stopCombatTimer();
+      return;
+    }
+    const now = Date.now();
+    if (!timerPausedReason) {
+      timerRemainingMs -= now - lastTickAt;
+    }
+    lastTickAt = now;
+    if (timerRemainingMs <= 0) {
+      stopCombatTimer();
+      handleCombatTimeout();
+      return;
+    }
+    updateTimerUi();
+  }, 100);
+}
+
+function handleCombatTimeout() {
+  const c = state.combat;
+  if (!c) return;
+  log("⏱️ Zu langsam! Der Gegner nutzt die Lücke aus!", "log-warn");
+  track("combat_action", {
+    enemyId: c.enemyId,
+    action: "timeout",
+    timedOut: true,
+    responseMs: timerTotalMs || 0
+  });
+  c.lastDodged = false;
+  resolveEnemyTurn();
+}
+
+export function syncCombatSpeedTimer() {
+  if (!state.combat) {
+    stopCombatTimer();
+    return;
+  }
+  startTurnTimer();
 }
 
 export function startCombat(enemyId) {
@@ -35,18 +176,21 @@ export function startCombat(enemyId) {
     lastDodged: false,
     poisonImmuneThisTurn: false,
     counterReady: false,
-    taunted: false
+    taunted: false,
+    turns: 0
   };
   log(`⚔️ Kampf begonnen gegen ${tpl.name} (${tpl.maxHp} HP)!`, "log-danger");
-  if (isDarkWithoutTorch()) {
-    log("🌑 Es ist stockdunkel ohne Fackel! (-2 eigener Schaden, +3 gegnerischer Schaden)", "log-warn");
+  if (isDarkWithoutLight()) {
+    log("🌑 Es ist stockdunkel ohne Licht! (-2 eigener Schaden, +3 gegnerischer Schaden)", "log-warn");
   }
-  rollTelegraph();
+  track("combat_start", { enemyId, combatSpeed: state.combatSpeed });
+  advanceTelegraph();
+  startTurnTimer();
   saveState();
   renderHud();
 }
 
-function rollTelegraph() {
+export function advanceTelegraph() {
   const c = state.combat;
   if (!c) return;
   const tpl = data.enemies[c.enemyId];
@@ -68,12 +212,8 @@ function consumeFoodInCombat(foodId) {
   if (idx === -1) return false;
   const item = data.items[foodId];
   state.inventory.splice(idx, 1);
-  if (item.heal) {
-    state.hp = Math.min(state.maxHp, state.hp + item.heal);
-  }
-  if (item.stamina) {
-    state.stamina = Math.min(state.maxStamina, state.stamina + item.stamina);
-  }
+  if (item.heal) state.hp = Math.min(state.maxHp, state.hp + item.heal);
+  if (item.stamina) state.stamina = Math.min(state.maxStamina, state.stamina + item.stamina);
   const parts = [];
   if (item.heal) parts.push(`+${item.heal} HP`);
   if (item.stamina) parts.push(`+${item.stamina} Ausdauer`);
@@ -81,13 +221,13 @@ function consumeFoodInCombat(foodId) {
   return true;
 }
 
-export function handleCombatAction(rawVerb) {
+export function applyPlayerCommand(rawVerb) {
   const c = state.combat;
   if (!c) return false;
   const verb = foldUmlauts(rawVerb);
   const weapon = data.items[state.weaponId];
+  const responseMs = turnStartedAt ? Date.now() - turnStartedAt : 0;
 
-  // Companion order
   if (state.companionId) {
     const comp = data.companions[state.companionId];
     const order = comp.order;
@@ -96,21 +236,23 @@ export function handleCombatAction(rawVerb) {
         log(`${comp.name} braucht noch ${state.companionCooldown} Runde(n) zum Erholen.`, "log-system");
         return true;
       }
+      stopCombatTimer();
       c.lastDodged = false;
       log(order.echo, "log-companion");
       log(order.result, "log-companion");
       if (order.effect === "taunt") c.taunted = true;
-      if (order.effect === "heal") {
-        state.hp = Math.min(state.maxHp, state.hp + order.healAmount);
-      }
+      if (order.effect === "heal") state.hp = Math.min(state.maxHp, state.hp + order.healAmount);
       state.companionCooldown = order.cooldown + 1;
-      endPlayerTurn();
+      track("combat_action", { enemyId: c.enemyId, action: order.cmd, responseMs });
+      resolveEnemyTurn();
       return true;
     }
   }
 
   if (verb === "fliehen" || verb === "flee") {
+    stopCombatTimer();
     log("Du ziehst dich vorsichtig aus dem Kampf zurück.", "log-system");
+    track("combat_end", { enemyId: c.enemyId, outcome: "flee", turns: c.turns });
     state.combat = null;
     saveState();
     renderHud();
@@ -123,11 +265,13 @@ export function handleCombatAction(rawVerb) {
       log("Du hast keinen Heiltrank in deiner Tasche.", "log-warn");
       return true;
     }
+    stopCombatTimer();
     c.lastDodged = false;
     state.inventory.splice(idx, 1);
     state.hp = Math.min(state.maxHp, state.hp + 30);
     log("Du trinkst einen Heiltrank und gewinnst +30 HP!", "log-success");
-    endPlayerTurn();
+    track("combat_action", { enemyId: c.enemyId, action: "heiltrank", responseMs });
+    resolveEnemyTurn();
     return true;
   }
 
@@ -137,13 +281,15 @@ export function handleCombatAction(rawVerb) {
       log("Du hast kein Gegengift in deiner Tasche.", "log-warn");
       return true;
     }
+    stopCombatTimer();
     c.lastDodged = false;
     c.poisonImmuneThisTurn = true;
     state.inventory.splice(idx, 1);
     state.playerPoisonTurns = 0;
     state.hp = Math.min(state.maxHp, state.hp + 10);
     log("Du trinkst Gegengift! Die Vergiftung ist geheilt (+10 HP, diese Runde immun gegen Gift).", "log-success");
-    endPlayerTurn();
+    track("combat_action", { enemyId: c.enemyId, action: "gegengift", responseMs });
+    resolveEnemyTurn();
     return true;
   }
 
@@ -152,8 +298,10 @@ export function handleCombatAction(rawVerb) {
       log("Du hast keinen Apfelkuchen dabei.", "log-warn");
       return true;
     }
+    stopCombatTimer();
     c.lastDodged = false;
-    endPlayerTurn();
+    track("combat_action", { enemyId: c.enemyId, action: "apfelkuchen", responseMs });
+    resolveEnemyTurn();
     return true;
   }
 
@@ -162,14 +310,17 @@ export function handleCombatAction(rawVerb) {
       log("Du hast keine Brezel dabei.", "log-warn");
       return true;
     }
+    stopCombatTimer();
     c.lastDodged = false;
-    endPlayerTurn();
+    track("combat_action", { enemyId: c.enemyId, action: "brezel", responseMs });
+    resolveEnemyTurn();
     return true;
   }
 
   if (verb === "angreifen" || verb === "attack") {
+    stopCombatTimer();
     c.lastDodged = false;
-    const darkPenalty = isDarkWithoutTorch() ? 2 : 0;
+    const darkPenalty = isDarkWithoutLight() ? 2 : 0;
     let dmg = Math.max(1, weapon.atk + state.level + (state.bonusAtk || 0) - darkPenalty);
     if (c.shielded) {
       dmg = Math.max(2, Math.floor(dmg * 0.35));
@@ -179,7 +330,8 @@ export function handleCombatAction(rawVerb) {
     }
     c.hp -= dmg;
     state.stamina = Math.min(state.maxStamina, state.stamina + 1);
-    endPlayerTurn();
+    track("combat_action", { enemyId: c.enemyId, action: "angreifen", dmg, responseMs });
+    resolveEnemyTurn();
     return true;
   }
 
@@ -190,22 +342,32 @@ export function handleCombatAction(rawVerb) {
       return true;
     }
     if (state.stamina < ability.stamina) {
-      log(`Nicht genug Ausdauer! Du brauchst ${ability.stamina} Ausdauer (nutze 'angreifen', um +1 Ausdauer zu sammeln).`, "log-warn");
+      log(`Nicht genug Ausdauer! Du brauchst ${ability.stamina} Ausdauer (nutze \`angreifen\`, um +1 Ausdauer zu sammeln).`, "log-warn");
       return true;
     }
+    stopCombatTimer();
     state.stamina -= ability.stamina;
     c.lastDodged = ability.effect === "dodge";
     executePlayerAbility(ability, weapon);
-    endPlayerTurn();
+    track("combat_action", {
+      enemyId: c.enemyId,
+      action: ability.cmd,
+      hadTelegraph: !!c.telegraph,
+      countered: isCounterVerb(c.telegraph, ability.cmd),
+      responseMs
+    });
+    resolveEnemyTurn();
     return true;
   }
 
   return false;
 }
 
+export const handleCombatAction = applyPlayerCommand;
+
 function executePlayerAbility(ab, weapon) {
   const c = state.combat;
-  const darkPenalty = isDarkWithoutTorch() ? 2 : 0;
+  const darkPenalty = isDarkWithoutLight() ? 2 : 0;
   const atkPower = weapon.atk + (state.bonusAtk || 0);
   const countered = isCounterVerb(c.telegraph, ab.cmd);
 
@@ -288,11 +450,11 @@ function executePlayerAbility(ab, weapon) {
   }
 }
 
-function endPlayerTurn() {
+export function resolveEnemyTurn() {
   const c = state.combat;
   if (!c) return;
+  c.turns += 1;
 
-  // Companion passive assist
   if (state.companionId && c.hp > 0) {
     const comp = data.companions[state.companionId];
     if (state.companionStance === "aggressive") {
@@ -302,7 +464,6 @@ function endPlayerTurn() {
     }
   }
 
-  // Enemy status damage
   if (c.poisonTurns > 0 && c.hp > 0) {
     c.hp -= 6;
     c.poisonTurns -= 1;
@@ -319,12 +480,11 @@ function endPlayerTurn() {
     return;
   }
 
-  // Enemy turn
   if (c.stunned) {
     log(`${c.name} kann sich in dieser Runde nicht bewegen!`, "log-success");
     c.stunned = false;
   } else {
-    const darkExtra = isDarkWithoutTorch() ? 3 : 0;
+    const darkExtra = isDarkWithoutLight() ? 3 : 0;
     const incoming = (c.telegraph ? c.telegraph.damage : c.atk) + darkExtra;
 
     if (c.taunted) {
@@ -366,7 +526,6 @@ function endPlayerTurn() {
     }
   }
 
-  // Player poison damage at end of round
   if (state.playerPoisonTurns > 0 && state.hp > 0) {
     state.hp -= 4;
     state.playerPoisonTurns -= 1;
@@ -380,6 +539,8 @@ function endPlayerTurn() {
   if (state.companionCooldown > 0) state.companionCooldown -= 1;
 
   if (state.hp <= 0) {
+    stopCombatTimer();
+    track("combat_end", { enemyId: c.enemyId, outcome: "defeat", turns: c.turns });
     state.hp = Math.ceil(state.maxHp * 0.6);
     state.playerPoisonTurns = 0;
     state.roomId = "taverne";
@@ -391,16 +552,21 @@ function endPlayerTurn() {
   }
 
   log(`[Status] ${c.name}: ${c.hp}/${c.maxHp} HP${c.shielded ? " (Geschützt)" : ""}`, "log-system");
-  rollTelegraph();
+  advanceTelegraph();
+  startTurnTimer();
   saveState();
   renderHud();
 }
 
 function winCombat() {
+  stopCombatTimer();
   const c = state.combat;
+  const room = data.rooms[state.roomId];
+  track("combat_end", { enemyId: c.enemyId, outcome: "win", turns: c.turns });
+
   if (c.repeatable) {
-    if (!state.flags.sparringCleared) {
-      state.flags.sparringCleared = true;
+    if (!state.world.roomFlags.sparringCleared) {
+      state.world.roomFlags.sparringCleared = true;
       state.gold += c.gold;
       log(`🏆 Erste Übung geschafft! Du erhältst ${c.gold} Gold und ${c.xp} XP.`, "log-success");
       const gained = addXp(c.xp);
@@ -417,9 +583,15 @@ function winCombat() {
   }
 
   state.gold += c.gold;
-  if (!state.defeatedEnemies.includes(state.roomId)) {
+  if (room?.respawn) {
+    state.world.defeatedRespawns[state.roomId] = {
+      atMove: state.world.totalMoves,
+      phase: currentPhaseKey()
+    };
+  } else if (!state.defeatedEnemies.includes(state.roomId)) {
     state.defeatedEnemies.push(state.roomId);
   }
+
   log(`🏆 Sieg! Du besiegst ${c.name} und erhältst ${c.gold} Gold und ${c.xp} XP.`, "log-success");
   if (c.isBoss) {
     log("🎉 GLÜCKWUNSCH! Du hast den Steingolem besiegt und die aktuelle Welt von Wortwelt MUD gemeistert!", "log-success");
@@ -430,7 +602,8 @@ function winCombat() {
   }
   state.combat = null;
 
-  // Companion reactive low-HP prompt
+  onBountyKill(state.roomId, c.enemyId);
+
   if (state.companionId && state.hp <= state.maxHp * 0.5) {
     const comp = data.companions[state.companionId];
     state.pendingPrompt = { type: "companion_heal", amount: comp.lowHpHeal, name: comp.name };

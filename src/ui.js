@@ -1,8 +1,13 @@
-import { state, data, saveState } from "./state.js";
+import { state, data, saveState, hasLight } from "./state.js";
+import { track } from "./telemetry.js";
+import { pauseCombatTimer } from "./combat.js";
+import { getEffectiveEnemyId, getActiveNpcs, getActiveExamine } from "./parser.js";
 
 const el = {
   log: () => document.getElementById("log"),
   zoneBadge: () => document.getElementById("zone-badge"),
+  timeBadge: () => document.getElementById("time-badge"),
+  speedSelect: () => document.getElementById("speed-select"),
   hpText: () => document.getElementById("stat-hp"),
   hpBar: () => document.getElementById("bar-hp"),
   stamText: () => document.getElementById("stat-stamina"),
@@ -91,7 +96,6 @@ export function lookupWord(rawWord) {
   const direct = tryBase(key);
   if (direct) return direct;
 
-  // Basic inflection fallback for German nouns, adjectives, and verbs
   const suffixes = ["ten", "test", "tet", "est", "end", "en", "er", "es", "em", "st", "te", "e", "n", "s", "t"];
   for (const suf of suffixes) {
     if (key.length - suf.length >= 3 && key.endsWith(suf)) {
@@ -103,7 +107,9 @@ export function lookupWord(rawWord) {
 }
 
 export function showGloss(rawWord) {
+  pauseCombatTimer("Wörterbuch");
   const entry = lookupWord(rawWord);
+  track("gloss_lookup", { word: rawWord, hit: !!entry, lemma: entry?.lemma || null });
   const box = el.glossBox();
   if (entry) {
     state.vocabBook[entry.lemma] = entry;
@@ -150,6 +156,20 @@ export function renderHud() {
   badge.textContent = `${zone.name} (${zone.cefr})`;
   badge.style.color = zone.color;
   badge.style.borderColor = zone.color;
+
+  const tBadge = el.timeBadge();
+  if (tBadge) {
+    const isNight = state.world.timeOfDay === "nacht";
+    tBadge.textContent = isNight
+      ? `🌙 Nacht ${state.world.dayCount} (nachts)`
+      : `☀️ Tag ${state.world.dayCount} (tagsüber)`;
+    tBadge.classList.toggle("night", isNight);
+  }
+
+  const speedSel = el.speedSelect();
+  if (speedSel && speedSel.value !== state.combatSpeed) {
+    speedSel.value = state.combatSpeed;
+  }
 
   el.hpText().textContent = `${state.hp} / ${state.maxHp}`;
   el.hpBar().style.width = `${Math.max(0, (state.hp / state.maxHp) * 100)}%`;
@@ -207,7 +227,11 @@ export function renderHud() {
     const activeQuests = Object.values(data.npcs)
       .filter((n) => n.quest && state.quests[n.quest.id] === "active")
       .map((n) => n.quest.title);
-    qBox.textContent = activeQuests.length ? `Aufgaben: ${activeQuests.join(", ")}` : "";
+    const activeBounties = (state.world.bounties?.active || []).filter((b) => b.status === "active").length;
+    const parts = [];
+    if (activeQuests.length) parts.push(`Aufgaben: ${activeQuests.join(", ")}`);
+    if (activeBounties) parts.push(`Brett: ${activeBounties} aktiv`);
+    qBox.textContent = parts.join(" • ");
   }
 
   el.vocabCount().textContent = Object.keys(state.vocabBook).length;
@@ -224,7 +248,7 @@ export function renderHud() {
 function renderCompanion() {
   const box = el.companionBox();
   if (!state.companionId) {
-    box.innerHTML = `<span class="muted">Kein Begleiter. Besuche die Taverne im Westen!</span>`;
+    box.innerHTML = `<span class="muted">Kein Begleiter. Besuche die Taverne!</span>`;
     return;
   }
   const comp = data.companions[state.companionId];
@@ -256,12 +280,31 @@ function renderMiniMap() {
 
   const xs = zoneRooms.map((r) => r.x);
   const ys = zoneRooms.map((r) => r.y);
-  const minX = Math.min(...xs);
-  const maxX = Math.max(...xs);
-  const minY = Math.min(...ys);
-  const maxY = Math.max(...ys);
-  const cols = maxX - minX + 1;
+  let minX = Math.min(...xs);
+  let maxX = Math.max(...xs);
+  let minY = Math.min(...ys);
+  let maxY = Math.max(...ys);
 
+  const fullW = maxX - minX + 1;
+  const fullH = maxY - minY + 1;
+  const useViewport = fullW > 5 || fullH > 5;
+
+  if (useViewport) {
+    const viewCols = Math.min(5, fullW);
+    const viewRows = Math.min(5, fullH);
+    const halfX = Math.floor(viewCols / 2);
+    const halfY = Math.floor(viewRows / 2);
+    const origMinX = minX;
+    const origMaxX = maxX;
+    const origMinY = minY;
+    const origMaxY = maxY;
+    minX = Math.max(origMinX, Math.min(currentRoom.x - halfX, origMaxX - viewCols + 1));
+    maxX = minX + viewCols - 1;
+    minY = Math.max(origMinY, Math.min(currentRoom.y - halfY, origMaxY - viewRows + 1));
+    maxY = minY + viewRows - 1;
+  }
+
+  const cols = maxX - minX + 1;
   mapEl.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
 
   const byCoord = {};
@@ -269,13 +312,12 @@ function renderMiniMap() {
     byCoord[`${r.x},${r.y}`] = r;
   });
 
-  // Adjacent exits from current room (including unlocked lockedExits)
   const adjacentDirByTarget = {};
   for (const [d, targetId] of Object.entries(currentRoom.exits || {})) {
     adjacentDirByTarget[targetId] = d;
   }
   for (const [d, info] of Object.entries(currentRoom.lockedExits || {})) {
-    if (state.flags[info.flag]) adjacentDirByTarget[info.target] = d;
+    if (state.world.roomFlags[info.flag]) adjacentDirByTarget[info.target] = d;
   }
 
   for (let y = minY; y <= maxY; y++) {
@@ -286,7 +328,7 @@ function renderMiniMap() {
       if (room && state.visited.includes(room.id)) {
         cell.classList.add("visited");
         if (room.id === state.roomId) cell.classList.add("current");
-        if (room.id === "turmspitze") cell.classList.add("boss");
+        if (room.id === "turmspitze" || room.id === "glockenkrypta") cell.classList.add("boss");
         cell.title = room.name;
         cell.textContent = room.mapCode || room.name.slice(0, 2).toUpperCase();
         const adjDir = adjacentDirByTarget[room.id];
@@ -298,6 +340,22 @@ function renderMiniMap() {
         }
       }
       mapEl.appendChild(cell);
+    }
+  }
+
+  if (useViewport) {
+    const visitedInZone = zoneRooms.filter((r) => state.visited.includes(r.id));
+    const dirs = [];
+    if (visitedInZone.some((r) => r.y < minY)) dirs.push("▲ N");
+    if (visitedInZone.some((r) => r.y > maxY)) dirs.push("▼ S");
+    if (visitedInZone.some((r) => r.x < minX)) dirs.push("◄ W");
+    if (visitedInZone.some((r) => r.x > maxX)) dirs.push("► O");
+    if (dirs.length) {
+      const hint = document.createElement("div");
+      hint.className = "map-edge-hint";
+      hint.style.gridColumn = `1 / span ${cols}`;
+      hint.textContent = `Weitere Räume: ${dirs.join("  ")}`;
+      mapEl.appendChild(hint);
     }
   }
 }
@@ -336,18 +394,10 @@ function renderChips() {
     for (const ab of weapon.abilities) {
       addChip(`${ab.label} (${ab.stamina} Ausd.)`, ab.cmd, "combat");
     }
-    if (state.inventory.includes("heiltrank")) {
-      addChip("Heiltrank (+30 HP)", "trinken", "combat");
-    }
-    if (state.inventory.some((id) => id === "gegengift" || id === "gegenden_gift")) {
-      addChip("Gegengift", "gegengift", "combat");
-    }
-    if (state.inventory.includes("apfelkuchen")) {
-      addChip("Apfelkuchen (+20 HP)", "apfelkuchen", "combat");
-    }
-    if (state.inventory.includes("brezel")) {
-      addChip("Brezel (+10 HP/+1 Ausd.)", "brezel", "combat");
-    }
+    if (state.inventory.includes("heiltrank")) addChip("Heiltrank (+30 HP)", "trinken", "combat");
+    if (state.inventory.some((id) => id === "gegengift" || id === "gegenden_gift")) addChip("Gegengift", "gegengift", "combat");
+    if (state.inventory.includes("apfelkuchen")) addChip("Apfelkuchen (+20 HP)", "apfelkuchen", "combat");
+    if (state.inventory.includes("brezel")) addChip("Brezel (+10 HP/+1 Ausd.)", "brezel", "combat");
     if (state.companionId && state.companionCooldown === 0) {
       const comp = data.companions[state.companionId];
       addChip(comp.order.label, comp.order.cmd, "companion");
@@ -357,23 +407,41 @@ function renderChips() {
   }
 
   const room = data.rooms[state.roomId];
-  const dirLabels = { n: "Nord (n)", s: "Süd (s)", o: "Ost (o)", w: "West (w)" };
-  for (const dir of Object.keys(room.exits)) {
+  const dirLabels = { n: "Nord (n)", s: "Süd (s)", o: "Ost (o)", w: "West (w)", u: "Hinab (u)", h: "Hinauf (h)" };
+  for (const dir of Object.keys(room.exits || {})) {
     addChip(dirLabels[dir] || dir, dir);
   }
   if (room.lockedExits) {
     for (const [dir, info] of Object.entries(room.lockedExits)) {
-      if (state.flags[info.flag]) addChip(dirLabels[dir] || dir, dir);
+      const unlocked = state.world.roomFlags[info.flag] || (info.flag === "cellarUnlocked" && state.inventory.includes("kellerschluessel"));
+      if (unlocked) addChip(dirLabels[dir] || dir, dir);
     }
   }
+
+  if (room.id === "marktplatz") addChip("Anschlagbrett", "brett");
   if (room.trainer) addChip("Üben (Gold)", "üben");
   if (room.shop) addChip("Laden", "laden");
   if (room.safeRest) addChip("Ruhen", "ruhen");
-  if (room.lever && !state.flags[room.lever.flag]) addChip("Hebel ziehen", "hebel ziehen");
-  if (room.trackSwitch && !state.flags[room.trackSwitch.flag]) addChip("Weiche stellen", "weiche stellen");
-  if (room.chest && !state.flags[room.chest.flag]) addChip("Kiste öffnen", "öffne kiste");
+  if (room.safeWait || room.safeRest) addChip("Warten (Tag/Nacht)", "warten");
+  if (room.healingSpring && state.springUsedPhase !== `${state.world.dayCount}:${state.world.timeOfDay}`) {
+    addChip("Quelle trinken", "quelle trinken");
+  }
+  if (room.lever && !state.world.roomFlags[room.lever.flag]) addChip("Hebel ziehen", "hebel ziehen");
+  if (room.barrelSwitch && !state.world.roomFlags[room.barrelSwitch.flag]) addChip("Fass drehen", "fass drehen");
+  if (room.gateSwitch && !state.world.roomFlags[room.gateSwitch.flag]) addChip("Tor öffnen", "tor öffnen");
+  if (room.trackSwitch && !state.world.roomFlags[room.trackSwitch.flag]) addChip("Weiche stellen", "weiche stellen");
+  if (room.chest && !state.world.roomFlags[room.chest.flag]) addChip("Kiste öffnen", "öffne kiste");
+  if (room.id === "unterirdischer_kanal" && !state.world.roomFlags.cryptDrained) {
+    if (state.chimeSequence.length < 3) {
+      addChip("Läute Morgen", "läute morgen");
+      addChip("Läute Abend", "läute abend");
+      addChip("Läute Mitternacht", "läute mitternacht");
+    } else {
+      addChip("Schleuse öffnen", "schleuse öffnen");
+    }
+  }
 
-  const isDark = !!(room.dark && !state.inventory.includes("fackel"));
+  const isDark = !!((room.dark || (room.nightDark && state.world.timeOfDay === "nacht")) && !hasLight());
   if (!isDark) {
     for (const itemId of room.items || []) {
       if (!state.takenItems[`${room.id}:${itemId}`]) {
@@ -381,15 +449,15 @@ function renderChips() {
         addChip(`Nimm ${name}`, `nimm ${name}`);
       }
     }
+    const ex = getActiveExamine(room);
+    for (const [k, v] of Object.entries(ex)) {
+      if (k !== "anschlagbrett") addChip(`Untersuche ${v.label}`, `untersuchen ${k}`);
+    }
   }
-  for (const npcId of room.npcs || []) {
+  for (const npcId of getActiveNpcs(room)) {
     const npcName = data.npcs[npcId]?.name || data.companions[npcId]?.name || npcId;
-    if (data.npcs[npcId]) {
-      addChip(`Sprich mit ${npcName}`, `sprich mit ${npcName}`);
-    }
-    if (data.companions[npcId] && state.companionId !== npcId) {
-      addChip(`Rekrutiere ${npcName}`, `rekrutiere ${npcId}`, "companion");
-    }
+    if (data.npcs[npcId]) addChip(`Sprich mit ${npcName}`, `sprich mit ${npcName}`);
+    if (data.companions[npcId] && state.companionId !== npcId) addChip(`Rekrutiere ${npcName}`, `rekrutiere ${npcId}`, "companion");
   }
-  if (room.enemy && !state.defeatedEnemies.includes(room.id)) addChip("Angreifen", "angreifen", "combat");
+  if (getEffectiveEnemyId(room)) addChip("Angreifen", "angreifen", "combat");
 }

@@ -1,5 +1,6 @@
 import { state, data, saveState, foldUmlauts } from "./state.js";
 import { log, renderHud } from "./ui.js";
+import { track } from "./telemetry.js";
 
 const panel = () => document.getElementById("minigame-panel");
 
@@ -100,8 +101,10 @@ function renderMinigame() {
 function submitAnswer(choice) {
   const mg = state.minigame;
   const q = mg.queue.shift();
+  const isCorrect = choice === q.answer;
+  track("minigame_answer", { zoneId: mg.zoneId, correct: isCorrect });
 
-  if (choice === q.answer) {
+  if (isCorrect) {
     mg.streak += 1;
     const mult = mg.streak >= 4 ? 2 : mg.streak >= 2 ? 1.5 : 1;
     const reward = Math.round(mg.baseGold * mult);

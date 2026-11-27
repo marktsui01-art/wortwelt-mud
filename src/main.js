@@ -14,6 +14,9 @@ import {
 } from "./state.js";
 import { log, showGloss, renderHud, setCommandHandler } from "./ui.js";
 import { parseCommand, describeRoom } from "./parser.js";
+import { syncCombatSpeedTimer, resumeCombatTimer, stopCombatTimer } from "./combat.js";
+import { track, exportTelemetryJsonl } from "./telemetry.js";
+import { ensureBounties } from "./bounty.js";
 
 async function loadJson(path) {
   const res = await fetch(path);
@@ -91,10 +94,11 @@ function renderSaveModal() {
       loadBtn.addEventListener("click", () => {
         const res = loadFromSlot(slot.id);
         if (res.ok) {
+          stopCombatTimer();
           closeSaveModal();
           document.getElementById("log").innerHTML = "";
           log(`💾 Spielstand aus Slot ${slot.id} fortgesetzt (Level ${res.meta.level}, ${res.meta.gold} Gold).`, "log-success");
-          describeRoom();
+          describeRoom(true);
           renderHud();
         }
       });
@@ -139,13 +143,15 @@ async function boot() {
     ]);
     Object.assign(data, { zones, rooms, items, enemies, companions, npcs, grammarDecks, dictionary });
   } catch (err) {
-    log("Fehler beim Laden der JSON-Daten. Bitte starte einen lokalen HTTP-Server (z.B. `python3 -m http.server 8000`).", "log-danger");
+    log("Fehler beim Laden der JSON-Daten. Bitte starte `python3 scripts/dev_server.py` oder `python3 -m http.server 8000`.", "log-danger");
     console.error(err);
     return;
   }
 
   const loadInfo = loadState();
+  ensureBounties();
   setCommandHandler(parseCommand);
+  track("session_start", { restored: loadInfo.restored, roomId: state.roomId });
 
   const form = document.getElementById("cmd-form");
   const input = document.getElementById("cmd-input");
@@ -163,6 +169,8 @@ async function boot() {
     }
     parseCommand(val);
   });
+
+  input.addEventListener("input", () => resumeCombatTimer());
 
   input.addEventListener("keydown", (e) => {
     if (!cmdHistory.length) return;
@@ -188,6 +196,17 @@ async function boot() {
     }
   });
 
+  const speedSel = document.getElementById("speed-select");
+  if (speedSel) {
+    speedSel.value = state.combatSpeed || "relaxed";
+    speedSel.addEventListener("change", () => {
+      state.combatSpeed = speedSel.value;
+      saveState();
+      syncCombatSpeedTimer();
+      log(`⏱️ Kampftempo geändert: ${speedSel.options[speedSel.selectedIndex].text}`, "log-system");
+    });
+  }
+
   document.getElementById("btn-save").addEventListener("click", openSaveModal);
   document.getElementById("btn-save-close").addEventListener("click", closeSaveModal);
   document.getElementById("save-modal-backdrop").addEventListener("click", closeSaveModal);
@@ -208,6 +227,25 @@ async function boot() {
     log(`💾 Spielstand als JSON exportiert (wortwelt_save_${day}.json).`, "log-success");
   });
 
+  const telemetryBtn = document.getElementById("btn-telemetry-export");
+  if (telemetryBtn) {
+    telemetryBtn.addEventListener("click", () => {
+      const jsonl = exportTelemetryJsonl();
+      if (!jsonl) {
+        log("Noch keine Telemetrie-Ereignisse aufgezeichnet.", "log-warn");
+        return;
+      }
+      const blob = new Blob([jsonl], { type: "application/x-ndjson;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "wortwelt_telemetry.jsonl";
+      a.click();
+      URL.revokeObjectURL(url);
+      log("📊 Telemetrie-Log exportiert (wortwelt_telemetry.jsonl).", "log-success");
+    });
+  }
+
   const fileInput = document.getElementById("save-file-input");
   document.getElementById("btn-save-import").addEventListener("click", () => {
     fileInput.value = "";
@@ -223,10 +261,11 @@ async function boot() {
       log(`❌ ${res.error}`, "log-danger");
       return;
     }
+    stopCombatTimer();
     closeSaveModal();
     document.getElementById("log").innerHTML = "";
     log(`💾 Spielstand aus Datei geladen (${res.meta.roomName}, Level ${res.meta.level}, ${res.meta.gold} Gold).`, "log-success");
-    describeRoom();
+    describeRoom(true);
     renderHud();
   });
 
@@ -254,10 +293,12 @@ async function boot() {
 
   document.getElementById("btn-reset").addEventListener("click", () => {
     if (!confirm("Spielstand wirklich zurücksetzen?")) return;
+    stopCombatTimer();
     resetState();
+    ensureBounties();
     document.getElementById("log").innerHTML = "";
     log("Willkommen zurück in Wortwelt MUD v2!", "log-system");
-    describeRoom();
+    describeRoom(true);
     renderHud();
   });
 

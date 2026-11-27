@@ -1,6 +1,6 @@
 const SAVE_KEY = "wortwelt_mud_v2_save";
 const SLOT_KEY_PREFIX = "wortwelt_mud_v2_slot_";
-const SAVE_VERSION = 2;
+const SAVE_VERSION = 3;
 
 export const data = {
   zones: {},
@@ -23,10 +23,44 @@ export function foldUmlauts(str) {
     .replace(/ß/g, "ss");
 }
 
+function createDefaultRoomFlags() {
+  return {
+    mineShortcutOpen: false,
+    mineCartCleared: false,
+    tiefschachtChestOpen: false,
+    weaponSharpened: false,
+    sparringCleared: false,
+    friedhofGateOpen: false,
+    cellarUnlocked: false,
+    smugglerDoorOpen: false,
+    cryptDrained: false,
+    cryptShortcutOpen: false,
+    bellRestored: false
+  };
+}
+
+function createDefaultWorld() {
+  return {
+    timeOfDay: "tag",
+    dayCount: 1,
+    phaseMoves: 0,
+    totalMoves: 0,
+    defeatedRespawns: {},
+    roomFlags: createDefaultRoomFlags(),
+    bounties: {
+      active: [],
+      completedCount: 0,
+      lastRefreshKey: ""
+    }
+  };
+}
+
 export function createInitialState() {
+  const world = createDefaultWorld();
   return {
     roomId: "marktplatz",
     visited: ["marktplatz"],
+    visitedPhase: {},
     hp: 60,
     maxHp: 60,
     stamina: 4,
@@ -36,19 +70,17 @@ export function createInitialState() {
     gold: 25,
     bonusAtk: 0,
     playerPoisonTurns: 0,
+    combatSpeed: "relaxed",
     weaponId: "schwert_schild",
     ownedWeapons: ["schwert_schild"],
     inventory: ["heiltrank"],
     quests: {},
-    flags: {
-      mineShortcutOpen: false,
-      mineCartCleared: false,
-      tiefschachtChestOpen: false,
-      weaponSharpened: false,
-      sparringCleared: false
-    },
+    world,
+    flags: world.roomFlags,
     defeatedEnemies: [],
     takenItems: {},
+    springUsedPhase: null,
+    chimeSequence: [],
     companionId: null,
     companionStance: "defensive",
     companionCooldown: 0,
@@ -62,17 +94,52 @@ export function createInitialState() {
 
 export let state = createInitialState();
 
+export function currentPhaseKey() {
+  const w = state.world || createDefaultWorld();
+  return `${w.dayCount}:${w.timeOfDay}`;
+}
+
+export function hasLight() {
+  return state.inventory.includes("fackel") || state.inventory.includes("laterne");
+}
+
 function normalizeLoadedState(parsed) {
   const init = createInitialState();
   const safe = parsed && typeof parsed === "object" ? parsed : {};
+  const defaultWorld = createDefaultWorld();
+  const parsedWorld = safe.world && typeof safe.world === "object" ? safe.world : {};
+  const mergedFlags = {
+    ...createDefaultRoomFlags(),
+    ...(safe.flags || {}),
+    ...(parsedWorld.roomFlags || {})
+  };
+  const world = {
+    ...defaultWorld,
+    ...parsedWorld,
+    defeatedRespawns: { ...(parsedWorld.defeatedRespawns || {}) },
+    roomFlags: mergedFlags,
+    bounties: {
+      ...defaultWorld.bounties,
+      ...(parsedWorld.bounties || {}),
+      active: Array.isArray(parsedWorld.bounties?.active) ? parsedWorld.bounties.active : []
+    }
+  };
+
   const merged = {
     ...init,
     ...safe,
-    flags: { ...init.flags, ...(safe.flags || {}) },
+    world,
+    flags: world.roomFlags,
     quests: { ...(safe.quests || {}) },
+    visitedPhase: { ...(safe.visitedPhase || {}) },
+    chimeSequence: Array.isArray(safe.chimeSequence) ? safe.chimeSequence : [],
     combat: null,
     minigame: null
   };
+
+  if (!["relaxed", "normal", "fast"].includes(merged.combatSpeed)) {
+    merged.combatSpeed = "relaxed";
+  }
 
   if (Object.keys(data.rooms).length > 0 && !data.rooms[merged.roomId]) {
     merged.roomId = "marktplatz";
@@ -102,6 +169,8 @@ function normalizeLoadedState(parsed) {
 function serializeSave(label = "Auto-Save") {
   const roomName = data.rooms[state.roomId]?.name || state.roomId;
   const questsDone = Object.values(state.quests || {}).filter((v) => v === "completed").length;
+  const copy = { ...state, combat: null, minigame: null };
+  copy.flags = state.world.roomFlags;
   return {
     version: SAVE_VERSION,
     savedAt: new Date().toISOString(),
@@ -113,7 +182,7 @@ function serializeSave(label = "Auto-Save") {
       gold: state.gold,
       questsDone
     },
-    state: { ...state, combat: null, minigame: null }
+    state: copy
   };
 }
 
