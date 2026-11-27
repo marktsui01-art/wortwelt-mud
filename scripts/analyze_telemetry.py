@@ -29,6 +29,12 @@ def analyze(path: pathlib.Path) -> dict:
     quests = []
     bounties = []
     time_shifts = 0
+    shop_buys = []
+    weapon_equips = []
+    gold_series = []
+    telegraph_checks = 0
+    telegraph_hits = 0
+    enemy_stats = {}
     total = 0
 
     with path.open("r", encoding="utf-8") as fh:
@@ -43,6 +49,8 @@ def analyze(path: pathlib.Path) -> dict:
             total += 1
             if ev.get("sessionId"):
                 sessions.add(ev["sessionId"])
+            if isinstance(ev.get("gold"), (int, float)):
+                gold_series.append(int(ev["gold"]))
             etype = ev.get("type", "unknown")
             event_types[etype] += 1
             d = ev.get("data") or {}
@@ -63,8 +71,18 @@ def analyze(path: pathlib.Path) -> dict:
                     combat_timeouts += 1
                 if isinstance(d.get("responseMs"), (int, float)):
                     combat_response_ms.append(d["responseMs"])
+                if d.get("hadTelegraph"):
+                    telegraph_checks += 1
+                    if d.get("countered"):
+                        telegraph_hits += 1
             elif etype == "combat_end":
-                combat_outcomes[d.get("outcome", "unknown")] += 1
+                outcome = d.get("outcome", "unknown")
+                combat_outcomes[outcome] += 1
+                eid = d.get("enemyId", "unknown")
+                st = enemy_stats.setdefault(eid, {"win": 0, "defeat": 0, "flee": 0, "turns": []})
+                st[outcome] = st.get(outcome, 0) + 1
+                if isinstance(d.get("turns"), (int, float)):
+                    st["turns"].append(d["turns"])
             elif etype == "minigame_answer":
                 if d.get("correct"):
                     mg_correct += 1
@@ -76,12 +94,32 @@ def analyze(path: pathlib.Path) -> dict:
                 bounties.append(f"{d.get('bountyId')}:{d.get('status')}")
             elif etype == "time_shift":
                 time_shifts += 1
+            elif etype == "shop_buy":
+                shop_buys.append(f"{d.get('itemId')}({d.get('price', 0)}g)")
+            elif etype == "weapon_equip":
+                weapon_equips.append(f"{d.get('fromWeaponId')}->{d.get('weaponId')}")
 
     avg_ms = round(sum(combat_response_ms) / len(combat_response_ms)) if combat_response_ms else 0
+    total_spent = sum(
+        int(x.split("(")[1].rstrip("g)")) for x in shop_buys if "(" in x
+    )
+    gold_summary = (
+        f"{gold_series[0]} -> max {max(gold_series)} -> {gold_series[-1]}"
+        if gold_series
+        else "n/a"
+    )
+    counter_pct = f"{round((telegraph_hits / telegraph_checks) * 100)}%" if telegraph_checks else "n/a"
     print(f"=== Telemetry Summary ({path.name}) ===")
     print(f"Events: {total} | Sessions: {len(sessions)} | Unique rooms entered: {len(rooms)}")
     print(f"Time shifts: {time_shifts}")
-    print(f"Combat: starts={combat_starts}, outcomes={dict(combat_outcomes)}, timeouts={combat_timeouts}, avgResponseMs={avg_ms}")
+    print(f"Combat: starts={combat_starts}, outcomes={dict(combat_outcomes)}, timeouts={combat_timeouts}, avgResponseMs={avg_ms}, telegraphCounter={telegraph_hits}/{telegraph_checks} ({counter_pct})")
+    if enemy_stats:
+        per_enemy = {
+            k: f"w={v['win']}/d={v['defeat']}/f={v['flee']}, avgT={(sum(v['turns'])/len(v['turns'])):.1f}"
+            for k, v in enemy_stats.items() if v["turns"]
+        }
+        print(f"Combat per enemy: {per_enemy}")
+    print(f"Economy: gold=[{gold_summary}], spent={total_spent}g, buys={shop_buys}, equips={weapon_equips}")
     print(f"Minigame answers: correct={mg_correct}, wrong={mg_wrong}")
     print(f"Gloss lookups: hits={gloss_hits}, misses={sum(gloss_misses.values())} -> top misses: {gloss_misses.most_common(15)}")
     print(f"Unknown commands ({sum(unknown_cmds.values())}): {unknown_cmds.most_common(15)}")

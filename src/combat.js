@@ -254,7 +254,10 @@ export function applyPlayerCommand(rawVerb) {
   if (state.companionId) {
     const comp = data.companions[state.companionId];
     const order = comp.order;
-    if (verb === foldUmlauts(order.cmd) || order.aliases.some((a) => foldUmlauts(a) === verb)) {
+    const orderVerb = verb
+      .replace(new RegExp(`^(${foldUmlauts(comp.name)}|${foldUmlauts(comp.id)})\\s*[:\\-,]?\\s+`), "")
+      .trim();
+    if (orderVerb === foldUmlauts(order.cmd) || order.aliases.some((a) => foldUmlauts(a) === orderVerb)) {
       if (state.companionCooldown > 0) {
         log(`${comp.name} braucht noch ${state.companionCooldown} Runde(n) zum Erholen.`, "log-system");
         return true;

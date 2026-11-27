@@ -293,7 +293,7 @@ export function parseCommand(rawInput) {
     return;
   }
 
-  if (["blocken", "kontern", "konter", "parieren", "ausweichen", "vergiften", "betaeuben", "zerschmettern", "einfrieren", "entzuenden", "fliehen"].includes(folded)) {
+  if (["blocken", "kontern", "konter", "parieren", "ausweichen", "vergiften", "betaeuben", "zerschmettern", "einfrieren", "entzuenden", "fliehen", "schlagen"].includes(folded)) {
     log("Du befindest dich gerade nicht in einem Kampf.", "log-system");
     return;
   }
@@ -321,7 +321,7 @@ export function parseCommand(rawInput) {
 
   const room = data.rooms[state.roomId];
 
-  if (["schauen", "look", "umsehen", "l"].includes(folded)) {
+  if (["schauen", "look", "look around", "umsehen", "l"].includes(folded)) {
     track("command", { raw: trimmed, kind: "look" });
     describeRoom(true);
     return;
@@ -330,9 +330,31 @@ export function parseCommand(rawInput) {
   if (["hilfe", "help", "?"].includes(folded)) {
     track("command", { raw: trimmed, kind: "help" });
     log(
-      "Befehle: `n`/`s`/`o`/`w`/`u`/`h` (gehen), `schauen`, `untersuchen [ziel]`, `sprich mit [name]`, `frag [name] nach [thema]`, `brett`, `auftrag [1-3]`, `nimm [ding]`, `öffne kiste`, `laden`, `kaufen [ding]`, `rüste [waffe]`, `üben`, `ruhen`, `warten`, `rekrutiere [lukas/mira]`, `angreifen`, `trinken`, `gegengift`, `inventar`, `aufgaben`, `speichern [1-3]`, `fortsetzen [1-3]`, `spielstand`.",
+      "Befehle: `n`/`s`/`o`/`w`/`u`/`h` (gehen), `schauen`, `untersuchen [ziel]`, `sprich mit [name]`, `frag [name] nach [thema]`, `brett`, `auftrag [1-3]`, `nimm [ding]`, `öffne kiste`, `laden`, `kaufen [ding]`, `rüste [waffe]`, `üben`, `ruhen`, `warten`, `rekrutiere [lukas/mira]`, `entlasse`, `angreifen`, `trinken`, `gegengift`, `inventar`, `aufgaben`, `speichern [1-3]`, `fortsetzen [1-3]`, `spielstand`.",
       "log-system"
     );
+    return;
+  }
+
+  if (folded.startsWith("hilfe ") || folded.startsWith("help ")) {
+    const topic = folded.replace(/^(hilfe|help)\s+/, "");
+    track("command", { raw: trimmed, kind: "help", topic });
+    if (topic.includes("rekrutiere") || topic.includes("begleiter") || topic.includes("lukas") || topic.includes("mira")) {
+      log("Hilfe Begleiter: Sprich in der Taverne mit Lukas (`rekrutiere lukas`) oder Mira (`rekrutiere mira`). Mit `entlasse` kehrst du allein zurück (+20% Solo-Mut-Bonus!).", "log-system");
+    } else if (topic.includes("aufgabe") || topic.includes("quest")) {
+      log("Hilfe Aufgaben: Tippe `aufgaben` für aktive Quests & Aufträge, oder schau am Dorfplatz aufs Anschlagbrett (`brett`, `auftrag 1`–`3`).", "log-system");
+    } else if (topic.includes("spielstand") || topic.includes("speichern") || topic.includes("fortsetzen")) {
+      log("Hilfe Spielstand: `speichern 1`–`3` speichert in einen Slot, `fortsetzen 1`–`3` lädt ihn. Auto-Save lädt beim Neuladen automatisch.", "log-system");
+    } else if (topic.includes("kampf") || topic.includes("angreif")) {
+      log("Hilfe Kampf: `angreifen` (oder `schlagen`) startet und greift an. Achte auf Warnungen für deine Waffenfähigkeiten (`inventar`), `trinken`, `gegengift` oder `fliehen`.", "log-system");
+    } else if (topic.includes("brett") || topic.includes("auftrag")) {
+      log("Hilfe Anschlagbrett: Steht auf dem Dorfplatz (`brett` zeigt 3 Aufträge, `auftrag 1`–`3` nimmt einen an).", "log-system");
+    } else {
+      log(
+        "Befehle: `n`/`s`/`o`/`w`/`u`/`h`, `schauen`, `untersuchen [ziel]`, `sprich mit [name]`, `brett`, `nimm [ding]`, `laden`, `kaufen [ding]`, `rekrutiere [name]`, `entlasse`, `angreifen`, `inventar`, `aufgaben`, `spielstand`.",
+        "log-system"
+      );
+    }
     return;
   }
 
@@ -363,6 +385,11 @@ export function parseCommand(rawInput) {
     log(`💾 Spielstand aus Slot ${slotId} fortgesetzt (Level ${res.meta.level}, ${res.meta.gold} Gold).`, "log-success");
     describeRoom(true);
     renderHud();
+    return;
+  }
+
+  if (["laden auto-save", "laden autosave", "auto-save", "autosave", "fortsetzen auto-save", "fortsetzen autosave"].includes(folded)) {
+    log("💾 Dein Auto-Save wird beim Neuladen der Seite automatisch fortgesetzt (`spielstand` für Slots 1–3).", "log-system");
     return;
   }
 
@@ -404,7 +431,7 @@ export function parseCommand(rawInput) {
     return;
   }
 
-  if (["aufgaben", "quests", "quest"].includes(folded)) {
+  if (["aufgaben", "aufgabe", "quests", "quest"].includes(folded)) {
     const active = [];
     const done = [];
     for (const npc of Object.values(data.npcs)) {
@@ -787,7 +814,9 @@ export function parseCommand(rawInput) {
     }
     const item = data.items[foundId];
     if (item.type === "weapon" && state.ownedWeapons.includes(foundId)) {
+      const fromWeaponId = state.weaponId;
       state.weaponId = foundId;
+      if (fromWeaponId !== foundId) track("weapon_equip", { weaponId: foundId, fromWeaponId });
       log(`Du rüstest ${item.name} wieder aus.`, "log-success");
       saveState();
       renderHud();
@@ -798,9 +827,12 @@ export function parseCommand(rawInput) {
       return;
     }
     state.gold -= item.price;
+    track("shop_buy", { itemId: foundId, price: item.price, itemType: item.type });
     if (item.type === "weapon") {
+      const fromWeaponId = state.weaponId;
       state.ownedWeapons.push(foundId);
       state.weaponId = foundId;
+      if (fromWeaponId !== foundId) track("weapon_equip", { weaponId: foundId, fromWeaponId });
       log(`Du kaufst und rüstest ${item.name} aus! Neue Fähigkeiten freigeschaltet.`, "log-success");
     } else {
       state.inventory.push(foundId);
@@ -820,7 +852,9 @@ export function parseCommand(rawInput) {
       log("Diese Waffe besitzt du nicht.", "log-warn");
       return;
     }
+    const fromWeaponId = state.weaponId;
     state.weaponId = foundId;
+    if (fromWeaponId !== foundId) track("weapon_equip", { weaponId: foundId, fromWeaponId });
     log(`Du rüstest ${data.items[foundId].name} aus.`, "log-success");
     saveState();
     renderHud();
@@ -882,6 +916,17 @@ export function parseCommand(rawInput) {
       return;
     }
     log("Im Einzelspielermodus ist kein anderer Spieler zum Tauschen hier.", "log-system");
+    return;
+  }
+
+  if (folded === "rekrutiere") {
+    const comps = getActiveNpcs(room).filter((id) => data.companions[id]);
+    if (comps.length) {
+      const opts = comps.map((id) => `\`rekrutiere ${id}\``).join(" oder ");
+      log(`Wen möchtest du rekrutieren? Hier sind: ${opts}.`, "log-system");
+    } else {
+      log("Wen möchtest du rekrutieren? Besuche die Taverne (`rekrutiere lukas` oder `rekrutiere mira`)!", "log-system");
+    }
     return;
   }
 
@@ -1023,8 +1068,63 @@ export function parseCommand(rawInput) {
     return;
   }
 
+  // Bare NPC or companion name in current room -> talk to them
+  const directNpcId = getActiveNpcs(room).find((id) => {
+    const npc = data.npcs[id];
+    const comp = data.companions[id];
+    const name = npc?.name || comp?.name || id;
+    return foldUmlauts(id) === folded || foldUmlauts(name) === folded;
+  });
+  if (directNpcId) {
+    handleNpcTalk(directNpcId);
+    return;
+  }
+
+  const suggestion = suggestCommand(folded);
   track("command", { raw: trimmed, unknown: true, inCombat: false });
-  log("Diesen Befehl kenne ich nicht. Tippe `hilfe` für eine Übersicht.", "log-warn");
+  log(
+    suggestion
+      ? `Diesen Befehl kenne ich nicht. Meinst du \`${suggestion}\`? (Tippe \`hilfe\` für eine Übersicht.)`
+      : "Diesen Befehl kenne ich nicht. Tippe `hilfe` für eine Übersicht.",
+    "log-warn"
+  );
+}
+
+const KNOWN_COMMANDS = [
+  "schauen", "untersuchen", "sprich mit", "frag", "brett", "auftrag", "nimm",
+  "kaufen", "laden", "rueste", "ueben", "ruhen", "warten", "rekrutiere",
+  "entlasse", "angreifen", "trinken", "gegengift", "inventar", "aufgaben",
+  "spielstand", "speichern", "fortsetzen", "hilfe"
+];
+
+function editDistance(a, b) {
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+  }
+  return dp[a.length][b.length];
+}
+
+function suggestCommand(folded) {
+  const word = folded.split(/\s+/)[0];
+  if (!word || word.length < 4) return null;
+  let best = null;
+  let bestDist = 3;
+  for (const cmd of KNOWN_COMMANDS) {
+    const dist = editDistance(word, cmd.split(/\s+/)[0]);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = cmd;
+    }
+  }
+  return best;
 }
 
 function handleNpcTalk(npcId) {

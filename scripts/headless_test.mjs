@@ -354,18 +354,38 @@ const goldBeforeSolo = game.state.gold;
 game.startCombat("waldratte");
 const combatHelp = run("hilfe");
 check("Combat hilfe prints weapon skills cleanly", combatHelp.includes("Kampf-Hilfe") && combatHelp.includes("blocken"));
+check("lukas: lenk ihn ab prefix works in combat", (() => {
+  game.state.companionId = "lukas";
+  game.state.companionCooldown = 0;
+  const out = run("lukas: lenk ihn ab");
+  game.state.companionId = null;
+  return out.includes("lenk ihn ab");
+})());
 check("schlagen works as angreifen alias", run("schlagen").includes("Schaden"));
 const parOut = run("parieren");
 const konOut = run("konter");
 check("parieren & konter aliases accepted in combat", parOut.includes("Abwehrstellung") && (konOut.includes("konterst") || konOut.includes("Konter")), `${parOut} | ${konOut}`);
 check("Solo-Mut +20% gold bonus granted on solo win", autoFight() && game.state.gold >= goldBeforeSolo + Math.round(game.data.enemies.waldratte.gold * 1.2));
 
+// #30 & live-telemetry parser polish
+game.state.roomId = "schmiede";
+game.state.gold = 200;
+check("Shop buy zwillingsdolche tracks shop_buy & weapon_equip", run("kaufen zwillingsdolche").includes("rüstest") && game.state.weaponId === "zwillingsdolche");
+check("rüste schwert tracks weapon_equip", run("rüste schwert").includes("rüstest") && game.state.weaponId === "schwert_schild");
+check("schlagen out of combat handled gracefully", run("schlagen").includes("nicht in einem Kampf"));
+check("aufgabe singular works", run("aufgabe").includes("Aufgaben"));
+check("look around works", run("look around").includes("Schmiede"));
+check("hilfe rekrutiere prints companion help", run("hilfe rekrutiere").includes("Taverne"));
+check("bare rekrutiere prompts cleanly", run("rekrutiere").includes("Wen möchtest du"));
+check("bare NPC name konrad routes to talk", run("konrad").includes("Konrad"));
+check("Typo suggestion triggers for angriefen", run("angriefen").includes("angreifen"));
+
 // 8. Log & telemetry integrity
 const badUndef = logs.filter((l) => /\bundefined\b|\bNaN\b/.test(l.text));
 check("Zero undefined/NaN in logs", badUndef.length === 0);
 const tel = game.getTelemetryEvents();
 const types = new Set(tel.map((e) => e.type));
-for (const req of ["room_enter", "gloss_lookup", "combat_start", "combat_action", "combat_end", "minigame_answer", "quest_update", "bounty_update", "time_shift"]) {
+for (const req of ["room_enter", "gloss_lookup", "combat_start", "combat_action", "combat_end", "minigame_answer", "quest_update", "bounty_update", "time_shift", "shop_buy", "weapon_equip"]) {
   check(`Telemetry logged ${req}`, types.has(req));
 }
 const timeouts = tel.filter((e) => e.type === "combat_action" && e.data?.timedOut);

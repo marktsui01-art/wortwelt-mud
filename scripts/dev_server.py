@@ -135,10 +135,15 @@ class ThreadingHTTPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
 
 
 def main():
+    global TELEMETRY_DIR, TELEMETRY_FILE
     parser = argparse.ArgumentParser(description="Wortwelt MUD v2 dev server with telemetry")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--bind", default="127.0.0.1")
+    parser.add_argument("--telemetry-file", default=str(TELEMETRY_FILE))
     args = parser.parse_args()
+
+    TELEMETRY_FILE = pathlib.Path(args.telemetry_file).resolve()
+    TELEMETRY_DIR = TELEMETRY_FILE.parent
 
     os.chdir(ROOT_DIR)
     server = ThreadingHTTPServer((args.bind, args.port), MudDevHandler)
