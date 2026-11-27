@@ -17,6 +17,21 @@ To analyze collected telemetry logs:
 python3 scripts/analyze_telemetry.py telemetry/events.jsonl
 ```
 
+## Testing, Balance & CLI Play
+Run the `<1s` headless world validator, regression suite, and Monte Carlo combat sweep in pure Node (v22+):
+
+```bash
+node scripts/validate_world.mjs && node scripts/headless_test.mjs && node scripts/balance_sweep.mjs
+```
+
+Play or run blind learner sessions in headless Immersion Mode via CLI:
+
+```bash
+node scripts/cli_play.mjs --session /tmp/mud_save.json --new --immersion --cmd "untersuchen brunnen"
+```
+
+With `dev_server.py --port 8765` and headless Chromium running, verify live DOM/HUD and telemetry ingestion via `node scripts/ui_smoke_cdp.mjs`.
+
 ## Features
 - **47 Handcrafted Rooms across 4 Zones:**
   - *Das Dorf* (A2, **28 surface rooms** across *Dorfkern*, *Mühle/Felder/Friedhof*, and *Südwald* timed-respawn hunting loop)

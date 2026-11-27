@@ -28,8 +28,12 @@ const el = {
 };
 
 let commandHandler = () => {};
+let logSink = null;
 export function setCommandHandler(fn) {
   commandHandler = fn;
+}
+export function setLogSink(fn) {
+  logSink = typeof fn === "function" ? fn : null;
 }
 
 function escapeHtml(str) {
@@ -71,10 +75,13 @@ function tokenizeToGlossHtml(text) {
 }
 
 export function log(text, cls = "log-room") {
+  if (logSink) logSink(text, cls);
+  if (typeof document === "undefined") return;
+  const container = el.log();
+  if (!container) return;
   const div = document.createElement("div");
   div.className = `log-entry ${cls}`;
   div.innerHTML = tokenizeToGlossHtml(text);
-  const container = el.log();
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
 }
@@ -110,10 +117,14 @@ export function showGloss(rawWord) {
   pauseCombatTimer("Wörterbuch");
   const entry = lookupWord(rawWord);
   track("gloss_lookup", { word: rawWord, hit: !!entry, lemma: entry?.lemma || null });
-  const box = el.glossBox();
   if (entry) {
     state.vocabBook[entry.lemma] = entry;
     saveState();
+  }
+  if (typeof document === "undefined") return entry;
+  const box = el.glossBox();
+  if (!box) return entry;
+  if (entry) {
     box.innerHTML = "";
     const title = document.createElement("div");
     const strong = document.createElement("strong");
@@ -144,10 +155,13 @@ export function showGloss(rawWord) {
     msg.textContent = "Kein Eintrag im lokalen Wörterbuch.";
     box.append(title, msg);
   }
-  el.vocabCount().textContent = Object.keys(state.vocabBook).length;
+  const vc = el.vocabCount();
+  if (vc) vc.textContent = Object.keys(state.vocabBook).length;
+  return entry;
 }
 
 export function renderHud() {
+  if (typeof document === "undefined" || !el.zoneBadge()) return;
   const room = data.rooms[state.roomId];
   const zone = data.zones[room.zone];
   const weapon = data.items[state.weaponId];

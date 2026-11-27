@@ -22,4 +22,17 @@ End-to-end automated browser playtests in headless Chromium against `scripts/dev
 3. **`jaegerhuette` examine key mismatch (`data/rooms.json`):** Aligned key `"trophäe"` → `"jagdkarte"` to match its `"Jagdkarte"` label.
 4. **Repeatable training & non-combat feedback (`src/ui.js`, `src/parser.js`):** Labeled `strohpuppe` chip as `Übungskampf`, added friendly hint when typing movement directions inside combat, and handled combat verbs typed immediately after combat ends cleanly without noisy `unknown` telemetry.
 
+## Headless Harness, Monte Carlo Balance Sweep & Blind Learner Playtest
+- **Headless Regression Suite (`scripts/headless_test.mjs`):** **77 / 77 checks pass in 168.5ms** (pure Node ESM with manual combat clock — ~1,000x faster than multi-minute Chromium runs).
+- **World Validator (`scripts/validate_world.mjs`):** **47 rooms**, `0` structural errors, **1,222 dictionary entries** (**99.0%** Dorf + Gewölbe + Mine content-word coverage).
+- **Monte Carlo Balance Sweep (`scripts/balance_sweep.mjs`):** **2,160 simulated fights** (60 trials x 12 enemies x 4 weapons x 3 companion states), **0 outliers** (`win% >= 93%` solo, `100%` with companions, `<= 13.0` avg turns). Adding a blockable claw telegraph to `kellerkaefer` reduced `Schwert & Schild` solo average turns from **11.9t** to **5.8t**.
+- **Blind A2/B1 Learner Playtest (`scripts/cli_play.mjs` in Immersion Mode):** Fresh isolated subagent with zero access to source/JSON files visited **26 rooms**, reached Level 4 / 314 Gold, won 5/5 fights, solved *Die verschollene Dorfglocke* 100% from German clues, and hit **37 / 38** gloss lookups across **172 telemetry events**.
+- **UI & Telemetry Browser Smoke (`scripts/ui_smoke_cdp.mjs`):** **9 / 9 checks pass in 6.5s** in headless Chromium (`Network.setCacheDisabled: true`, injectable debug clock) with live `/api/telemetry` ingestion and `0` console/runtime/HTTP errors.
+
+### Blind Playtest Issues Found — Fixed
+1. **Immersion Mode combat & starter weapon discoverability (`src/parser.js`, `src/combat.js`, `data/items.json`):** `hilfe` during combat was tracked as an unknown command instead of listing equipped weapon skills, and `inventar` hid active abilities. Added combat `hilfe`, `inventar` active abilities display, and weapon/attack aliases (`konter`, `parieren`, `schlagen`).
+2. **Natural German parser phrasings (`src/parser.js`):** Supported `gehe/geh/lauf nach [richtung]`, item verbs (`pflücke`, `sammle`, `hebe ... auf`), and `schau ... an` / `betrachte ...`.
+3. **Active bounty visibility (`src/parser.js`):** Updated `aufgaben` to print active Anschlagbrett bounty titles, descriptions, and locations instead of only a count.
+4. **World, clue & gloss polish (`data/rooms.json`, `data/enemies.json`, `data/dictionary.json`):** Removed duplicate `anton` placement from `glockenturm`, added `alte_scheune` `nightDesc`, replaced `westgasse` `shortDesc` mini-map codes with plain German room names, fixed `Kritzelei` spelling, and added missing `rastet`/`einrasten` + compound entries.
+
 See [ISSUES.md](./ISSUES.md) and [docs/dorf_design.md](./docs/dorf_design.md) for backlog and design details.

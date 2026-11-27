@@ -11,22 +11,25 @@ const sessionId =
 
 let localEvents = [];
 let pendingBatch = [];
-let serverEnabled = true;
+let serverEnabled = typeof window !== "undefined";
 let flushTimer = null;
 
 try {
-  const saved = localStorage.getItem(TELEMETRY_KEY);
-  if (saved) {
-    const parsed = JSON.parse(saved);
-    if (Array.isArray(parsed)) localEvents = parsed.slice(-MAX_LOCAL_EVENTS);
+  if (typeof window !== "undefined" && typeof window.localStorage !== "undefined") {
+    const saved = window.localStorage.getItem(TELEMETRY_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) localEvents = parsed.slice(-MAX_LOCAL_EVENTS);
+    }
   }
 } catch {
   localEvents = [];
 }
 
 function persistLocal() {
+  if (typeof window === "undefined" || typeof window.localStorage === "undefined") return;
   try {
-    localStorage.setItem(TELEMETRY_KEY, JSON.stringify(localEvents.slice(-MAX_LOCAL_EVENTS)));
+    window.localStorage.setItem(TELEMETRY_KEY, JSON.stringify(localEvents.slice(-MAX_LOCAL_EVENTS)));
   } catch {
     // ignore storage quota errors
   }
@@ -100,8 +103,9 @@ export function exportTelemetryJsonl() {
 export function clearTelemetry() {
   localEvents = [];
   pendingBatch = [];
+  if (typeof window === "undefined" || typeof window.localStorage === "undefined") return;
   try {
-    localStorage.removeItem(TELEMETRY_KEY);
+    window.localStorage.removeItem(TELEMETRY_KEY);
   } catch {
     // ignore
   }

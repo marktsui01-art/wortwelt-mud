@@ -185,6 +185,13 @@
         "damage": 8,
         "grantsShield": true,
         "hitText": "Der harte Panzer fängt deinen Angriff ab!"
+      },
+      {
+        "type": "heavy",
+        "warn": "Der Kellerkäfer schnappt mit seinen scharfen Zangen blitzschnell nach dir!",
+        "counters": ["blocken", "ausweichen", "betäuben", "einfrieren"],
+        "damage": 14,
+        "hitText": "Die harten Zangen des Kellerkäfers klemmen dich ein!"
       }
     ]
   },

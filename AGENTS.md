@@ -28,7 +28,11 @@ These invariants apply across all zones and keep single-player seamless while ke
   - `state.world` holds shared-world simulation state (`timeOfDay`, `dayCount`, `phaseMoves`, `totalMoves`, `defeatedRespawns`, `roomFlags`, `bounties`).
   - Player fields (`hp`, `inventory`, `ownedWeapons`, `quests`, `takenItems`, `defeatedEnemies`, `vocabBook`) stay per-actor so independent parties never softlock each other.
   - **Item Bind Classes (`item.bind`):** Every item in `data/items.json` defines `"bind": "soulbound" | "tradeable" | "unlock"`. Quest items/keys (`soulbound`) and weapon/relic unlocks (`unlock`) cannot be `gib`-traded and are looted per player; consumables/food/gold (`tradeable`) can be shared freely.
-  - **Command Dispatch Seam:** Keep game logic decoupled from direct DOM assumptions where practical so human UI, companion AI, and future API bots can share one command router.
+  - **Command Dispatch & Headless Engine Seam:** Keep core game logic (`state.js`, `parser.js`, `combat.js`, `bounty.js`, `minigame.js`, `telemetry.js`) runnable natively in pure Node without DOM/JSDOM by guarding DOM lookups (`typeof document !== "undefined"`), routing persistence through `getStorage()` (falling back to in-memory `Map` off-browser), allowing `setLogSink()`, and supporting `setCombatClockMode("manual")` + `tickCombatTimer(ms)` for deterministic 0ms timer tests.
+- **3-Tier Verification & Blind Playtest Workflow:**
+  1. **Fast Headless Suite (`<1s`):** Run `node scripts/validate_world.mjs && node scripts/headless_test.mjs && node scripts/balance_sweep.mjs` on every logic/content change.
+  2. **Blind Learner Playtest (`scripts/cli_play.mjs`):** Periodically spawn an isolated LLM playtester in Immersion Mode forbidden from reading `src/`/`data/`, playing strictly via CLI + `--telemetry`, to catch hidden parser friction and clue gaps.
+  3. **Browser UI Smoke (`scripts/ui_smoke_cdp.mjs`, `~15–25s`):** Run headless Chromium CDP against `scripts/dev_server.py` (cache disabled, injectable debug clock) to verify DOM/HUD, click-to-gloss, Save/Continue reload, and `/api/telemetry` ingestion without multi-minute browser waits.
 - **Combat Clock & Speed Knob:**
   - `src/combat.js` separates `applyPlayerCommand()`, `resolveEnemyTurn()`, and `advanceTelegraph()`.
   - **Solo / Private Party:** A global **Combat Speed Knob** (`Entspannt` = turn-based; `Normal` = 10s base; `Fordernd` = 5s base) scales per-enemy/zone windup speed (`enemy.windupMult` × zone multiplier). **Pause-on-Gloss** pauses the solo countdown whenever the player clicks a word in the dictionary.
@@ -52,8 +56,14 @@ wortwelt-mud-v2/
 ├── docs/
 │   └── dorf_design.md     # Das Dorf 34-room expansion & content blueprint
 ├── scripts/
-│   ├── dev_server.py      # Local static + /api/telemetry ingestion server
-│   └── analyze_telemetry.py # CLI summary of NDJSON playtest telemetry
+│   ├── dev_server.py        # Local static + /api/telemetry ingestion server
+│   ├── analyze_telemetry.py # CLI summary of NDJSON playtest telemetry
+│   ├── headless_loader.mjs  # Shared pure-Node ES module & data loader
+│   ├── validate_world.mjs   # Graph, reference, schema & dictionary coverage checks
+│   ├── headless_test.mjs    # Sub-second headless regression suite
+│   ├── balance_sweep.mjs    # Monte Carlo 4-weapon x 3-companion combat sweep
+│   ├── cli_play.mjs         # Interactive CLI runner for blind learners / API bots
+│   └── ui_smoke_cdp.mjs     # Fast Chromium CDP UI, storage & telemetry smoke test
 ├── index.html             # App shell & semantic layout
 ├── styles.css             # Retro-modern terminal theme
 ├── src/

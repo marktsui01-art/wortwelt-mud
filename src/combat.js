@@ -22,6 +22,11 @@ let timerRemainingMs = 0;
 let timerPausedReason = null;
 let lastTickAt = 0;
 let turnStartedAt = 0;
+let clockMode = "realtime";
+
+export function setCombatClockMode(mode) {
+  clockMode = mode === "manual" ? "manual" : "realtime";
+}
 
 function isDarkWithoutLight() {
   const room = data.rooms[state.roomId];
@@ -56,6 +61,7 @@ export function getCombatTimerState() {
 }
 
 function updateTimerUi() {
+  if (typeof document === "undefined") return;
   const box = document.getElementById("combat-timer");
   const label = document.getElementById("combat-timer-label");
   const fill = document.getElementById("combat-timer-fill");
@@ -111,6 +117,7 @@ function startTurnTimer() {
   timerPausedReason = null;
   lastTickAt = Date.now();
   updateTimerUi();
+  if (clockMode === "manual") return;
 
   combatInterval = setInterval(() => {
     if (!state.combat) {
@@ -123,15 +130,29 @@ function startTurnTimer() {
     }
     lastTickAt = now;
     if (timerRemainingMs <= 0) {
+      const elapsed = timerTotalMs;
       stopCombatTimer();
-      handleCombatTimeout();
+      handleCombatTimeout(elapsed);
       return;
     }
     updateTimerUi();
   }, 100);
 }
 
-function handleCombatTimeout() {
+export function tickCombatTimer(deltaMs) {
+  if (!state.combat || !timerTotalMs || timerPausedReason) return false;
+  timerRemainingMs -= deltaMs;
+  if (timerRemainingMs <= 0) {
+    const elapsed = timerTotalMs;
+    stopCombatTimer();
+    handleCombatTimeout(elapsed);
+    return true;
+  }
+  updateTimerUi();
+  return false;
+}
+
+function handleCombatTimeout(elapsedMs = 0) {
   const c = state.combat;
   if (!c) return;
   log("⏱️ Zu langsam! Der Gegner nutzt die Lücke aus!", "log-warn");
@@ -139,7 +160,7 @@ function handleCombatTimeout() {
     enemyId: c.enemyId,
     action: "timeout",
     timedOut: true,
-    responseMs: timerTotalMs || 0
+    responseMs: elapsedMs || timerTotalMs || 0
   });
   c.lastDodged = false;
   resolveEnemyTurn();
@@ -319,14 +340,14 @@ export function applyPlayerCommand(rawVerb) {
     return true;
   }
 
-  if (verb === "angreifen" || verb === "attack") {
+  if (verb === "angreifen" || verb === "attack" || verb === "schlagen" || verb === "schlag" || verb === "hauen") {
     stopCombatTimer();
     c.lastDodged = false;
     const darkPenalty = isDarkWithoutLight() ? 2 : 0;
     let dmg = Math.max(1, weapon.atk + state.level + (state.bonusAtk || 0) - darkPenalty);
     if (c.shielded) {
       dmg = Math.max(2, Math.floor(dmg * 0.35));
-      log(`Dein Angriff trifft ${c.name}, aber der Schild dämpft den Schaden (${dmg} Schaden).`, "log-system");
+      log(`Dein Angriff trifft ${c.name}, aber der Schild dämpft den Schaden (${dmg} Schaden — brich Schilde mit Fähigkeiten/Konter!).`, "log-system");
     } else {
       log(`Du greifst ${c.name} mit ${weapon.name} an (${dmg} Schaden).`, "log-room");
     }
@@ -337,7 +358,9 @@ export function applyPlayerCommand(rawVerb) {
     return true;
   }
 
-  const ability = weapon.abilities.find((a) => foldUmlauts(a.cmd) === verb);
+  const ability = weapon.abilities.find(
+    (a) => foldUmlauts(a.cmd) === verb || (a.aliases || []).some((al) => foldUmlauts(al) === verb)
+  );
   if (ability) {
     if (ability.effect === "dodge" && c.lastDodged) {
       log("Du brauchst erst wieder festen Stand, bevor du erneut ausweichen kannst!", "log-warn");

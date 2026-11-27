@@ -16,6 +16,7 @@ import { startMinigame, handleMinigameCommand } from "./minigame.js";
 import { track } from "./telemetry.js";
 import {
   ensureBounties,
+  getBountyViews,
   listBounties,
   acceptBounty,
   getActiveBountyEnemy,
@@ -221,22 +222,32 @@ export function parseCommand(rawInput) {
   // Combat routing
   if (state.combat) {
     resumeCombatTimer();
+    if (["hilfe", "help", "?"].includes(folded)) {
+      const weapon = data.items[state.weaponId];
+      const abilities = (weapon?.abilities || []).map((a) => `\`${a.cmd}\` (${a.stamina} Ausd.)`).join(", ");
+      const compCmd = state.companionId ? `, \`${data.companions[state.companionId].order.cmd}\`` : "";
+      log(
+        `⚔️ Kampf-Hilfe (${weapon?.name || "Waffe"}): \`angreifen\`, ${abilities}${compCmd}, \`trinken\`, \`gegengift\`, \`fliehen\`.`,
+        "log-system"
+      );
+      return;
+    }
     if (applyPlayerCommand(trimmed)) return;
     if (["n", "s", "o", "w", "u", "h", "nord", "norden", "sued", "sueden", "ost", "osten", "west", "westen", "hoch", "unten"].includes(folded)) {
       log("Im Kampf kannst du nicht einfach weitergehen—nutze `fliehen`, um dich zurückzuziehen!", "log-warn");
       return;
     }
     track("command", { raw: trimmed, unknown: true, inCombat: true });
-    log("Im Kampf kannst du `angreifen`, deine Waffenfähigkeiten, deinen Begleiterbefehl, `trinken`, `gegengift` oder `fliehen` nutzen.", "log-warn");
+    log("Im Kampf kannst du `angreifen`, deine Waffenfähigkeiten (`hilfe`), deinen Begleiterbefehl, `trinken`, `gegengift` oder `fliehen` nutzen.", "log-warn");
     return;
   }
 
-  if (["blocken", "kontern", "ausweichen", "vergiften", "betaeuben", "zerschmettern", "einfrieren", "entzuenden", "fliehen"].includes(folded)) {
+  if (["blocken", "kontern", "konter", "parieren", "ausweichen", "vergiften", "betaeuben", "zerschmettern", "einfrieren", "entzuenden", "fliehen"].includes(folded)) {
     log("Du befindest dich gerade nicht in einem Kampf.", "log-system");
     return;
   }
 
-  // Movement (cardinal + vertical)
+  // Movement (cardinal + vertical, including natural German phrases like "gehe nach westen")
   const dirMap = {
     n: "n", nord: "n", norden: "n", north: "n",
     s: "s", sued: "s", sueden: "s", south: "s",
@@ -245,12 +256,15 @@ export function parseCommand(rawInput) {
     u: "u", unten: "u", hinab: "u", runter: "u", down: "u",
     h: "h", hoch: "h", hinauf: "h", rauf: "h", up: "h"
   };
-  if (dirMap[folded]) {
-    if (["north", "south", "east", "west", "up", "down"].includes(folded)) {
+  const moveToken = folded
+    .replace(/^(gehe|geh|laufe|lauf|wandere|wander|reise|folge)\s+/, "")
+    .replace(/^(nach|in\s+richtung|richtung|zu|zur|zum)\s+/, "");
+  if (dirMap[moveToken]) {
+    if (["north", "south", "east", "west", "up", "down"].includes(moveToken)) {
       log("Tipp: Auf Deutsch kannst du einfach `n`, `s`, `o`, `w`, `u` (hinab) oder `h` (hinauf) tippen!", "log-system");
     }
-    track("command", { raw: trimmed, kind: "move", dir: dirMap[folded] });
-    move(dirMap[folded]);
+    track("command", { raw: trimmed, kind: "move", dir: dirMap[moveToken] });
+    move(dirMap[moveToken]);
     return;
   }
 
@@ -327,8 +341,13 @@ export function parseCommand(rawInput) {
     const weapons = state.ownedWeapons
       .map((id) => `${data.items[id]?.name || id}${id === state.weaponId ? " [ausgerüstet]" : ""}`)
       .join(", ");
+    const curWeapon = data.items[state.weaponId];
+    const abilitiesStr = (curWeapon?.abilities || [])
+      .map((a) => `\`${a.cmd}\` (${a.stamina} Ausd.: ${a.desc})`)
+      .join(" | ");
     log(`🎒 Tasche: ${invList}`, "log-system");
     log(`⚔️ Waffen: ${weapons}`, "log-system");
+    if (abilitiesStr) log(`🛡️ Aktive Fähigkeiten (${curWeapon.name}): ${abilitiesStr}`, "log-system");
     if (state.bonusAtk > 0) log(`✨ Bonus-Schaden: +${state.bonusAtk} ATK`, "log-system");
     if (state.playerPoisonTurns > 0) log(`☠️ Vergiftet (noch ${state.playerPoisonTurns} Runden)`, "log-danger");
     return;
@@ -343,10 +362,14 @@ export function parseCommand(rawInput) {
       if (st === "active") active.push(`• ${npc.quest.title} (${npc.name}): ${npc.quest.summary}`);
       if (st === "completed") done.push(`• ✅ ${npc.quest.title}`);
     }
-    const activeBounties = (state.world.bounties?.active || []).filter((b) => b.status === "active");
+    const activeBounties = getBountyViews().filter((b) => b.status === "active");
     if (active.length) log("📜 Aktive Aufgaben:\n" + active.join("\n"), "log-system");
     if (activeBounties.length) {
-      log(`📋 Aktive Anschlagbrett-Aufträge: ${activeBounties.length} (tippe \`brett\` auf dem Dorfplatz).`, "log-system");
+      log(
+        "📋 Aktive Anschlagbrett-Aufträge:\n" +
+          activeBounties.map((b) => `• ${b.title}: ${b.desc} (${b.where}, ${b.when})`).join("\n"),
+        "log-system"
+      );
     }
     if (done.length) log("🏆 Erledigte Aufgaben:\n" + done.join("\n"), "log-success");
     if (!active.length && !done.length && !activeBounties.length) {
@@ -589,7 +612,9 @@ export function parseCommand(rawInput) {
     folded.startsWith("untersuchen ") ||
     folded.startsWith("untersuche ") ||
     folded.startsWith("lies ") ||
-    folded.startsWith("schau unter ")
+    folded.startsWith("betrachte ") ||
+    folded.startsWith("schau ") ||
+    folded.startsWith("sieh ")
   ) {
     const isNight = state.world.timeOfDay === "nacht";
     const isDark = !!((room.dark || (room.nightDark && isNight)) && !hasLight());
@@ -602,7 +627,9 @@ export function parseCommand(rawInput) {
       log("Hier gibt es nichts Besonderes näher zu untersuchen.", "log-system");
       return;
     }
-    const target = folded.replace(/^(untersuchen|untersuche|lies|schau unter)\s*/, "");
+    const target = folded
+      .replace(/^(untersuchen|untersuche|lies|betrachte|schau unter|schau|sieh)\s*/, "")
+      .replace(/\s+an$/, "");
     if (!target) {
       const objs = Object.values(activeExamine).map((e) => e.label).join(", ");
       log(`Was möchtest du untersuchen? Hier gibt es: ${objs}`, "log-system");
@@ -733,13 +760,15 @@ export function parseCommand(rawInput) {
     return;
   }
 
-  if (folded.startsWith("nimm ") || folded.startsWith("take ")) {
+  if (/^(nimm|take|pfluecke|pflueck|sammle|sammel|hebe|heb|hole|hol)\s+/.test(folded)) {
     const isDark = !!((room.dark || (room.nightDark && state.world.timeOfDay === "nacht")) && !hasLight());
     if (isDark) {
       log("Es ist zu dunkel, um hier etwas zu finden! Hol dir zuerst eine Fackel oder Laterne.", "log-warn");
       return;
     }
-    const target = folded.replace(/^(nimm|take)\s+/, "");
+    const target = folded
+      .replace(/^(nimm|take|pfluecke|pflueck|sammle|sammel|hebe|heb|hole|hol)\s+/, "")
+      .replace(/\s+auf$/, "");
     const available = (room.items || []).filter((i) => !state.takenItems[`${room.id}:${i}`]);
     const foundId = available.find(
       (i) => foldUmlauts(data.items[i]?.name || "").includes(target) || foldUmlauts(i).includes(target)

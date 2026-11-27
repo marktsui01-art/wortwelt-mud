@@ -56,11 +56,13 @@ export function handleMinigameCommand(rawInput) {
 
 function renderMinigame() {
   const mg = state.minigame;
-  const el = panel();
   if (!mg || mg.queue.length === 0) {
     finishMinigame();
     return;
   }
+  if (typeof document === "undefined") return;
+  const el = panel();
+  if (!el) return;
 
   const q = mg.queue[0];
   const mult = mg.streak >= 4 ? 2 : mg.streak >= 2 ? 1.5 : 1;
@@ -129,8 +131,11 @@ function submitAnswer(choice) {
 
 function finishMinigame(aborted = false) {
   const mg = state.minigame;
-  panel().classList.add("hidden");
-  panel().innerHTML = "";
+  const el = typeof document !== "undefined" ? panel() : null;
+  if (el) {
+    el.classList.add("hidden");
+    el.innerHTML = "";
+  }
   if (mg) {
     log(
       aborted

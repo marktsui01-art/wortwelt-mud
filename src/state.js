@@ -2,6 +2,23 @@ const SAVE_KEY = "wortwelt_mud_v2_save";
 const SLOT_KEY_PREFIX = "wortwelt_mud_v2_slot_";
 const SAVE_VERSION = 3;
 
+const memoryStorage = new Map();
+
+function getStorage() {
+  if (typeof window !== "undefined" && typeof window.localStorage !== "undefined") {
+    return window.localStorage;
+  }
+  return {
+    getItem: (k) => (memoryStorage.has(k) ? memoryStorage.get(k) : null),
+    setItem: (k, v) => memoryStorage.set(k, String(v)),
+    removeItem: (k) => memoryStorage.delete(k)
+  };
+}
+
+export function clearMemoryStorage() {
+  memoryStorage.clear();
+}
+
 export const data = {
   zones: {},
   rooms: {},
@@ -212,9 +229,22 @@ function unwrapSaveRecord(rawJson) {
   return null;
 }
 
+export function hydrateState(rawState, { preserveRuntime = false } = {}) {
+  const merged = normalizeLoadedState(rawState);
+  if (preserveRuntime && rawState && typeof rawState === "object") {
+    merged.combat = rawState.combat ? { ...rawState.combat } : null;
+    merged.minigame = rawState.minigame
+      ? { ...rawState.minigame, queue: [...(rawState.minigame.queue || [])] }
+      : null;
+    merged.pendingPrompt = rawState.pendingPrompt ? { ...rawState.pendingPrompt } : null;
+  }
+  state = merged;
+  return state;
+}
+
 export function loadState() {
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
+    const raw = getStorage().getItem(SAVE_KEY);
     if (raw) {
       const rec = unwrapSaveRecord(raw);
       if (rec) {
@@ -230,14 +260,14 @@ export function loadState() {
 
 export function saveState() {
   try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(serializeSave("Auto-Save")));
+    getStorage().setItem(SAVE_KEY, JSON.stringify(serializeSave("Auto-Save")));
   } catch {
     // ignore storage quota errors
   }
 }
 
 export function resetState() {
-  localStorage.removeItem(SAVE_KEY);
+  getStorage().removeItem(SAVE_KEY);
   state = createInitialState();
 }
 
@@ -246,7 +276,7 @@ export function saveToSlot(slotId) {
   if (!["1", "2", "3"].includes(id)) return null;
   const payload = serializeSave(`Slot ${id}`);
   try {
-    localStorage.setItem(`${SLOT_KEY_PREFIX}${id}`, JSON.stringify(payload));
+    getStorage().setItem(`${SLOT_KEY_PREFIX}${id}`, JSON.stringify(payload));
     saveState();
     return payload;
   } catch {
@@ -258,7 +288,7 @@ export function loadFromSlot(slotId) {
   const id = String(slotId);
   if (!["1", "2", "3"].includes(id)) return { ok: false };
   try {
-    const raw = localStorage.getItem(`${SLOT_KEY_PREFIX}${id}`);
+    const raw = getStorage().getItem(`${SLOT_KEY_PREFIX}${id}`);
     if (!raw) return { ok: false };
     const rec = unwrapSaveRecord(raw);
     if (!rec) return { ok: false };
@@ -282,13 +312,13 @@ export function loadFromSlot(slotId) {
 export function deleteSlot(slotId) {
   const id = String(slotId);
   if (!["1", "2", "3"].includes(id)) return;
-  localStorage.removeItem(`${SLOT_KEY_PREFIX}${id}`);
+  getStorage().removeItem(`${SLOT_KEY_PREFIX}${id}`);
 }
 
 export function getSlotSummaries() {
   const readSummary = (key) => {
     try {
-      const raw = localStorage.getItem(key);
+      const raw = getStorage().getItem(key);
       if (!raw) return null;
       const rec = unwrapSaveRecord(raw);
       if (!rec) return null;

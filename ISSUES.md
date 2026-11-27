@@ -39,6 +39,8 @@
   Added `Entspannt` / `Normal (10s)` / `Fordernd (5s)` combat speed selector, auto-pause when looking up words in the dictionary, `world`/`player` state split, and `item.bind` (`soulbound`/`tradeable`/`unlock`).
 - [x] **#20 Near-realtime Telemetry Pipeline** (`src/telemetry.js`, `scripts/dev_server.py`, `scripts/analyze_telemetry.py`)
   Added client event buffer + `/api/telemetry` ingestion server and CLI summary analyzer.
+- [x] **#23 Headless Test Harness, Balance Sweep & Blind Learner Playtest Polish** (`src/`, `scripts/`, `data/`)
+  Decoupled core engine from DOM/storage for `<1s` Node regression (`77/77`) + Monte Carlo balance sweeps (`2,160` trials, `0` outliers), added `scripts/cli_play.mjs` and fast `scripts/ui_smoke_cdp.mjs`, and fixed Immersion Mode combat `hilfe`/ability discovery, `konter`/`parieren`/`schlagen`/`pflücke`/`gehe nach ...` aliases, `aufgaben` bounty details, `kellerkaefer` telegraph variety (`11.9t -> 5.8t`), and room/dictionary polish (`1,222` entries, `99.0%` coverage).
 
 ---
 

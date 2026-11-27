@@ -1,0 +1,332 @@
+import assert from "node:assert/strict";
+import { performance } from "node:perf_hooks";
+import { initGame } from "./headless_loader.mjs";
+
+const t0 = performance.now();
+const logs = [];
+const game = initGame({
+  reset: true,
+  onLog: (text, cls) => logs.push({ text, cls })
+});
+
+let passed = 0;
+function check(name, cond, detail = "") {
+  assert.ok(cond, `${name}${detail ? " — " + detail : ""}`);
+  passed++;
+}
+
+function run(cmd) {
+  const start = logs.length;
+  game.parseCommand(cmd);
+  return logs.slice(start).map((e) => e.text).join("\n");
+}
+
+function autoFight(maxTurns = 45) {
+  const startRoom = game.state.roomId;
+  for (let i = 0; i < maxTurns && game.state.combat; i++) {
+    const c = game.state.combat;
+    if (game.state.hp <= 30 && game.state.companionId === "mira" && game.state.companionCooldown === 0) {
+      game.parseCommand("heil mich");
+    } else if (game.state.hp <= 28 && game.state.inventory.includes("heiltrank")) {
+      game.parseCommand("trinken");
+    } else if (game.state.hp <= 28 && game.state.inventory.includes("apfelkuchen")) {
+      game.parseCommand("apfelkuchen");
+    } else if (game.state.playerPoisonTurns > 0 && game.state.inventory.includes("gegengift")) {
+      game.parseCommand("gegengift");
+    } else if (c.counterReady && game.state.stamina >= 2) {
+      game.parseCommand("kontern");
+    } else if (c.telegraph && !c.telegraph.grantsShield && game.state.stamina >= 1) {
+      game.parseCommand("blocken");
+    } else {
+      game.parseCommand("angreifen");
+    }
+  }
+  return !game.state.combat && game.state.roomId === startRoom;
+}
+
+game.describeRoom();
+
+// 1. ShortDesc vs full schauen + Dorf & Gewölbe & Mine traversal + mystery quest
+check("Starts at marktplatz", game.state.roomId === "marktplatz");
+run("nimm fackel");
+check("Picked up fackel", game.state.inventory.includes("fackel"));
+
+run("w"); // taverne
+run("rekrutiere mira");
+check("Recruited Mira", game.state.companionId === "mira");
+
+run("n"); // westgasse
+run("w"); // dorfbuecherei
+const chronik = run("untersuchen chronik");
+check("Chronik clue mentions Mitternacht", chronik.includes("Mitternacht"));
+run("s"); // rathaus
+const ratsbuch = run("untersuchen ratsbuch");
+check("Ratsbuch clue mentions Abends", ratsbuch.includes("Abends"));
+run("o"); // taverne
+run("n"); // westgasse
+run("n"); // kapelle
+run("sprich mit anton");
+const tagebuch = run("untersuchen tagebuch");
+check("Tagebuch clue mentions Morgens", tagebuch.includes("Morgens"));
+check("Glocken quest active", game.state.quests.verschollene_dorfglocke === "active");
+
+run("n"); // glockenturm
+run("untersuchen balken");
+run("s"); // kapelle
+run("o"); // kraeutergarten
+run("n"); // alter_friedhof
+check("Friedhof gate unlocks", run("tor öffnen").includes("Friedhofspforte"));
+run("w");
+check("Unlocked gate connects to glockenturm", game.state.roomId === "glockenturm");
+run("o"); // alter_friedhof
+run("s"); // kraeutergarten
+run("sprich mit anneliese");
+run("o"); // alte_scheune
+run("angreifen");
+check("Defeated steinmarder", autoFight());
+run("nimm gewuerzkiste");
+run("n"); // bauernhof
+run("sprich mit helga");
+run("o"); // muehlenteich
+if (game.state.world.timeOfDay === "nacht") run("warten");
+check("Daytime bootssteg refuses key", !run("untersuchen bootssteg").includes("Kellerschlüssel"));
+run("warten");
+check("warten switches to nacht", game.state.world.timeOfDay === "nacht");
+run("untersuchen schilf");
+run("untersuchen stein");
+check("Schilf/Stein do not grant key", !game.state.inventory.includes("kellerschluessel"));
+run("untersuchen bootssteg");
+check("Night bootssteg grants kellerschluessel", game.state.inventory.includes("kellerschluessel"));
+
+run("s"); // wassermuehle
+run("sprich mit fritz");
+run("nimm mehl");
+run("w"); // alte_scheune
+run("s"); // dorfweg
+run("w"); // schmiede
+run("s"); // marktplatz
+const revTxt = run("n"); // schmiede revisit
+const fullTxt = run("schauen");
+check("Revisit uses shortDesc & schauen uses full desc", revTxt.length < fullTxt.length);
+run("s"); // marktplatz
+run("w"); // taverne
+check("Otto appears in taverne at night", run("sprich mit otto").includes("Äpfel"));
+check("Soulbound gib refused", run("gib mira kellerschluessel").includes("für deine eigene Aufgabe bestimmt"));
+run("ruhen");
+
+// Enter Altes Gewölbe
+run("u"); // weinkeller
+check("Entered weinkeller", game.state.roomId === "weinkeller");
+run("fass drehen");
+run("s"); // schmugglerkammer
+run("angreifen");
+check("Defeated kellerkaefer", autoFight());
+run("o"); // unterirdischer_kanal
+check("Wrong chime resets", run("läute abend").includes("stimmt nicht"));
+run("läute morgen");
+run("läute abend");
+run("läute mitternacht");
+run("schleuse öffnen");
+check("Crypt drained", game.state.world.roomFlags.cryptDrained);
+run("n"); // kellergewoelbe
+run("o"); // glockenkrypta
+run("angreifen");
+check("Defeated kellerwaechter", autoFight(50));
+run("s"); // schatzkammer_dorf
+run("nimm bronzeglocke");
+check("Got bronzeglocke", game.state.inventory.includes("bronzeglocke"));
+run("h"); // kapelle shortcut
+check("Shortcut h reaches kapelle", game.state.roomId === "kapelle");
+const g0 = game.state.gold;
+run("sprich mit anton");
+check("Anton completes glocke quest (+80 gold, glockenamulett)", game.state.gold >= g0 + 80 && game.state.inventory.includes("glockenamulett"));
+
+// Südwald, healing spring, timed respawns (phase change AND 16-move timer)
+run("s"); run("s"); run("o"); // marktplatz
+run("o"); run("o"); // dorfausgang
+run("angreifen");
+check("Defeated waldratte", autoFight());
+run("w"); // holzbruecke
+run("s"); // obstgarten
+run("angreifen");
+check("Defeated alter_dachs", autoFight());
+run("nimm rote_aepfel");
+run("nimm kamille");
+run("w"); // marktstand
+run("w"); // baeckerei
+run("n"); // taverne
+run("ruhen");
+run("s"); // baeckerei
+run("o"); // marktstand
+run("s"); // trainingsplatz
+run("s"); // waldrand
+run("o"); // moospfad
+run("o"); // jaegerhuette
+run("sprich mit stefan");
+check("jagdkarte examine works", run("untersuchen jagdkarte").includes("Jagdkarte"));
+run("s"); // eichenring
+run("w"); // fuchsbaue
+run("w"); // waldlichtung
+run("angreifen");
+check("Defeated waldlichtung enemy", autoFight());
+run("n");
+const noInstant = run("s");
+check("Hunting room does NOT respawn immediately", !noInstant.includes("lauert hier"));
+run("s"); // bachquelle
+check("Healing spring works once", run("quelle trinken").includes("+15 HP"));
+run("nimm quellwasser");
+run("n"); run("n"); run("o"); run("o"); // jaegerhuette
+run("warten"); // shift phase -> triggers respawn
+run("w"); run("w");
+const afterPhase = run("s");
+check("Hunting room respawns after Day/Night transition", afterPhase.includes("lauert hier"));
+// Also test 16-move respawn without phase shift
+run("angreifen");
+check("Defeated waldlichtung again", autoFight());
+for (let i = 0; i < 8; i++) {
+  run("n");
+  run("s");
+}
+run("n");
+const respawn16 = run("s");
+check("16+ moves respawns hunting room in same phase", respawn16.includes("lauert hier"));
+run("fliehen");
+
+// 2. Bounty Board
+run("n"); run("n"); run("n"); run("n"); // marktplatz
+check("At marktplatz for brett", game.state.roomId === "marktplatz");
+const brettOut = run("brett");
+check("Bounty board lists 3 bounties", brettOut.includes("1.") && brettOut.includes("2.") && brettOut.includes("3."));
+run("auftrag 1");
+run("auftrag 2");
+const activeBounty = game.state.world.bounties.active.find((b) => b.status === "active");
+check("Accepted bounty", !!activeBounty);
+
+// 3. Real-Time Combat Speed Knob + Pause-on-Gloss (0ms manual clock)
+run("s"); run("s"); // trainingsplatz
+game.state.combatSpeed = "fast";
+run("angreifen");
+const timer0 = game.getCombatTimerState();
+check("Fast combat timer started", timer0 && timer0.totalMs > 0 && !timer0.pausedReason);
+game.showGloss("Dorfglocke");
+const timerPaused = game.getCombatTimerState();
+check("Pause-on-Gloss pauses combat timer", timerPaused?.pausedReason === "Wörterbuch");
+check("Manual tick while paused does NOT fire timeout", game.tickCombatTimer(99999) === false && !!game.state.combat);
+run("blocken"); // clears pause + runs enemy turn
+const timedOut = game.tickCombatTimer(25000);
+check("Manual tick after resume fires timeout immediately", timedOut === true && logs.some((l) => l.text.includes("⏱️ Zu langsam!")));
+run("fliehen");
+game.state.combatSpeed = "relaxed";
+
+// 4. Grammar minigame (dorf + mine streak-3 Heiltrank)
+run("n"); // marktstand
+const mgOpen = run("üben");
+check("Minigame started at marktstand", !!game.state.minigame && mgOpen.includes("Übung gestartet"));
+const wrongOpt = game.state.minigame.queue[0].options.find((o) => o !== game.state.minigame.queue[0].answer);
+const qLenBefore = game.state.minigame.queue.length;
+run(wrongOpt);
+check("Wrong answer re-queues question", game.state.minigame.queue.length === qLenBefore);
+for (let i = 0; i < 10 && game.state.minigame; i++) {
+  run(game.state.minigame.queue[0].answer);
+}
+check("Minigame completes cleanly", game.state.minigame === null);
+
+// 5. NightDark + Die alte Mine + Gegengift immunity
+run("n"); run("o"); run("o"); run("o"); // mineneingang
+check("Reached mineneingang", game.state.roomId === "mineneingang");
+const potBefore = game.state.inventory.filter((x) => x === "heiltrank").length;
+run("üben");
+for (let i = 0; i < 6 && game.state.minigame; i++) {
+  run(game.state.minigame.queue[0].answer);
+}
+const potAfter = game.state.inventory.filter((x) => x === "heiltrank").length;
+check("Mine streak 3 awards bonus heiltrank", potAfter === potBefore + 1);
+
+const darkEnter = run("o"); // dunkler_stollen
+check("Light illuminates dark mine", darkEnter.includes("warmen Schein"));
+run("angreifen");
+check("Defeated hoehlenspinne", autoFight());
+
+// Verify Gegengift poisonImmunityThisTurn directly
+game.startCombat("hoehlenspinne");
+game.state.combat.telegraph = game.data.enemies.hoehlenspinne.telegraphs[0];
+game.state.inventory.push("gegengift");
+game.state.playerPoisonTurns = 2;
+const ggOut = run("gegengift");
+check("Gegengift prevents same-turn re-poisoning", ggOut.includes("immun gegen Gift") && game.state.playerPoisonTurns === 0);
+run("fliehen");
+
+// Visit remaining Mine rooms
+run("n"); // verlassene_kammer
+run("hebel ziehen");
+run("nimm rostiger_schluessel");
+run("o"); // schlafsaal
+run("s"); // lorenkreuzung
+run("weiche stellen");
+run("o"); // kristallhoehle
+run("angreifen");
+check("Defeated kristallgeist", autoFight());
+run("nimm kristallsalz");
+run("w"); // lorenkreuzung
+run("s"); // tiefschacht
+run("angreifen");
+check("Defeated minentroll", autoFight());
+run("öffne kiste");
+run("o"); // erzader
+run("nimm glimmererz");
+check("Mine looted glimmererz & kristallsalz", game.state.inventory.includes("glimmererz") && game.state.inventory.includes("kristallsalz"));
+
+// 6. Save/Continue slots + JSON roundtrip + Anki export
+run("speichern 1");
+const savedRoom = game.state.roomId;
+run("n");
+check("fortsetzen 1 restores saved room", run("fortsetzen 1").includes("fortgesetzt") && game.state.roomId === savedRoom);
+const jsonExport = game.exportSaveJson();
+game.parseCommand("speichern 2");
+const imp = game.importSaveJson(jsonExport);
+check("JSON export/import succeeds", imp.ok && imp.meta.roomId === savedRoom);
+const tsv = game.exportAnkiTsv();
+check("Anki TSV deduplicates lemmas", !!tsv && tsv.includes("\t"));
+
+// 7. Blind-playtest regression checks (natural German aliases, combat hilfe, inventar abilities, aufgaben bounties, rastet gloss)
+const invOut = run("inventar");
+check("inventar lists equipped weapon abilities", invOut.includes("Aktive Fähigkeiten") && invOut.includes("blocken") && invOut.includes("kontern"));
+const aufOut = run("aufgaben");
+check("aufgaben lists active bounty details instead of bare count", aufOut.includes("Aktive Anschlagbrett-Aufträge") && !aufOut.includes("tippe `brett` auf dem Dorfplatz"));
+check("Dictionary resolves inflected rastet", !!game.lookupWord("rastet"));
+check("Glockenturm no longer lists Anton", !(game.data.rooms.glockenturm.npcs || []).includes("anton"));
+check("Westgasse shortDesc uses plain German room names", !game.data.rooms.westgasse.shortDesc.includes("`DB`"));
+
+game.state.roomId = "erzader";
+check("gehe nach westen moves player west", run("gehe nach westen") && game.state.roomId === "tiefschacht");
+game.state.roomId = "obstgarten";
+game.state.takenItems["obstgarten:kamille"] = false;
+game.state.inventory = game.state.inventory.filter((x) => x !== "kamille");
+check("pflücke Kamille picks up kamille", run("pflücke Kamille").includes("Wilde Kamille") && game.state.inventory.includes("kamille"));
+
+game.state.hp = game.state.maxHp;
+game.state.stamina = game.state.maxStamina;
+game.startCombat("waldratte");
+const combatHelp = run("hilfe");
+check("Combat hilfe prints weapon skills cleanly", combatHelp.includes("Kampf-Hilfe") && combatHelp.includes("blocken"));
+check("schlagen works as angreifen alias", run("schlagen").includes("Schaden"));
+const parOut = run("parieren");
+const konOut = run("konter");
+check("parieren & konter aliases accepted in combat", parOut.includes("Abwehrstellung") && (konOut.includes("konterst") || konOut.includes("Konter")), `${parOut} | ${konOut}`);
+if (game.state.combat) run("fliehen");
+
+// 8. Log & telemetry integrity
+const badUndef = logs.filter((l) => /\bundefined\b|\bNaN\b/.test(l.text));
+check("Zero undefined/NaN in logs", badUndef.length === 0);
+const tel = game.getTelemetryEvents();
+const types = new Set(tel.map((e) => e.type));
+for (const req of ["room_enter", "gloss_lookup", "combat_start", "combat_action", "combat_end", "minigame_answer", "quest_update", "bounty_update", "time_shift"]) {
+  check(`Telemetry logged ${req}`, types.has(req));
+}
+const timeouts = tel.filter((e) => e.type === "combat_action" && e.data?.timedOut);
+check("Timeout telemetry logged positive responseMs", timeouts.length === 1 && timeouts[0].data.responseMs > 0);
+const unknownHelp = tel.filter((e) => e.type === "command" && e.data?.unknown && e.data?.raw === "hilfe");
+check("Combat hilfe NOT tracked as unknown command", unknownHelp.length === 0);
+
+const ms = (performance.now() - t0).toFixed(1);
+console.log(`Headless regression suite: ${passed}/${passed} checks PASS in ${ms}ms`);

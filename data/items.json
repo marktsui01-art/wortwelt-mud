@@ -12,6 +12,7 @@
     "abilities": [
       {
         "cmd": "blocken",
+        "aliases": ["parieren"],
         "label": "Blocken",
         "stamina": 1,
         "effect": "block",
@@ -19,10 +20,11 @@
       },
       {
         "cmd": "kontern",
+        "aliases": ["konter"],
         "label": "Kontern",
         "stamina": 2,
         "effect": "counter",
-        "desc": "Starker Gegenschlag (doppelter Schaden nach einem Block)."
+        "desc": "Starker Gegenschlag (doppelter Schaden & bricht Schilde nach einem Block)."
       }
     ]
   },

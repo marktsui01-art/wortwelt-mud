@@ -79,7 +79,7 @@
     "y": 2,
     "desc": "Eine enge, saubere Gasse mit Fachwerkhäusern verbindet das Dorfzentrum. Im Westen liegt die Dorfbücherei, im Norden steht die alte Kapelle, im Osten liegt Konrads Schmiede und im Süden die Taverne.",
     "nightDesc": "In der dunklen Westgasse brennen zwei Wandlaternen. Ein Nachtwächter hat einen neuen Zettel an die Tür der Bücherei geheftet.",
-    "shortDesc": "Du gehst durch die ruhige Westgasse (`DB`, `KA`, `SM`, `TA`).",
+    "shortDesc": "Du gehst durch die ruhige Westgasse (Bücherei, Kapelle, Schmiede, Taverne).",
     "exits": {
       "w": "dorfbuecherei",
       "n": "kapelle",
@@ -188,7 +188,7 @@
       }
     },
     "items": [],
-    "npcs": ["anton"],
+    "npcs": [],
     "examine": {
       "balken": {
         "label": "Glockenbalken",
@@ -374,6 +374,7 @@
     "x": 3,
     "y": 1,
     "desc": "Durch die schiefen Holzbretter der alten Scheune fallen Sonnenstrahlen auf trockenes Heu. Im Norden liegt der Steiner-Bauernhof, im Osten dreht sich die alte Wassermühle, im Süden führt der Dorfweg weiter.",
+    "nightDesc": "Zwischen den dunklen Holzbalken der alten Scheune fällt fahles Mondlicht auf trockenes Heu. Im Norden liegt der Steiner-Bauernhof, im Osten die alte Wassermühle, im Süden der Dorfweg.",
     "shortDesc": "Du stehst in der staubigen alten Scheune.",
     "exits": {
       "w": "kraeutergarten",
@@ -827,7 +828,7 @@
     "npcs": [],
     "examine": {
       "notiz": {
-        "label": "Kritzellei",
+        "label": "Kritzelei",
         "text": "Jemand hat ins Holz geritzt: „Wir haben die Glocke hinter die Schleuse gebracht—immer nach der richtigen Tageszeit läuten!“"
       }
     },

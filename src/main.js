@@ -14,7 +14,13 @@ import {
 } from "./state.js";
 import { log, showGloss, renderHud, setCommandHandler } from "./ui.js";
 import { parseCommand, describeRoom } from "./parser.js";
-import { syncCombatSpeedTimer, resumeCombatTimer, stopCombatTimer } from "./combat.js";
+import {
+  syncCombatSpeedTimer,
+  resumeCombatTimer,
+  stopCombatTimer,
+  tickCombatTimer,
+  getCombatTimerState
+} from "./combat.js";
 import { track, exportTelemetryJsonl } from "./telemetry.js";
 import { ensureBounties } from "./bounty.js";
 
@@ -309,6 +315,10 @@ async function boot() {
   }
   describeRoom();
   renderHud();
+}
+
+if (typeof window !== "undefined") {
+  window.__wortweltDebug = { tickCombatTimer, getCombatTimerState };
 }
 
 boot();

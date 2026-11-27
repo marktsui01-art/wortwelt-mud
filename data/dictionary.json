@@ -6058,5 +6058,55 @@
     "lemma": "zwischen",
     "en": "between",
     "simpleDe": "In der Mitte von zwei Dingen."
+  },
+  "rasten": {
+    "lemma": "einrasten / rasten",
+    "en": "to click / snap into place",
+    "simpleDe": "Mit einem klaren Klick fest werden."
+  },
+  "einrasten": {
+    "lemma": "einrasten (rastet ein, eingerastet)",
+    "en": "to click / lock into place",
+    "simpleDe": "Ein Teil sitzt genau richtig und klickt."
+  },
+  "heuhaufen": {
+    "lemma": "der Heuhaufen, - (Heu + Haufen)",
+    "en": "haystack / pile of hay",
+    "simpleDe": "Ein großer Berg aus trockenem Gras in der Scheune."
+  },
+  "holzbetten": {
+    "lemma": "das Holzbett, -en (Holz + Bett)",
+    "en": "wooden bed",
+    "simpleDe": "Ein einfaches Bett aus Holz."
+  },
+  "spinnenfäden": {
+    "lemma": "der Spinnenfaden, -fäden (Spinne + Faden)",
+    "en": "spiderweb thread",
+    "simpleDe": "Ein dünner, klebriger Faden von einer Spinne."
+  },
+  "westwand": {
+    "lemma": "die Westwand, -wände (West + Wand)",
+    "en": "west wall",
+    "simpleDe": "Die Mauer auf der Westseite des Raumes."
+  },
+  "gefaltet": {
+    "lemma": "falten (gefaltet)",
+    "en": "folded",
+    "simpleDe": "Mehrmals sauber zusammengelegt."
+  },
+  "zangen": {
+    "lemma": "die Zange, -n",
+    "en": "pincers / tongs",
+    "simpleDe": "Zwei greifende Teile an einem Insekt oder Werkzeug."
+  },
+  "fahles": {
+    "lemma": "fahl",
+    "en": "pale / dim",
+    "simpleDe": "Sehr blass und schwach leuchtend."
+  },
+  "blitzschnell": {
+    "lemma": "blitzschnell",
+    "en": "lightning-fast",
+    "simpleDe": "Extrem schnell, wie ein Blitz."
   }
 }
