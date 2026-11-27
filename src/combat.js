@@ -5,8 +5,8 @@ import { onBountyKill } from "./bounty.js";
 
 const SPEED_BASE_MS = {
   relaxed: 0,
-  normal: 10000,
-  fast: 5000
+  normal: 30000,
+  fast: 10000
 };
 
 const ZONE_SPEED_MULT = {

@@ -40,7 +40,7 @@ With `dev_server.py --port 8765` and headless Chromium running, verify live DOM/
   - *Der Steinturm* (B1/B1+, **4 rooms**)
 - **Day/Night Cycle & Timed Respawns:** 24-move `Tag` ↔ `Nacht` cycle (`warten` in safe spots), `nightNpcs` tavern schedules, `nightDark` lighting mechanics, and non-instant hunting-zone respawns (`16` moves or phase change).
 - **Multi-Step Mystery Quest & Bounty Board:** Solve *Die verschollene Dorfglocke* across village archives, night clues, and a 3-chime floodgate puzzle, or pick up rotating contracts at the `Anschlagbrett` (`brett`).
-- **4 Weapon Styles & Combat Speed Knob:** Switch between *Entspannt* (turn-based), *Normal (10s)*, and *Fordernd (5s)* real-time telegraphs with automatic **Pause-on-Gloss** when looking up words.
+- **4 Weapon Styles & Combat Speed Knob:** Switch between *Entspannt* (turn-based), *Normal (30s)*, and *Fordernd (10s)* real-time telegraphs with automatic **Pause-on-Gloss** when looking up words.
 - **Recruitable Companions:** Recruit **Lukas** (A2) or **Mira** (B1) in *Die Taverne* for combat orders, stances, room banter, and signposted `frag` clues.
 - **Zone-Based Grammar Mini-Games:** Practice 64 handcrafted questions (24 Dorf, 24 Mine, 16 Turm) with streak multipliers, keyboard `1`–`3` shortcuts, and adaptive mistake re-queuing.
 - **Save & Continue (`Spielstand`):** Automatic continuation on reload, 3 local save slots (`speichern 1–3` / `fortsetzen 1–3` or the **Spielstand** button), and portable JSON export/import.

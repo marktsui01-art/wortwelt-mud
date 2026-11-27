@@ -207,13 +207,13 @@ run("s"); run("s"); // trainingsplatz
 game.state.combatSpeed = "fast";
 run("angreifen");
 const timer0 = game.getCombatTimerState();
-check("Fast combat timer started", timer0 && timer0.totalMs > 0 && !timer0.pausedReason);
+check("Fast combat timer started", timer0 && timer0.totalMs >= 10000 && !timer0.pausedReason);
 game.showGloss("Dorfglocke");
 const timerPaused = game.getCombatTimerState();
 check("Pause-on-Gloss pauses combat timer", timerPaused?.pausedReason === "Wörterbuch");
 check("Manual tick while paused does NOT fire timeout", game.tickCombatTimer(99999) === false && !!game.state.combat);
 run("blocken"); // clears pause + runs enemy turn
-const timedOut = game.tickCombatTimer(25000);
+const timedOut = game.tickCombatTimer(45000);
 check("Manual tick after resume fires timeout immediately", timedOut === true && logs.some((l) => l.text.includes("⏱️ Zu langsam!")));
 run("fliehen");
 game.state.combatSpeed = "relaxed";

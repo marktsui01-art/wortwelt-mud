@@ -36,7 +36,7 @@ These invariants apply across all zones and keep single-player seamless while ke
   3. **Browser UI Smoke (`scripts/ui_smoke_cdp.mjs`, `~15–25s`):** Run headless Chromium CDP against `scripts/dev_server.py` (cache disabled, injectable debug clock) to verify DOM/HUD, click-to-gloss, Save/Continue reload, and `/api/telemetry` ingestion without multi-minute browser waits.
 - **Combat Clock & Speed Knob:**
   - `src/combat.js` separates `applyPlayerCommand()`, `resolveEnemyTurn()`, and `advanceTelegraph()`.
-  - **Solo / Private Party:** A global **Combat Speed Knob** (`Entspannt` = turn-based; `Normal` = 10s base; `Fordernd` = 5s base) scales per-enemy/zone windup speed (`enemy.windupMult` × zone multiplier). **Pause-on-Gloss** pauses the solo countdown whenever the player clicks a word in the dictionary.
+  - **Solo / Private Party:** A global **Combat Speed Knob** (`Entspannt` = turn-based; `Normal` = 30s base; `Fordernd` = 10s base) scales per-enemy/zone windup speed (`enemy.windupMult` × zone multiplier). **Pause-on-Gloss** pauses the solo countdown whenever the player clicks a word in the dictionary.
   - **Shared Multiplayer Rooms (future):** Windup speed is fixed by Zone & Enemy (generous in A2 *Das Dorf*, tighter in B1 *Der Steinturm*) so 1–5s LLM bots and humans share one fair clock.
 - **Navigation, Time & Respawns:**
   - **Vertical Exits:** Support `u` (*unten/hinab*) and `h` (*hoch/hinauf*) alongside `n`/`s`/`o`/`w`.
