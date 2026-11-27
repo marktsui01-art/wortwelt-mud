@@ -26,7 +26,10 @@ It prioritizes **genuine game mechanics first**—tactical telegraphed combat, w
 wortwelt-mud-v2/
 ├── AGENTS.md              # This design & architecture specification
 ├── ISSUES.md              # Prioritized bug tracker and feature backlog
+├── PLAYTEST_LOG.md        # Subagent playtest findings & iteration verification
 ├── README.md              # Quickstart instructions (local HTTP server)
+├── docs/
+│   └── dorf_design.md     # 34-room Das Dorf expansion & replayability spec
 ├── index.html             # App shell & semantic layout
 ├── styles.css             # Retro-modern terminal theme
 ├── src/
@@ -61,6 +64,15 @@ When adding content, **prefer editing JSON files in `data/`** rather than hardco
   2. If introducing a new `effect` type, implement its handler in `src/combat.js` (`executePlayerAbility`).
 - **Adding a new Companion:**
   1. Add companion object to `data/companions.json` with `order`, `stances`, `roomBanter`, `clues` (keyed by room ID), and `lowHpPrompt`.
+
+---
+
+## Collaborative Zone Design Process
+When designing a major zone expansion or new systemic feature:
+1. **Initial Design Doc (`docs/<zone>_design.md`):** Sketch room districts, exact non-overlapping `(x, y)` ASCII maps, core mechanics, and puzzle loops before touching `src/` or `data/`.
+2. **Dual-Angle Subagent Brainstorm & Synthesis:** Launch 2 parallel `research` subagents—one **MUD World & Mystery Designer** (spatial flow, pacing, anti-backtracking, non-cosmetic mechanics) and one **German Pedagogy Designer** (CEFR domain progression, language-native puzzles, text budget, dictionary coverage)—and fold their best ideas into the design doc with a short synthesis log.
+3. **User Review & Sign-Off:** Present the design and process trade-offs for discussion before writing engine or content code.
+4. **Engine-First Build & Subagent Playtest:** Implement core engine systems first, populate content + 100% dictionary coverage, validate with automated scripts, and run an independent browser playtest subagent to iterate on bugs and balance.
 
 ---
 
