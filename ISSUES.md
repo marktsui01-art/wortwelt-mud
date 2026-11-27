@@ -44,6 +44,19 @@
 
 ---
 
+## Human Playtest UX Backlog
+
+- [ ] **#24 Clarify pre-collected quest auto-turn-ins** (`src/parser.js`, `data/npcs.json`)
+  When talking to an NPC while already carrying their quest item before accepting the quest (e.g., Anneliese + `Wilde Kamille`), explicitly log the item hand-off and brief intro context instead of silently consuming the item and jumping straight to `completeText`.
+- [ ] **#25 Make the fireplace mine map examinable in Die Taverne** (`data/rooms.json`)
+  `kamin` mentions `"eine alte Karte der Mine"`, so add a `karte` examine entry (e.g., showing a sketched hint of the Mine layout/landmarks).
+- [ ] **#26 Companion introductions, swap feedback & dismiss command** (`src/parser.js`, `data/companions.json`)
+  Have `sprich mit lukas` / `sprich mit mira` introduce themselves (personality, role, CEFR level, combat style) instead of only saying how to recruit; explicitly announce when recruiting a second companion replaces the current one; and add a dismiss command (e.g., `entlasse [name]` / `geh zurück`) to send a companion back to the tavern.
+- [ ] **#27 Consider companion tradeoffs / solo incentives** (`src/combat.js`, `AGENTS.md`)
+  Evaluate whether bringing a companion should carry a tradeoff (e.g., XP/gold share or solo-challenge bonus) so solo play vs. companion play is a meaningful choice.
+
+---
+
 ## Future / Deferred Backlog
 
 - [ ] **#16 Build Zone 4: *Die hohe Zitadelle* (B1+/B2)** (`data/*.json`, `AGENTS.md`)
