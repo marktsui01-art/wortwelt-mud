@@ -262,7 +262,7 @@ export function renderHud() {
 function renderCompanion() {
   const box = el.companionBox();
   if (!state.companionId) {
-    box.innerHTML = `<span class="muted">Kein Begleiter. Besuche die Taverne!</span>`;
+    box.innerHTML = `<span class="muted">Kein Begleiter (+20% Solo-Mut-Bonus). Besuche die Taverne!</span>`;
     return;
   }
   const comp = data.companions[state.companionId];
@@ -273,12 +273,19 @@ function renderCompanion() {
     <div class="muted" style="margin-top:2px">${comp.role} • Stil: ${state.companionStance === "defensive" ? "Vorsichtig" : "Offensiv"}</div>
     <div class="muted" style="margin-top:4px">Befehl: <code>${comp.order.cmd}</code> ${state.companionCooldown > 0 ? `(CD: ${state.companionCooldown})` : "(Bereit)"}</div>
   `;
+  if (!state.immersionMode && !state.combat && !state.minigame) {
+    html += `<div style="margin-top:4px"><button type="button" class="inline-equip" id="btn-dismiss-comp">Entlassen</button></div>`;
+  }
   if (clue && !state.immersionMode) {
     html += `<div class="clue-badge" id="clue-trigger">💡 ${comp.name} weiß etwas über: <strong>${clue.label}</strong> (klicken oder <code>frag ${comp.name.toLowerCase()} nach ${clue.topic}</code>)</div>`;
   } else if (clue) {
     html += `<div class="clue-badge" id="clue-trigger">💡 ${comp.name} weiß etwas über: <strong>${clue.label}</strong></div>`;
   }
   box.innerHTML = html;
+  const dismissBtn = document.getElementById("btn-dismiss-comp");
+  if (dismissBtn) {
+    dismissBtn.addEventListener("click", () => commandHandler(`entlasse ${comp.id}`));
+  }
   const trigger = document.getElementById("clue-trigger");
   if (trigger && clue && !state.immersionMode) {
     trigger.addEventListener("click", () => commandHandler(`frag ${comp.name.toLowerCase()} nach ${clue.topic}`));
@@ -462,7 +469,11 @@ function renderChips() {
   if (!isDark) {
     if (!lootGuarded) {
       for (const itemId of room.items || []) {
-        if (!state.takenItems[`${room.id}:${itemId}`]) {
+        const available =
+          room.id === "bachquelle" && itemId === "quellwasser"
+            ? !state.inventory.includes("quellwasser")
+            : !state.takenItems[`${room.id}:${itemId}`];
+        if (available) {
           const name = data.items[itemId]?.name || itemId;
           addChip(`Nimm ${name}`, `nimm ${name}`);
         }

@@ -4,6 +4,7 @@
     "name": "Lukas",
     "role": "Minenwächter (Tank)",
     "cefr": "A2",
+    "introText": "Lukas klopft gut gelaunt an seinen Holzschild: „Hallo! Ich bin Lukas, früher Minenwächter. Im Kampf stehe ich vorn (`lenk ihn ab`) und gebe dir A2-Tipps.“",
     "recruitText": "Lukas klopft auf seinen Schild: „Alles klar, ich komme mit! Wenn ein Gegner zu stark ist, ruf einfach **lenk ihn ab**. Und sag **sei vorsichtig** oder **gib alles**, um meinen Stil zu ändern.“",
     "order": {
       "cmd": "lenk ihn ab",
@@ -95,6 +96,13 @@
     "name": "Mira",
     "role": "Alchemistin (Heilerin)",
     "cefr": "B1",
+    "introText": "Mira mustert ihre Phiolen: „Hallo, ich bin Mira, Alchemistin! Ich heile dich im Kampf (`heil mich`) und helfe dir bei B1-Hinweisen.“",
+    "unlockFavor": {
+      "itemId": "quellwasser",
+      "flag": "miraUnlocked",
+      "promptText": "Mira lächelt freundlich: „Sehr gern komme ich mit—aber für meine Heiltränke brauche ich vorher eine **Flasche Quellwasser** von der Waldbach-Quelle ganz im Süden des Südwalds!“",
+      "acceptText": "🧪 Mira nimmt das klare Quellwasser dankbar entgegen: „Wunderbar! Damit sind meine Heilphiolen wieder voll!“"
+    },
     "recruitText": "Mira ordnet ihre Phiolen: „Gerne begleite ich dich, weil man allein im Turm kaum eine Chance hat. Wenn deine Kraft nachlässt, ruf einfach **heil mich**. Mit **sei vorsichtig** oder **gib alles** steuerst du, ob ich Tränke spare.“",
     "order": {
       "cmd": "heil mich",

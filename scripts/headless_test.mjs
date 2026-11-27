@@ -33,6 +33,8 @@ function autoFight(maxTurns = 45) {
       game.parseCommand("apfelkuchen");
     } else if (game.state.playerPoisonTurns > 0 && game.state.inventory.includes("gegengift")) {
       game.parseCommand("gegengift");
+    } else if (c.telegraph && c.telegraph.damage >= 16 && game.state.companionId === "lukas" && game.state.companionCooldown === 0) {
+      game.parseCommand("lenk ihn ab");
     } else if (c.counterReady && game.state.stamina >= 2) {
       game.parseCommand("kontern");
     } else if (c.telegraph && !c.telegraph.grantsShield && game.state.stamina >= 1) {
@@ -53,8 +55,13 @@ check("Picked up fackel", game.state.inventory.includes("fackel"));
 
 run("w"); // taverne
 check("Tavern fireplace mine map examinable", run("untersuchen karte").includes("Minenkarte") && run("untersuchen karte").includes("Lorenkreuzung"));
+const lukasIntro = run("sprich mit lukas");
+check("Lukas introduces himself", lukasIntro.includes("Minenwächter") && lukasIntro.includes("lenk ihn ab"));
+const miraIntro = run("sprich mit mira");
+check("Mira introduces herself and asks for Quellwasser", miraIntro.includes("Alchemistin") && miraIntro.includes("Flasche Quellwasser"));
+check("Mira recruit refuses without Quellwasser", run("rekrutiere mira").includes("Flasche Quellwasser") && !game.state.companionId);
 run("rekrutiere lukas");
-check("Recruited Lukas", game.state.companionId === "lukas");
+check("Recruited Lukas freely", game.state.companionId === "lukas");
 
 run("n"); // westgasse
 run("w"); // dorfbuecherei
@@ -117,7 +124,7 @@ run("s"); // marktplatz
 run("w"); // taverne
 check("Otto appears in taverne at night", run("sprich mit otto").includes("Äpfel"));
 check("Soulbound gib refused", run("gib lukas kellerschluessel").includes("für deine eigene Aufgabe bestimmt"));
-run("rekrutiere mira");
+run("gib alles");
 run("ruhen");
 
 // Enter Altes Gewölbe
@@ -127,6 +134,7 @@ run("fass drehen");
 run("s"); // schmugglerkammer
 run("angreifen");
 check("Defeated kellerkaefer", autoFight());
+run("nimm heiltrank");
 run("o"); // unterirdischer_kanal
 check("Wrong chime resets", run("läute abend").includes("stimmt nicht"));
 run("läute morgen");
@@ -227,6 +235,7 @@ game.state.combatSpeed = "relaxed";
 
 // 4. Grammar minigame (dorf + mine streak-3 Heiltrank)
 run("n"); // marktstand
+run("sprich mit clara");
 const mgOpen = run("üben");
 check("Minigame started at marktstand", !!game.state.minigame && mgOpen.includes("Übung gestartet"));
 const wrongOpt = game.state.minigame.queue[0].options.find((o) => o !== game.state.minigame.queue[0].answer);
@@ -239,7 +248,7 @@ for (let i = 0; i < 10 && game.state.minigame; i++) {
 check("Minigame completes cleanly", game.state.minigame === null);
 
 // 5. NightDark + Die alte Mine + Gegengift immunity
-run("n"); run("o"); run("o"); run("o"); // mineneingang
+run("n"); run("w"); run("ruhen"); run("o"); run("o"); run("o"); run("o"); // rest in taverne then mineneingang
 check("Reached mineneingang", game.state.roomId === "mineneingang");
 const potBefore = game.state.inventory.filter((x) => x === "heiltrank").length;
 run("üben");
@@ -253,6 +262,7 @@ const darkEnter = run("o"); // dunkler_stollen
 check("Light illuminates dark mine", darkEnter.includes("warmen Schein"));
 run("angreifen");
 check("Defeated hoehlenspinne", autoFight());
+run("nimm heiltrank");
 
 // Verify Gegengift poisonImmunityThisTurn directly
 game.startCombat("hoehlenspinne");
@@ -325,8 +335,17 @@ game.state.roomId = "baeckerei";
 const ottoAuto = run("sprich mit otto");
 check("Pre-collected turn-in logs item hand-off & intro", ottoAuto.includes("Rote Äpfel") && ottoAuto.includes("schon frische rote Äpfel") && game.state.quests.ottos_aepfel === "completed");
 
+// #26/#27 Mira favor unlock, swap feedback, dismiss & Solo-Mut +20% bonus
+game.state.roomId = "taverne";
+if (!game.state.inventory.includes("quellwasser")) game.state.inventory.push("quellwasser");
+const miraUnlockOut = run("rekrutiere mira");
+check("Mira unlocks with quellwasser & announces swap", miraUnlockOut.includes("Heilphiolen") && miraUnlockOut.includes("verabschiedet sich") && game.state.companionId === "mira" && game.state.world.roomFlags.miraUnlocked);
+const dismissOut = run("entlasse mira");
+check("Dismiss sends companion back & announces Solo-Mut", dismissOut.includes("Taverne zurück") && dismissOut.includes("Solo-Mut-Bonus") && game.state.companionId === null);
+
 game.state.hp = game.state.maxHp;
 game.state.stamina = game.state.maxStamina;
+const goldBeforeSolo = game.state.gold;
 game.startCombat("waldratte");
 const combatHelp = run("hilfe");
 check("Combat hilfe prints weapon skills cleanly", combatHelp.includes("Kampf-Hilfe") && combatHelp.includes("blocken"));
@@ -334,7 +353,7 @@ check("schlagen works as angreifen alias", run("schlagen").includes("Schaden"));
 const parOut = run("parieren");
 const konOut = run("konter");
 check("parieren & konter aliases accepted in combat", parOut.includes("Abwehrstellung") && (konOut.includes("konterst") || konOut.includes("Konter")), `${parOut} | ${konOut}`);
-if (game.state.combat) run("fliehen");
+check("Solo-Mut +20% gold bonus granted on solo win", autoFight() && game.state.gold >= goldBeforeSolo + Math.round(game.data.enemies.waldratte.gold * 1.2));
 
 // 8. Log & telemetry integrity
 const badUndef = logs.filter((l) => /\bundefined\b|\bNaN\b/.test(l.text));

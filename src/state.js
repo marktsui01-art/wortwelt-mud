@@ -52,7 +52,8 @@ function createDefaultRoomFlags() {
     smugglerDoorOpen: false,
     cryptDrained: false,
     cryptShortcutOpen: false,
-    bellRestored: false
+    bellRestored: false,
+    miraUnlocked: false
   };
 }
 

@@ -162,7 +162,11 @@ export function describeRoom(full = false) {
     log(`Personen hier: ${npcLabels.join(", ")} (tippe \`sprich mit [name]\`)`, "log-system");
   }
 
-  const availableItems = (room.items || []).filter((i) => !state.takenItems[`${room.id}:${i}`]);
+  const availableItems = (room.items || []).filter((i) =>
+    room.id === "bachquelle" && i === "quellwasser"
+      ? !state.inventory.includes("quellwasser")
+      : !state.takenItems[`${room.id}:${i}`]
+  );
   if (availableItems.length && !isDark) {
     const names = availableItems.map((i) => data.items[i]?.name || i).join(", ");
     log(`Hier liegt: ${names} (tippe \`nimm [gegenstand]\`).`, "log-system");
@@ -816,7 +820,11 @@ export function parseCommand(rawInput) {
     const target = folded
       .replace(/^(nimm|take|pfluecke|pflueck|sammle|sammel|hebe|heb|hole|hol)\s+/, "")
       .replace(/\s+auf$/, "");
-    const available = (room.items || []).filter((i) => !state.takenItems[`${room.id}:${i}`]);
+    const available = (room.items || []).filter((i) =>
+      room.id === "bachquelle" && i === "quellwasser"
+        ? !state.inventory.includes("quellwasser")
+        : !state.takenItems[`${room.id}:${i}`]
+    );
     const foundId = available.find(
       (i) => foldUmlauts(data.items[i]?.name || "").includes(target) || foldUmlauts(i).includes(target)
     );
@@ -828,7 +836,9 @@ export function parseCommand(rawInput) {
       log("Das kannst du hier nicht mitnehmen.", "log-warn");
       return;
     }
-    state.takenItems[`${room.id}:${foundId}`] = true;
+    if (!(room.id === "bachquelle" && foundId === "quellwasser")) {
+      state.takenItems[`${room.id}:${foundId}`] = true;
+    }
     state.inventory.push(foundId);
     log(`Du nimmst ${data.items[foundId].name} und steckst ${getPronoun(data.items[foundId])} in deine Tasche.`, "log-success");
     saveState();
@@ -859,9 +869,51 @@ export function parseCommand(rawInput) {
       log("Diese Person kannst du hier nicht rekrutieren. Besuche die Taverne!", "log-warn");
       return;
     }
+    const comp = data.companions[who];
+    if (state.companionId === who) {
+      log(`${comp.name} begleitet dich bereits!`, "log-system");
+      return;
+    }
+    if (comp.unlockFavor && !state.world.roomFlags[comp.unlockFavor.flag]) {
+      const idx = state.inventory.indexOf(comp.unlockFavor.itemId);
+      if (idx === -1) {
+        log(comp.unlockFavor.promptText, "log-companion");
+        return;
+      }
+      state.inventory.splice(idx, 1);
+      state.world.roomFlags[comp.unlockFavor.flag] = true;
+      log(comp.unlockFavor.acceptText, "log-success");
+    }
+    if (state.companionId && state.companionId !== who) {
+      const prev = data.companions[state.companionId];
+      log(`🤝 ${prev.name} verabschiedet sich und kehrt in die Taverne zurück.`, "log-system");
+    }
     state.companionId = who;
     state.companionCooldown = 0;
-    log(data.companions[who].recruitText, "log-companion");
+    state.pendingPrompt = null;
+    log(comp.recruitText, "log-companion");
+    saveState();
+    renderHud();
+    return;
+  }
+
+  if (
+    folded === "entlasse" ||
+    folded.startsWith("entlasse ") ||
+    folded === "begleiter entlassen" ||
+    folded === "geh zurueck" ||
+    folded === "bleib hier" ||
+    folded === "allein weiter"
+  ) {
+    if (!state.companionId) {
+      log("Du bist bereits allein unterwegs (+20% Solo-Mut-Bonus auf Gold & XP!).", "log-system");
+      return;
+    }
+    const old = data.companions[state.companionId];
+    state.companionId = null;
+    state.companionCooldown = 0;
+    state.pendingPrompt = null;
+    log(`👋 ${old.name} verabschiedet sich und kehrt in die Taverne zurück. Allein kämpfst du mit +20% Solo-Mut-Bonus auf Gold & XP!`, "log-system");
     saveState();
     renderHud();
     return;
@@ -959,7 +1011,24 @@ function handleNpcTalk(npcId) {
   if (!npc) {
     const comp = data.companions[npcId];
     if (comp) {
-      log(`💬 ${comp.name}: „Sprich mich einfach mit \`rekrutiere ${comp.id}\` an, wenn ich mitkommen soll!“`, "log-companion");
+      if (comp.introText) log(comp.introText, "log-companion");
+      if (state.companionId === comp.id) {
+        log(`💬 ${comp.name}: „Ich bin schon an deiner Seite! (Mit \`entlasse ${comp.id}\` kehre ich in die Taverne zurück.)“`, "log-companion");
+      } else if (comp.unlockFavor && !state.world.roomFlags[comp.unlockFavor.flag]) {
+        const idx = state.inventory.indexOf(comp.unlockFavor.itemId);
+        if (idx !== -1) {
+          state.inventory.splice(idx, 1);
+          state.world.roomFlags[comp.unlockFavor.flag] = true;
+          log(comp.unlockFavor.acceptText, "log-success");
+          log(`💬 ${comp.name}: „Tippe einfach \`rekrutiere ${comp.id}\`, wenn wir direkt losziehen sollen!“`, "log-companion");
+          saveState();
+          renderHud();
+        } else {
+          log(comp.unlockFavor.promptText, "log-companion");
+        }
+      } else {
+        log(`💬 ${comp.name}: „Sprich mich mit \`rekrutiere ${comp.id}\` an, wenn ich mitkommen soll!“`, "log-companion");
+      }
     }
     return;
   }

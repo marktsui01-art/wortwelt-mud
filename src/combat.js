@@ -605,12 +605,17 @@ function winCombat() {
   const room = data.rooms[state.roomId];
   track("combat_end", { enemyId: c.enemyId, outcome: "win", turns: c.turns });
 
+  const soloMult = !state.companionId ? 1.2 : 1.0;
+  const goldGain = Math.round(c.gold * soloMult);
+  const xpGain = Math.round(c.xp * soloMult);
+  const soloTag = !state.companionId ? " (inkl. +20% Solo-Mut-Bonus!)" : "";
+
   if (c.repeatable) {
     if (!state.world.roomFlags.sparringCleared) {
       state.world.roomFlags.sparringCleared = true;
-      state.gold += c.gold;
-      log(`🏆 Erste Übung geschafft! Du erhältst ${c.gold} Gold und ${c.xp} XP.`, "log-success");
-      const gained = addXp(c.xp);
+      state.gold += goldGain;
+      log(`🏆 Erste Übung geschafft! Du erhältst ${goldGain} Gold und ${xpGain} XP${soloTag}.`, "log-success");
+      const gained = addXp(xpGain);
       if (gained > 0) {
         log(`✨ LEVEL UP! Du bist jetzt Level ${state.level} (Max HP: ${state.maxHp}, Ausdauer: ${state.maxStamina}).`, "log-success");
       }
@@ -623,7 +628,7 @@ function winCombat() {
     return;
   }
 
-  state.gold += c.gold;
+  state.gold += goldGain;
   if (room?.respawn) {
     state.world.defeatedRespawns[state.roomId] = {
       atMove: state.world.totalMoves,
@@ -633,11 +638,11 @@ function winCombat() {
     state.defeatedEnemies.push(state.roomId);
   }
 
-  log(`🏆 Sieg! Du besiegst ${c.name} und erhältst ${c.gold} Gold und ${c.xp} XP.`, "log-success");
+  log(`🏆 Sieg! Du besiegst ${c.name} und erhältst ${goldGain} Gold und ${xpGain} XP${soloTag}.`, "log-success");
   if (c.isBoss) {
     log("🎉 GLÜCKWUNSCH! Du hast den Steingolem besiegt und die aktuelle Welt von Wortwelt MUD gemeistert!", "log-success");
   }
-  const gained = addXp(c.xp);
+  const gained = addXp(xpGain);
   if (gained > 0) {
     log(`✨ LEVEL UP! Du bist jetzt Level ${state.level} (Max HP: ${state.maxHp}, Ausdauer: ${state.maxStamina}).`, "log-success");
   }

@@ -50,10 +50,10 @@
   When talking to an NPC while already carrying their quest item before accepting the quest (e.g., Anneliese + `Wilde Kamille`), explicitly log the item hand-off and brief intro context instead of silently consuming the item and jumping straight to `completeText`.
 - [x] **#25 Make the fireplace mine map examinable in Die Taverne** (`data/rooms.json`)
   Added `karte` examine entry over the tavern fireplace with a charcoal ASCII Mine sketch (`???` for hidden *Kristallhöhle* & *Erzader*).
-- [ ] **#26 Companion introductions, swap feedback, recruitment favors & dismiss command** (`src/parser.js`, `data/companions.json`)
-  Have `sprich mit lukas` / `sprich mit mira` introduce themselves (personality, role, CEFR level, combat style); announce when recruiting a second companion replaces the current one; consider a warm favor/reagent gate (e.g., Lukas after sparring, Mira for `Quellwasser` or `25 Gold` reagents); and add `entlasse [name]` / send back to tavern.
-- [ ] **#27 Consider companion tradeoffs / solo incentives** (`src/combat.js`, `AGENTS.md`)
-  Prefer a positive **Solo-Mut `+20%` XP/Gold** bonus (or light gear/potion cut) so solo play vs. companion play is a meaningful choice without feeling punishing.
+- [x] **#26 Companion introductions, swap feedback, recruitment favors & dismiss command** (`src/parser.js`, `src/ui.js`, `data/companions.json`, `src/state.js`)
+  Added companion `introText` for `sprich mit lukas/mira`, kept Lukas free while gating Mira on `Flasche Quellwasser` (`miraUnlocked` + repeatable `quellwasser` at `bachquelle`), added swap feedback when recruiting another companion, and added `entlasse` + UI dismiss button.
+- [x] **#27 Consider companion tradeoffs / solo incentives** (`src/combat.js`)
+  Added a positive **+20% Solo-Mut-Bonus** on combat Gold & XP whenever traveling without a companion.
 - [ ] **#28 Expand dictionary validator & coverage to all text surfaces** (`scripts/validate_world.mjs`, `data/dictionary.json`)
   `validate_world.mjs` currently only scans rooms, enemies, and NPC greetings/offer/complete strings — skipping `npcs.topics` (where `verlierst` appears), `npcs.quest.summary`/`reminderText`/`afterText`, `companions.json`, `items.json`, `bounty.js`, and `src/*.js` log strings. Extend the scanner across all player-facing surfaces and add missing entries (`verlieren`, etc.) + telemetry `glossMisses`.
 - [x] **#29 Diegetic consistency audit: hidden loot, enemy-guarded items, interactive prose & state-aware banter** (`data/rooms.json`, `data/companions.json`, `src/parser.js`, `src/ui.js`)
