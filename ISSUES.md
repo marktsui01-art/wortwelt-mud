@@ -58,6 +58,8 @@
   `validate_world.mjs` currently only scans rooms, enemies, and NPC greetings/offer/complete strings — skipping `npcs.topics` (where `verlierst` appears), `npcs.quest.summary`/`reminderText`/`afterText`, `companions.json`, `items.json`, `bounty.js`, and `src/*.js` log strings. Extend the scanner across all player-facing surfaces and add missing entries (`verlieren`, etc.) + telemetry `glossMisses`.
 - [ ] **#29 Diegetic consistency audit: hidden loot, enemy-guarded items, interactive prose & state-aware banter** (`data/rooms.json`, `data/companions.json`, `src/parser.js`, `src/ui.js`)
   Audit all 47 rooms for prose-vs-mechanics mismatches: (1) items described as hidden/stashed (e.g., `Gewürzkiste` in *Heuhaufen*) should be discovered via `examine.grantItem` rather than listed openly in `room.items`; (2) active enemies in a room should guard `room.items` and `grantItem` searches (matching `room.chest`) so players cannot loot past lurking enemies without fighting; (3) prominent objects named in prose (`karte` over the tavern fireplace, fountain coins, etc.) should be examinable or return a fitting response; (4) companion `roomBanter`, clue badges, and room prose should be state-aware (tied to active enemies, untaken items, or unresolved puzzle flags rather than naive show-once — remaining visible if returned to before solving, and suppressed/updated once resolved).
+- [ ] **#30 Log explicit `shop_buy` and `weapon_equip` telemetry events** (`src/parser.js`, `scripts/analyze_telemetry.py`)
+  Emit `shop_buy` (`itemId`, `price`, `itemType`) on purchases and `weapon_equip` (`weaponId`, `fromWeaponId`) on weapon switches, and summarize economy/loadout metrics (items bought, gold curve, telegraph counter accuracy) in `scripts/analyze_telemetry.py`.
 
 ---
 
