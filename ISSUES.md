@@ -56,6 +56,8 @@
   Prefer a positive **Solo-Mut `+20%` XP/Gold** bonus (or light gear/potion cut) so solo play vs. companion play is a meaningful choice without feeling punishing.
 - [ ] **#28 Expand dictionary validator & coverage to all text surfaces** (`scripts/validate_world.mjs`, `data/dictionary.json`)
   `validate_world.mjs` currently only scans rooms, enemies, and NPC greetings/offer/complete strings — skipping `npcs.topics` (where `verlierst` appears), `npcs.quest.summary`/`reminderText`/`afterText`, `companions.json`, `items.json`, `bounty.js`, and `src/*.js` log strings. Extend the scanner across all player-facing surfaces and add missing entries (`verlieren`, etc.) + telemetry `glossMisses`.
+- [ ] **#29 Diegetic consistency audit: hidden loot, enemy-guarded items & interactive prose** (`data/rooms.json`, `src/parser.js`)
+  Audit all 47 rooms for prose-vs-mechanics mismatches: (1) items described as hidden/stashed (e.g., `Gewürzkiste` in *Heuhaufen*) should be discovered via `examine.grantItem` rather than listed openly in `room.items`; (2) active enemies in a room should guard `room.items` and `grantItem` searches (matching `room.chest`) so players cannot loot past lurking enemies without fighting; (3) prominent objects named in prose (`karte` over the tavern fireplace, fountain coins, etc.) should be examinable or return a fitting response.
 
 ---
 
