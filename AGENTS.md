@@ -103,6 +103,9 @@ When designing a major zone expansion or new systemic feature:
 2. **Multi-Angle Subagent Brainstorm & Synthesis:** Launch 2–3 parallel `research` subagents—**MUD World & Mystery Designer**, **German Pedagogy Designer**, and (when adding core mechanics) **Multiplayer & Bot Architect**—and synthesize their best ideas cleanly (universal rules into `AGENTS.md`, zone content into `docs/<zone>_design.md`).
 3. **User Review & Sign-Off:** Discuss design and process trade-offs before writing engine or content code.
 4. **Engine-First Build, Telemetry & Subagent Playtest:** Implement core engine seams + telemetry first, populate content + 100% dictionary coverage, validate with automated checks, run an independent browser playtest subagent, and iterate using both playtester feedback and `scripts/analyze_telemetry.py`.
+5. **Mystery Clue-Chain & Anti-Spoiler Gate (Two-Sided Verification):**
+   - *Upper Bound (No Early Spoilers):* Every multi-step mystery defines a dependency table (`Step -> Requires -> Reveals -> Forbidden Spoilers`) audited across `quest.summary` (`aufgaben`), `offerText`/`reminderText`, `examine` prose, and `companion.clues` so early hints stay diegetically plausible and never leak later answers.
+   - *Lower Bound (Guaranteed Solvability):* Whenever spoilers or clues are edited, run a fresh isolated Blind LLM Playtest (`scripts/cli_play.mjs --immersion`, zero source access) and verify both that prerequisite steps are genuinely needed and the full puzzle remains 100% solvable purely from German prose.
 
 ---
 
