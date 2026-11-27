@@ -135,7 +135,7 @@
         "topic": "chronik",
         "label": "Chronik",
         "when": { "questNotCompleted": "verschollene_dorfglocke" },
-        "answer": "Mira erklärt: „Die Chronik nennt die Uhrzeiten ganz genau: zuerst der Morgen, dann der Abend, und schließlich Mitternacht am Teich!“"
+        "answer": "Mira erklärt: „Achte genau auf die Uhrzeiten in Kapelle, Rathaus und Chronik—ihre zeitliche Reihenfolge wird dir später noch sehr nützlich sein!“"
       },
       "muehlenteich": {
         "topic": "schluessel",
@@ -147,7 +147,7 @@
         "topic": "schleuse",
         "label": "Schleuse",
         "when": { "flagUnset": "cryptDrained" },
-        "answer": "Mira zeigt auf die drei Reliefs: „Läute sie genau in der Reihenfolge aus den Berichten: `läute morgen`, `läute abend`, `läute mitternacht`—und dann `schleuse öffnen`!“"
+        "answer": "Mira zeigt auf die drei Reliefs: „Läute sie genau in der zeitlichen Reihenfolge der drei Berichte (von früh bis spät) mit `läute [zeit]`—und danach `schleuse öffnen`!“"
       },
       "eichenring": {
         "topic": "eichen",

@@ -64,19 +64,24 @@ run("rekrutiere lukas");
 check("Recruited Lukas freely", game.state.companionId === "lukas");
 
 run("n"); // westgasse
+run("n"); // kapelle
+run("sprich mit anton");
+const initialAufgaben = run("aufgaben");
+check("Anton & aufgaben do NOT spoil Mühlenteich initially", !initialAufgaben.includes("Mühlenteich") && !initialAufgaben.includes("Alten Gewölbe"));
+const tagebuch = run("untersuchen tagebuch");
+check("Tagebuch clue mentions Morgens without spoiling chime sequence", tagebuch.includes("Morgens") && !tagebuch.includes("Morgen → Abend"));
+check("Glocken quest active", game.state.quests.verschollene_dorfglocke === "active");
+run("s"); // westgasse
 run("w"); // dorfbuecherei
 const chronik = run("untersuchen chronik");
 check("Chronik clue mentions Mitternacht", chronik.includes("Mitternacht"));
+check("Stage-aware aufgaben updates after reading chronik", run("aufgaben").includes("Mühlenteich"));
 run("s"); // rathaus
 const ratsbuch = run("untersuchen ratsbuch");
 check("Ratsbuch clue mentions Abends", ratsbuch.includes("Abends"));
 run("o"); // taverne
 run("n"); // westgasse
 run("n"); // kapelle
-run("sprich mit anton");
-const tagebuch = run("untersuchen tagebuch");
-check("Tagebuch clue mentions Morgens", tagebuch.includes("Morgens"));
-check("Glocken quest active", game.state.quests.verschollene_dorfglocke === "active");
 
 run("n"); // glockenturm
 run("untersuchen balken");

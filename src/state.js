@@ -53,7 +53,8 @@ function createDefaultRoomFlags() {
     cryptDrained: false,
     cryptShortcutOpen: false,
     bellRestored: false,
-    miraUnlocked: false
+    miraUnlocked: false,
+    clueChronikRead: false
   };
 }
 

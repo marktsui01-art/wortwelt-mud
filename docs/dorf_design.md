@@ -106,3 +106,16 @@ Three parallel `research` subagents shaped this blueprint and `AGENTS.md`:
 - **MUD World & Mystery Designer:** Caught the `GT–AF` ASCII ambiguity; added vertical `u`/`h` exits, `jaegerhuette` safe `warten` outpost, `bachquelle` healing spring, `muehlenteich` glare + `warten`, anti-skip `WK → SK → UK → KG → GK → SZ` dungeon loop, `nightNpcs` in `taverne`, and Bounty Board target spawn guarantee.
 - **German A2 Pedagogy Designer:** Defined the 4-district A2 → A2+ ramp; designed the *Wechselpräpositionen* dock check and 3-adverb chime lock; slowed Day/Night to 24 moves with dusk warnings; formatted Bounty Board templates around Accusative/Dative, separable verbs, and temporal clauses; added `shortDesc` brevity; and mandated 100% compound-noun dictionary checks.
 - **Multiplayer & Bot Architect:** Defined `world` vs. `player` state separation, `item.bind` (`soulbound`/`tradeable`/`unlock`), per-player quest pickups vs. room-shared doors, decoupled `resolveEnemyTurn()` for the Combat Speed Knob + Pause-on-Gloss (solo) vs. zone-fixed windups (multiplayer), and DOM-free command routing for future API bots.
+
+---
+
+## 5. Mystery Clue-Chain & Anti-Spoiler Matrix (*Die verschollene Dorfglocke*)
+
+| Step | Source (`room` / `npc`) | Requires | Reveals | Forbidden Spoilers |
+|---|---|---|---|---|
+| 1 | `kapelle` (`anton`, `tagebuch`) | Talk / `untersuchen tagebuch` | **Morgens 7 Uhr** in tower + inspect **Rathaus** & **Dorfbücherei** | No *Mühlenteich*, no cellar chute, no `Morgen -> Abend -> Mitternacht` chime sequence |
+| 2 | `rathaus` (`ratsbuch`) | Arrive from village rumors | **Abends 20 Uhr**, heavy chest carried across **Holzbrücke** toward **Taverne** | Do not reveal the exact cellar trapdoor command |
+| 3 | `dorfbuecherei` (`chronik`) | Read archives | **Um Mitternacht**, `Kellerschlüssel` sunk in **Mühlenteich** | Keep chime sequence implicit in the 3 timestamps |
+| 4 | `muehlenteich` (`nightExamine.bootssteg`) | `Nacht` (`warten`) | `Kellerschlüssel` (+ unlocks stage-aware Taverne falldoor trail) | Key stays invisible during daylight glare |
+| 5 | `schmugglerkammer` (`notiz` *Kritzelei*) | Unlock `taverne` `u` + `fass drehen` | Bell is behind sluice; ring time-reliefs in **chronological order of the crime** | Do not print literal `läute morgen, läute abend, läute mitternacht` |
+| 6 | `unterirdischer_kanal` (`reliefs`) | `morgen` -> `abend` -> `mitternacht`, `schleuse öffnen` | Drains `kellergewoelbe` -> `glockenkrypta` -> `bronzeglocke` | Chime lock resets cleanly on wrong order without spoiling sequence |

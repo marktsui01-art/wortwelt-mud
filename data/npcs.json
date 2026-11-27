@@ -111,7 +111,7 @@
     "quest": {
       "id": "verschollene_dorfglocke",
       "title": "Die verschollene Dorfglocke",
-      "summary": "Lies die Hinweise in Rathaus, Bücherei und Kapelle, finde den Kellerschlüssel nachts am Mühlenteich und hole die Bronzeglocke aus dem Alten Gewölbe.",
+      "summary": "Lies die alten Berichte in Kapelle, Rathaus und Dorfbücherei, um die Spur der Bronzeglocke zu finden.",
       "requireItem": "bronzeglocke",
       "rewardGold": 80,
       "rewardItems": ["glockenamulett"],
@@ -119,7 +119,7 @@
       "setFlags": ["bellRestored"],
       "offerText": "Vor Jahren wurde unsere alte Bronzeglocke gestohlen! Lies die alten Berichte im **Rathaus** und in der **Dorfbücherei**, und vergiss auch mein Tagebuch hier in der **Kapelle** nicht. Bringst du die Glocke zurück?",
       "preCollectedIntro": "Unfassbar—trägst du da etwa unsere verschollene Bronzeglocke bei dir?! Du hast sie tatsächlich gefunden!",
-      "reminderText": "Prüfe zuerst die drei Hinweise in Rathaus, Bücherei und Kapelle—und schau dann nachts am Mühlenteich genau nach!",
+      "reminderText": "Lies mein Tagebuch hier in der Kapelle sowie die alten Berichte im Rathaus und in der Dorfbücherei. Zusammen zeigen sie dir die richtige Spur!",
       "completeText": "Du hast die alte Bronzeglocke wirklich gerettet! Ihr klarer Klang wird bald wieder über das ganze Dorf läuten. Nimm 80 Gold und dieses gesegnete Glockenamulett (+12 Max HP)!",
       "afterText": "Hörst du das leise Echo? Das Dorf dankt dir von Herzen!"
     },

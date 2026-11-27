@@ -173,7 +173,7 @@
     "examine": {
       "tagebuch": {
         "label": "Küster-Tagebuch",
-        "text": "Anton hat notiert: „**Morgens** um 7 Uhr hing unsere Bronzeglocke noch im Turm. Der alte Kellermechanismus folgt der Reihenfolge: **Morgen → Abend → Mitternacht**.“"
+        "text": "Anton hat notiert: „**Morgens** um 7 Uhr hing unsere Bronzeglocke noch im Turm. Kurz danach war sie spurlos verschwunden—im **Rathaus** und in der **Dorfbücherei** liegen die übrigen Zeugenberichte.“"
       }
     },
     "enemy": null
@@ -845,7 +845,7 @@
     "examine": {
       "notiz": {
         "label": "Kritzelei",
-        "text": "Jemand hat ins Holz geritzt: „Wir haben die Glocke hinter die Schleuse gebracht—immer nach der richtigen Tageszeit läuten!“"
+        "text": "Jemand hat ins Holz geritzt: „Wir haben die Glocke hinter die Schleuse gebracht—läute die drei Zeit-Reliefs genau in der zeitlichen Reihenfolge der Tat!“"
       },
       "holzkisten": {
         "label": "Holzkisten",

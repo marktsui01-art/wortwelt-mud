@@ -60,8 +60,8 @@
   Audited all 47 rooms & 33 companion banter/clue entries: moved `gewuerzkiste` into `alte_scheune.examine.heu.grantItem`, gated `nimm` and `grantItem` searches + `Nimm` chips behind clearing active room enemies, added missing examine targets (`zettel`, `pult`, `runen`, `regale`, `inschrift`, `holzkisten`, `schleuse`, `hebel`, `laternen`, `wetzstein`), and made hazard/puzzle `roomBanter` & `clues` state-aware via `isRoomConditionMet()`.
 - [ ] **#30 Log explicit `shop_buy` and `weapon_equip` telemetry events** (`src/parser.js`, `scripts/analyze_telemetry.py`)
   Emit `shop_buy` (`itemId`, `price`, `itemType`) on purchases and `weapon_equip` (`weaponId`, `fromWeaponId`) on weapon switches, and summarize economy/loadout metrics (items bought, gold curve, telegraph counter accuracy) in `scripts/analyze_telemetry.py`.
-- [ ] **#31 Mystery clue-chain & anti-spoiler audit (`Dorfglocke` + general verification gate)** (`data/npcs.json`, `data/rooms.json`, `data/companions.json`, `src/parser.js`)
-  Remove premature spoilers from Anton's `summary` (`aufgaben`), `reminderText`, and `kapelle` `tagebuch` (keep `tagebuch` diegetic to Anton — only *Morgens 7 Uhr* — and let players deduce the 3-chime order from the 3 chronological reports + `schmugglerkammer` *Kritzelei*, with optional stage-aware quest summaries). Audit all quest/clue chains for spoilers and verify the edited mystery via a fresh Blind LLM Playtest (`scripts/cli_play.mjs --immersion`) to guarantee both zero spoilers and 100% blind solvability.
+- [x] **#31 Mystery clue-chain & anti-spoiler audit (`Dorfglocke` + general verification gate)** (`data/npcs.json`, `data/rooms.json`, `data/companions.json`, `docs/dorf_design.md`, `src/parser.js`)
+  Removed premature spoilers from Anton's `summary`/`reminderText`, `kapelle.tagebuch`, `schleuse öffnen`, and `mira` clues; connected the `schmugglerkammer` *Kritzelei* to chronological order; added stage-aware `aufgaben` progress (`clueChronikRead`), documented the Clue Dependency Table in `docs/dorf_design.md`, and verified zero spoilers + 100% blind solvability with an isolated Blind LLM Playtester.
 
 ---
 

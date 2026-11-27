@@ -33,6 +33,24 @@ function getPronoun(item) {
   return "ihn";
 }
 
+function getQuestSummary(q) {
+  if (q.id === "verschollene_dorfglocke") {
+    if (state.inventory.includes("bronzeglocke")) {
+      return "Bringe die Alte Bronzeglocke zurück zu Küster Anton in die Alte Kapelle.";
+    }
+    if (state.world.roomFlags.cellarUnlocked) {
+      return "Erkunde das Alte Gewölbe unter der Taverne und finde die Bronzeglocke.";
+    }
+    if (state.inventory.includes("kellerschluessel")) {
+      return "Du hast den Kellerschlüssel! Finde die verschlossene Falltür im Dorf.";
+    }
+    if (state.world.roomFlags.clueChronikRead) {
+      return "Die Chronik deutet auf den Mühlenteich um Mitternacht—untersuche ihn nachts genau!";
+    }
+  }
+  return q.summary;
+}
+
 function getNpcStatusTag(npcId) {
   const npc = data.npcs[npcId];
   if (!npc?.quest) return "";
@@ -392,7 +410,7 @@ export function parseCommand(rawInput) {
     for (const npc of Object.values(data.npcs)) {
       if (!npc.quest) continue;
       const st = state.quests[npc.quest.id];
-      if (st === "active") active.push(`• ${npc.quest.title} (${npc.name}): ${npc.quest.summary}`);
+      if (st === "active") active.push(`• ${npc.quest.title} (${npc.name}): ${getQuestSummary(npc.quest)}`);
       if (st === "completed") done.push(`• ✅ ${npc.quest.title}`);
     }
     const activeBounties = getBountyViews().filter((b) => b.status === "active");
@@ -575,7 +593,7 @@ export function parseCommand(rawInput) {
       return;
     }
     if (state.chimeSequence.length < 3) {
-      log("Die Eisenschleuse blockiert noch! Aktiviere zuerst die drei Zeit-Reliefs in der richtigen Reihenfolge (`läute morgen`, `läute abend`, `läute mitternacht`).", "log-warn");
+      log("Die Eisenschleuse blockiert noch! Aktiviere zuerst die drei Zeit-Reliefs (`läute [zeit]`) in der richtigen zeitlichen Reihenfolge.", "log-warn");
       return;
     }
     state.world.roomFlags.cryptDrained = true;
@@ -682,6 +700,10 @@ export function parseCommand(rawInput) {
     const [exKey, exVal] = match;
     log(`🔍 ${exVal.label}: ${exVal.text}`, "log-room");
     onBountyExamine(state.roomId, exKey);
+    if (room.id === "dorfbuecherei" && exKey === "chronik" && !state.world.roomFlags.clueChronikRead) {
+      state.world.roomFlags.clueChronikRead = true;
+      saveState();
+    }
 
     if (exVal.grantItem && !state.takenItems[`${room.id}:${exVal.grantItem}`]) {
       const guardingEnemyId = getEffectiveEnemyId(room);
