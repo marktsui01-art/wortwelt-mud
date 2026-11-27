@@ -306,6 +306,13 @@ game.state.takenItems["obstgarten:kamille"] = false;
 game.state.inventory = game.state.inventory.filter((x) => x !== "kamille");
 check("pflücke Kamille picks up kamille", run("pflücke Kamille").includes("Wilde Kamille") && game.state.inventory.includes("kamille"));
 
+// #24 Pre-collected quest auto-turn-in (never spoke to Otto before arriving with rote_aepfel)
+delete game.state.quests.ottos_aepfel;
+if (!game.state.inventory.includes("rote_aepfel")) game.state.inventory.push("rote_aepfel");
+game.state.roomId = "baeckerei";
+const ottoAuto = run("sprich mit otto");
+check("Pre-collected turn-in logs item hand-off & intro", ottoAuto.includes("Rote Äpfel") && ottoAuto.includes("schon frische rote Äpfel") && game.state.quests.ottos_aepfel === "completed");
+
 game.state.hp = game.state.maxHp;
 game.state.stamina = game.state.maxStamina;
 game.startCombat("waldratte");

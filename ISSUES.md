@@ -46,7 +46,7 @@
 
 ## Human Playtest UX Backlog
 
-- [ ] **#24 Clarify pre-collected quest auto-turn-ins** (`src/parser.js`, `data/npcs.json`)
+- [x] **#24 Clarify pre-collected quest auto-turn-ins** (`src/parser.js`, `data/npcs.json`)
   When talking to an NPC while already carrying their quest item before accepting the quest (e.g., Anneliese + `Wilde Kamille`), explicitly log the item hand-off and brief intro context instead of silently consuming the item and jumping straight to `completeText`.
 - [ ] **#25 Make the fireplace mine map examinable in Die Taverne** (`data/rooms.json`)
   `kamin` mentions `"eine alte Karte der Mine"`, so add a `karte` examine entry showing an ASCII charcoal sketch of main Mine landmarks (*Eingang → Dunkler Stollen (Fackel!) → Kammer (Hebel) → Lorenkreuzung → Tiefschacht (Troll!)*) while marking secret *Kristallhöhle* & *Erzader* as `???`.

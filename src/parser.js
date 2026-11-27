@@ -926,7 +926,9 @@ function handleNpcTalk(npcId) {
     if (status === "completed") {
       log(`💬 ${npc.name}: „${q.afterText || npc.greeting}“`, "log-room");
     } else if (q.requireItem && state.inventory.includes(q.requireItem)) {
+      const wasActive = status === "active";
       const idx = state.inventory.indexOf(q.requireItem);
+      const handedItemName = data.items[q.requireItem]?.name || q.requireItem;
       state.inventory.splice(idx, 1);
       state.quests[q.id] = "completed";
       if (q.rewardGold) state.gold += q.rewardGold;
@@ -944,6 +946,12 @@ function handleNpcTalk(npcId) {
       }
       if (q.setFlags) {
         for (const fl of q.setFlags) state.world.roomFlags[fl] = true;
+      }
+      if (!wasActive) {
+        log(`📦 Du zeigst ${npc.name} **${handedItemName}** aus deiner Tasche.`, "log-system");
+        if (q.preCollectedIntro) log(`💬 ${npc.name}: „${q.preCollectedIntro}“`, "log-room");
+      } else {
+        log(`📦 Du übergibst **${handedItemName}** an ${npc.name}.`, "log-system");
       }
       log(`💬 ${npc.name}: „${q.completeText}“`, "log-success");
       track("quest_update", { questId: q.id, status: "completed" });

@@ -21,6 +21,7 @@
       "rewardItems": ["apfelkuchen", "apfelkuchen"],
       "rewardXp": 25,
       "offerText": "Mir sind die Äpfel ausgegangen! Im Obstgarten hinter dem Marktstand hängen reife rote Äpfel—aber dort streunt ein alter Dachs herum. Bringst du mir welche?",
+      "preCollectedIntro": "Oh, schau einer an—du hast ja schon frische rote Äpfel aus dem Obstgarten dabei! Genau die brauche ich für meinen Teig!",
       "reminderText": "Schau im Obstgarten östlich vom Marktstand nach den roten Äpfeln. Pass auf den Dachs auf!",
       "completeText": "Wunderbar, die Äpfel sind perfekt! Hier sind 25 Gold und zwei frische Apfelkuchen für deine Reise.",
       "afterText": "Meine Öfen sind heiß—schau dir mein Angebot gern mit `laden` an!"
@@ -42,6 +43,7 @@
       "rewardItems": ["heiltrank"],
       "rewardXp": 30,
       "offerText": "Meine letzte Lieferung aus der alten Scheune fehlt noch! Ein frecher Steinmarder hat sich dort eingenistet. Holst du mir die Gewürzkiste zurück?",
+      "preCollectedIntro": "Moment—ist das nicht meine vermisste Gewürzkiste aus der alten Scheune? Die hast du tatsächlich schon gerettet!",
       "reminderText": "Die alte Scheune liegt im Nordosten des Dorfes, nördlich vom Dorfweg.",
       "completeText": "Tausend Dank! Endlich duftet der Stand wieder nach Zimt und Pfeffer. Nimm diese 35 Gold und einen Heiltrank!",
       "afterText": "Wenn du noch mehr Gold brauchst, tippe einfach wieder `üben`."
@@ -63,6 +65,7 @@
       "rewardBonusAtk": 3,
       "rewardXp": 50,
       "offerText": "Deine Waffe ist ordentlich, aber mit echtem Glimmererz aus der tiefen Mine könnte ich deine Klinge meisterhaft schärfen (+3 Schaden dauerhaft)!",
+      "preCollectedIntro": "Nanu—du trägst ja schon echtes Glimmererz bei dir! Damit kann ich deine Klinge sofort schärfen (+3 Schaden dauerhaft)!",
       "reminderText": "Tief hinter dem Tiefschacht der Mine liegt eine reiche Erzader. Vergiss deine Fackel nicht!",
       "completeText": "Was für ein Prachtstück! *Kling! Kling!* So—deine Waffen richten ab jetzt dauerhaft +3 Schaden mehr an. Dazu bekommst du 40 Gold!",
       "afterText": "Eine gut geschärfte Waffe öffnet selbst den härtesten Panzer."
@@ -84,6 +87,7 @@
       "rewardItems": ["gegengift"],
       "rewardXp": 25,
       "offerText": "Für meinen Vorrat an Gegengift fehlt mir noch wilde Kamille. Im Obstgarten im Südosten wächst sie unter den Bäumen. Hilfst du mir?",
+      "preCollectedIntro": "Oh, du hast ja schon wilde Kamille dabei! Genau die habe ich für meinen Vorrat an Gegengift gesucht!",
       "reminderText": "Die wilde Kamille wächst im Obstgarten, südöstlich vom Dorfplatz.",
       "completeText": "Wie frisch sie duftet! Als Dank bekommst du 20 Gold und eine Flasche von meinem besten Gegengift—in der Mine wirst du es brauchen!",
       "afterText": "Bleib wachsam bei den Spinnen in der Mine—ihr Gift brennt lange."
@@ -114,6 +118,7 @@
       "rewardXp": 80,
       "setFlags": ["bellRestored"],
       "offerText": "Vor Jahren wurde unsere alte Bronzeglocke gestohlen! Lies die alten Berichte im **Rathaus** und in der **Dorfbücherei**, und vergiss auch mein Tagebuch hier in der **Kapelle** nicht. Bringst du die Glocke zurück?",
+      "preCollectedIntro": "Unfassbar—trägst du da etwa unsere verschollene Bronzeglocke bei dir?! Du hast sie tatsächlich gefunden!",
       "reminderText": "Prüfe zuerst die drei Hinweise in Rathaus, Bücherei und Kapelle—und schau dann nachts am Mühlenteich genau nach!",
       "completeText": "Du hast die alte Bronzeglocke wirklich gerettet! Ihr klarer Klang wird bald wieder über das ganze Dorf läuten. Nimm 80 Gold und dieses gesegnete Glockenamulett (+12 Max HP)!",
       "afterText": "Hörst du das leise Echo? Das Dorf dankt dir von Herzen!"
@@ -177,6 +182,7 @@
       "rewardItems": ["heiltrank", "heiltrank", "gegengift"],
       "rewardXp": 60,
       "offerText": "Hinter der Lorenkreuzung liegt eine verborgene Kristallhöhle. Wenn du mir echtes Kristallsalz bringst, bezahle ich dich fürstlich mit Gold und Tränken!",
+      "preCollectedIntro": "Moment mal—du hast ja bereits Kristallsalz aus der geheimen Höhle dabei! Genau danach habe ich geforscht!",
       "reminderText": "Suche im Schlafsaal der Mine nach dem Tagebuch—oder untersuche an der Lorenkreuzung die alte Weiche!",
       "completeText": "Unglaublich, es leuchtet sogar im Schatten! Hier sind 60 Gold, zwei Heiltränke und ein Gegengift für den Steinturm.",
       "afterText": "Mit diesen Tränken bist du gut für den Steinturm im Norden gerüstet."
