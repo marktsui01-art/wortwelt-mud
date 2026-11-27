@@ -1,5 +1,9 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { initGame } from "./headless_loader.mjs";
 
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { data, uiMod } = initGame();
 const { zones, rooms, items, enemies, companions, npcs, grammarDecks, dictionary } = data;
 
@@ -112,61 +116,142 @@ const stopWords = new Set([
   "hier","dort","da","noch","schon","sehr","so","nur","auch","nicht","kein","keine","keinen","ja","nein",
   "mal","ganz","mehr","viel","viele","alle","alles","etwas","nichts","man","jeder","jede","jedes","dieser","diese","dieses","diesen","diesem",
   "hin","her","ab","weiter","heute","früher","jetzt","gleich","sofort","immer","nie","oft","gut","besser","uhr",
-  "lukas","mira","otto","clara","konrad","anneliese","jonas","bram","helena","greta","anton","marta","heinrich","fritz","helga","stefan"
+  "mud","wortwelt","anki","json","jsonl","tsv","atk","slot"
 ]);
 
 const missing = new Map();
+const allMissing = new Map();
 let totalContent = 0;
 let hitContent = 0;
+let totalAll = 0;
+let hitAll = 0;
 
-const scan = (txt) => {
+const scanTokens = (txt, isCore = false) => {
   for (const w of String(txt || "").match(/[A-Za-zÄÖÜäöüß]+/g) || []) {
     const low = w.toLowerCase();
     if (stopWords.has(low) || low.length < 3) continue;
-    totalContent++;
-    if (uiMod.lookupWord(low)) hitContent++;
-    else missing.set(low, (missing.get(low) || 0) + 1);
+    const ok = !!uiMod.lookupWord(low);
+    totalAll++;
+    if (ok) hitAll++;
+    else allMissing.set(low, (allMissing.get(low) || 0) + 1);
+    if (isCore) {
+      totalContent++;
+      if (ok) hitContent++;
+      else missing.set(low, (missing.get(low) || 0) + 1);
+    }
   }
 };
 
 for (const r of Object.values(rooms)) {
-  if (["dorf", "dorf_gewoelbe", "mine"].includes(r.zone)) {
-    scan(r.name);
-    scan(r.desc);
-    scan(r.nightDesc);
-    scan(r.shortDesc);
-    for (const ex of Object.values({ ...(r.examine || {}), ...(r.nightExamine || {}) })) {
-      scan(ex.label);
-      scan(ex.text);
-    }
+  const isCore = ["dorf", "dorf_gewoelbe", "mine"].includes(r.zone);
+  scanTokens(r.name, isCore);
+  scanTokens(r.desc, isCore);
+  scanTokens(r.nightDesc, isCore);
+  scanTokens(r.shortDesc, isCore);
+  for (const ex of Object.values({ ...(r.examine || {}), ...(r.nightExamine || {}) })) {
+    scanTokens(ex.label, isCore);
+    scanTokens(ex.text, isCore);
+    scanTokens(ex.grantText, isCore);
+  }
+  for (const le of Object.values(r.lockedExits || {})) scanTokens(le.desc, false);
+  for (const sw of [r.lever, r.barrelSwitch, r.gateSwitch, r.trackSwitch]) {
+    if (sw?.text) scanTokens(sw.text, false);
+  }
+  if (r.chest) {
+    scanTokens(r.chest.label, false);
+    scanTokens(r.chest.openText, false);
   }
 }
 for (const e of Object.values(enemies)) {
-  if (["dorf", "dorf_gewoelbe", "mine"].includes(e.zone)) {
-    scan(e.name);
-    for (const t of e.telegraphs || []) {
-      scan(t.warn);
-      scan(t.hitText);
-    }
+  const isCore = ["dorf", "dorf_gewoelbe", "mine"].includes(e.zone);
+  scanTokens(e.name, isCore);
+  for (const t of e.telegraphs || []) {
+    scanTokens(t.warn, isCore);
+    scanTokens(t.hitText, isCore);
   }
 }
 for (const n of Object.values(npcs)) {
-  scan(n.greeting);
+  scanTokens(n.greeting, true);
+  for (const val of Object.values(n.topics || {})) scanTokens(val, false);
   if (n.quest) {
-    scan(n.quest.offerText);
-    scan(n.quest.completeText);
+    scanTokens(n.quest.offerText, true);
+    scanTokens(n.quest.completeText, true);
+    scanTokens(n.quest.title, false);
+    scanTokens(n.quest.summary, false);
+    scanTokens(n.quest.preCollectedIntro, false);
+    scanTokens(n.quest.reminderText, false);
+    scanTokens(n.quest.afterText, false);
+  }
+}
+for (const c of Object.values(companions)) {
+  scanTokens(c.role, false);
+  scanTokens(c.introText, false);
+  scanTokens(c.recruitText, false);
+  if (c.unlockFavor) {
+    scanTokens(c.unlockFavor.promptText, false);
+    scanTokens(c.unlockFavor.acceptText, false);
+  }
+  scanTokens(c.order?.echo, false);
+  scanTokens(c.order?.result, false);
+  for (const s of Object.values(c.stances || {})) scanTokens(s, false);
+  scanTokens(c.lowHpPrompt, false);
+  for (const b of Object.values(c.roomBanter || {})) {
+    scanTokens(typeof b === "string" ? b : b?.text, false);
+  }
+  for (const cl of Object.values(c.clues || {})) {
+    scanTokens(cl.label, false);
+    scanTokens(cl.answer, false);
+  }
+}
+for (const it of Object.values(items)) {
+  scanTokens(it.name, false);
+  scanTokens(it.style, false);
+  scanTokens(it.desc, false);
+  for (const ab of it.abilities || []) scanTokens(ab.desc, false);
+}
+
+// Scan hardcoded player-facing German strings in src/
+const srcTextClean = (raw) =>
+  raw
+    .replace(/\$\{[^}]*\}/g, " ")
+    .replace(/`[^`]+`/g, " ")
+    .replace(/\\n/g, " ");
+for (const srcFile of ["src/bounty.js", "src/combat.js", "src/parser.js", "src/minigame.js", "src/main.js"]) {
+  const src = fs.readFileSync(path.join(ROOT_DIR, srcFile), "utf8");
+  for (const m of src.matchAll(/\blog\(\s*(["'`])((?:\\.|(?!\1)[^\\])*)\1/g)) {
+    scanTokens(srcTextClean(m[2]), false);
+  }
+  if (srcFile === "src/bounty.js") {
+    for (const m of src.matchAll(/(?:title|desc|where|when|archetype):\s*"([^"]+)"/g)) {
+      scanTokens(m[1], false);
+    }
+  }
+}
+
+const REQUIRED_USER_GLOSS_WORDS = [
+  "verlierst", "fortsetzen", "speicherstände", "eingenistet", "schicht", "aktiv",
+  "los", "darüber", "begleite", "nachlässt", "gib", "anneliese",
+  "waffenfähigkeiten", "begleiterbefehl", "lücke", "exportieren", "spielstand", "bricht"
+];
+for (const word of REQUIRED_USER_GLOSS_WORDS) {
+  if (!uiMod.lookupWord(word)) {
+    errors.push(`Missing required user-telemetry gloss word: "${word}"`);
   }
 }
 
 const coverage = (hitContent / totalContent) * 100;
+const allCoverage = (hitAll / totalAll) * 100;
 console.log("Zone rooms:", zoneCounts, `| Total: ${Object.keys(rooms).length}`);
 console.log("Grammar decks:", Object.fromEntries(Object.entries(grammarDecks).map(([k, v]) => [k, v.length])));
-console.log(`Dictionary entries: ${Object.keys(dictionary).length} | Dorf+Gewölbe+Mine coverage: ${hitContent}/${totalContent} (${coverage.toFixed(1)}%)`);
-if (missing.size) {
-  console.log("Top missing tokens:", [...missing.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15));
+console.log(
+  `Dictionary entries: ${Object.keys(dictionary).length} | Core coverage: ${hitContent}/${totalContent} (${coverage.toFixed(1)}%) | All-surface coverage: ${hitAll}/${totalAll} (${allCoverage.toFixed(1)}%)`
+);
+if (allMissing.size) {
+  console.log(`All-surface unique missing (${allMissing.size}):`, [...allMissing.entries()].sort((a, b) => b[1] - a[1]).slice(0, 40));
 }
 
-if (coverage < 95) errors.push(`Content coverage too low: ${coverage.toFixed(1)}%`);
+if (coverage < 98) errors.push(`Core content coverage too low: ${coverage.toFixed(1)}%`);
+if (allCoverage < 96) errors.push(`All-surface coverage too low: ${allCoverage.toFixed(1)}%`);
 if (errors.length) {
   console.error("Validation errors:", errors);
   process.exit(1);

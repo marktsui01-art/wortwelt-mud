@@ -6143,5 +6143,2035 @@
     "lemma": "lassen (lässt, ließ, gelassen)",
     "en": "let / leave (imperative)",
     "simpleDe": "Etwas nicht tun oder an seinem Platz belassen."
+  },
+  "lukas": {
+    "lemma": "Lukas",
+    "en": "Lukas (tank companion)",
+    "simpleDe": "Ein ehemaliger Minenwächter aus dem Dorf."
+  },
+  "mira": {
+    "lemma": "Mira",
+    "en": "Mira (healer companion)",
+    "simpleDe": "Eine erfahrene Alchemistin in der Taverne."
+  },
+  "otto": {
+    "lemma": "Otto",
+    "en": "Otto (baker)",
+    "simpleDe": "Der freundliche Bäcker des Dorfes."
+  },
+  "ottos": {
+    "lemma": "Otto (Genitiv: Ottos)",
+    "en": "Otto's",
+    "simpleDe": "Etwas, das dem Bäcker Otto gehört."
+  },
+  "clara": {
+    "lemma": "Clara",
+    "en": "Clara (merchant)",
+    "simpleDe": "Die Händlerin am Marktstand."
+  },
+  "claras": {
+    "lemma": "Clara (Genitiv: Claras)",
+    "en": "Clara's",
+    "simpleDe": "Etwas, das der Händlerin Clara gehört."
+  },
+  "konrad": {
+    "lemma": "Konrad",
+    "en": "Konrad (blacksmith)",
+    "simpleDe": "Der Schmied des Dorfes."
+  },
+  "konrads": {
+    "lemma": "Konrad (Genitiv: Konrads)",
+    "en": "Konrad's",
+    "simpleDe": "Etwas, das dem Schmied Konrad gehört."
+  },
+  "anneliese": {
+    "lemma": "Anneliese",
+    "en": "Anneliese (herbalist)",
+    "simpleDe": "Die Kräuterfrau im Kräutergarten."
+  },
+  "jonas": {
+    "lemma": "Jonas",
+    "en": "Jonas (guard)",
+    "simpleDe": "Der Wächter am Übungsplatz."
+  },
+  "bram": {
+    "lemma": "Bram",
+    "en": "Bram (alchemist)",
+    "simpleDe": "Der Alchemist am Mineneingang."
+  },
+  "helena": {
+    "lemma": "Helena",
+    "en": "Helena (scribe)",
+    "simpleDe": "Die Schreiberin im Turmvorhof."
+  },
+  "helenas": {
+    "lemma": "Helena (Genitiv: Helenas)",
+    "en": "Helena's",
+    "simpleDe": "Etwas, das der Schreiberin Helena gehört."
+  },
+  "greta": {
+    "lemma": "Greta",
+    "en": "Greta (innkeeper)",
+    "simpleDe": "Die Wirtin der Taverne."
+  },
+  "anton": {
+    "lemma": "Anton",
+    "en": "Anton (sexton)",
+    "simpleDe": "Der Küster der alten Kapelle."
+  },
+  "marta": {
+    "lemma": "Marta",
+    "en": "Marta (mayor)",
+    "simpleDe": "Die Bürgermeisterin im Rathaus."
+  },
+  "heinrich": {
+    "lemma": "Heinrich",
+    "en": "Heinrich (librarian)",
+    "simpleDe": "Der Bibliothekar in der Dorfbücherei."
+  },
+  "fritz": {
+    "lemma": "Fritz",
+    "en": "Fritz (miller)",
+    "simpleDe": "Der Müller in der Wassermühle."
+  },
+  "helga": {
+    "lemma": "Helga",
+    "en": "Helga (farmer)",
+    "simpleDe": "Die Bäuerin auf dem Bauernhof."
+  },
+  "stefan": {
+    "lemma": "Stefan",
+    "en": "Stefan (hunter)",
+    "simpleDe": "Der Jäger in der Jägerhütte."
+  },
+  "stefans": {
+    "lemma": "Stefan (Genitiv: Stefans)",
+    "en": "Stefan's",
+    "simpleDe": "Etwas, das dem Jäger Stefan gehört."
+  },
+  "verlieren": {
+    "lemma": "verlieren (verliert, verloren)",
+    "en": "to lose",
+    "simpleDe": "Etwas nicht mehr haben oder behalten."
+  },
+  "fortsetzen": {
+    "lemma": "fortsetzen (setzt fort, fortgesetzt)",
+    "en": "to resume / continue",
+    "simpleDe": "Nach einer Pause weitermachen."
+  },
+  "fortgesetzt": {
+    "lemma": "fortsetzen (fortgesetzt)",
+    "en": "resumed / continued",
+    "simpleDe": "Wieder weitergespielt."
+  },
+  "speicherstand": {
+    "lemma": "der Speicherstand, -stände (Speicher + Stand)",
+    "en": "saved game state",
+    "simpleDe": "Ein gespeichertes Spiel zum späteren Weiterspielen."
+  },
+  "spielstand": {
+    "lemma": "der Spielstand, -stände (Spiel + Stand)",
+    "en": "savegame / current score",
+    "simpleDe": "Der aktuelle gespeicherte Punkt im Spiel."
+  },
+  "eingenistet": {
+    "lemma": "sich einnisten (eingenistet)",
+    "en": "nested / settled in",
+    "simpleDe": "Hat sich dort bequem versteckt."
+  },
+  "schicht": {
+    "lemma": "die Schicht, -en",
+    "en": "shift / work session",
+    "simpleDe": "Eine Arbeitszeit oder eine dünne Lage."
+  },
+  "aktiv": {
+    "lemma": "aktiv",
+    "en": "active",
+    "simpleDe": "Gerade eingeschaltet oder in Bewegung."
+  },
+  "los": {
+    "lemma": "los (losstürmen / losgehen)",
+    "en": "off / go! / loose",
+    "simpleDe": "Beginnt sofort oder ist nicht fest."
+  },
+  "darüber": {
+    "lemma": "darüber",
+    "en": "about that / over it",
+    "simpleDe": "Über dieses Thema oder über etwas hinweg."
+  },
+  "begleiten": {
+    "lemma": "begleiten",
+    "en": "to accompany",
+    "simpleDe": "Mit jemandem zusammen reisen."
+  },
+  "nachlassen": {
+    "lemma": "nachlassen (lässt nach)",
+    "en": "to ease / fade / diminish",
+    "simpleDe": "Schwächer werden."
+  },
+  "nachlässt": {
+    "lemma": "nachlassen (lässt nach)",
+    "en": "fades / eases / drops",
+    "simpleDe": "Wird weniger oder schwächer."
+  },
+  "gib": {
+    "lemma": "geben (gib!, gibt, gegeben)",
+    "en": "give (imperative)",
+    "simpleDe": "Befehlsform von geben: jemandem etwas reichen."
+  },
+  "waffenfähigkeit": {
+    "lemma": "die Waffenfähigkeit, -en (Waffe + Fähigkeit)",
+    "en": "weapon ability / skill",
+    "simpleDe": "Eine besondere Attacke oder Technik einer Waffe."
+  },
+  "begleiterbefehl": {
+    "lemma": "der Begleiterbefehl, -e (Begleiter + Befehl)",
+    "en": "companion command",
+    "simpleDe": "Ein kurzes Kommando für deinen Begleiter im Kampf."
+  },
+  "lücke": {
+    "lemma": "die Lücke, -n",
+    "en": "gap / opening",
+    "simpleDe": "Eine offene Stelle in der Verteidigung."
+  },
+  "exportieren": {
+    "lemma": "exportieren",
+    "en": "to export",
+    "simpleDe": "Daten als Datei herunterladen."
+  },
+  "exportiert": {
+    "lemma": "exportieren (exportiert)",
+    "en": "exported",
+    "simpleDe": "Als Datei gespeichert."
+  },
+  "brechen": {
+    "lemma": "brechen (bricht, brich!, gebrochen)",
+    "en": "to break",
+    "simpleDe": "Etwas Hartes entzweischlagen."
+  },
+  "bricht": {
+    "lemma": "brechen (bricht)",
+    "en": "breaks",
+    "simpleDe": "Macht etwas kaputt oder durchbricht einen Schild."
+  },
+  "brich": {
+    "lemma": "brechen (brich!)",
+    "en": "break! (imperative)",
+    "simpleDe": "Befehl: Zerschlage etwas!"
+  },
+  "abbrechen": {
+    "lemma": "abbrechen",
+    "en": "to cancel / abort",
+    "simpleDe": "Eine Übung oder Aktion vorzeitig beenden."
+  },
+  "abschrift": {
+    "lemma": "die Abschrift, -en",
+    "en": "transcript / copy",
+    "simpleDe": "Ein Text, der genau von Hand abgeschrieben wurde."
+  },
+  "abwehrstellung": {
+    "lemma": "die Abwehrstellung, -en (Abwehr + Stellung)",
+    "en": "defensive stance",
+    "simpleDe": "Bereit sein, einen Schlag abzublocken."
+  },
+  "akkusativ": {
+    "lemma": "der Akkusativ",
+    "en": "accusative case",
+    "simpleDe": "Der vierte Fall im Deutschen (Wen oder was?)."
+  },
+  "aktivieren": {
+    "lemma": "aktivieren",
+    "en": "to activate",
+    "simpleDe": "Etwas einschalten oder in Gang setzen."
+  },
+  "aktuell": {
+    "lemma": "aktuell",
+    "en": "current / up-to-date",
+    "simpleDe": "Was genau jetzt gilt."
+  },
+  "allein": {
+    "lemma": "allein",
+    "en": "alone",
+    "simpleDe": "Ohne Begleitung."
+  },
+  "analysieren": {
+    "lemma": "analysieren",
+    "en": "to analyze",
+    "simpleDe": "Etwas genau untersuchen und verstehen."
+  },
+  "angenommen": {
+    "lemma": "annehmen (angenommen)",
+    "en": "accepted",
+    "simpleDe": "Einen Auftrag zugesagt."
+  },
+  "angesagt": {
+    "lemma": "ansagen (angesagt)",
+    "en": "announced / telegraphed",
+    "simpleDe": "Vorher deutlich angekündigt."
+  },
+  "anlegen": {
+    "lemma": "anlegen",
+    "en": "to put on / apply (bandage)",
+    "simpleDe": "Einen Verband fest umlegen."
+  },
+  "annehmen": {
+    "lemma": "annehmen (nimmt an, angenommen)",
+    "en": "to accept",
+    "simpleDe": "Ja sagen zu einer Aufgabe."
+  },
+  "antwort": {
+    "lemma": "die Antwort, -en",
+    "en": "answer",
+    "simpleDe": "Was man auf eine Frage sagt."
+  },
+  "arbeiten": {
+    "lemma": "arbeiten",
+    "en": "to work",
+    "simpleDe": "Etwas tun oder herstellen."
+  },
+  "artikel": {
+    "lemma": "der Artikel, -",
+    "en": "article (der/die/das)",
+    "simpleDe": "Begleiter vor einem Nomen."
+  },
+  "atmen": {
+    "lemma": "atmen",
+    "en": "to breathe",
+    "simpleDe": "Luft holen."
+  },
+  "aufeinander": {
+    "lemma": "aufeinander",
+    "en": "onto / into each other",
+    "simpleDe": "Ein Weg trifft direkt auf einen anderen."
+  },
+  "aufzeichnen": {
+    "lemma": "aufzeichnen (aufgezeichnet)",
+    "en": "to record",
+    "simpleDe": "Daten oder Ereignisse festhalten."
+  },
+  "ausholen": {
+    "lemma": "ausholen",
+    "en": "to wind up / draw back",
+    "simpleDe": "Den Arm vor einem starken Schlag zurückziehen."
+  },
+  "ausweichmanöver": {
+    "lemma": "das Ausweichmanöver, -",
+    "en": "evasive maneuver",
+    "simpleDe": "Eine schnelle Bewegung zur Seite, um nicht getroffen zu werden."
+  },
+  "automatisch": {
+    "lemma": "automatisch",
+    "en": "automatically",
+    "simpleDe": "Passiert ganz von selbst."
+  },
+  "beantworten": {
+    "lemma": "beantworten",
+    "en": "to answer",
+    "simpleDe": "Eine Antwort auf eine Frage geben."
+  },
+  "beenden": {
+    "lemma": "beenden",
+    "en": "to finish / end",
+    "simpleDe": "Mit etwas aufhören."
+  },
+  "befinden": {
+    "lemma": "sich befinden (befindest)",
+    "en": "to be located",
+    "simpleDe": "Sich an einem bestimmten Ort aufhalten."
+  },
+  "begonnen": {
+    "lemma": "beginnen (begonnen)",
+    "en": "begun / started",
+    "simpleDe": "Hat gerade angefangen."
+  },
+  "behalten": {
+    "lemma": "behalten (behältst, behalten)",
+    "en": "to keep",
+    "simpleDe": "Etwas nicht weggeben."
+  },
+  "behältst": {
+    "lemma": "behalten (behältst)",
+    "en": "you keep",
+    "simpleDe": "Du verlierst etwas nicht."
+  },
+  "beide": {
+    "lemma": "beide",
+    "en": "both",
+    "simpleDe": "Alle zwei zusammen."
+  },
+  "bereit": {
+    "lemma": "bereit",
+    "en": "ready",
+    "simpleDe": "Fertig zum Starten."
+  },
+  "bereiten": {
+    "lemma": "bereiten",
+    "en": "to prepare / cause",
+    "simpleDe": "Etwas vorbereiten."
+  },
+  "bereits": {
+    "lemma": "bereits",
+    "en": "already",
+    "simpleDe": "Schon vor diesem Moment."
+  },
+  "bescheid": {
+    "lemma": "Bescheid (sagen/wissen)",
+    "en": "notice / information",
+    "simpleDe": "Jemanden informieren."
+  },
+  "beschädigen": {
+    "lemma": "beschädigen (beschädigt)",
+    "en": "to damage",
+    "simpleDe": "Etwas leicht kaputt machen."
+  },
+  "besonderes": {
+    "lemma": "besonders / etwas Besonderes",
+    "en": "something special",
+    "simpleDe": "Nicht gewöhnlich, sehr interessant."
+  },
+  "besonders": {
+    "lemma": "besonders",
+    "en": "especially",
+    "simpleDe": "Mehr als sonst."
+  },
+  "besorgt": {
+    "lemma": "besorgt",
+    "en": "worried",
+    "simpleDe": "Man macht sich Sorgen um jemanden."
+  },
+  "besten": {
+    "lemma": "am besten / bestens",
+    "en": "best",
+    "simpleDe": "Am allerbesten."
+  },
+  "bestens": {
+    "lemma": "bestens",
+    "en": "excellently / very well",
+    "simpleDe": "Sehr gut."
+  },
+  "bestimmt": {
+    "lemma": "bestimmt",
+    "en": "certainly / meant for",
+    "simpleDe": "Ganz sicher, oder genau für etwas gedacht."
+  },
+  "besuchen": {
+    "lemma": "besuchen",
+    "en": "to visit",
+    "simpleDe": "Zu jemandem oder an einen Ort gehen."
+  },
+  "betäubung": {
+    "lemma": "die Betäubung, -en",
+    "en": "stun",
+    "simpleDe": "Ein harter Schlag, der den Gegner kurz stoppt."
+  },
+  "bewohner": {
+    "lemma": "der Bewohner, -",
+    "en": "resident / villager",
+    "simpleDe": "Ein Mensch, der in einem Ort wohnt."
+  },
+  "bitte": {
+    "lemma": "bitte",
+    "en": "please",
+    "simpleDe": "Ein höfliches Wort bei einer Bitte."
+  },
+  "bleiben": {
+    "lemma": "bleiben (bleib!, geblieben)",
+    "en": "to stay",
+    "simpleDe": "An einem Platz nicht weggehen."
+  },
+  "bleib": {
+    "lemma": "bleiben (bleib!)",
+    "en": "stay! (imperative)",
+    "simpleDe": "Geh nicht weg!"
+  },
+  "blicken": {
+    "lemma": "blicken",
+    "en": "to look / glance",
+    "simpleDe": "Kurz in eine Richtung schauen."
+  },
+  "blockieren": {
+    "lemma": "blockieren",
+    "en": "to block",
+    "simpleDe": "Einen Weg versperren."
+  },
+  "bluten": {
+    "lemma": "bluten",
+    "en": "to bleed",
+    "simpleDe": "Blut aus einer Wunde verlieren."
+  },
+  "boni": {
+    "lemma": "der Bonus, Boni",
+    "en": "bonuses",
+    "simpleDe": "Zusätzliche Belohnungen."
+  },
+  "chance": {
+    "lemma": "die Chance, -n",
+    "en": "chance / opportunity",
+    "simpleDe": "Eine gute Möglichkeit."
+  },
+  "damals": {
+    "lemma": "damals",
+    "en": "back then / in the past",
+    "simpleDe": "Zu jener früheren Zeit."
+  },
+  "dankbar": {
+    "lemma": "dankbar",
+    "en": "grateful",
+    "simpleDe": "Man freut sich über eine Hilfe und sagt danke."
+  },
+  "datei": {
+    "lemma": "die Datei, -en",
+    "en": "file",
+    "simpleDe": "Ein gespeichertes Dokument auf dem Computer."
+  },
+  "daten": {
+    "lemma": "die Daten (Plural)",
+    "en": "data",
+    "simpleDe": "Informationen für ein Programm."
+  },
+  "davon": {
+    "lemma": "davon",
+    "en": "of it / by it / from it",
+    "simpleDe": "Durch diese Sache."
+  },
+  "defensiv": {
+    "lemma": "defensiv",
+    "en": "defensive",
+    "simpleDe": "Vorsichtig und auf Schutz bedacht."
+  },
+  "details": {
+    "lemma": "das Detail, -s",
+    "en": "detail",
+    "simpleDe": "Kleine genaue Einzelheiten."
+  },
+  "deuten": {
+    "lemma": "deuten (auf)",
+    "en": "to point (at) / indicate",
+    "simpleDe": "Mit dem Finger auf etwas zeigen oder einen Hinweis geben."
+  },
+  "deutsch": {
+    "lemma": "Deutsch / deutsch",
+    "en": "German",
+    "simpleDe": "Die deutsche Sprache."
+  },
+  "diebstahl": {
+    "lemma": "der Diebstahl, -stähle",
+    "en": "theft",
+    "simpleDe": "Wenn jemand etwas heimlich wegnimmt."
+  },
+  "dong": {
+    "lemma": "Dong!",
+    "en": "dong (deep bell sound)",
+    "simpleDe": "Der tiefe Klang einer Glocke."
+  },
+  "doppelt": {
+    "lemma": "doppelt",
+    "en": "double / twice",
+    "simpleDe": "Zweimal so stark oder so viel."
+  },
+  "dorfwache": {
+    "lemma": "die Dorfwache, -n (Dorf + Wache)",
+    "en": "village watch",
+    "simpleDe": "Die Wache, die das Dorf beschützt."
+  },
+  "drinnen": {
+    "lemma": "drinnen",
+    "en": "inside",
+    "simpleDe": "Im Inneren eines Gebäudes oder Stollens."
+  },
+  "drücken": {
+    "lemma": "drücken",
+    "en": "to push / press",
+    "simpleDe": "Kraft gegen etwas ausüben."
+  },
+  "dumpf": {
+    "lemma": "dumpf",
+    "en": "dull / muffled",
+    "simpleDe": "Ein tiefer, nicht klarer Ton."
+  },
+  "durchbrechen": {
+    "lemma": "durchbrechen (durchbricht)",
+    "en": "to break through",
+    "simpleDe": "Einen Schild oder eine Wand zerschlagen."
+  },
+  "durchbricht": {
+    "lemma": "durchbrechen (durchbricht)",
+    "en": "breaks through",
+    "simpleDe": "Geht durch die Abwehr hindurch."
+  },
+  "durchwühlen": {
+    "lemma": "durchwühlen",
+    "en": "to rummage through",
+    "simpleDe": "Kräftig in Heu oder Kisten suchen."
+  },
+  "echo": {
+    "lemma": "das Echo, -s",
+    "en": "echo",
+    "simpleDe": "Ein Ton, der von Wänden zurückkommt."
+  },
+  "eigen": {
+    "lemma": "eigen",
+    "en": "own",
+    "simpleDe": "Gehört einem selbst."
+  },
+  "einfach": {
+    "lemma": "einfach",
+    "en": "simple / simply",
+    "simpleDe": "Leicht zu verstehen oder ohne Mühe."
+  },
+  "eingraben": {
+    "lemma": "sich eingraben (gräbt ein)",
+    "en": "to burrow / dig in",
+    "simpleDe": "Sich tief in die Erde oder Wurzeln drücken."
+  },
+  "einzelspielermodus": {
+    "lemma": "der Einzelspielermodus",
+    "en": "single-player mode",
+    "simpleDe": "Man spielt allein ohne andere menschliche Spieler."
+  },
+  "eis": {
+    "lemma": "das Eis",
+    "en": "ice",
+    "simpleDe": "Hart gefrorenes Wasser."
+  },
+  "eisenschild": {
+    "lemma": "der Eisenschild, -e (Eisen + Schild)",
+    "en": "iron shield",
+    "simpleDe": "Ein harter Schutzschild aus Eisen."
+  },
+  "eisenschleuse": {
+    "lemma": "die Eisenschleuse, -n (Eisen + Schleuse)",
+    "en": "iron sluice gate",
+    "simpleDe": "Ein schweres Tor aus Eisen gegen Wasser."
+  },
+  "elegant": {
+    "lemma": "elegant",
+    "en": "graceful / nimble",
+    "simpleDe": "Sehr leicht, schön und geschickt."
+  },
+  "energie": {
+    "lemma": "die Energie, -n",
+    "en": "energy",
+    "simpleDe": "Kraft für Magie oder Bewegung."
+  },
+  "energiestrahl": {
+    "lemma": "der Energiestrahl, -en (Energie + Strahl)",
+    "en": "energy beam",
+    "simpleDe": "Ein heller Strahl voller magischer Kraft."
+  },
+  "entdecken": {
+    "lemma": "entdecken",
+    "en": "to discover",
+    "simpleDe": "Etwas Neues oder Verstecktes finden."
+  },
+  "entgegen": {
+    "lemma": "entgegen",
+    "en": "towards (to meet)",
+    "simpleDe": "In Richtung auf jemanden zu."
+  },
+  "entladen": {
+    "lemma": "sich entladen (entlädt)",
+    "en": "to discharge / burst",
+    "simpleDe": "Gespeicherte Energie plötzlich freisetzen."
+  },
+  "entlädt": {
+    "lemma": "entladen (entlädt)",
+    "en": "discharges",
+    "simpleDe": "Entlässt einen plötzlichen Blitz."
+  },
+  "entschlossen": {
+    "lemma": "entschlossen",
+    "en": "determined",
+    "simpleDe": "Mit festem Willen und Mut."
+  },
+  "entspringen": {
+    "lemma": "entspringen",
+    "en": "to originate / rise (spring)",
+    "simpleDe": "Hier beginnt ein Fluss oder Bach."
+  },
+  "ereignis": {
+    "lemma": "das Ereignis, -se",
+    "en": "event",
+    "simpleDe": "Etwas, das im Spiel passiert."
+  },
+  "erfüllen": {
+    "lemma": "erfüllen (erfüllt)",
+    "en": "to fulfill / complete",
+    "simpleDe": "Einen Auftrag ganz zu Ende bringen."
+  },
+  "erhalten": {
+    "lemma": "erhalten (erhältst)",
+    "en": "to receive",
+    "simpleDe": "Etwas bekommen."
+  },
+  "erhältst": {
+    "lemma": "erhalten (erhältst)",
+    "en": "you receive",
+    "simpleDe": "Du bekommst etwas."
+  },
+  "erholen": {
+    "lemma": "sich erholen",
+    "en": "to recover / rest",
+    "simpleDe": "Neue Kraft sammeln."
+  },
+  "erkennen": {
+    "lemma": "erkennen",
+    "en": "to recognize / make out",
+    "simpleDe": "Etwas deutlich sehen oder verstehen."
+  },
+  "erklären": {
+    "lemma": "erklären",
+    "en": "to explain",
+    "simpleDe": "Etwas klar und verständlich sagen."
+  },
+  "erledigen": {
+    "lemma": "erledigen (erledigt)",
+    "en": "to complete / finish",
+    "simpleDe": "Eine Aufgabe abschließen."
+  },
+  "erleiden": {
+    "lemma": "erleiden (erleidet)",
+    "en": "to suffer / take (damage)",
+    "simpleDe": "Schaden abbekommen."
+  },
+  "erleidet": {
+    "lemma": "erleiden (erleidet)",
+    "en": "suffers",
+    "simpleDe": "Bekommt Schaden ab."
+  },
+  "erneut": {
+    "lemma": "erneut",
+    "en": "again / anew",
+    "simpleDe": "Noch einmal."
+  },
+  "ernst": {
+    "lemma": "ernst",
+    "en": "serious",
+    "simpleDe": "Kein Spaß mehr; man muss gut aufpassen."
+  },
+  "erschaffen": {
+    "lemma": "erschaffen (erschafft)",
+    "en": "to create",
+    "simpleDe": "Etwas Neues entstehen lassen."
+  },
+  "erschöpft": {
+    "lemma": "erschöpft",
+    "en": "exhausted",
+    "simpleDe": "Sehr müde und schwach."
+  },
+  "ertönen": {
+    "lemma": "ertönen",
+    "en": "to sound / ring out",
+    "simpleDe": "Ein Ton wird laut hörbar."
+  },
+  "etwa": {
+    "lemma": "etwa",
+    "en": "perhaps / roughly / really?!",
+    "simpleDe": "Drückt Erstaunen in einer Frage aus."
+  },
+  "extrakt": {
+    "lemma": "der Extrakt, -e",
+    "en": "extract",
+    "simpleDe": "Ein starker Saft aus Pflanzen."
+  },
+  "faszinierend": {
+    "lemma": "faszinierend",
+    "en": "fascinating",
+    "simpleDe": "Extrem spannend und wunderbar."
+  },
+  "feinkörnig": {
+    "lemma": "feinkörnig",
+    "en": "fine-grained",
+    "simpleDe": "Mit ganz kleinen, glatten Körnern."
+  },
+  "feuerphiole": {
+    "lemma": "die Feuerphiole, -n (Feuer + Phiole)",
+    "en": "fire vial",
+    "simpleDe": "Ein kleines Glas mit brennender Alchemie."
+  },
+  "feuerschaden": {
+    "lemma": "der Feuerschaden (Feuer + Schaden)",
+    "en": "fire damage",
+    "simpleDe": "Schaden durch Flammen."
+  },
+  "fokus": {
+    "lemma": "der Fokus",
+    "en": "focus",
+    "simpleDe": "Volle Aufmerksamkeit auf ein Ziel."
+  },
+  "frage": {
+    "lemma": "die Frage, -n",
+    "en": "question",
+    "simpleDe": "Eine Aufgabe, die man beantwortet."
+  },
+  "frei": {
+    "lemma": "frei",
+    "en": "free / clear",
+    "simpleDe": "Offen oder ohne Kosten."
+  },
+  "freundlich": {
+    "lemma": "freundlich",
+    "en": "friendly",
+    "simpleDe": "Nett und lächelnd."
+  },
+  "frieren": {
+    "lemma": "frieren (friert)",
+    "en": "to freeze",
+    "simpleDe": "Sehr kalt werden oder einfrieren."
+  },
+  "früh": {
+    "lemma": "früh / früher",
+    "en": "early / earlier",
+    "simpleDe": "Am Anfang des Tages."
+  },
+  "fähigkeit": {
+    "lemma": "die Fähigkeit, -en",
+    "en": "ability / skill",
+    "simpleDe": "Was eine Waffe oder Person Besonderes kann."
+  },
+  "faust": {
+    "lemma": "die Faust, Fäuste",
+    "en": "fist",
+    "simpleDe": "Eine fest geschlossene Hand."
+  },
+  "fäuste": {
+    "lemma": "die Faust, Fäuste",
+    "en": "fists",
+    "simpleDe": "Beide geschlossenen Hände."
+  },
+  "fühlen": {
+    "lemma": "sich fühlen (fühlst)",
+    "en": "to feel",
+    "simpleDe": "Einen inneren Zustand spüren."
+  },
+  "fühlst": {
+    "lemma": "sich fühlen (fühlst)",
+    "en": "you feel",
+    "simpleDe": "Wie es dir gerade geht."
+  },
+  "angeln": {
+    "lemma": "angeln (geangelt)",
+    "en": "to fish",
+    "simpleDe": "Fische im Wasser fangen."
+  },
+  "geangelt": {
+    "lemma": "angeln (geangelt)",
+    "en": "fished",
+    "simpleDe": "Hat früher Fische gefangen."
+  },
+  "gebraucht": {
+    "lemma": "brauchen (gebraucht)",
+    "en": "needed",
+    "simpleDe": "War sehr nützlich."
+  },
+  "forschen": {
+    "lemma": "forschen (geforscht)",
+    "en": "to research",
+    "simpleDe": "Nach neuem Wissen suchen."
+  },
+  "geforscht": {
+    "lemma": "forschen (geforscht)",
+    "en": "researched",
+    "simpleDe": "Lange untersucht."
+  },
+  "gefunden": {
+    "lemma": "finden (gefunden)",
+    "en": "found",
+    "simpleDe": "Hat etwas Verlorenes entdeckt."
+  },
+  "gefährlich": {
+    "lemma": "gefährlich",
+    "en": "dangerous",
+    "simpleDe": "Hier kann man leicht verletzt werden."
+  },
+  "gegenschlag": {
+    "lemma": "der Gegenschlag, -schläge",
+    "en": "counterstrike",
+    "simpleDe": "Ein schneller Schlag gleich nach der Abwehr."
+  },
+  "gegnerisch": {
+    "lemma": "gegnerisch",
+    "en": "enemy's / opposing",
+    "simpleDe": "Was zum Feind gehört."
+  },
+  "geheilt": {
+    "lemma": "heilen (geheilt)",
+    "en": "healed / cured",
+    "simpleDe": "Wieder gesund gemacht."
+  },
+  "geheim": {
+    "lemma": "geheim",
+    "en": "secret",
+    "simpleDe": "Niemand soll es wissen."
+  },
+  "geladen": {
+    "lemma": "laden (geladen)",
+    "en": "loaded",
+    "simpleDe": "Aus einer Datei eingelesen."
+  },
+  "meistern": {
+    "lemma": "meistern (gemeistert)",
+    "en": "to master / conquer",
+    "simpleDe": "Eine große Aufgabe erfolgreich schaffen."
+  },
+  "meißeln": {
+    "lemma": "meißeln (gemeißelt)",
+    "en": "to chisel / carve",
+    "simpleDe": "Schrift fest in Stein schlagen."
+  },
+  "genug": {
+    "lemma": "genug",
+    "en": "enough",
+    "simpleDe": "So viel, wie man braucht."
+  },
+  "gerade": {
+    "lemma": "gerade",
+    "en": "right now / just",
+    "simpleDe": "In genau diesem Moment."
+  },
+  "gerücht": {
+    "lemma": "das Gerücht, -e",
+    "en": "rumor",
+    "simpleDe": "Eine Geschichte, die man sich leise erzählt."
+  },
+  "gerüstet": {
+    "lemma": "rüsten (gerüstet)",
+    "en": "equipped / prepared",
+    "simpleDe": "Gut vorbereitet für den Kampf."
+  },
+  "schaffen": {
+    "lemma": "schaffen (geschafft)",
+    "en": "to manage / achieve",
+    "simpleDe": "Etwas erfolgreich beenden."
+  },
+  "geschickt": {
+    "lemma": "geschickt",
+    "en": "skillful / clever",
+    "simpleDe": "Sehr fähig mit den Händen oder im Taktik-Spiel."
+  },
+  "gesehen": {
+    "lemma": "sehen (gesehen)",
+    "en": "seen",
+    "simpleDe": "Mit den Augen entdeckt."
+  },
+  "gespeichert": {
+    "lemma": "speichern (gespeichert)",
+    "en": "saved",
+    "simpleDe": "Im Speicher gesichert."
+  },
+  "gestartet": {
+    "lemma": "starten (gestartet)",
+    "en": "started",
+    "simpleDe": "Hat begonnen."
+  },
+  "stärken": {
+    "lemma": "stärken (gestärkt)",
+    "en": "to strengthen / refresh",
+    "simpleDe": "Wieder kräftig gemacht."
+  },
+  "gesucht": {
+    "lemma": "suchen (gesucht)",
+    "en": "looked for / wanted",
+    "simpleDe": "Danach habe ich lange gesucht."
+  },
+  "getrunken": {
+    "lemma": "trinken (getrunken)",
+    "en": "drunk (participle)",
+    "simpleDe": "Hat Wasser oder einen Trank getrunken."
+  },
+  "gewinnen": {
+    "lemma": "gewinnen (gewinnst, gewonnen)",
+    "en": "to win / gain",
+    "simpleDe": "Siegen oder etwas dazu bekommen."
+  },
+  "gewinnst": {
+    "lemma": "gewinnen (gewinnst)",
+    "en": "you gain / win",
+    "simpleDe": "Du bekommst etwas dazu."
+  },
+  "geworfen": {
+    "lemma": "werfen (geworfen)",
+    "en": "thrown",
+    "simpleDe": "Mit der Hand geschleudert."
+  },
+  "ändern": {
+    "lemma": "ändern (geändert)",
+    "en": "to change",
+    "simpleDe": "Etwas anders einstellen."
+  },
+  "geöffnet": {
+    "lemma": "öffnen (geöffnet)",
+    "en": "opened",
+    "simpleDe": "Steht jetzt offen."
+  },
+  "giftschaden": {
+    "lemma": "der Giftschaden (Gift + Schaden)",
+    "en": "poison damage",
+    "simpleDe": "Schaden durch Gift über mehrere Runden."
+  },
+  "glückwunsch": {
+    "lemma": "Glückwunsch!",
+    "en": "congratulations!",
+    "simpleDe": "Man gratuliert jemandem zu einem großen Erfolg."
+  },
+  "goldbelohnung": {
+    "lemma": "die Goldbelohnung, -en (Gold + Belohnung)",
+    "en": "gold reward",
+    "simpleDe": "Gold als Dank für eine Aufgabe."
+  },
+  "golem": {
+    "lemma": "der Golem, -s",
+    "en": "golem",
+    "simpleDe": "Ein großes, magisches Wesen aus Stein."
+  },
+  "grinsen": {
+    "lemma": "grinsen",
+    "en": "to grin",
+    "simpleDe": "Breit und fröhlich lächeln."
+  },
+  "grubenlampen": {
+    "lemma": "die Grubenlampe, -n (Grube + Lampe)",
+    "en": "mining lamps",
+    "simpleDe": "Lampen für Arbeiter unter der Erde."
+  },
+  "grundlage": {
+    "lemma": "die Grundlage, -n",
+    "en": "basics / foundation",
+    "simpleDe": "Die wichtigsten Regeln am Anfang."
+  },
+  "halb": {
+    "lemma": "halb",
+    "en": "half / partially",
+    "simpleDe": "Zu 50 Prozent, nicht ganz."
+  },
+  "halten": {
+    "lemma": "halten (hält, gehalten)",
+    "en": "to hold / stop",
+    "simpleDe": "Etwas festhalten oder anhalten."
+  },
+  "hält": {
+    "lemma": "halten (hält)",
+    "en": "holds / stops",
+    "simpleDe": "Hält etwas fest."
+  },
+  "hand": {
+    "lemma": "die Hand, Hände",
+    "en": "hand",
+    "simpleDe": "Der Teil am Ende des Arms."
+  },
+  "heilerin": {
+    "lemma": "die Heilerin, -nen",
+    "en": "healer (female)",
+    "simpleDe": "Eine Frau, die Wunden heilt."
+  },
+  "heilkraut": {
+    "lemma": "das Heilkraut, -kräuter (Heil + Kraut)",
+    "en": "medicinal herb",
+    "simpleDe": "Eine Pflanze, die gesund macht."
+  },
+  "heilphiole": {
+    "lemma": "die Heilphiole, -n (Heil + Phiole)",
+    "en": "healing vial",
+    "simpleDe": "Ein kleines Glas mit Heiltrank."
+  },
+  "heraus": {
+    "lemma": "heraus",
+    "en": "out (towards speaker)",
+    "simpleDe": "Von drinnen nach draußen."
+  },
+  "herstellen": {
+    "lemma": "herstellen (hergestellt)",
+    "en": "to restore / produce",
+    "simpleDe": "Wieder ganz machen oder bauen."
+  },
+  "hergestellt": {
+    "lemma": "herstellen (wiederhergestellt)",
+    "en": "restored / produced",
+    "simpleDe": "Wieder voll gesund."
+  },
+  "hervorragend": {
+    "lemma": "hervorragend",
+    "en": "excellent / outstanding",
+    "simpleDe": "Ganz besonders gut."
+  },
+  "herz": {
+    "lemma": "das Herz, -en",
+    "en": "heart",
+    "simpleDe": "Von ganzem Herzen."
+  },
+  "hey": {
+    "lemma": "hey!",
+    "en": "hey!",
+    "simpleDe": "Ein lockerer Ausruf."
+  },
+  "himmel": {
+    "lemma": "der Himmel",
+    "en": "sky / heaven",
+    "simpleDe": "Der Raum hoch über der Erde."
+  },
+  "hintereinander": {
+    "lemma": "hintereinander",
+    "en": "in a row / consecutively",
+    "simpleDe": "Direkt eins nach dem anderen."
+  },
+  "hut": {
+    "lemma": "der Hut, Hüte",
+    "en": "hat",
+    "simpleDe": "Eine Kopfbedeckung."
+  },
+  "härtesten": {
+    "lemma": "hart (am härtesten)",
+    "en": "hardest",
+    "simpleDe": "Extrem fest und stark."
+  },
+  "hütte": {
+    "lemma": "die Hütte, -n",
+    "en": "cabin / hut",
+    "simpleDe": "Ein kleines Holzhaus im Wald."
+  },
+  "immun": {
+    "lemma": "immun",
+    "en": "immune",
+    "simpleDe": "Geschützt gegen Gift oder Schaden."
+  },
+  "isst": {
+    "lemma": "essen (isst, gegessen)",
+    "en": "you eat / eats",
+    "simpleDe": "Nimmt Nahrung zu sich."
+  },
+  "jagdauftrag": {
+    "lemma": "der Jagdauftrag, -aufträge (Jagd + Auftrag)",
+    "en": "hunting contract",
+    "simpleDe": "Ein Auftrag, ein wildes Tier zu besiegen."
+  },
+  "kampftempo": {
+    "lemma": "das Kampftempo (Kampf + Tempo)",
+    "en": "combat speed",
+    "simpleDe": "Wie schnell der Gegner im Kampf zuschlägt."
+  },
+  "kaum": {
+    "lemma": "kaum",
+    "en": "hardly / barely",
+    "simpleDe": "Fast gar nicht."
+  },
+  "kehren": {
+    "lemma": "zurückkehren (kehrt zurück)",
+    "en": "to return",
+    "simpleDe": "Wieder an den alten Ort zurückgehen."
+  },
+  "kette": {
+    "lemma": "die Kette, -n",
+    "en": "chain",
+    "simpleDe": "Viele verbundene Ringe aus Eisen."
+  },
+  "klemmen": {
+    "lemma": "klemmen",
+    "en": "to jam / pinch",
+    "simpleDe": "Sich nicht mehr leicht bewegen lassen."
+  },
+  "klicken": {
+    "lemma": "klicken",
+    "en": "to click",
+    "simpleDe": "Mit der Maus auf ein Wort drücken."
+  },
+  "klong": {
+    "lemma": "Klong!",
+    "en": "clang / chime",
+    "simpleDe": "Ein heller Metallklang."
+  },
+  "knacken": {
+    "lemma": "knacken",
+    "en": "to crack / break open",
+    "simpleDe": "Einen harten Panzer aufbrechen."
+  },
+  "knie": {
+    "lemma": "das Knie, -",
+    "en": "knee",
+    "simpleDe": "Das Gelenk in der Mitte des Beines."
+  },
+  "kohlezeichnung": {
+    "lemma": "die Kohlezeichnung, -en (Kohle + Zeichnung)",
+    "en": "charcoal drawing",
+    "simpleDe": "Eine Skizze mit schwarzer Zeichenkohle."
+  },
+  "kontrolle": {
+    "lemma": "die Kontrolle, -n",
+    "en": "control / patrol check",
+    "simpleDe": "Prüfen, ob alles in Ordnung ist."
+  },
+  "kostenlos": {
+    "lemma": "kostenlos",
+    "en": "free of charge",
+    "simpleDe": "Kostet null Gold."
+  },
+  "krypta": {
+    "lemma": "die Krypta, Krypten",
+    "en": "crypt / underground vault",
+    "simpleDe": "Ein alter Kellerraum aus Stein."
+  },
+  "kurz": {
+    "lemma": "kurz",
+    "en": "short / briefly",
+    "simpleDe": "Nur für einen Moment."
+  },
+  "langsam": {
+    "lemma": "langsam",
+    "en": "slow",
+    "simpleDe": "Mit wenig Tempo."
+  },
+  "lederband": {
+    "lemma": "der Lederband, -bände (Leder + Band)",
+    "en": "leather-bound book",
+    "simpleDe": "Ein altes Buch mit Ledereinband."
+  },
+  "lederbände": {
+    "lemma": "der Lederband, -bände",
+    "en": "leather-bound books",
+    "simpleDe": "Mehrere dicke alte Bücher."
+  },
+  "legen": {
+    "lemma": "legen",
+    "en": "to lay / place",
+    "simpleDe": "Etwas vorsichtig wohin stellen."
+  },
+  "lohn": {
+    "lemma": "der Lohn, Löhne",
+    "en": "reward / wage",
+    "simpleDe": "Was man für eine Arbeit bekommt."
+  },
+  "lohnen": {
+    "lemma": "sich lohnen",
+    "en": "to be worth it",
+    "simpleDe": "Es bringt einen guten Nutzen."
+  },
+  "losziehen": {
+    "lemma": "losziehen",
+    "en": "to set off / head out",
+    "simpleDe": "Gemeinsam auf ein Abenteuer gehen."
+  },
+  "lächeln": {
+    "lemma": "lächeln",
+    "en": "to smile",
+    "simpleDe": "Freundlich mit dem Mund zeigen, dass man froh ist."
+  },
+  "laufen": {
+    "lemma": "laufen (läuft, gelaufen)",
+    "en": "to run / go",
+    "simpleDe": "Schnell gehen oder funktionieren."
+  },
+  "läuft": {
+    "lemma": "laufen (läuft)",
+    "en": "is running / active",
+    "simpleDe": "Ist gerade aktiv."
+  },
+  "lösen": {
+    "lemma": "lösen",
+    "en": "to solve",
+    "simpleDe": "Die richtige Antwort zu einem Rätsel finden."
+  },
+  "machen": {
+    "lemma": "machen (machst)",
+    "en": "to make / do",
+    "simpleDe": "Etwas tun oder verursachen."
+  },
+  "magie": {
+    "lemma": "die Magie",
+    "en": "magic",
+    "simpleDe": "Zauberkraft."
+  },
+  "mechanismus": {
+    "lemma": "der Mechanismus, -men",
+    "en": "mechanism",
+    "simpleDe": "Ein verstecktes System aus Zahnrädern oder Hebeln."
+  },
+  "minenkarte": {
+    "lemma": "die Minenkarte, -n (Mine + Karte)",
+    "en": "mine map",
+    "simpleDe": "Eine Karte der Gänge in der Mine."
+  },
+  "mischen": {
+    "lemma": "mischen",
+    "en": "to mix",
+    "simpleDe": "Mehrere Zutaten zusammenrühren."
+  },
+  "mitkommen": {
+    "lemma": "mitkommen",
+    "en": "to come along",
+    "simpleDe": "Zusammen mit jemandem reisen."
+  },
+  "mitnehmen": {
+    "lemma": "mitnehmen",
+    "en": "to take along",
+    "simpleDe": "Etwas einstecken."
+  },
+  "moment": {
+    "lemma": "der Moment, -e",
+    "en": "moment",
+    "simpleDe": "Eine ganz kurze Zeit."
+  },
+  "muster": {
+    "lemma": "das Muster, -",
+    "en": "pattern",
+    "simpleDe": "Wie sich Zeichen oder Angriffe wiederholen."
+  },
+  "mustern": {
+    "lemma": "mustern",
+    "en": "to inspect / eye closely",
+    "simpleDe": "Etwas genau ansehen."
+  },
+  "mut": {
+    "lemma": "der Mut",
+    "en": "courage",
+    "simpleDe": "Keine Angst haben."
+  },
+  "möchten": {
+    "lemma": "möchten (möchtest)",
+    "en": "would like",
+    "simpleDe": "Etwas gern tun wollen."
+  },
+  "mühle": {
+    "lemma": "die Mühle, -n",
+    "en": "mill",
+    "simpleDe": "Ein Gebäude zum Mahlen von Mehl."
+  },
+  "nachdenklich": {
+    "lemma": "nachdenklich",
+    "en": "thoughtful",
+    "simpleDe": "Man denkt ruhig über etwas nach."
+  },
+  "nanu": {
+    "lemma": "nanu?",
+    "en": "oh! / well look at that!",
+    "simpleDe": "Ein überraschter Ausruf."
+  },
+  "nebelring": {
+    "lemma": "der Nebelring, -e (Nebel + Ring)",
+    "en": "ring of mist",
+    "simpleDe": "Ein Schutzring aus kaltem Nebel."
+  },
+  "nicken": {
+    "lemma": "nicken",
+    "en": "to nod",
+    "simpleDe": "Den Kopf kurz senken, um Ja zu sagen."
+  },
+  "niemals": {
+    "lemma": "niemals",
+    "en": "never",
+    "simpleDe": "Zu keiner Zeit."
+  },
+  "normal": {
+    "lemma": "normal",
+    "en": "normal / standard",
+    "simpleDe": "Ganz gewöhnlich."
+  },
+  "notfall": {
+    "lemma": "der Notfall, -fälle",
+    "en": "emergency",
+    "simpleDe": "Wenn man ganz dringend Hilfe braucht."
+  },
+  "notfälle": {
+    "lemma": "der Notfall, -fälle",
+    "en": "emergencies",
+    "simpleDe": "Dringende Gefahren."
+  },
+  "nächste": {
+    "lemma": "nächste / nächsten",
+    "en": "next",
+    "simpleDe": "Was gleich danach kommt."
+  },
+  "nützlich": {
+    "lemma": "nützlich",
+    "en": "useful",
+    "simpleDe": "Hilft dir sehr weiter."
+  },
+  "ordnung": {
+    "lemma": "in Ordnung",
+    "en": "in order / okay",
+    "simpleDe": "Alles klar."
+  },
+  "ort": {
+    "lemma": "der Ort, -e",
+    "en": "place / location",
+    "simpleDe": "Ein bestimmter Platz."
+  },
+  "ostseite": {
+    "lemma": "die Ostseite (Ost + Seite)",
+    "en": "east side",
+    "simpleDe": "Die Seite im Osten."
+  },
+  "passend": {
+    "lemma": "passend",
+    "en": "matching / fitting",
+    "simpleDe": "Genau richtig für diese Situation."
+  },
+  "patrouillieren": {
+    "lemma": "patrouillieren",
+    "en": "to patrol",
+    "simpleDe": "Immer wieder Wache laufen."
+  },
+  "person": {
+    "lemma": "die Person, -en",
+    "en": "person",
+    "simpleDe": "Ein Mensch."
+  },
+  "pfeifen": {
+    "lemma": "pfeifen (pfeift)",
+    "en": "to whistle",
+    "simpleDe": "Der Wind macht einen hohen Ton."
+  },
+  "plage": {
+    "lemma": "die Plage, -n",
+    "en": "plague / nuisance",
+    "simpleDe": "Ein wildes Tier, das viele Probleme macht."
+  },
+  "plural": {
+    "lemma": "der Plural",
+    "en": "plural",
+    "simpleDe": "Die Mehrzahl eines Wortes."
+  },
+  "polizeibericht": {
+    "lemma": "der Polizeibericht, -e (Polizei + Bericht)",
+    "en": "police report",
+    "simpleDe": "Ein alter Bericht über ein Verbrechen."
+  },
+  "prallen": {
+    "lemma": "prallen",
+    "en": "to bounce off / collide",
+    "simpleDe": "Hart an etwas abprallen."
+  },
+  "pumpe": {
+    "lemma": "die Pumpe, -n",
+    "en": "pump",
+    "simpleDe": "Eine Maschine für Wasser."
+  },
+  "quietschen": {
+    "lemma": "quietschen",
+    "en": "to squeak / creak",
+    "simpleDe": "Ein hohes Geräusch von altem Eisen."
+  },
+  "rauschen": {
+    "lemma": "das Rauschen / rauschen",
+    "en": "roar / rush (of water)",
+    "simpleDe": "Ein lautes Geräusch von viel Wasser."
+  },
+  "rechtzeitig": {
+    "lemma": "rechtzeitig",
+    "en": "in time",
+    "simpleDe": "Früh genug, bevor etwas passiert."
+  },
+  "regelmäßig": {
+    "lemma": "regelmäßig",
+    "en": "regularly",
+    "simpleDe": "Immer wieder in festen Abständen."
+  },
+  "restaurieren": {
+    "lemma": "restaurieren",
+    "en": "to restore",
+    "simpleDe": "Alte Schriften wieder sauber reparieren."
+  },
+  "rollen": {
+    "lemma": "rollen",
+    "en": "to roll",
+    "simpleDe": "Auf Rädern weiterfahren."
+  },
+  "rufen": {
+    "lemma": "rufen (ruf!, rufst)",
+    "en": "to call / shout",
+    "simpleDe": "Laut seinen Begleiter rufen."
+  },
+  "runenbarriere": {
+    "lemma": "die Runenbarriere, -n (Rune + Barriere)",
+    "en": "rune barrier",
+    "simpleDe": "Ein Schutzschild aus blauen Runen."
+  },
+  "runenwächter": {
+    "lemma": "der Runenwächter, - (Rune + Wächter)",
+    "en": "rune guardian",
+    "simpleDe": "Ein Wächter aus Eisen im Steinturm."
+  },
+  "runzeln": {
+    "lemma": "runzeln",
+    "en": "to frown / wrinkle",
+    "simpleDe": "Die Stirn in Falten legen."
+  },
+  "raten": {
+    "lemma": "raten (rät)",
+    "en": "to advise / guess",
+    "simpleDe": "Einen guten Tipp geben."
+  },
+  "rät": {
+    "lemma": "raten (rät)",
+    "en": "advises",
+    "simpleDe": "Gibt einen wichtigen Rat."
+  },
+  "rüsten": {
+    "lemma": "ausrüsten (rüstest)",
+    "en": "to equip",
+    "simpleDe": "Eine Waffe in die Hand nehmen."
+  },
+  "sagen": {
+    "lemma": "sagen (sag!)",
+    "en": "to say",
+    "simpleDe": "Etwas sprechen."
+  },
+  "sammlung": {
+    "lemma": "die Sammlung, -en",
+    "en": "gathering quest / collection",
+    "simpleDe": "Etwas in der Natur für jemanden sammeln."
+  },
+  "save": {
+    "lemma": "Auto-Save",
+    "en": "autosave",
+    "simpleDe": "Automatische Speicherung im Browser."
+  },
+  "schein": {
+    "lemma": "der Schein",
+    "en": "glow / light",
+    "simpleDe": "Helles Licht in der Dunkelheit."
+  },
+  "schleifstein": {
+    "lemma": "der Schleifstein, -e (Schleif + Stein)",
+    "en": "whetstone / grindstone",
+    "simpleDe": "Ein Stein, der Messer und Schwerter scharf macht."
+  },
+  "schließen": {
+    "lemma": "schließen (schließt)",
+    "en": "to close / lock",
+    "simpleDe": "Zuschließen oder zumachen."
+  },
+  "schmelzen": {
+    "lemma": "schmelzen (schmilzt)",
+    "en": "to melt",
+    "simpleDe": "Durch Hitze weich werden oder zerstören."
+  },
+  "schmilzt": {
+    "lemma": "schmelzen (schmilzt)",
+    "en": "melts",
+    "simpleDe": "Löst einen Schild durch Feuer auf."
+  },
+  "schnuppern": {
+    "lemma": "schnuppern",
+    "en": "to sniff",
+    "simpleDe": "Mit der Nase prüfen, wie es riecht."
+  },
+  "schriftzeichen": {
+    "lemma": "das Schriftzeichen, -",
+    "en": "written character / rune",
+    "simpleDe": "Alte Buchstaben oder Runen."
+  },
+  "schutz": {
+    "lemma": "der Schutz",
+    "en": "protection / defense",
+    "simpleDe": "Abwehr gegen Angriffe."
+  },
+  "schutzrune": {
+    "lemma": "die Schutzrune, -n (Schutz + Rune)",
+    "en": "protective rune",
+    "simpleDe": "Ein magisches Zeichen für Verteidigung."
+  },
+  "selbst": {
+    "lemma": "selbst",
+    "en": "yourself / self",
+    "simpleDe": "Ohne fremde Hilfe."
+  },
+  "serie": {
+    "lemma": "die Serie, -n",
+    "en": "streak / series",
+    "simpleDe": "Mehrere richtige Antworten hintereinander."
+  },
+  "siehst": {
+    "lemma": "sehen (siehst)",
+    "en": "you see",
+    "simpleDe": "Du erkennst etwas."
+  },
+  "sobald": {
+    "lemma": "sobald",
+    "en": "as soon as",
+    "simpleDe": "Genau in dem Moment, wenn..."
+  },
+  "solch": {
+    "lemma": "solche",
+    "en": "such",
+    "simpleDe": "Dinge von dieser Art."
+  },
+  "sollen": {
+    "lemma": "sollen (sollst, sollten)",
+    "en": "should / supposed to",
+    "simpleDe": "Es ist gut oder nötig, das zu tun."
+  },
+  "solo": {
+    "lemma": "solo / Solo-Mut",
+    "en": "solo",
+    "simpleDe": "Alleine kämpfen ohne Begleiter."
+  },
+  "sparen": {
+    "lemma": "sparen",
+    "en": "to save / conserve",
+    "simpleDe": "Etwas nicht sofort verbrauchen."
+  },
+  "speisen": {
+    "lemma": "speisen",
+    "en": "to feed / power",
+    "simpleDe": "Energie für etwas liefern."
+  },
+  "spieler": {
+    "lemma": "der Spieler, -",
+    "en": "player",
+    "simpleDe": "Die Person, die das Spiel spielt."
+  },
+  "spurlos": {
+    "lemma": "spurlos",
+    "en": "without a trace",
+    "simpleDe": "Ohne irgendein Zeichen verschwunden."
+  },
+  "starten": {
+    "lemma": "starten",
+    "en": "to start",
+    "simpleDe": "Etwas beginnen."
+  },
+  "status": {
+    "lemma": "der Status",
+    "en": "status",
+    "simpleDe": "Der aktuelle Zustand von HP und Kampf."
+  },
+  "staunen": {
+    "lemma": "staunen",
+    "en": "to marvel / be amazed",
+    "simpleDe": "Über etwas Schönes sehr überrascht sein."
+  },
+  "stecken": {
+    "lemma": "stecken (steckst)",
+    "en": "to put / tuck",
+    "simpleDe": "Etwas in die Tasche tun."
+  },
+  "steil": {
+    "lemma": "steil",
+    "en": "steep",
+    "simpleDe": "Eine Treppe, die stark nach oben geht."
+  },
+  "steinmauer": {
+    "lemma": "die Steinmauer, -n (Stein + Mauer)",
+    "en": "stone wall",
+    "simpleDe": "Eine hohe Wand aus Stein."
+  },
+  "steinstufe": {
+    "lemma": "die Steinstufe, -n (Stein + Stufe)",
+    "en": "stone step",
+    "simpleDe": "Eine Stufe einer Steintreppe."
+  },
+  "stiefel": {
+    "lemma": "der Stiefel, -",
+    "en": "boot",
+    "simpleDe": "Hoher Schuh gegen Wasser."
+  },
+  "stimmen": {
+    "lemma": "stimmen (stimmt)",
+    "en": "to be correct",
+    "simpleDe": "Genau richtig sein."
+  },
+  "stirn": {
+    "lemma": "die Stirn, -en",
+    "en": "forehead",
+    "simpleDe": "Der obere Teil des Gesichts."
+  },
+  "stoppen": {
+    "lemma": "stoppen",
+    "en": "to stop",
+    "simpleDe": "Sofort beenden."
+  },
+  "stoß": {
+    "lemma": "der Stoß, Stöße",
+    "en": "thrust / bash / blow",
+    "simpleDe": "Ein harter Schlag."
+  },
+  "streichen": {
+    "lemma": "streichen (streicht)",
+    "en": "to stroke / brush",
+    "simpleDe": "Sanft mit der Hand über etwas fahren."
+  },
+  "sträucher": {
+    "lemma": "der Strauch, Sträucher",
+    "en": "bushes",
+    "simpleDe": "Mehrere kleine Büsche."
+  },
+  "südöstlich": {
+    "lemma": "südöstlich",
+    "en": "southeast",
+    "simpleDe": "In Richtung Südosten."
+  },
+  "tagsüber": {
+    "lemma": "tagsüber",
+    "en": "during the day",
+    "simpleDe": "Wenn die Sonne scheint."
+  },
+  "taktik": {
+    "lemma": "die Taktik, -en",
+    "en": "tactics",
+    "simpleDe": "Kluges Kämpfen mit Verstand."
+  },
+  "tank": {
+    "lemma": "der Tank (Schutzbegleiter)",
+    "en": "tank (defender)",
+    "simpleDe": "Ein Begleiter mit starkem Schild."
+  },
+  "tat": {
+    "lemma": "die Tat, -en",
+    "en": "crime / deed",
+    "simpleDe": "Was an dem Abend passiert ist."
+  },
+  "tatsächlich": {
+    "lemma": "tatsächlich",
+    "en": "actually / indeed",
+    "simpleDe": "Wirklich wahr."
+  },
+  "tauschen": {
+    "lemma": "tauschen",
+    "en": "to trade / swap",
+    "simpleDe": "Dinge untereinander wechseln."
+  },
+  "teilweise": {
+    "lemma": "teilweise",
+    "en": "partially",
+    "simpleDe": "Nicht ganz, nur ein Stück."
+  },
+  "telegraph": {
+    "lemma": "die Warnung / Telegraph",
+    "en": "telegraphed attack",
+    "simpleDe": "Eine angekündigte Attacke des Gegners."
+  },
+  "telemetrie": {
+    "lemma": "die Telemetrie",
+    "en": "telemetry",
+    "simpleDe": "Daten über deine Spielzüge."
+  },
+  "telemetry": {
+    "lemma": "die Telemetrie",
+    "en": "telemetry",
+    "simpleDe": "Gesammelte Spieldaten."
+  },
+  "tempo": {
+    "lemma": "das Tempo",
+    "en": "speed / pace",
+    "simpleDe": "Wie schnell etwas abläuft."
+  },
+  "text": {
+    "lemma": "der Text, -e",
+    "en": "text",
+    "simpleDe": "Geschriebene Wörter."
+  },
+  "thema": {
+    "lemma": "das Thema, Themen",
+    "en": "topic / theme",
+    "simpleDe": "Worüber man spricht."
+  },
+  "thronen": {
+    "lemma": "thronen",
+    "en": "to sit enthroned",
+    "simpleDe": "Groß und mächtig oben sitzen."
+  },
+  "timing": {
+    "lemma": "das Timing",
+    "en": "timing",
+    "simpleDe": "Im genau richtigen Moment handeln."
+  },
+  "tinte": {
+    "lemma": "die Tinte",
+    "en": "ink",
+    "simpleDe": "Farbe zum Schreiben mit einer Feder."
+  },
+  "ton": {
+    "lemma": "der Ton, Töne",
+    "en": "sound / tone",
+    "simpleDe": "Ein Klang oder Geräusch."
+  },
+  "trainer": {
+    "lemma": "der Trainer, -",
+    "en": "trainer",
+    "simpleDe": "Jemand, bei dem man üben kann."
+  },
+  "trainingsrunde": {
+    "lemma": "die Trainingsrunde, -n (Training + Runde)",
+    "en": "training round",
+    "simpleDe": "Eine Übung im Kampf."
+  },
+  "transportkiste": {
+    "lemma": "die Transportkiste, -n (Transport + Kiste)",
+    "en": "shipping crate",
+    "simpleDe": "Eine Kiste für Waren."
+  },
+  "tunnel": {
+    "lemma": "der Tunnel, -",
+    "en": "tunnel",
+    "simpleDe": "Ein Gang unter der Erde."
+  },
+  "turmspitze": {
+    "lemma": "die Turmspitze, -n (Turm + Spitze)",
+    "en": "tower summit",
+    "simpleDe": "Ganz oben auf dem Steinturm."
+  },
+  "turmvorhof": {
+    "lemma": "der Turmvorhof, -höfe (Turm + Vorhof)",
+    "en": "tower courtyard",
+    "simpleDe": "Der Platz vor dem Steinturm."
+  },
+  "uhrzeit": {
+    "lemma": "die Uhrzeit, -en (Uhr + Zeit)",
+    "en": "time of day",
+    "simpleDe": "Wie spät es ist."
+  },
+  "unfassbar": {
+    "lemma": "unfassbar",
+    "en": "unbelievable",
+    "simpleDe": "Kaum zu glauben!"
+  },
+  "ungültig": {
+    "lemma": "ungültig",
+    "en": "invalid",
+    "simpleDe": "Funktioniert leider nicht."
+  },
+  "unsicher": {
+    "lemma": "unsicher",
+    "en": "uncertain / clumsily",
+    "simpleDe": "Vorsichtig und mit weniger Genauigkeit."
+  },
+  "unterbrechen": {
+    "lemma": "unterbrechen (unterbricht, unterbrochen)",
+    "en": "to interrupt",
+    "simpleDe": "Einen Angriff stoppen."
+  },
+  "unterwegs": {
+    "lemma": "unterwegs",
+    "en": "on the way / traveling",
+    "simpleDe": "Auf einer Reise."
+  },
+  "verabschieden": {
+    "lemma": "sich verabschieden",
+    "en": "to say goodbye",
+    "simpleDe": "Tschüss sagen und gehen."
+  },
+  "verb": {
+    "lemma": "das Verb, -en",
+    "en": "verb",
+    "simpleDe": "Ein Tunwort."
+  },
+  "verblassen": {
+    "lemma": "verblassen (verblasst)",
+    "en": "to fade",
+    "simpleDe": "Farbe wird mit der Zeit schwach."
+  },
+  "verheerend": {
+    "lemma": "verheerend",
+    "en": "devastating",
+    "simpleDe": "Extrem stark und gefährlich."
+  },
+  "verloren": {
+    "lemma": "verlieren (verloren)",
+    "en": "lost",
+    "simpleDe": "Nicht mehr da."
+  },
+  "vermissen": {
+    "lemma": "vermissen (vermisst)",
+    "en": "to miss / be missing",
+    "simpleDe": "Etwas fehlt und wird gesucht."
+  },
+  "verschwinden": {
+    "lemma": "verschwinden (verschwunden)",
+    "en": "to disappear",
+    "simpleDe": "Plötzlich weg sein."
+  },
+  "verstehen": {
+    "lemma": "verstehen (verstanden)",
+    "en": "to understand",
+    "simpleDe": "Klar begreifen."
+  },
+  "verstaubt": {
+    "lemma": "verstaubt",
+    "en": "dusty",
+    "simpleDe": "Mit viel altem Staub bedeckt."
+  },
+  "vertreiben": {
+    "lemma": "vertreiben",
+    "en": "to drive away",
+    "simpleDe": "Einen Gegner verjagen."
+  },
+  "verursachen": {
+    "lemma": "verursachen",
+    "en": "to cause",
+    "simpleDe": "Der Grund für Schaden sein."
+  },
+  "viel": {
+    "lemma": "viel / vielen",
+    "en": "much / many",
+    "simpleDe": "Eine große Menge."
+  },
+  "vokabelbuch": {
+    "lemma": "das Vokabelbuch (Vokabel + Buch)",
+    "en": "vocabulary notebook",
+    "simpleDe": "Deine Liste der gelernten Wörter."
+  },
+  "vorher": {
+    "lemma": "vorher",
+    "en": "beforehand / first",
+    "simpleDe": "Zuerst vor etwas anderem."
+  },
+  "wache": {
+    "lemma": "die Wache, -n",
+    "en": "watch / guard",
+    "simpleDe": "Jemand, der aufpasst."
+  },
+  "wachsam": {
+    "lemma": "wachsam",
+    "en": "alert / watchful",
+    "simpleDe": "Sehr aufmerksam."
+  },
+  "warnen": {
+    "lemma": "warnen",
+    "en": "to warn",
+    "simpleDe": "Auf eine Gefahr hinweisen."
+  },
+  "weitergeben": {
+    "lemma": "weitergeben (weitergegeben)",
+    "en": "to pass on / trade",
+    "simpleDe": "Jemand anderem geben."
+  },
+  "weitergehen": {
+    "lemma": "weitergehen",
+    "en": "to keep walking",
+    "simpleDe": "In einen anderen Raum gehen."
+  },
+  "welt": {
+    "lemma": "die Welt, -en",
+    "en": "world",
+    "simpleDe": "Alle Gebiete zusammen."
+  },
+  "wenig": {
+    "lemma": "wenig / weniger",
+    "en": "little / less",
+    "simpleDe": "Nicht so viel."
+  },
+  "westlich": {
+    "lemma": "westlich",
+    "en": "western",
+    "simpleDe": "Auf der Seite im Westen."
+  },
+  "winken": {
+    "lemma": "winken",
+    "en": "to wave",
+    "simpleDe": "Mit der Hand grüßen."
+  },
+  "wirft": {
+    "lemma": "werfen (wirft)",
+    "en": "throws / casts",
+    "simpleDe": "Schleudert etwas."
+  },
+  "wohin": {
+    "lemma": "wohin",
+    "en": "where to",
+    "simpleDe": "In welche Richtung."
+  },
+  "wohl": {
+    "lemma": "wohl",
+    "en": "probably / well",
+    "simpleDe": "Vermutlich."
+  },
+  "wollen": {
+    "lemma": "wollen (will, wollten)",
+    "en": "to want",
+    "simpleDe": "Den Wunsch haben."
+  },
+  "wählen": {
+    "lemma": "wählen (wähle!)",
+    "en": "to choose",
+    "simpleDe": "Eine Option aussuchen."
+  },
+  "wörterbuch": {
+    "lemma": "das Wörterbuch, -bücher",
+    "en": "dictionary",
+    "simpleDe": "Hilfe zum Nachschlagen von Wörtern."
+  },
+  "zaubertrank": {
+    "lemma": "der Zaubertrank, -tränke",
+    "en": "magic potion",
+    "simpleDe": "Ein heilender Trank."
+  },
+  "zeitlich": {
+    "lemma": "zeitlich",
+    "en": "chronological / in time",
+    "simpleDe": "Nach der Uhrzeit geordnet."
+  },
+  "zerbrechen": {
+    "lemma": "zerbrechen (zerbricht)",
+    "en": "to shatter / smash",
+    "simpleDe": "In Stücke schlagen."
+  },
+  "zeuge": {
+    "lemma": "der Zeuge, -n",
+    "en": "witness",
+    "simpleDe": "Jemand, der etwas gesehen hat."
+  },
+  "ziemlich": {
+    "lemma": "ziemlich",
+    "en": "quite / fairly",
+    "simpleDe": "Relativ stark oder sehr."
+  },
+  "zittern": {
+    "lemma": "zittern",
+    "en": "to tremble / shake",
+    "simpleDe": "Leicht wackeln."
+  },
+  "zuerst": {
+    "lemma": "zuerst",
+    "en": "first",
+    "simpleDe": "Ganz am Anfang."
+  },
+  "zug": {
+    "lemma": "der Zug, Züge",
+    "en": "turn / move",
+    "simpleDe": "Eine Aktion im Kampf."
+  },
+  "zurückziehen": {
+    "lemma": "sich zurückziehen",
+    "en": "to retreat",
+    "simpleDe": "Sich aus dem Kampf lösen."
+  },
+  "zustand": {
+    "lemma": "der Zustand, -stände",
+    "en": "condition / status",
+    "simpleDe": "Wie es dir gesundheitlich geht."
+  },
+  "zweimal": {
+    "lemma": "zweimal",
+    "en": "twice",
+    "simpleDe": "Zwei Mal hintereinander."
+  },
+  "züge": {
+    "lemma": "der Zug, Züge",
+    "en": "turns / moves",
+    "simpleDe": "Mehrere Runden im Kampf."
+  },
+  "überblick": {
+    "lemma": "der Überblick",
+    "en": "overview",
+    "simpleDe": "Alles klar sehen können."
+  },
+  "übergeben": {
+    "lemma": "übergeben (übergibst)",
+    "en": "to hand over",
+    "simpleDe": "Jemandem etwas direkt geben."
+  },
+  "übernachten": {
+    "lemma": "übernachten (übernachtet)",
+    "en": "to stay overnight",
+    "simpleDe": "Die Nacht irgendwo schlafen."
+  },
+  "übersicht": {
+    "lemma": "die Übersicht, -en",
+    "en": "overview / summary",
+    "simpleDe": "Eine kurze Liste mit den wichtigsten Infos."
+  },
+  "übrig": {
+    "lemma": "übrig / die übrigen",
+    "en": "remaining / the other",
+    "simpleDe": "Was noch übrig bleibt."
   }
 }
