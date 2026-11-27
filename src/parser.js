@@ -83,6 +83,32 @@ export function getActiveExamine(room) {
   return base;
 }
 
+export function isRoomConditionMet(when, room = data.rooms[state.roomId]) {
+  if (!when) return true;
+  if (Array.isArray(when.anyOf)) return when.anyOf.some((sub) => isRoomConditionMet(sub, room));
+  if (Array.isArray(when.allOf)) return when.allOf.every((sub) => isRoomConditionMet(sub, room));
+  if (when.enemyAlive) {
+    const eff = getEffectiveEnemyId(room);
+    return !!(eff && !data.enemies[eff]?.repeatable);
+  }
+  if (when.enemyAliveIn) {
+    return !state.defeatedEnemies.includes(when.enemyAliveIn);
+  }
+  if (when.flagUnset) {
+    return !state.world.roomFlags[when.flagUnset];
+  }
+  if (when.itemUntaken) {
+    return !!(room && !state.takenItems[`${room.id}:${when.itemUntaken}`]);
+  }
+  if (when.itemUntakenIn) {
+    return !state.takenItems[`${when.itemUntakenIn.roomId}:${when.itemUntakenIn.itemId}`];
+  }
+  if (when.questNotCompleted) {
+    return state.quests[when.questNotCompleted] !== "completed";
+  }
+  return true;
+}
+
 function advanceTimePhase(reason = "moves") {
   const w = state.world;
   if (w.timeOfDay === "tag") {
@@ -166,8 +192,11 @@ export function describeRoom(full = false) {
 
   if (state.companionId) {
     const comp = data.companions[state.companionId];
-    if (comp.roomBanter?.[room.id]) {
-      log(comp.roomBanter[room.id], "log-companion");
+    const banter = comp.roomBanter?.[room.id];
+    if (typeof banter === "string") {
+      log(banter, "log-companion");
+    } else if (banter && typeof banter === "object" && isRoomConditionMet(banter.when, room)) {
+      log(banter.text, "log-companion");
     }
   }
 }
@@ -651,11 +680,23 @@ export function parseCommand(rawInput) {
     onBountyExamine(state.roomId, exKey);
 
     if (exVal.grantItem && !state.takenItems[`${room.id}:${exVal.grantItem}`]) {
+      const guardingEnemyId = getEffectiveEnemyId(room);
+      if (guardingEnemyId && !data.enemies[guardingEnemyId]?.repeatable) {
+        const enemy = data.enemies[guardingEnemyId];
+        log(`⚠️ ${enemy.name} lässt dich hier nicht in Ruhe suchen! Besiege den Gegner zuerst (\`angreifen\`).`, "log-warn");
+        return;
+      }
       state.takenItems[`${room.id}:${exVal.grantItem}`] = true;
       state.inventory.push(exVal.grantItem);
       const it = data.items[exVal.grantItem];
-      log(`🔑 Du findest **${it?.name || exVal.grantItem}** und steckst ${getPronoun(it || {})} ein!`, "log-success");
-      track("puzzle_event", { puzzle: "dock_key_found", item: exVal.grantItem });
+      log(
+        exVal.grantText || `🔑 Du findest **${it?.name || exVal.grantItem}** und steckst ${getPronoun(it || {})} ein!`,
+        "log-success"
+      );
+      track("puzzle_event", {
+        puzzle: exVal.grantItem === "kellerschluessel" ? "dock_key_found" : `${room.id}_${exVal.grantItem}`,
+        item: exVal.grantItem
+      });
       saveState();
       renderHud();
     }
@@ -766,6 +807,12 @@ export function parseCommand(rawInput) {
       log("Es ist zu dunkel, um hier etwas zu finden! Hol dir zuerst eine Fackel oder Laterne.", "log-warn");
       return;
     }
+    const guardingEnemyId = getEffectiveEnemyId(room);
+    if (guardingEnemyId && !data.enemies[guardingEnemyId]?.repeatable) {
+      const enemy = data.enemies[guardingEnemyId];
+      log(`⚠️ ${enemy.name} bewacht diesen Raum noch! Besiege den Gegner zuerst (\`angreifen\`).`, "log-warn");
+      return;
+    }
     const target = folded
       .replace(/^(nimm|take|pfluecke|pflueck|sammle|sammel|hebe|heb|hole|hol)\s+/, "")
       .replace(/\s+auf$/, "");
@@ -825,14 +872,11 @@ export function parseCommand(rawInput) {
       const comp = data.companions[state.companionId];
       const clue = comp.clues?.[state.roomId];
       if (
-        (folded.includes(foldUmlauts(comp.name)) || folded.includes(foldUmlauts(comp.id))) &&
         clue &&
-        (folded.includes(foldUmlauts(clue.topic)) || folded.includes(foldUmlauts(clue.label)))
+        isRoomConditionMet(clue.when, room) &&
+        (folded.includes(foldUmlauts(clue.topic)) || folded.includes(foldUmlauts(clue.label))) &&
+        (folded.includes(foldUmlauts(comp.name)) || folded.includes(foldUmlauts(comp.id)) || !getActiveNpcs(room).some((id) => folded.includes(id)))
       ) {
-        log(clue.answer, "log-companion");
-        return;
-      }
-      if (clue && (folded.includes(foldUmlauts(clue.topic)) || folded.includes(foldUmlauts(clue.label)))) {
         log(clue.answer, "log-companion");
         return;
       }

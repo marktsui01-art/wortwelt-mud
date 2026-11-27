@@ -52,8 +52,9 @@ run("nimm fackel");
 check("Picked up fackel", game.state.inventory.includes("fackel"));
 
 run("w"); // taverne
-run("rekrutiere mira");
-check("Recruited Mira", game.state.companionId === "mira");
+check("Tavern fireplace mine map examinable", run("untersuchen karte").includes("Minenkarte") && run("untersuchen karte").includes("Lorenkreuzung"));
+run("rekrutiere lukas");
+check("Recruited Lukas", game.state.companionId === "lukas");
 
 run("n"); // westgasse
 run("w"); // dorfbuecherei
@@ -81,10 +82,14 @@ check("Unlocked gate connects to glockenturm", game.state.roomId === "glockentur
 run("o"); // alter_friedhof
 run("s"); // kraeutergarten
 run("sprich mit anneliese");
-run("o"); // alte_scheune
+const scheuneEnter = run("o"); // alte_scheune
+check("State-aware banter fires before scheune resolved", scheuneEnter.includes("raschelt etwas im Heu"));
+check("Steinmarder blocks searching heu before combat", run("untersuchen heu").includes("nicht in Ruhe suchen") && !game.state.inventory.includes("gewuerzkiste"));
 run("angreifen");
 check("Defeated steinmarder", autoFight());
-run("nimm gewuerzkiste");
+check("Searching heu after steinmarder yields gewuerzkiste", run("untersuchen heu").includes("Gewürzkiste") && game.state.inventory.includes("gewuerzkiste"));
+const scheuneAfter = run("schauen");
+check("State-aware banter suppressed after scheune resolved", !scheuneAfter.includes("raschelt etwas im Heu"));
 run("n"); // bauernhof
 run("sprich mit helga");
 run("o"); // muehlenteich
@@ -111,7 +116,8 @@ check("Revisit uses shortDesc & schauen uses full desc", revTxt.length < fullTxt
 run("s"); // marktplatz
 run("w"); // taverne
 check("Otto appears in taverne at night", run("sprich mit otto").includes("Äpfel"));
-check("Soulbound gib refused", run("gib mira kellerschluessel").includes("für deine eigene Aufgabe bestimmt"));
+check("Soulbound gib refused", run("gib lukas kellerschluessel").includes("für deine eigene Aufgabe bestimmt"));
+run("rekrutiere mira");
 run("ruhen");
 
 // Enter Altes Gewölbe
@@ -148,6 +154,7 @@ run("angreifen");
 check("Defeated waldratte", autoFight());
 run("w"); // holzbruecke
 run("s"); // obstgarten
+check("Obstgarten enemy guards rote_aepfel before fight", run("nimm rote_aepfel").includes("bewacht diesen Raum"));
 run("angreifen");
 check("Defeated alter_dachs", autoFight());
 run("nimm rote_aepfel");
@@ -258,8 +265,12 @@ run("fliehen");
 
 // Visit remaining Mine rooms
 run("n"); // verlassene_kammer
+check("Minenkobold guards rostiger_schluessel before combat", run("nimm rostiger_schluessel").includes("bewacht diesen Raum"));
+run("angreifen");
+check("Defeated minen_kobold", autoFight());
 run("hebel ziehen");
 run("nimm rostiger_schluessel");
+check("Picked up rostiger_schluessel", game.state.inventory.includes("rostiger_schluessel"));
 run("o"); // schlafsaal
 run("s"); // lorenkreuzung
 run("weiche stellen");
@@ -272,6 +283,7 @@ run("s"); // tiefschacht
 run("angreifen");
 check("Defeated minentroll", autoFight());
 run("öffne kiste");
+check("Tiefschacht chest grants silberamulett", game.state.inventory.includes("silberamulett"));
 run("o"); // erzader
 run("nimm glimmererz");
 check("Mine looted glimmererz & kristallsalz", game.state.inventory.includes("glimmererz") && game.state.inventory.includes("kristallsalz"));

@@ -23,12 +23,21 @@
     "roomBanter": {
       "holzbruecke": "Lukas blickt ins klare Wasser: „Früher haben wir hier nach Feierabend oft geangelt.“",
       "dorfweg": "Lukas atmet tief durch: „Unter den alten Linden riecht die Luft immer so frisch.“",
-      "alte_scheune": "Lukas zeigt auf die Balken: „Pass auf, hier raschelt etwas im Heu.“",
-      "kapelle": "Lukas nimmt den Hut ab: „Hier ist es ruhig. Sprich doch mit Küster Anton.“",
+      "alte_scheune": {
+        "text": "Lukas zeigt auf die Balken: „Pass auf, hier raschelt etwas im Heu.“",
+        "when": { "anyOf": [{ "enemyAlive": true }, { "itemUntaken": "gewuerzkiste" }] }
+      },
+      "kapelle": {
+        "text": "Lukas nimmt den Hut ab: „Hier ist es ruhig. Sprich doch mit Küster Anton.“",
+        "when": { "questNotCompleted": "verschollene_dorfglocke" }
+      },
       "mineneingang": "Lukas schnuppert die Luft: „Ich kenne diese Mine. Nimm unbedingt eine Fackel mit!“",
       "dunkler_stollen": "Lukas hebt seine Laterne: „Hier drinnen ist es eng. Bleib hinter meinem Schild.“",
       "gefluteter_gang": "Lukas zieht seine Stiefel hoch: „Kaltes Wasser... die alte Pumpe steht wohl still.“",
-      "lorenkreuzung": "Lukas mustert die Schienen: „Die Weiche klemmt schon seit Jahren.“",
+      "lorenkreuzung": {
+        "text": "Lukas mustert die Schienen: „Die Weiche klemmt schon seit Jahren.“",
+        "when": { "flagUnset": "mineCartCleared" }
+      },
       "kristallhoehle": "Lukas staunt: „Solche blauen Kristalle habe ich hier unten noch nie gesehen!“",
       "turmvorhof": "Lukas blickt nach oben: „Hohe Mauern... hier wird es ernst.“"
     },
@@ -36,6 +45,7 @@
       "obstgarten": {
         "topic": "dachs",
         "label": "Dachs",
+        "when": { "enemyAlive": true },
         "answer": "Lukas rät dir: „Wenn der Dachs sich in den Wurzeln eingräbt, musst du seinen Schutz mit `zerschmettern` oder `entzünden` brechen—oder geduldig blocken.“"
       },
       "alter_friedhof": {
@@ -51,26 +61,31 @@
       "weinkeller": {
         "topic": "fass",
         "label": "Weinfass",
+        "when": { "flagUnset": "smugglerDoorOpen" },
         "answer": "Lukas zeigt auf Kratzspuren am Boden: „Schau dir das große Fass im Süden an—mit `fass drehen` öffnest du bestimmt einen geheimen Gang!“"
       },
       "glockenkrypta": {
         "topic": "waechter",
         "label": "Kellerwächter",
+        "when": { "enemyAlive": true },
         "answer": "Lukas hebt den Schild: „Der Kellerwächter schwingt weit aus (`blocken`/`ausweichen`) und stellt seinen Bronzeschild auf (`zerschmettern`/`entzünden`).“"
       },
       "verlassene_kammer": {
         "topic": "hebel",
         "label": "Hebel",
+        "when": { "flagUnset": "mineShortcutOpen" },
         "answer": "Lukas zeigt auf die Westwand: „Ich kenne diesen alten Mechanismus. Wenn du `hebel ziehen` tippst, öffnest du das Tor direkt zum Dorfausgang!“"
       },
       "lorenkreuzung": {
         "topic": "weiche",
         "label": "Weiche",
+        "when": { "flagUnset": "mineCartCleared" },
         "answer": "Lukas deutet auf die rostigen Gleise: „Mit `weiche stellen` schiebst du die schwere Lore aus dem Weg und machst den Weg nach Osten frei.“"
       },
       "tiefschacht": {
         "topic": "minentroll",
         "label": "Minentroll",
+        "when": { "enemyAlive": true },
         "answer": "Lukas flüstert: „Der Troll ist langsam, aber seine Keule bricht Knochen. Wenn er weit ausholt, musst du unbedingt `blocken` oder `ausweichen`!“"
       }
     }
@@ -111,16 +126,19 @@
       "dorfbuecherei": {
         "topic": "chronik",
         "label": "Chronik",
+        "when": { "questNotCompleted": "verschollene_dorfglocke" },
         "answer": "Mira erklärt: „Die Chronik nennt die Uhrzeiten ganz genau: zuerst der Morgen, dann der Abend, und schließlich Mitternacht am Teich!“"
       },
       "muehlenteich": {
         "topic": "schluessel",
         "label": "Mühlenteich",
+        "when": { "itemUntaken": "kellerschluessel" },
         "answer": "Mira schaut aufs dunkle Wasser: „Warte hier bis zur Nacht (`warten`) und untersuche genau **unter dem Steg** (`untersuchen steg`)—nicht das Schilf und nicht den Stein.“"
       },
       "unterirdischer_kanal": {
         "topic": "schleuse",
         "label": "Schleuse",
+        "when": { "flagUnset": "cryptDrained" },
         "answer": "Mira zeigt auf die drei Reliefs: „Läute sie genau in der Reihenfolge aus den Berichten: `läute morgen`, `läute abend`, `läute mitternacht`—und dann `schleuse öffnen`!“"
       },
       "eichenring": {
@@ -131,16 +149,19 @@
       "dunkler_stollen": {
         "topic": "hoehlenspinne",
         "label": "Höhlenspinne",
+        "when": { "enemyAlive": true },
         "answer": "Mira erklärt: „Achte genau auf die Kiefer der Spinne! Sobald sie Gift sammelt, solltest du sie `betäuben`, `einfrieren` oder rechtzeitig `ausweichen`.“"
       },
       "kristallhoehle": {
         "topic": "kristallgeist",
         "label": "Kristallgeist",
+        "when": { "enemyAlive": true },
         "answer": "Mira warnt dich: „Der Kristallgeist bildet sofort eine harte Hülle. Nutze `zerschmettern` oder `entzünden`, um den Panzer zu knacken!“"
       },
       "wendeltreppe": {
         "topic": "steingolem",
         "label": "Steingolem",
+        "when": { "enemyAliveIn": "turmspitze" },
         "answer": "Mira analysiert die Runen: „Der Steingolem hat zwei gefährliche Muster: Bei seinem Erdbeben musst du `blocken` oder `ausweichen`—eine Betäubung prallt an ihm ab! Wenn er seine Haut verhärtet, hilft `zerschmettern` oder `entzünden`.“"
       }
     }

@@ -63,6 +63,10 @@
         "label": "Kamin",
         "text": "Ein knisterndes Buchenfeuer wärmt den Raum. Über dem Kamin hängt eine alte Karte der Mine."
       },
+      "karte": {
+        "label": "Alte Minenkarte",
+        "text": "Eine verblasste Kohlezeichnung der Alten Mine:\n[Eingang] ── [Stollen (Fackel!)] ── [Wachkammer (Hebel)] ── [Schlafsaal]\n                     │                        │\n              [Gefluteter Gang] ── [Tiefschacht (Troll!)] ── [???]\n                                              │\n                                        [Lorenkreuzung (Weiche!)] ── [???]\nMit roter Tinte steht am Rand: „Vergiss im Stollen niemals dein Licht!“"
+      },
       "falltuer": {
         "label": "Falltür",
         "text": "Unter dem Teppich neben der Theke sitzt eine alte Eichenfalltür mit einem Messingschloss (`u` zum Hinabsteigen)."
@@ -92,6 +96,12 @@
       "hinweis": {
         "label": "Wandschild",
         "text": "Auf dem Holzschild steht: „Norden: Kapelle & Glockenturm • Westen: Bücherei & Rathaus • Osten: Schmiede“."
+      }
+    },
+    "nightExamine": {
+      "zettel": {
+        "label": "Nachtwächter-Zettel",
+        "text": "Mit sauberer Schrift notiert: „Nachtwache: Im alten Friedhof flackert nachts oft ein kaltes Irrlicht. Nie ohne Fackel oder Laterne betreten!“"
       }
     },
     "enemy": null
@@ -247,6 +257,10 @@
       "amboss": {
         "label": "Amboss",
         "text": "Der schwere Eisenamboss zeigt tausend Kerben. Daneben liegt ein Wetzstein zum Schärfen von Klingen."
+      },
+      "wetzstein": {
+        "label": "Wetzstein",
+        "text": "Ein feinkörniger Schleifstein. Mit hartem Glimmererz kann Konrad hier Waffen dauerhaft schärfen."
       }
     },
     "enemy": null
@@ -382,12 +396,14 @@
       "o": "wassermuehle",
       "s": "dorfweg"
     },
-    "items": ["gewuerzkiste"],
+    "items": [],
     "npcs": [],
     "examine": {
       "heu": {
         "label": "Heuhaufen",
-        "text": "Im trockenen Heu glänzen kleine Nagespuren. Jemand hat hier Vorräte versteckt."
+        "text": "Im trockenen Heu glänzen kleine Nagespuren. Jemand hat hier Vorräte versteckt.",
+        "grantItem": "gewuerzkiste",
+        "grantText": "📦 Du durchwühlst das raschelnde Heu und ziehst Claras vermisste Gewürzkiste hervor!"
       }
     },
     "enemy": "steinmarder"
@@ -830,6 +846,10 @@
       "notiz": {
         "label": "Kritzelei",
         "text": "Jemand hat ins Holz geritzt: „Wir haben die Glocke hinter die Schleuse gebracht—immer nach der richtigen Tageszeit läuten!“"
+      },
+      "holzkisten": {
+        "label": "Holzkisten",
+        "text": "Zerbrochene Transportkisten und rostige Laternen zeugen von früheren Schmugglern."
       }
     },
     "enemy": "kellerkaefer"
@@ -853,6 +873,10 @@
       "reliefs": {
         "label": "Zeit-Reliefs",
         "text": "Die drei Bronzetafeln zeigen Sonne (`morgen`), Brücke (`abend`) und Mond (`mitternacht`). Läute sie in der richtigen Reihenfolge!"
+      },
+      "schleuse": {
+        "label": "Eiserne Schleuse",
+        "text": "Schwere Eisenriegel halten das Wasser zurück (`schleuse öffnen`, sobald alle drei Reliefs eingerastet sind)."
       }
     },
     "enemy": null
@@ -1019,6 +1043,10 @@
       "wandinschrift": {
         "label": "Wandinschrift",
         "text": "Mit Kreide wurde notiert: „Der alte Schlüssel gehört zur großen Eisenkiste ganz unten im Tiefschacht.“"
+      },
+      "hebel": {
+        "label": "Rostiger Hebel",
+        "text": "Starke Ketten verbinden den Hebel mit dem westlichen Eisentor (`hebel ziehen`)."
       }
     },
     "enemy": "minen_kobold"
@@ -1047,6 +1075,10 @@
       "betten": {
         "label": "Holzbetten",
         "text": "Graue Wolldecken liegen ordentlich gefaltet, als wollten die Arbeiter bald zurückkehren."
+      },
+      "laternen": {
+        "label": "Alte Laternen",
+        "text": "Verstaubte Grubenlampen stehen ohne Öl neben dem Tagebuch."
       }
     },
     "enemy": null
@@ -1221,6 +1253,12 @@
     "trainer": "turm",
     "items": [],
     "npcs": ["helena"],
+    "examine": {
+      "pult": {
+        "label": "Pult & Pergamente",
+        "text": "Auf Helenas Schreibpult liegen alte Abschriften über die Magie des Steinturms und seine Schutzrunen."
+      }
+    },
     "enemy": null
   },
   "bibliothek": {
@@ -1238,6 +1276,16 @@
     "blocksExits": ["o"],
     "items": ["heiltrank"],
     "npcs": [],
+    "examine": {
+      "runen": {
+        "label": "Leuchtende Runen",
+        "text": "Blaue Schriftzeichen schweben langsam durch die Luft und speisen die Rüstung des Wächters."
+      },
+      "regale": {
+        "label": "Bücherregale",
+        "text": "Uralte Lederbände berichten von Steingolems, die nur durch geschicktes Blocken, Ausweichen oder Zerschmettern fallen."
+      }
+    },
     "enemy": "runenwaechter"
   },
   "wendeltreppe": {
@@ -1254,6 +1302,12 @@
     },
     "items": [],
     "npcs": [],
+    "examine": {
+      "inschrift": {
+        "label": "Inschrift",
+        "text": "In den Stein gemeißelt: „Bei seinem Erdbeben hilft `blocken` oder `ausweichen`—verhärtet der Golem seinen Stein, brich ihn mit `zerschmettern` oder `entzünden`!“"
+      }
+    },
     "enemy": null
   },
   "turmspitze": {

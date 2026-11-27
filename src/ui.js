@@ -1,7 +1,7 @@
 import { state, data, saveState, hasLight } from "./state.js";
 import { track } from "./telemetry.js";
 import { pauseCombatTimer } from "./combat.js";
-import { getEffectiveEnemyId, getActiveNpcs, getActiveExamine } from "./parser.js";
+import { getEffectiveEnemyId, getActiveNpcs, getActiveExamine, isRoomConditionMet } from "./parser.js";
 
 const el = {
   log: () => document.getElementById("log"),
@@ -266,7 +266,8 @@ function renderCompanion() {
     return;
   }
   const comp = data.companions[state.companionId];
-  const clue = comp.clues?.[state.roomId];
+  const rawClue = comp.clues?.[state.roomId];
+  const clue = rawClue && isRoomConditionMet(rawClue.when, data.rooms[state.roomId]) ? rawClue : null;
   let html = `
     <div><strong>${comp.name}</strong> <span class="pill">${comp.cefr}</span></div>
     <div class="muted" style="margin-top:2px">${comp.role} • Stil: ${state.companionStance === "defensive" ? "Vorsichtig" : "Offensiv"}</div>
@@ -456,11 +457,15 @@ function renderChips() {
   }
 
   const isDark = !!((room.dark || (room.nightDark && state.world.timeOfDay === "nacht")) && !hasLight());
+  const effEnemy = getEffectiveEnemyId(room);
+  const lootGuarded = !!(effEnemy && !data.enemies[effEnemy]?.repeatable);
   if (!isDark) {
-    for (const itemId of room.items || []) {
-      if (!state.takenItems[`${room.id}:${itemId}`]) {
-        const name = data.items[itemId]?.name || itemId;
-        addChip(`Nimm ${name}`, `nimm ${name}`);
+    if (!lootGuarded) {
+      for (const itemId of room.items || []) {
+        if (!state.takenItems[`${room.id}:${itemId}`]) {
+          const name = data.items[itemId]?.name || itemId;
+          addChip(`Nimm ${name}`, `nimm ${name}`);
+        }
       }
     }
     const ex = getActiveExamine(room);
