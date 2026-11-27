@@ -170,6 +170,7 @@ export function startCombat(enemyId) {
     burnTurns: 0,
     stunned: false,
     shielded: false,
+    shieldTurns: 0,
     telegraph: null,
     playerBlocking: false,
     playerDodging: false,
@@ -198,6 +199,7 @@ export function advanceTelegraph() {
     c.telegraph = tpl.telegraphs[Math.floor(Math.random() * tpl.telegraphs.length)];
     if (c.telegraph.grantsShield) {
       c.shielded = true;
+      c.shieldTurns = 2;
       log(`⚠️ WARNUNG: ${c.telegraph.warn} (Schild aktiv!)`, "log-warn");
     } else {
       log(`⚠️ WARNUNG: ${c.telegraph.warn}`, "log-warn");
@@ -377,12 +379,19 @@ function executePlayerAbility(ab, weapon) {
       log("Du hebst deinen Schild und gehst in Abwehrstellung!", "log-success");
       break;
     case "counter": {
-      const mult = c.counterReady ? 2.2 : 1.2;
+      const wasCounterReady = c.counterReady;
+      const mult = wasCounterReady ? 2.2 : 1.2;
       let dmg = Math.max(1, Math.round((atkPower + state.level) * mult) - darkPenalty);
-      if (c.shielded) dmg = Math.max(2, Math.floor(dmg * 0.5));
+      if (c.shielded && !wasCounterReady) dmg = Math.max(2, Math.floor(dmg * 0.5));
+      if (c.shielded && wasCounterReady) {
+        c.shielded = false;
+        c.shieldTurns = 0;
+        log(`🎯 Dein perfekter Konter durchbricht den Schild von ${c.name} für ${dmg} Schaden!`, "log-success");
+      } else {
+        log(`Du konterst blitzschnell für ${dmg} Schaden!`, "log-success");
+      }
       c.counterReady = false;
       c.hp -= dmg;
-      log(`Du konterst blitzschnell für ${dmg} Schaden!`, "log-success");
       break;
     }
     case "dodge":
@@ -411,6 +420,7 @@ function executePlayerAbility(ab, weapon) {
     case "shatter": {
       const hadShield = c.shielded;
       c.shielded = false;
+      c.shieldTurns = 0;
       const dmg = Math.max(1, Math.round((atkPower + state.level) * (hadShield ? 1.8 : 1.3)) - darkPenalty);
       c.hp -= dmg;
       log(
@@ -439,6 +449,7 @@ function executePlayerAbility(ab, weapon) {
       c.hp -= dmg;
       c.burnTurns = 3;
       c.shielded = false;
+      c.shieldTurns = 0;
       log(
         hadShield
           ? `🎯 Flammen schmelzen den Schild von ${c.name} (${dmg} Schaden, brennt 3 Runden)!`
@@ -536,6 +547,13 @@ export function resolveEnemyTurn() {
   c.playerBlocking = false;
   c.playerDodging = false;
   c.poisonImmuneThisTurn = false;
+  if (c.shieldTurns > 0) {
+    c.shieldTurns -= 1;
+    if (c.shieldTurns === 0 && c.shielded) {
+      c.shielded = false;
+      log(`Der Schutz von ${c.name} lässt wieder nach.`, "log-system");
+    }
+  }
   if (state.companionCooldown > 0) state.companionCooldown -= 1;
 
   if (state.hp <= 0) {

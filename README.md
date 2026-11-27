@@ -3,22 +3,32 @@
 A modular, browser-based German-learning text dungeon crawler (CEFR A2 → B1+).
 
 ## Running Locally
-Because the game loads its world, companions, NPCs, grammar decks, and dictionary from `data/*.json` via ES Modules and `fetch()`, run a lightweight local static server from this directory:
+Run the development server (includes near-realtime playtest telemetry at `/api/telemetry`):
 
 ```bash
-python3 -m http.server 8000
+python3 scripts/dev_server.py --port 8000
 ```
 
-Then open **http://localhost:8000** in your browser.
+Or use any static HTTP server (`python3 -m http.server 8000`) — telemetry falls back silently to `localStorage`. Then open **http://localhost:8000** in your browser.
+
+To analyze collected telemetry logs:
+
+```bash
+python3 scripts/analyze_telemetry.py telemetry/events.jsonl
+```
 
 ## Features
-- **3 Scaling Zones (25 Rooms):** *Das Dorf* (A2, 12 rooms), *Die alte Mine* (A2+/B1, 9 rooms), and *Der Steinturm* (B1/B1+, 4 rooms).
-- **Rich Exploration & Quests:** Examine landmarks (`untersuchen [ziel]`), talk to villagers (`sprich mit [name]`), complete 5 multi-room quests, and solve torch, lever, track-switch, and locked-chest puzzles.
-- **4 Weapon Styles:** *Schwert & Schild*, *Zwillingsdolche*, *Streithammer*, and *Runenstab*, each unlocking stamina-based German combat verbs.
-- **Telegraphed German Combat:** Read enemy announcements in German and react with the matching counter-verb (`blocken`, `ausweichen`, `betäuben`, `zerschmettern`, `einfrieren`, `entzünden`).
-- **Recruitable Companions:** Recruit **Lukas** (A2) or **Mira** (B1) in *Die Taverne* for combat orders, stances, reactive prompts, room banter, and signposted `frag` clues.
-- **Zone-Based Grammar Mini-Games:** Practice 64 handcrafted questions (24 in *Das Dorf*, 24 in *Die alte Mine*, 16 in *Der Steinturm*) with streak multipliers, keyboard `1`–`3` shortcuts, and adaptive mistake re-queuing.
-- **Save & Continue (`Spielstand`):** Automatic continuation on reload, 3 local save slots (`speichern 1–3` / `fortsetzen 1–3` or the **Spielstand** button), and portable JSON save export/import.
-- **Click-to-Gloss & Anki Export:** 653-entry local dictionary with inflection fallback and lemma-deduplicated Anki `.tsv` export.
+- **47 Handcrafted Rooms across 4 Zones:**
+  - *Das Dorf* (A2, **28 surface rooms** across *Dorfkern*, *Mühle/Felder/Friedhof*, and *Südwald* timed-respawn hunting loop)
+  - *Altes Gewölbe* (A2+, **6 underground rooms** beneath the village)
+  - *Die alte Mine* (A2+/B1, **9 rooms**)
+  - *Der Steinturm* (B1/B1+, **4 rooms**)
+- **Day/Night Cycle & Timed Respawns:** 24-move `Tag` ↔ `Nacht` cycle (`warten` in safe spots), `nightNpcs` tavern schedules, `nightDark` lighting mechanics, and non-instant hunting-zone respawns (`16` moves or phase change).
+- **Multi-Step Mystery Quest & Bounty Board:** Solve *Die verschollene Dorfglocke* across village archives, night clues, and a 3-chime floodgate puzzle, or pick up rotating contracts at the `Anschlagbrett` (`brett`).
+- **4 Weapon Styles & Combat Speed Knob:** Switch between *Entspannt* (turn-based), *Normal (10s)*, and *Fordernd (5s)* real-time telegraphs with automatic **Pause-on-Gloss** when looking up words.
+- **Recruitable Companions:** Recruit **Lukas** (A2) or **Mira** (B1) in *Die Taverne* for combat orders, stances, room banter, and signposted `frag` clues.
+- **Zone-Based Grammar Mini-Games:** Practice 64 handcrafted questions (24 Dorf, 24 Mine, 16 Turm) with streak multipliers, keyboard `1`–`3` shortcuts, and adaptive mistake re-queuing.
+- **Save & Continue (`Spielstand`):** Automatic continuation on reload, 3 local save slots (`speichern 1–3` / `fortsetzen 1–3` or the **Spielstand** button), and portable JSON export/import.
+- **Click-to-Gloss & Anki Export:** 1,212-entry local dictionary with inflection fallback and lemma-deduplicated Anki `.tsv` export.
 
-See [AGENTS.md](./AGENTS.md) for architecture and [ISSUES.md](./ISSUES.md) for the tracked backlog.
+See [AGENTS.md](./AGENTS.md), [docs/dorf_design.md](./docs/dorf_design.md), [ISSUES.md](./ISSUES.md), and [PLAYTEST_LOG.md](./PLAYTEST_LOG.md).

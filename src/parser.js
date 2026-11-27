@@ -222,8 +222,17 @@ export function parseCommand(rawInput) {
   if (state.combat) {
     resumeCombatTimer();
     if (applyPlayerCommand(trimmed)) return;
+    if (["n", "s", "o", "w", "u", "h", "nord", "norden", "sued", "sueden", "ost", "osten", "west", "westen", "hoch", "unten"].includes(folded)) {
+      log("Im Kampf kannst du nicht einfach weitergehen—nutze `fliehen`, um dich zurückzuziehen!", "log-warn");
+      return;
+    }
     track("command", { raw: trimmed, unknown: true, inCombat: true });
     log("Im Kampf kannst du `angreifen`, deine Waffenfähigkeiten, deinen Begleiterbefehl, `trinken`, `gegengift` oder `fliehen` nutzen.", "log-warn");
+    return;
+  }
+
+  if (["blocken", "kontern", "ausweichen", "vergiften", "betaeuben", "zerschmettern", "einfrieren", "entzuenden", "fliehen"].includes(folded)) {
+    log("Du befindest dich gerade nicht in einem Kampf.", "log-system");
     return;
   }
 

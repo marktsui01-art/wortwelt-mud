@@ -662,7 +662,7 @@
     "items": [],
     "npcs": ["stefan"],
     "examine": {
-      "trophäe": {
+      "jagdkarte": {
         "label": "Jagdkarte",
         "text": "Auf einer kleinen Skizze sind Lichtung, Fuchsbaue und die heilende Waldbach-Quelle im Süden markiert."
       }

@@ -459,5 +459,9 @@ function renderChips() {
     if (data.npcs[npcId]) addChip(`Sprich mit ${npcName}`, `sprich mit ${npcName}`);
     if (data.companions[npcId] && state.companionId !== npcId) addChip(`Rekrutiere ${npcName}`, `rekrutiere ${npcId}`, "companion");
   }
-  if (getEffectiveEnemyId(room)) addChip("Angreifen", "angreifen", "combat");
+  const effectiveEnemy = getEffectiveEnemyId(room);
+  if (effectiveEnemy) {
+    const label = data.enemies[effectiveEnemy]?.repeatable ? "Übungskampf" : "Angreifen";
+    addChip(label, "angreifen", "combat");
+  }
 }
