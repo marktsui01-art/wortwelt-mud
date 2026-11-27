@@ -49,11 +49,13 @@
 - [ ] **#24 Clarify pre-collected quest auto-turn-ins** (`src/parser.js`, `data/npcs.json`)
   When talking to an NPC while already carrying their quest item before accepting the quest (e.g., Anneliese + `Wilde Kamille`), explicitly log the item hand-off and brief intro context instead of silently consuming the item and jumping straight to `completeText`.
 - [ ] **#25 Make the fireplace mine map examinable in Die Taverne** (`data/rooms.json`)
-  `kamin` mentions `"eine alte Karte der Mine"`, so add a `karte` examine entry (e.g., showing a sketched hint of the Mine layout/landmarks).
-- [ ] **#26 Companion introductions, swap feedback & dismiss command** (`src/parser.js`, `data/companions.json`)
-  Have `sprich mit lukas` / `sprich mit mira` introduce themselves (personality, role, CEFR level, combat style) instead of only saying how to recruit; explicitly announce when recruiting a second companion replaces the current one; and add a dismiss command (e.g., `entlasse [name]` / `geh zurück`) to send a companion back to the tavern.
+  `kamin` mentions `"eine alte Karte der Mine"`, so add a `karte` examine entry showing an ASCII charcoal sketch of main Mine landmarks (*Eingang → Dunkler Stollen (Fackel!) → Kammer (Hebel) → Lorenkreuzung → Tiefschacht (Troll!)*) while marking secret *Kristallhöhle* & *Erzader* as `???`.
+- [ ] **#26 Companion introductions, swap feedback, recruitment favors & dismiss command** (`src/parser.js`, `data/companions.json`)
+  Have `sprich mit lukas` / `sprich mit mira` introduce themselves (personality, role, CEFR level, combat style); announce when recruiting a second companion replaces the current one; consider a warm favor/reagent gate (e.g., Lukas after sparring, Mira for `Quellwasser` or `25 Gold` reagents); and add `entlasse [name]` / send back to tavern.
 - [ ] **#27 Consider companion tradeoffs / solo incentives** (`src/combat.js`, `AGENTS.md`)
-  Evaluate whether bringing a companion should carry a tradeoff (e.g., XP/gold share or solo-challenge bonus) so solo play vs. companion play is a meaningful choice.
+  Prefer a positive **Solo-Mut `+20%` XP/Gold** bonus (or light gear/potion cut) so solo play vs. companion play is a meaningful choice without feeling punishing.
+- [ ] **#28 Expand dictionary validator & coverage to all text surfaces** (`scripts/validate_world.mjs`, `data/dictionary.json`)
+  `validate_world.mjs` currently only scans rooms, enemies, and NPC greetings/offer/complete strings — skipping `npcs.topics` (where `verlierst` appears), `npcs.quest.summary`/`reminderText`/`afterText`, `companions.json`, `items.json`, `bounty.js`, and `src/*.js` log strings. Extend the scanner across all player-facing surfaces and add missing entries (`verlieren`, etc.) + telemetry `glossMisses`.
 
 ---
 
