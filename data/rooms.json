@@ -16,7 +16,7 @@
       "w": "taverne",
       "o": "holzbruecke"
     },
-    "items": ["fackel"],
+    "items": [],
     "npcs": [],
     "examine": {
       "brunnen": {
@@ -25,7 +25,7 @@
       },
       "anschlagbrett": {
         "label": "Anschlagbrett",
-        "text": "Am Brett hängen wechselnde Dorf-Aufträge (`brett` oder `auftrag 1`–`3`) sowie ein Hinweis: „Vergiss bei Nacht und in der Mine keine Fackel!“"
+        "text": "Am Brett hängen wechselnde Dorf-Aufträge (`brett` oder `auftrag 1`–`3`) sowie ein Hinweis: „Vergiss bei Nacht und in der Mine keine Fackel aus der Schmiede!“"
       }
     },
     "enemy": null
@@ -246,7 +246,7 @@
     "zone": "dorf",
     "x": 2,
     "y": 2,
-    "desc": "Heiße Funken fliegen durch die Luft. Schmied Konrad hämmert an einer Klinge. An der Wand hängen Waffen und Sturmlaternen (`laden`, `kaufen [name]`). Im Norden duftet der Kräutergarten.",
+    "desc": "Heiße Funken fliegen durch die Luft. Schmied Konrad hämmert an einer Klinge. An der Wand hängen Waffen, Fackeln und teure Sturmlaternen (`laden`, `kaufen [name]`). Im Norden duftet der Kräutergarten.",
     "nightDesc": "Das Feuer der Esse leuchtet orange in der Dunkelheit. Du kannst hier auch spät noch Ausrüstung kaufen (`laden`).",
     "shortDesc": "Du bist in Konrads warmer Schmiede (`laden`).",
     "exits": {
@@ -256,7 +256,7 @@
       "o": "dorfweg"
     },
     "shopName": "Konrads Schmiede — Waffen, Licht & Tränke",
-    "shop": ["zwillingsdolche", "streithammer", "runenstab", "heiltrank", "gegengift", "schleifoel", "laterne"],
+    "shop": ["zwillingsdolche", "streithammer", "runenstab", "heiltrank", "gegengift", "schleifoel", "fackel", "laterne"],
     "items": [],
     "npcs": ["konrad"],
     "examine": {

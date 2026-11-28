@@ -62,9 +62,11 @@ function autoFight(maxTurns = 45) {
 game.describeRoom();
 
 // 1. ShortDesc vs full schauen + Dorf & Gewölbe & Mine traversal + mystery quest
-check("Starts at marktplatz", game.state.roomId === "marktplatz");
-run("nimm fackel");
-check("Picked up fackel", game.state.inventory.includes("fackel"));
+check("Starts at marktplatz without free fackel", game.state.roomId === "marktplatz" && !(game.data.rooms.marktplatz.items || []).includes("fackel"));
+run("n"); // schmiede (starts with 25g -> exact price of 1 fackel)
+run("kaufen fackel");
+check("Bought fackel at schmiede", game.state.inventory.includes("fackel"));
+run("s"); // marktplatz
 
 run("w"); // taverne
 const mineMap = run("untersuchen karte");
@@ -274,8 +276,8 @@ for (let i = 0; i < 10 && game.state.minigame; i++) {
 check("Minigame completes cleanly", game.state.minigame === null);
 
 // 5. NightDark + Die alte Mine + Gegengift immunity
-game.state.gold = Math.max(game.state.gold, 620);
-run("n"); run("w"); run("ruhen"); run("o"); run("n"); run("kaufen streithammer"); run("s"); run("o"); run("o"); run("o"); // buy Mine weapon at schmiede then enter mineneingang
+game.state.gold = Math.max(game.state.gold, 720);
+run("n"); run("w"); run("ruhen"); run("o"); run("n"); run("kaufen streithammer"); run("kaufen fackel"); run("s"); run("o"); run("o"); run("o"); // buy Mine weapon & spare torch at schmiede then enter mineneingang
 check("Reached mineneingang", game.state.roomId === "mineneingang");
 const potBefore = game.state.inventory.filter((x) => x === "heiltrank").length;
 run("üben");
@@ -931,6 +933,47 @@ check("Rollenspiel-Dialog supports choice/cloze/umlaut folding, mood, SRS, prese
     telEv.data.mood === 2 &&
     srsCard?.lapses === 1
   );
+})());
+check("Torch burns 12 dark steps, warns, auto-lights spares, goes dark when out, and Sturmlaterne (300g) never burns out", (() => {
+  const it = game.data.items;
+  if (it.fackel.price !== 25 || it.laterne.price !== 300) return false;
+  game.state.inventory = game.state.inventory.filter((id) => id !== "fackel" && id !== "laterne");
+  game.state.torchCharges = 0;
+  game.state.world.timeOfDay = "tag";
+  game.state.world.phaseMoves = 0;
+  game.state.world.roomFlags.friedhofGateOpen = true;
+  game.state.defeatedEnemies.push("dunkler_stollen", "verlassene_kammer", "lorenkreuzung");
+  game.state.inventory.push("fackel", "fackel");
+
+  // Enter dark cave (consumes 1 fackel -> 12 charges -> 11 remaining)
+  game.state.roomId = "mineneingang";
+  run("o"); // dunkler_stollen (11 left)
+  const litStart = game.state.torchCharges === 11 && game.state.inventory.filter((x) => x === "fackel").length === 1;
+
+  // Step down to 3 remaining (warning), then burn out at 0 and auto-light spare fackel
+  game.state.torchCharges = 4;
+  const warn3 = run("w"); // back to mineneingang (tag) -> Wait: mineneingang is NOT dark! Step to dark room!
+  game.state.roomId = "mineneingang";
+  const warn3Dark = run("o"); // 4 -> 3!
+  game.state.torchCharges = 1;
+  game.state.roomId = "mineneingang";
+  const autoSwapOut = run("o"); // 1 -> 0 -> spare auto-lights -> 12 charges, 0 fackel spares left!
+  const swappedOk = game.state.torchCharges === 12 && !game.state.inventory.includes("fackel") && autoSwapOut.includes("zündest sofort eine neue");
+
+  // Burn last torch out -> becomes pitch dark
+  game.state.torchCharges = 1;
+  game.state.roomId = "mineneingang";
+  const burnOutMsg = run("o");
+  const nowDark = game.state.torchCharges === 0 && !game.stateMod.hasLight() && burnOutMsg.includes("stockdunkel");
+
+  // Permanent Sturmlaterne stays lit without torchCharges
+  game.state.inventory.push("laterne");
+  game.state.roomId = "mineneingang";
+  const lanternOut = run("o");
+  const lanternOk = game.stateMod.hasLight() && game.state.torchCharges === 0 && lanternOut.includes("warmen Schein");
+
+  void warn3;
+  return litStart && warn3Dark.includes("noch 3 Schritte") && swappedOk && nowDark && lanternOk;
 })());
 
 const ms = (performance.now() - t0).toFixed(1);

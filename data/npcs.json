@@ -174,7 +174,7 @@
   "bram": {
     "id": "bram",
     "name": "Alchemist Bram",
-    "greeting": "Vorsicht in den Stollen! Nimm unbedingt eine Fackel vom Dorfplatz mit und übe mit `üben` deine A2+/B1-Sätze für Gold und Bonus-Tränke.",
+    "greeting": "Vorsicht in den Stollen! Nimm unbedingt eine Fackel aus der Schmiede mit und übe mit `üben` deine A2+/B1-Sätze für Gold und Bonus-Tränke.",
     "quest": {
       "id": "brams_kristallsalz",
       "title": "Kristalle aus der Tiefe",
@@ -190,7 +190,7 @@
       "afterText": "Mit diesen Tränken bist du gut für den Steinturm im Norden gerüstet."
     },
     "topics": {
-      "fackel": "Ohne `Fackel` vom Dorfplatz siehst du in den tiefen Stollen fast nichts und machst weniger Schaden.",
+      "fackel": "Ohne `Fackel` aus der Schmiede siehst du in den tiefen Stollen fast nichts und machst weniger Schaden.",
       "schluessel": "In der verlassenen Kammer im Norden liegt ein rostiger Schlüssel. Er passt zur alten Schatzkiste im Tiefschacht!"
     }
   },

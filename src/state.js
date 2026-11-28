@@ -1,6 +1,7 @@
 const SAVE_KEY = "wortwelt_mud_v2_save";
 const SLOT_KEY_PREFIX = "wortwelt_mud_v2_slot_";
 const SAVE_VERSION = 3;
+export const TORCH_MAX_CHARGES = 12;
 
 const memoryStorage = new Map();
 
@@ -98,6 +99,7 @@ export function createInitialState() {
     bonusAtk: 0,
     nextCombatAtkBonus: 0,
     playerPoisonTurns: 0,
+    torchCharges: 0,
     combatSpeed: "relaxed",
     weaponId: "schwert_schild",
     ownedWeapons: ["schwert_schild"],
@@ -133,7 +135,11 @@ export function currentPhaseKey() {
 }
 
 export function hasLight() {
-  return state.inventory.includes("fackel") || state.inventory.includes("laterne");
+  return (
+    state.inventory.includes("laterne") ||
+    (state.torchCharges || 0) > 0 ||
+    state.inventory.includes("fackel")
+  );
 }
 
 function normalizeLoadedState(parsed) {
@@ -161,6 +167,7 @@ function normalizeLoadedState(parsed) {
   const merged = {
     ...init,
     ...safe,
+    torchCharges: Math.max(0, Number(safe.torchCharges) || 0),
     world,
     flags: world.roomFlags,
     quests: { ...(safe.quests || {}) },

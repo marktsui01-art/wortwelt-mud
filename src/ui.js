@@ -227,8 +227,13 @@ export function renderHud() {
 
   const fxBox = el.statusEffects();
   if (fxBox) {
-    if (state.playerPoisonTurns > 0) {
-      fxBox.textContent = `☠️ Vergiftet (${state.playerPoisonTurns} Runden)`;
+    const fx = [];
+    if (state.playerPoisonTurns > 0) fx.push(`☠️ Vergiftet (${state.playerPoisonTurns} Runden)`);
+    if (state.torchCharges > 0 && !state.inventory.includes("laterne")) {
+      fx.push(`🔥 Fackel: ${state.torchCharges} Schritte`);
+    }
+    if (fx.length) {
+      fxBox.textContent = fx.join(" • ");
       fxBox.classList.remove("hidden");
     } else {
       fxBox.textContent = "";

@@ -8,7 +8,8 @@ import {
   getSlotSummaries,
   foldUmlauts,
   currentPhaseKey,
-  hasLight
+  hasLight,
+  TORCH_MAX_CHARGES
 } from "./state.js";
 import { log, renderHud } from "./ui.js";
 import { startCombat, applyPlayerCommand, resumeCombatTimer } from "./combat.js";
@@ -514,6 +515,9 @@ export function parseCommand(rawInput) {
     log(`⚔️ Waffen: ${weapons}`, "log-system");
     if (abilitiesStr) log(`🛡️ Aktive Fähigkeiten (${curWeapon.name}): ${abilitiesStr}`, "log-system");
     if (state.bonusAtk > 0) log(`✨ Bonus-Schaden: +${state.bonusAtk} ATK`, "log-system");
+    if (state.torchCharges > 0 && !state.inventory.includes("laterne")) {
+      log(`🔥 Brennende Fackel: noch ${state.torchCharges} Schritte Licht`, "log-system");
+    }
     if (state.playerPoisonTurns > 0) log(`☠️ Vergiftet (noch ${state.playerPoisonTurns} Runden)`, "log-danger");
     return;
   }
@@ -1494,6 +1498,42 @@ function handleNpcTalk(npcId) {
   }
 }
 
+function consumeLightOnDarkStep(room) {
+  const isNight = state.world.timeOfDay === "nacht";
+  const darkNow = !!(room && (room.dark || (room.nightDark && isNight)));
+  if (!darkNow || state.inventory.includes("laterne")) return;
+
+  if ((state.torchCharges || 0) <= 0) {
+    const idx = state.inventory.indexOf("fackel");
+    if (idx === -1) return;
+    state.inventory.splice(idx, 1);
+    state.torchCharges = TORCH_MAX_CHARGES;
+    log(`🔥 Du zündest eine Fackel an (${TORCH_MAX_CHARGES} Schritte Licht).`, "log-system");
+  }
+
+  state.torchCharges = Math.max(0, (state.torchCharges || 0) - 1);
+  if (state.torchCharges === 3) {
+    log("🔥 Deine Fackel flackert schwach (noch 3 Schritte Licht)!", "log-warn");
+  } else if (state.torchCharges === 1) {
+    log("🔥 Deine Fackel brennt fast herunter (noch 1 Schritt Licht)!", "log-warn");
+  } else if (state.torchCharges === 0) {
+    const spareIdx = state.inventory.indexOf("fackel");
+    if (spareIdx !== -1) {
+      state.inventory.splice(spareIdx, 1);
+      state.torchCharges = TORCH_MAX_CHARGES;
+      log(
+        `🔥 Deine Fackel erlischt—du zündest sofort eine neue aus deiner Tasche an (${TORCH_MAX_CHARGES} Schritte Licht).`,
+        "log-system"
+      );
+    } else {
+      log(
+        "🌑 Deine letzte Fackel ist heruntergebrannt! Es wird stockdunkel—kaufe Nachschub oder die Sturmlaterne bei Konrad.",
+        "log-danger"
+      );
+    }
+  }
+}
+
 export function move(dir) {
   const room = data.rooms[state.roomId];
   let nextId = room.exits?.[dir];
@@ -1550,6 +1590,7 @@ export function move(dir) {
   }
 
   track("room_enter", { from: fromId, to: nextId, dir });
+  consumeLightOnDarkStep(data.rooms[state.roomId]);
   if (state.playerPoisonTurns > 0) {
     state.playerPoisonTurns -= 1;
     state.hp -= 4;

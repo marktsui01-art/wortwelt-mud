@@ -10693,5 +10693,40 @@
     "lemma": "zwölf",
     "en": "twelve",
     "simpleDe": "Die Zahl 12."
+  },
+  "nachkaufbar": {
+    "lemma": "nachkaufbar",
+    "en": "available to restock / buy again",
+    "simpleDe": "Man kann es später wieder im Laden neu kaufen."
+  },
+  "heruntergebrannt": {
+    "lemma": "herunterbrennen (heruntergebrannt)",
+    "en": "burned down / burned out",
+    "simpleDe": "Eine Fackel oder Kerze ist bis zum Ende abgebrannt."
+  },
+  "erlischt": {
+    "lemma": "erlöschen (erlischt)",
+    "en": "goes out / extinguishes",
+    "simpleDe": "Eine Flamme geht plötzlich aus."
+  },
+  "nachschub": {
+    "lemma": "der Nachschub (Sg.)",
+    "en": "resupply / fresh stock",
+    "simpleDe": "Neue Vorräte oder Fackeln zum Nachkaufen."
+  },
+  "brennende": {
+    "lemma": "brennend (brennende)",
+    "en": "burning / lit",
+    "simpleDe": "Etwas, an dem gerade eine Flamme leuchtet."
+  },
+  "herunter": {
+    "lemma": "herunter (herunterbrennen)",
+    "en": "down (verb prefix: burn down)",
+    "simpleDe": "Von oben nach unten oder bis zum Ende."
+  },
+  "teure": {
+    "lemma": "teuer (teure)",
+    "en": "expensive",
+    "simpleDe": "Kostet sehr viel Gold."
   }
 }
