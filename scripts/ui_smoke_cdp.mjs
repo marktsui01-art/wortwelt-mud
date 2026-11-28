@@ -119,6 +119,31 @@ const out = await withPage(async ({ send, on, evaluate, goto, clickVisible }) =>
   const resumeText = await evaluate(`document.getElementById("log")?.innerText || ""`);
   assert("Save modal & reload auto-resume work", resumeText.includes("Spielstand fortgesetzt") && resumeText.includes("Übungsplatz"));
 
+  // T6 TypeRacer UI smoke test at Dorfbücherei
+  await cmd("n", 60);
+  await cmd("n", 60);
+  await cmd("w", 60);
+  await cmd("w", 60);
+  await cmd("n", 60);
+  const hasTypingChip = await evaluate(`Array.from(document.querySelectorAll("#action-chips .chip")).some((c) => c.innerText.includes("Tippen"))`);
+  await cmd("tippen", 80);
+  const typingOpened = await evaluate(`!document.getElementById("minigame-panel")?.classList.contains("hidden") && !!document.getElementById("typing-input") && document.activeElement?.id === "typing-input"`);
+  for (let i = 0; i < 3; i++) {
+    await evaluate(`(() => {
+      const target = document.getElementById("typing-phrase")?.textContent || "";
+      const inp = document.getElementById("typing-input");
+      const form = document.getElementById("typing-form");
+      inp.value = target
+        .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+        .replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue");
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+      form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    })()`);
+    await sleep(60);
+  }
+  const typingDone = await evaluate(`document.getElementById("minigame-panel")?.classList.contains("hidden") && (document.getElementById("log")?.innerText || "").includes("Schreibrunde abgeschlossen")`);
+  assert("TypeRacer UI renders #typing-input & completes 3 phrases cleanly", hasTypingChip && typingOpened && typingDone, `chip=${hasTypingChip}, open=${typingOpened}, done=${typingDone}`);
+
   await evaluate(`window.__wortweltTelemetry.flush()`);
   await sleep(300);
 

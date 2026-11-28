@@ -1,0 +1,386 @@
+{
+  "dorf": [
+    {
+      "id": "dorf_01",
+      "text": "Guten Morgen! Ich möchte bitte zwei frische Brötchen kaufen.",
+      "en": "Good morning! I would like to buy two fresh bread rolls, please.",
+      "cefr": "A2",
+      "topic": "Bäckerei & Einkaufen"
+    },
+    {
+      "id": "dorf_02",
+      "text": "Entschuldigung, wie komme ich am schnellsten zum Dorfplatz?",
+      "en": "Excuse me, what is the fastest way to the village square?",
+      "cefr": "A2",
+      "topic": "Wegbeschreibung"
+    },
+    {
+      "id": "dorf_03",
+      "text": "In der warmen Taverne sitzt Lukas meistens neben dem Kamin.",
+      "en": "In the warm tavern, Lukas usually sits next to the fireplace.",
+      "cefr": "A2",
+      "topic": "Dorfleben"
+    },
+    {
+      "id": "dorf_04",
+      "text": "Vergiss heute Abend bitte deine helle Fackel nicht!",
+      "en": "Please do not forget your bright torch tonight!",
+      "cefr": "A2",
+      "topic": "Vorbereitung"
+    },
+    {
+      "id": "dorf_05",
+      "text": "Der Schlüssel liegt nicht auf dem Tisch, sondern in der Kiste.",
+      "en": "The key is not lying on the table, but rather in the chest.",
+      "cefr": "A2",
+      "topic": "Präpositionen"
+    },
+    {
+      "id": "dorf_06",
+      "text": "Kannst du mir bitte ein Glas kaltes Quellwasser bringen?",
+      "en": "Can you please bring me a glass of cold spring water?",
+      "cefr": "A2",
+      "topic": "Höfliche Bitte"
+    },
+    {
+      "id": "dorf_07",
+      "text": "Gestern habe ich auf dem Marktplatz viele rote Äpfel gekauft.",
+      "en": "Yesterday I bought many red apples at the market square.",
+      "cefr": "A2",
+      "topic": "Perfekt"
+    },
+    {
+      "id": "dorf_08",
+      "text": "Bäcker Otto steht jeden Morgen schon um fünf Uhr am Steinofen.",
+      "en": "Baker Otto stands at the stone oven every morning at five o'clock.",
+      "cefr": "A2",
+      "topic": "Alltag"
+    },
+    {
+      "id": "dorf_09",
+      "text": "Über die alte Holzbrücke geht es direkt nach Osten zur Mühle.",
+      "en": "Across the old wooden bridge, the path goes straight east to the mill.",
+      "cefr": "A2",
+      "topic": "Richtungen"
+    },
+    {
+      "id": "dorf_10",
+      "text": "Schmied Konrad arbeitet fleißig mit Hammer und schwerem Amboss.",
+      "en": "Blacksmith Konrad works diligently with hammer and heavy anvil.",
+      "cefr": "A2",
+      "topic": "Handwerk"
+    },
+    {
+      "id": "dorf_11",
+      "text": "Im Kräutergarten wachsen frische Minze, Salbei und weiße Kamille.",
+      "en": "Fresh mint, sage, and white chamomile grow in the herb garden.",
+      "cefr": "A2",
+      "topic": "Natur"
+    },
+    {
+      "id": "dorf_12",
+      "text": "Wie viel kostet ein Zimmer für eine ruhige Nacht in der Taverne?",
+      "en": "How much does a room for a quiet night in the tavern cost?",
+      "cefr": "A2",
+      "topic": "Preise & Fragen"
+    },
+    {
+      "id": "dorf_13",
+      "text": "Wir müssen früh aufstehen, weil der Weg durch den Wald lang ist.",
+      "en": "We have to get up early because the path through the forest is long.",
+      "cefr": "A2",
+      "topic": "Modalverben"
+    },
+    {
+      "id": "dorf_14",
+      "text": "Viele Grüße aus dem schönen Dorf! Hier gibt es viel zu entdecken.",
+      "en": "Warm greetings from the lovely village! There is much to discover here.",
+      "cefr": "A2",
+      "topic": "Brief & Gruß"
+    },
+    {
+      "id": "dorf_15",
+      "text": "Am großen Anschlagbrett hängen heute drei neue Aufträge für dich.",
+      "en": "Three new quests are hanging on the big notice board for you today.",
+      "cefr": "A2",
+      "topic": "Dorfplatz"
+    },
+    {
+      "id": "dorf_16",
+      "text": "Möchtest du lieber einen warmen Apfelkuchen oder eine Brezel essen?",
+      "en": "Would you rather eat a warm apple cake or a pretzel?",
+      "cefr": "A2",
+      "topic": "Essen & Trinken"
+    },
+    {
+      "id": "dorf_17",
+      "text": "In der Bücherei lesen wir leise und schreiben wichtige Sätze ab.",
+      "en": "In the library we read quietly and copy down important sentences.",
+      "cefr": "A2",
+      "topic": "Bücherei"
+    },
+    {
+      "id": "dorf_18",
+      "text": "Nach dem Training trinke ich gern eine Tasse heißen Kräutertee.",
+      "en": "After training I like to drink a cup of hot herbal tea.",
+      "cefr": "A2",
+      "topic": "Gesundheit"
+    },
+    {
+      "id": "dorf_19",
+      "text": "Öffne zuerst die Tür und schau vorsichtig in den dunklen Keller!",
+      "en": "Open the door first and look carefully into the dark cellar!",
+      "cefr": "A2",
+      "topic": "Imperativ"
+    },
+    {
+      "id": "dorf_20",
+      "text": "Mein Freund trägt einen Rucksack, denn wir wandern über den Berg.",
+      "en": "My friend is carrying a backpack because we are hiking over the mountain.",
+      "cefr": "A2",
+      "topic": "Reise"
+    }
+  ],
+  "mine": [
+    {
+      "id": "mine_01",
+      "text": "Bevor wir den Stollen betreten, zünden wir unsere Laterne sicher an.",
+      "en": "Before we enter the tunnel, we safely light our lantern.",
+      "cefr": "A2+",
+      "topic": "Trennbare Verben"
+    },
+    {
+      "id": "mine_02",
+      "text": "An der Lorenkreuzung haben die Bergleute die eiserne Weiche verstellt.",
+      "en": "At the minecart junction, the miners switched the iron track.",
+      "cefr": "A2+",
+      "topic": "Perfekt"
+    },
+    {
+      "id": "mine_03",
+      "text": "Nimm ein Gegengift mit, falls dich eine giftige Spinne im Schatten beißt.",
+      "en": "Take an antidote along in case a venomous spider bites you in the shadows.",
+      "cefr": "B1",
+      "topic": "Konditionalsatz"
+    },
+    {
+      "id": "mine_04",
+      "text": "Zwischen den feuchten Felswänden glitzert eine schmale Ader aus reinem Erz.",
+      "en": "Between the damp rock walls glitters a narrow vein of pure ore.",
+      "cefr": "A2+",
+      "topic": "Wechselpräpositionen"
+    },
+    {
+      "id": "mine_05",
+      "text": "Alchemist Bram erklärt geduldig, wie man aus Kristallsalz Tränke mischt.",
+      "en": "Alchemist Bram patiently explains how to mix potions from crystal salt.",
+      "cefr": "B1",
+      "topic": "Indirekte Frage"
+    },
+    {
+      "id": "mine_06",
+      "text": "Sobald der rostige Hebel gezogen wird, öffnet sich das schwere Eisentor.",
+      "en": "As soon as the rusty lever is pulled, the heavy iron gate opens.",
+      "cefr": "B1",
+      "topic": "Temporalsatz"
+    },
+    {
+      "id": "mine_07",
+      "text": "Ich habe meine alte Spitzhacke im verlassenen Schlafsaal liegen lassen.",
+      "en": "I left my old pickaxe lying in the abandoned dormitory.",
+      "cefr": "B1",
+      "topic": "Alltag in der Mine"
+    },
+    {
+      "id": "mine_08",
+      "text": "Wenn das Wasser im Gang steigt, müssen wir schnell auf die Holzbrücke.",
+      "en": "When the water rises in the corridor, we have to get onto the wooden bridge quickly.",
+      "cefr": "A2+",
+      "topic": "Nebensatz mit wenn"
+    },
+    {
+      "id": "mine_09",
+      "text": "Hinter der schweren Lore führt ein geheimer Tunnel direkt in die Grotte.",
+      "en": "Behind the heavy minecart, a secret tunnel leads straight into the grotto.",
+      "cefr": "A2+",
+      "topic": "Ortsangaben"
+    },
+    {
+      "id": "mine_10",
+      "text": "Wir dürfen im dunklen Schacht auf keinen Fall das Licht verlieren.",
+      "en": "Under no circumstances may we lose our light in the dark shaft.",
+      "cefr": "B1",
+      "topic": "Modalverben"
+    },
+    {
+      "id": "mine_11",
+      "text": "Lukas passt auf den Rücken auf, während du die Schatzkiste aufschließt.",
+      "en": "Lukas watches your back while you unlock the treasure chest.",
+      "cefr": "B1",
+      "topic": "Zusammenarbeit"
+    },
+    {
+      "id": "mine_12",
+      "text": "Der Minentroll schlägt kräftig zu, deshalb weiche ich im richtigen Moment aus.",
+      "en": "The mine troll strikes hard, so I dodge at the right moment.",
+      "cefr": "A2+",
+      "topic": "Konjunktionaladverb"
+    },
+    {
+      "id": "mine_13",
+      "text": "Könntest du mir sagen, ob der Weg nach Süden noch überflutet ist?",
+      "en": "Could you tell me whether the path to the south is still flooded?",
+      "cefr": "B1",
+      "topic": "Höfliche Frage"
+    },
+    {
+      "id": "mine_14",
+      "text": "In den blauen Kristallen spiegelt sich das warme Licht deiner Fackel wider.",
+      "en": "The warm light of your torch reflects in the blue crystals.",
+      "cefr": "B1",
+      "topic": "Reflexive Verben"
+    },
+    {
+      "id": "mine_15",
+      "text": "Obwohl die Luft hier unten eisig ist, arbeiten die Schmiede ohne Pause.",
+      "en": "Although the air down here is icy, the smiths work without a break.",
+      "cefr": "B1",
+      "topic": "Konzessivsatz"
+    },
+    {
+      "id": "mine_16",
+      "text": "Vergiss nicht, die gefundene Probe sofort bei Bram abzugeben.",
+      "en": "Do not forget to hand in the sample you found to Bram right away.",
+      "cefr": "B1",
+      "topic": "Infinitiv mit zu"
+    },
+    {
+      "id": "mine_17",
+      "text": "Äußerste Vorsicht ist nötig, wenn die Fledermäuse aus der Decke stürzen.",
+      "en": "Utmost caution is needed when the bats swoop down from the ceiling.",
+      "cefr": "B1",
+      "topic": "Gefahr"
+    },
+    {
+      "id": "mine_18",
+      "text": "Nach langer Suche haben wir endlich den alten Schlüssel wiedergefunden.",
+      "en": "After a long search, we have finally found the old key again.",
+      "cefr": "A2+",
+      "topic": "Erfolg"
+    }
+  ],
+  "turm": [
+    {
+      "id": "turm_01",
+      "text": "Je genauer wir die alten Pergamente abschreiben, desto klarer wird die Geschichte.",
+      "en": "The more carefully we transcribe the old parchments, the clearer the story becomes.",
+      "cefr": "B1+",
+      "topic": "Doppelkonjunktion"
+    },
+    {
+      "id": "turm_02",
+      "text": "Schreiberin Helena bittet darum, dass keine der wertvollen Seiten beschädigt wird.",
+      "en": "Scribe Helena asks that none of the valuable pages be damaged.",
+      "cefr": "B1+",
+      "topic": "Passiv & dass-Satz"
+    },
+    {
+      "id": "turm_03",
+      "text": "Hätten wir gestern mehr Ausdauer trainiert, wäre der Aufstieg heute leichter.",
+      "en": "If we had trained more stamina yesterday, the climb today would be easier.",
+      "cefr": "B1+",
+      "topic": "Konjunktiv II"
+    },
+    {
+      "id": "turm_04",
+      "text": "Der uralte Steingolem, der oben auf der Spitze wacht, reagiert auf jede Bewegung.",
+      "en": "The ancient stone golem that guards the top reacts to every movement.",
+      "cefr": "B1",
+      "topic": "Relativsatz"
+    },
+    {
+      "id": "turm_05",
+      "text": "Anstatt sofort anzugreifen, solltest du zuerst das Muster des Gegners beobachten.",
+      "en": "Instead of attacking immediately, you should first observe the enemy's pattern.",
+      "cefr": "B1+",
+      "topic": "anstatt ... zu"
+    },
+    {
+      "id": "turm_06",
+      "text": "Über die steile Wendeltreppe gelangt man schließlich in das höchste Gewölbe.",
+      "en": "Via the steep spiral staircase one finally reaches the highest vault.",
+      "cefr": "B1",
+      "topic": "Architektur"
+    },
+    {
+      "id": "turm_07",
+      "text": "Die leuchtenden Runen wurden vor Jahrhunderten in den grauen Granit gemeißelt.",
+      "en": "The glowing runes were carved into the gray granite centuries ago.",
+      "cefr": "B1",
+      "topic": "Vorgangspassiv"
+    },
+    {
+      "id": "turm_08",
+      "text": "Damit du im entscheidenden Moment reagieren kannst, bleib immer konzentriert.",
+      "en": "So that you can react at the decisive moment, always stay focused.",
+      "cefr": "B1",
+      "topic": "Finalsatz mit damit"
+    },
+    {
+      "id": "turm_09",
+      "text": "Sowohl die Bücherei im Dorf als auch diese Halle bewahren vergessenes Wissen.",
+      "en": "Both the library in the village and this hall preserve forgotten knowledge.",
+      "cefr": "B1+",
+      "topic": "Zweiteilige Konjunktion"
+    },
+    {
+      "id": "turm_10",
+      "text": "Würdest du bitte überprüfen, ob der blaue Runensplitter wirklich echt ist?",
+      "en": "Would you please check whether the blue rune shard is really genuine?",
+      "cefr": "B1",
+      "topic": "Höfliche Bitte"
+    },
+    {
+      "id": "turm_11",
+      "text": "Während draußen der kalte Abendwind pfeift, brennen hier drinnen ruhige Kerzen.",
+      "en": "While the cold evening wind whistles outside, quiet candles burn inside here.",
+      "cefr": "B1",
+      "topic": "Atmosphäre"
+    },
+    {
+      "id": "turm_12",
+      "text": "Ohne das Vertrauen eines guten Begleiters wäre manche Prüfung kaum zu schaffen.",
+      "en": "Without the trust of a good companion, many a trial would hardly be manageable.",
+      "cefr": "B1+",
+      "topic": "Abstrakte Ausdrücke"
+    },
+    {
+      "id": "turm_13",
+      "text": "Kaum hatten wir die schwere Eichentür geöffnet, flackerte das blaue Licht auf.",
+      "en": "No sooner had we opened the heavy oak door than the blue light flickered up.",
+      "cefr": "B1+",
+      "topic": "Plusquamperfekt"
+    },
+    {
+      "id": "turm_14",
+      "text": "Wer regelmäßig laut spricht und genau schreibt, merkt sich neue Wörter viel besser.",
+      "en": "Whoever speaks aloud regularly and writes carefully remembers new words much better.",
+      "cefr": "B1",
+      "topic": "Lernstrategie"
+    },
+    {
+      "id": "turm_15",
+      "text": "Selbst der härteste Panzer zerbricht, wenn man seine Schwachstelle klug ausnutzt.",
+      "en": "Even the hardest armor shatters when one cleverly exploits its weak point.",
+      "cefr": "B1+",
+      "topic": "Taktik"
+    },
+    {
+      "id": "turm_16",
+      "text": "Übung macht den Meister, besonders bei langen deutschen Sätzen mit Nebensätzen.",
+      "en": "Practice makes perfect, especially with long German sentences with subordinate clauses.",
+      "cefr": "B1",
+      "topic": "Redewendung"
+    }
+  ]
+}

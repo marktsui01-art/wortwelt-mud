@@ -23,6 +23,7 @@ import {
 } from "./combat.js";
 import { track, exportTelemetryJsonl } from "./telemetry.js";
 import { ensureBounties } from "./bounty.js";
+import { abortTypingGame } from "./typing_game.js";
 
 async function loadJson(path) {
   const res = await fetch(path);
@@ -101,6 +102,7 @@ function renderSaveModal() {
         const res = loadFromSlot(slot.id);
         if (res.ok) {
           stopCombatTimer();
+          abortTypingGame();
           closeSaveModal();
           document.getElementById("log").innerHTML = "";
           log(`💾 Spielstand aus Slot ${slot.id} fortgesetzt (Level ${res.meta.level}, ${res.meta.gold} Gold).`, "log-success");
@@ -137,7 +139,7 @@ function closeSaveModal() {
 
 async function boot() {
   try {
-    const [zones, rooms, items, enemies, companions, npcs, grammarDecks, dictionary] = await Promise.all([
+    const [zones, rooms, items, enemies, companions, npcs, grammarDecks, typingDecks, dictionary] = await Promise.all([
       loadJson("data/zones.json"),
       loadJson("data/rooms.json"),
       loadJson("data/items.json"),
@@ -145,9 +147,10 @@ async function boot() {
       loadJson("data/companions.json"),
       loadJson("data/npcs.json"),
       loadJson("data/grammar_decks.json"),
+      loadJson("data/typing_decks.json"),
       loadJson("data/dictionary.json")
     ]);
-    Object.assign(data, { zones, rooms, items, enemies, companions, npcs, grammarDecks, dictionary });
+    Object.assign(data, { zones, rooms, items, enemies, companions, npcs, grammarDecks, typingDecks, dictionary });
   } catch (err) {
     log("Fehler beim Laden der JSON-Daten. Bitte starte `python3 scripts/dev_server.py` oder `python3 -m http.server 8000`.", "log-danger");
     console.error(err);
@@ -268,6 +271,7 @@ async function boot() {
       return;
     }
     stopCombatTimer();
+    abortTypingGame();
     closeSaveModal();
     document.getElementById("log").innerHTML = "";
     log(`💾 Spielstand aus Datei geladen (${res.meta.roomName}, Level ${res.meta.level}, ${res.meta.gold} Gold).`, "log-success");
@@ -300,6 +304,7 @@ async function boot() {
   document.getElementById("btn-reset").addEventListener("click", () => {
     if (!confirm("Spielstand wirklich zurücksetzen?")) return;
     stopCombatTimer();
+    abortTypingGame();
     resetState();
     ensureBounties();
     document.getElementById("log").innerHTML = "";

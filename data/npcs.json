@@ -139,9 +139,10 @@
   "heinrich": {
     "id": "heinrich",
     "name": "Bibliothekar Heinrich",
-    "greeting": "Psst—willkommen in der Dorfbücherei! Unsere Regale enthalten die ganze Dorfchronik. Du kannst sie gern mit `untersuchen chronik` lesen.",
+    "greeting": "Psst—willkommen in der Dorfbücherei! Unsere Regale enthalten die ganze Dorfchronik (`untersuchen chronik`). Am Lesepult kannst du außerdem deutsche Sätze `abschreiben` oder `tippen` und damit Gold verdienen!",
     "topics": {
-      "chronik": "In der Chronik steht genau, wohin die Schmuggler damals den Kellerschlüssel geworfen haben."
+      "chronik": "In der Chronik steht genau, wohin die Schmuggler damals den Kellerschlüssel geworfen haben.",
+      "tippen": "Mit `tippen` oder `abschreiben` übst du ganze A2-Sätze auf Zeit. Auch ae, oe, ue und ss gelten statt ä, ö, ü und ß!"
     }
   },
   "fritz": {

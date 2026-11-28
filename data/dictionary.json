@@ -8573,5 +8573,390 @@
     "lemma": "wiederherstellen (wiederhergestellt)",
     "en": "to restore",
     "simpleDe": "Wieder ganz heil oder voll machen."
+  },
+  "abendwind": {
+    "lemma": "der Abendwind, -e",
+    "en": "evening wind",
+    "simpleDe": "Ein kühler Wind am Abend."
+  },
+  "abschreiben": {
+    "lemma": "abschreiben",
+    "en": "to copy / transcribe",
+    "simpleDe": "Einen Text genau aufschreiben."
+  },
+  "abzugeben": {
+    "lemma": "abgeben (abzugeben)",
+    "en": "to hand in / deliver",
+    "simpleDe": "Etwas einer anderen Person geben."
+  },
+  "anstatt": {
+    "lemma": "anstatt",
+    "en": "instead of",
+    "simpleDe": "An der Stelle von etwas anderem."
+  },
+  "anzugreifen": {
+    "lemma": "angreifen (anzugreifen)",
+    "en": "to attack",
+    "simpleDe": "Einen Kampf beginnen."
+  },
+  "aufschließt": {
+    "lemma": "aufschließen (aufschließt)",
+    "en": "to unlock",
+    "simpleDe": "Mit einem Schlüssel öffnen."
+  },
+  "aufstehen": {
+    "lemma": "aufstehen",
+    "en": "to get up",
+    "simpleDe": "Morgens aus dem Bett steigen."
+  },
+  "aufstieg": {
+    "lemma": "der Aufstieg, -e",
+    "en": "ascent / climb",
+    "simpleDe": "Der Weg nach oben."
+  },
+  "ausnutzt": {
+    "lemma": "ausnutzen (ausnutzt)",
+    "en": "to exploit / make use of",
+    "simpleDe": "Einen Vorteil klug nutzen."
+  },
+  "außerdem": {
+    "lemma": "außerdem",
+    "en": "besides / furthermore",
+    "simpleDe": "Zusätzlich zu dem, was schon gesagt wurde."
+  },
+  "äußerste": {
+    "lemma": "äußerst (äußerste)",
+    "en": "utmost / extreme",
+    "simpleDe": "Sehr groß oder maximal."
+  },
+  "bewahren": {
+    "lemma": "bewahren",
+    "en": "to preserve / keep safe",
+    "simpleDe": "Etwas sicher aufheben und schützen."
+  },
+  "bewegung": {
+    "lemma": "die Bewegung, -en",
+    "en": "movement",
+    "simpleDe": "Wenn sich etwas oder jemand bewegt."
+  },
+  "brötchen": {
+    "lemma": "das Brötchen, -",
+    "en": "bread roll",
+    "simpleDe": "Ein kleines, frisches Brot vom Bäcker."
+  },
+  "darum": {
+    "lemma": "darum",
+    "en": "therefore / about that",
+    "simpleDe": "Aus diesem Grund."
+  },
+  "deshalb": {
+    "lemma": "deshalb",
+    "en": "therefore / that is why",
+    "simpleDe": "Aus diesem Grund."
+  },
+  "desto": {
+    "lemma": "je ... desto",
+    "en": "the ... the (comparative)",
+    "simpleDe": "Zeigt eine Steigerung zwischen zwei Dingen."
+  },
+  "draußen": {
+    "lemma": "draußen",
+    "en": "outside",
+    "simpleDe": "Nicht im Haus, sondern an der frischen Luft."
+  },
+  "dürfen": {
+    "lemma": "dürfen",
+    "en": "may / to be allowed to",
+    "simpleDe": "Die Erlaubnis haben."
+  },
+  "entscheidenden": {
+    "lemma": "entscheidend",
+    "en": "decisive / crucial",
+    "simpleDe": "Sehr wichtig für das Ergebnis."
+  },
+  "entschuldigung": {
+    "lemma": "die Entschuldigung, -en",
+    "en": "excuse me / apology",
+    "simpleDe": "Ein höfliches Wort beim Fragen oder nach einem Fehler."
+  },
+  "freund": {
+    "lemma": "der Freund, -e",
+    "en": "friend",
+    "simpleDe": "Eine Person, die man mag und der man vertraut."
+  },
+  "fünf": {
+    "lemma": "fünf",
+    "en": "five",
+    "simpleDe": "Die Zahl 5."
+  },
+  "gekauft": {
+    "lemma": "kaufen (gekauft)",
+    "en": "bought",
+    "simpleDe": "Für Geld bekommen."
+  },
+  "gelten": {
+    "lemma": "gelten",
+    "en": "to apply / count as",
+    "simpleDe": "Als richtig oder gültig anerkannt sein."
+  },
+  "gemeißelt": {
+    "lemma": "meißeln (gemeißelt)",
+    "en": "carved / chiseled",
+    "simpleDe": "Mit einem Werkzeug in Stein geschlagen."
+  },
+  "genauigkeit": {
+    "lemma": "die Genauigkeit",
+    "en": "accuracy / precision",
+    "simpleDe": "Wie fehlerfrei etwas gemacht wird."
+  },
+  "geschwindigkeitsrekord": {
+    "lemma": "der Geschwindigkeitsrekord, -e",
+    "en": "speed record",
+    "simpleDe": "Die schnellste jemals erreichte Zeit."
+  },
+  "gestern": {
+    "lemma": "gestern",
+    "en": "yesterday",
+    "simpleDe": "Der Tag vor heute."
+  },
+  "gezogen": {
+    "lemma": "ziehen (gezogen)",
+    "en": "pulled",
+    "simpleDe": "Mit Kraft zu sich bewegt."
+  },
+  "giftige": {
+    "lemma": "giftig",
+    "en": "poisonous / venomous",
+    "simpleDe": "Enthält gefährliches Gift."
+  },
+  "granit": {
+    "lemma": "der Granit",
+    "en": "granite",
+    "simpleDe": "Ein sehr harter, grauer Stein."
+  },
+  "grüße": {
+    "lemma": "der Gruß, Grüße",
+    "en": "greetings",
+    "simpleDe": "Freundliche Worte an jemanden."
+  },
+  "höchste": {
+    "lemma": "hoch (höchste)",
+    "en": "highest",
+    "simpleDe": "Ganz oben."
+  },
+  "jahrhunderten": {
+    "lemma": "das Jahrhundert, -e",
+    "en": "century",
+    "simpleDe": "Eine Zeit von hundert Jahren."
+  },
+  "kerzen": {
+    "lemma": "die Kerze, -n",
+    "en": "candle",
+    "simpleDe": "Ein Licht aus Wachs mit einer kleinen Flamme."
+  },
+  "klug": {
+    "lemma": "klug",
+    "en": "clever / smart",
+    "simpleDe": "Schlau und gut überlegt."
+  },
+  "konzentriert": {
+    "lemma": "konzentriert",
+    "en": "focused / concentrated",
+    "simpleDe": "Mit voller Aufmerksamkeit bei einer Sache."
+  },
+  "kostet": {
+    "lemma": "kosten (kostet)",
+    "en": "costs",
+    "simpleDe": "Einen bestimmten Preis haben."
+  },
+  "lesepult": {
+    "lemma": "das Lesepult, -e",
+    "en": "reading desk / lectern",
+    "simpleDe": "Ein Tisch zum Lesen und Schreiben."
+  },
+  "manche": {
+    "lemma": "manche",
+    "en": "some",
+    "simpleDe": "Einige, aber nicht alle."
+  },
+  "marktplatz": {
+    "lemma": "der Marktplatz, -plätze",
+    "en": "market square",
+    "simpleDe": "Der offene Platz in der Mitte des Dorfes."
+  },
+  "meistens": {
+    "lemma": "meistens",
+    "en": "usually / mostly",
+    "simpleDe": "In den meisten Fällen."
+  },
+  "merkt": {
+    "lemma": "sich merken (merkt)",
+    "en": "to remember / memorize",
+    "simpleDe": "Etwas im Gedächtnis behalten."
+  },
+  "nötig": {
+    "lemma": "nötig",
+    "en": "necessary",
+    "simpleDe": "Man braucht es unbedingt."
+  },
+  "pause": {
+    "lemma": "die Pause, -n",
+    "en": "break / pause",
+    "simpleDe": "Eine kurze Ruhezeit bei der Arbeit."
+  },
+  "probe": {
+    "lemma": "die Probe, -n",
+    "en": "sample / test",
+    "simpleDe": "Ein kleines Stück zum Untersuchen."
+  },
+  "prüfung": {
+    "lemma": "die Prüfung, -en",
+    "en": "trial / exam",
+    "simpleDe": "Eine Aufgabe, die dein Können testet."
+  },
+  "reagieren": {
+    "lemma": "reagieren (reagiert)",
+    "en": "to react",
+    "simpleDe": "Auf etwas eine Antwort geben oder handeln."
+  },
+  "rucksack": {
+    "lemma": "der Rucksack, -säcke",
+    "en": "backpack",
+    "simpleDe": "Eine Tasche, die man auf dem Rücken trägt."
+  },
+  "schließlich": {
+    "lemma": "schließlich",
+    "en": "finally / eventually",
+    "simpleDe": "Am Ende nach einiger Zeit."
+  },
+  "schnellsten": {
+    "lemma": "schnell (am schnellsten)",
+    "en": "fastest",
+    "simpleDe": "Mit der kürzesten Zeit."
+  },
+  "schnitt": {
+    "lemma": "der Schnitt",
+    "en": "average",
+    "simpleDe": "Der Mittelwert aus mehreren Ergebnissen."
+  },
+  "schreiben": {
+    "lemma": "schreiben (schreibt)",
+    "en": "to write",
+    "simpleDe": "Wörter oder Sätze aufschreiben oder eintippen."
+  },
+  "schreibrunde": {
+    "lemma": "die Schreibrunde, -n",
+    "en": "typing round",
+    "simpleDe": "Eine kurze Übungsrunde zum Abschreiben von Sätzen."
+  },
+  "schwachstelle": {
+    "lemma": "die Schwachstelle, -n",
+    "en": "weak point",
+    "simpleDe": "Ein Punkt, an dem jemand nicht gut geschützt ist."
+  },
+  "sowohl": {
+    "lemma": "sowohl ... als auch",
+    "en": "both ... and",
+    "simpleDe": "Verbindet zwei Dinge miteinander."
+  },
+  "spitze": {
+    "lemma": "die Spitze, -n",
+    "en": "top / summit / tip",
+    "simpleDe": "Der höchste Punkt eines Turmes oder Berges."
+  },
+  "statt": {
+    "lemma": "statt",
+    "en": "instead of",
+    "simpleDe": "Anstelle von etwas anderem."
+  },
+  "steigt": {
+    "lemma": "steigen (steigt)",
+    "en": "rises / climbs",
+    "simpleDe": "Wird höher oder geht nach oben."
+  },
+  "tasse": {
+    "lemma": "die Tasse, -n",
+    "en": "cup",
+    "simpleDe": "Ein kleines Gefäß für Tee oder Kaffee."
+  },
+  "training": {
+    "lemma": "das Training",
+    "en": "training",
+    "simpleDe": "Regelmäßiges Üben für Kraft oder Geschick."
+  },
+  "überflutet": {
+    "lemma": "überfluten (überflutet)",
+    "en": "flooded",
+    "simpleDe": "Komplett mit Wasser bedeckt."
+  },
+  "überprüfen": {
+    "lemma": "überprüfen",
+    "en": "to check / verify",
+    "simpleDe": "Genau kontrollieren, ob etwas stimmt."
+  },
+  "übst": {
+    "lemma": "üben (übst)",
+    "en": "to practice (you practice)",
+    "simpleDe": "Etwas wiederholen, um besser zu werden."
+  },
+  "vertrauen": {
+    "lemma": "das Vertrauen",
+    "en": "trust",
+    "simpleDe": "Das sichere Gefühl, auf jemanden zählen zu können."
+  },
+  "wertvollen": {
+    "lemma": "wertvoll",
+    "en": "valuable",
+    "simpleDe": "Sehr wichtig oder kostbar."
+  },
+  "wichtige": {
+    "lemma": "wichtig",
+    "en": "important",
+    "simpleDe": "Von großer Bedeutung."
+  },
+  "wider": {
+    "lemma": "widerspiegeln (spiegelt ... wider)",
+    "en": "to reflect",
+    "simpleDe": "Licht oder ein Bild zurückwerfen."
+  },
+  "wiedergefunden": {
+    "lemma": "wiederfinden (wiedergefunden)",
+    "en": "found again",
+    "simpleDe": "Etwas Verlorenes wieder entdeckt."
+  },
+  "zünden": {
+    "lemma": "anzünden (zünden ... an)",
+    "en": "to light / ignite",
+    "simpleDe": "Eine Flamme oder Lampe anmachen."
+  },
+  "zerbricht": {
+    "lemma": "zerbrechen (zerbricht)",
+    "en": "to break / shatter",
+    "simpleDe": "Kaputtgehen oder in Stücke brechen."
+  },
+  "schreibpult": {
+    "lemma": "das Schreibpult, -e",
+    "en": "writing desk",
+    "simpleDe": "Ein Pult zum Abschreiben von Texten."
+  },
+  "eingerastet": {
+    "lemma": "einrasten (eingerastet)",
+    "en": "locked into place",
+    "simpleDe": "Mit einem Klick fest eingehakt."
+  },
+  "freigeschaltet": {
+    "lemma": "freischalten (freigeschaltet)",
+    "en": "unlocked",
+    "simpleDe": "Für die Benutzung geöffnet."
+  },
+  "unterbricht": {
+    "lemma": "unterbrechen (unterbricht)",
+    "en": "to interrupt",
+    "simpleDe": "Etwas plötzlich stoppen."
+  },
+  "übergibst": {
+    "lemma": "übergeben (übergibst)",
+    "en": "to hand over",
+    "simpleDe": "Etwas feierlich oder direkt an jemanden geben."
   }
 }

@@ -119,6 +119,7 @@
       "o": "westgasse",
       "s": "rathaus"
     },
+    "typingStation": "dorf",
     "items": [],
     "npcs": ["heinrich"],
     "examine": {
@@ -972,6 +973,7 @@
       "n": "turmvorhof"
     },
     "trainer": "mine",
+    "typingStation": "mine",
     "items": [],
     "npcs": ["bram"],
     "examine": {
@@ -1251,6 +1253,7 @@
       "n": "bibliothek"
     },
     "trainer": "turm",
+    "typingStation": "turm",
     "items": [],
     "npcs": ["helena"],
     "examine": {

@@ -197,10 +197,59 @@ button:hover { border-color: var(--accent); }
   transition: width 0.1s linear;
 }
 .combat-timer.paused .combat-timer-fill { background: var(--accent); }
-.mg-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--amber); margin-bottom: 8px; }
+.mg-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--amber); margin-bottom: 8px; gap: 10px; flex-wrap: wrap; }
 .mg-prompt { font-size: 15px; margin-bottom: 10px; }
 .mg-options { display: flex; gap: 8px; flex-wrap: wrap; }
 .mg-options button { padding: 7px 12px; font-weight: 600; }
+
+.typing-phrase {
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.typing-char.char-ok { color: var(--green); }
+.typing-char.char-err {
+  color: var(--red);
+  background: rgba(248, 113, 113, 0.2);
+  border-radius: 2px;
+}
+.typing-char.char-cursor {
+  color: #fff;
+  background: rgba(56, 189, 248, 0.28);
+  border-bottom: 2px solid var(--accent);
+  border-radius: 2px;
+}
+.typing-char.char-todo { color: var(--muted); opacity: 0.72; }
+.typing-hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.typing-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#typing-input {
+  flex: 1;
+  min-width: 200px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+#typing-input:focus { outline: none; border-color: var(--accent); }
 
 .action-chips {
   display: flex;

@@ -603,12 +603,70 @@ check("Schleiföl boosts combat ATK once and Kräutertee restores +15 HP / +2 Au
   return teaOk && oilArmed && oilActive;
 })());
 
+// 7f. T6 German TypeRacer Mini-Game (tippen / abschreiben)
+{
+  const m1 = game.matchTypingInput("Viele Grüße aus der Bäckerei!", "Viele Gruesse aus der Baeckerei!");
+  const m2 = game.matchTypingInput("Über den Fluss und die Straße.", "Ueber den Fluss und die Strasse.");
+  const m3 = game.matchTypingInput("Öffne die Tür!", "O");
+  check(
+    "matchTypingInput accepts ae/oe/ue/ss digraphs at 100% accuracy",
+    m1.accuracy === 100 && m2.accuracy === 100 && m1.isComplete && m3.isPartialDigraph && m3.liveAccuracy === 100
+  );
+}
+{
+  game.state.roomId = "dorfbuecherei";
+  game.state.typingStats = { rounds: 0, bestWpm: 0 };
+  const startOut = run("tippen");
+  check(
+    "dorfbuecherei tippen starts 3-phrase typing game",
+    !!game.state.typingGame && game.state.typingGame.queue.length === 3 && startOut.includes("Schreibrunde")
+  );
+  const ids = new Set(game.state.typingGame.queue.map((q) => q.id));
+  check("Typing game samples 3 distinct phrases", ids.size === 3);
+
+  const abortOut = run("abbrechen");
+  check("abbrechen cancels typing game cleanly", game.state.typingGame === null && abortOut.includes("abgebrochen"));
+}
+{
+  const toDigraph = (s) => s
+    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+    .replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue");
+
+  game.state.roomId = "dorfbuecherei";
+  game.state.typingStats = { rounds: 0, bestWpm: 0 };
+  const goldSlow0 = game.state.gold;
+  run("tippen");
+  while (game.state.typingGame) {
+    const cur = game.state.typingGame.queue[game.state.typingGame.index].text;
+    const noisy = cur.slice(0, -4) + "xxxx";
+    game.handleTypingCommand(noisy, { elapsedMs: 30000 });
+  }
+  const slowEarned = game.state.gold - goldSlow0;
+
+  game.state.typingStats = { rounds: 0, bestWpm: 0 };
+  const goldFast0 = game.state.gold;
+  run("abschreiben");
+  while (game.state.typingGame) {
+    const cur = game.state.typingGame.queue[game.state.typingGame.index].text;
+    game.handleTypingCommand(toDigraph(cur), { elapsedMs: 3500 });
+  }
+  const fastEarned = game.state.gold - goldFast0;
+  check(
+    "Faster WPM + higher accuracy yields higher gold + PB bonus (+10g) & updates typingStats",
+    fastEarned > slowEarned &&
+      game.state.typingStats.rounds === 1 &&
+      game.state.typingStats.bestWpm >= 55 &&
+      fastEarned >= 3 * Math.round(10 * 1.3 * 1.6) + 10,
+    `fast=${fastEarned}, slow=${slowEarned}, stats=${JSON.stringify(game.state.typingStats)}`
+  );
+}
+
 // 8. Log & telemetry integrity
 const badUndef = logs.filter((l) => /\bundefined\b|\bNaN\b/.test(l.text));
 check("Zero undefined/NaN in logs", badUndef.length === 0);
 const tel = game.getTelemetryEvents();
 const types = new Set(tel.map((e) => e.type));
-for (const req of ["room_enter", "gloss_lookup", "combat_start", "combat_action", "combat_end", "minigame_answer", "quest_update", "bounty_update", "time_shift", "shop_buy", "weapon_equip"]) {
+for (const req of ["room_enter", "gloss_lookup", "combat_start", "combat_action", "combat_end", "minigame_answer", "typing_complete", "quest_update", "bounty_update", "time_shift", "shop_buy", "weapon_equip"]) {
   check(`Telemetry logged ${req}`, types.has(req));
 }
 const combatEnds = tel.filter((e) => e.type === "combat_end");

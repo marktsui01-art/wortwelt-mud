@@ -8,6 +8,7 @@ import * as combatMod from "../src/combat.js";
 import * as bountyMod from "../src/bounty.js";
 import * as telemetryMod from "../src/telemetry.js";
 import * as minigameMod from "../src/minigame.js";
+import * as typingMod from "../src/typing_game.js";
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_DIR = path.join(ROOT_DIR, "data");
@@ -25,6 +26,7 @@ export function loadAllData() {
     companions: readJson("companions.json"),
     npcs: readJson("npcs.json"),
     grammarDecks: readJson("grammar_decks.json"),
+    typingDecks: readJson("typing_decks.json"),
     dictionary: readJson("dictionary.json")
   });
   dataLoaded = true;
@@ -58,6 +60,10 @@ export function initGame({ reset = true, onLog = null, clockMode = "manual" } = 
     bountyMod,
     telemetryMod,
     minigameMod,
+    typingMod,
+    startTypingGame: typingMod.startTypingGame,
+    handleTypingCommand: typingMod.handleTypingCommand,
+    matchTypingInput: typingMod.matchTypingInput,
     parseCommand: parserMod.parseCommand,
     describeRoom: parserMod.describeRoom,
     showGloss: uiMod.showGloss,

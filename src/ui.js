@@ -273,7 +273,7 @@ function renderCompanion() {
     <div class="muted" style="margin-top:2px">${comp.role} • Stil: ${state.companionStance === "defensive" ? "Vorsichtig" : "Offensiv"}</div>
     <div class="muted" style="margin-top:4px">Befehl: <code>${comp.order.cmd}</code> ${state.companionCooldown > 0 ? `(CD: ${state.companionCooldown})` : "(Bereit)"}</div>
   `;
-  if (!state.immersionMode && !state.combat && !state.minigame) {
+  if (!state.immersionMode && !state.combat && !state.minigame && !state.typingGame) {
     html += `<div style="margin-top:4px"><button type="button" class="inline-equip" id="btn-dismiss-comp">Entlassen</button></div>`;
   }
   if (clue && !state.immersionMode) {
@@ -354,7 +354,7 @@ function renderMiniMap() {
         cell.title = room.name;
         cell.textContent = room.mapCode || room.name.slice(0, 2).toUpperCase();
         const adjDir = adjacentDirByTarget[room.id];
-        if (adjDir && !state.combat && !state.minigame && !state.immersionMode) {
+        if (adjDir && !state.combat && !state.minigame && !state.typingGame && !state.immersionMode) {
           cell.classList.add("clickable");
           cell.addEventListener("click", () => commandHandler(adjDir));
         } else if (room.id !== state.roomId) {
@@ -385,7 +385,7 @@ function renderMiniMap() {
 function renderChips() {
   const container = el.chips();
   container.innerHTML = "";
-  if (state.minigame) return;
+  if (state.minigame || state.typingGame) return;
 
   const addChip = (label, cmd, extraClass = "") => {
     const btn = document.createElement("button");
@@ -446,6 +446,7 @@ function renderChips() {
 
   if (room.id === "marktplatz") addChip("Anschlagbrett", "brett");
   if (room.trainer) addChip("Üben (Gold)", "üben");
+  if (room.typingStation) addChip("Abschreiben (Tippen)", "tippen");
   if (room.shop) addChip("Laden", "laden");
   if (room.safeRest) addChip(`Ruhen (${getRestCost()}g)`, "ruhen");
   if (room.chapelBlessing && state.chapelUsedPhase !== `${state.world.dayCount}:${state.world.timeOfDay}`) {

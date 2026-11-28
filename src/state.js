@@ -27,6 +27,7 @@ export const data = {
   companions: {},
   npcs: {},
   grammarDecks: {},
+  typingDecks: {},
   dictionary: {}
 };
 
@@ -114,6 +115,8 @@ export function createInitialState() {
     pendingPrompt: null,
     combat: null,
     minigame: null,
+    typingGame: null,
+    typingStats: { rounds: 0, bestWpm: 0 },
     immersionMode: false,
     vocabBook: {}
   };
@@ -161,7 +164,12 @@ function normalizeLoadedState(parsed) {
     visitedPhase: { ...(safe.visitedPhase || {}) },
     chimeSequence: Array.isArray(safe.chimeSequence) ? safe.chimeSequence : [],
     combat: null,
-    minigame: null
+    minigame: null,
+    typingGame: null,
+    typingStats: {
+      rounds: Number(safe.typingStats?.rounds) || 0,
+      bestWpm: Number(safe.typingStats?.bestWpm) || 0
+    }
   };
 
   if (!["relaxed", "normal", "fast"].includes(merged.combatSpeed)) {
@@ -215,7 +223,7 @@ function normalizeLoadedState(parsed) {
 function serializeSave(label = "Auto-Save") {
   const roomName = data.rooms[state.roomId]?.name || state.roomId;
   const questsDone = Object.values(state.quests || {}).filter((v) => v === "completed").length;
-  const copy = { ...state, combat: null, minigame: null };
+  const copy = { ...state, combat: null, minigame: null, typingGame: null };
   copy.flags = state.world.roomFlags;
   return {
     version: SAVE_VERSION,
@@ -264,6 +272,13 @@ export function hydrateState(rawState, { preserveRuntime = false } = {}) {
     merged.combat = rawState.combat ? { ...rawState.combat } : null;
     merged.minigame = rawState.minigame
       ? { ...rawState.minigame, queue: [...(rawState.minigame.queue || [])] }
+      : null;
+    merged.typingGame = rawState.typingGame
+      ? {
+          ...rawState.typingGame,
+          queue: [...(rawState.typingGame.queue || [])],
+          results: [...(rawState.typingGame.results || [])]
+        }
       : null;
     merged.pendingPrompt = rawState.pendingPrompt ? { ...rawState.pendingPrompt } : null;
   }

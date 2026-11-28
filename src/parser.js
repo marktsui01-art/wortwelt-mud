@@ -13,6 +13,7 @@ import {
 import { log, renderHud } from "./ui.js";
 import { startCombat, applyPlayerCommand, resumeCombatTimer } from "./combat.js";
 import { startMinigame, handleMinigameCommand } from "./minigame.js";
+import { startTypingGame, handleTypingCommand } from "./typing_game.js";
 import { track } from "./telemetry.js";
 import {
   ensureBounties,
@@ -294,6 +295,11 @@ export function parseCommand(rawInput) {
     return;
   }
 
+  if (state.typingGame) {
+    handleTypingCommand(trimmed);
+    return;
+  }
+
   const folded = foldUmlauts(trimmed);
 
   // Reactive companion prompt (ja / nein — never hijack 'n' for Nord!)
@@ -391,7 +397,7 @@ export function parseCommand(rawInput) {
   if (["hilfe", "help", "?"].includes(folded)) {
     track("command", { raw: trimmed, kind: "help" });
     log(
-      "Befehle: `n`/`s`/`o`/`w`/`u`/`h` (gehen), `schauen`, `untersuchen [ziel]`, `sprich mit [name]`, `frag [name] nach [thema]`, `brett`, `auftrag [1-3]`, `nimm [ding]`, `öffne kiste`, `laden`, `kaufen [ding]`, `rüste [waffe]`, `üben`, `ruhen`, `warten`, `rekrutiere [lukas/mira]`, `entlasse`, `angreifen`, `trinken`, `gegengift`, `inventar`, `aufgaben`, `speichern [1-3]`, `fortsetzen [1-3]`, `spielstand`.",
+      "Befehle: `n`/`s`/`o`/`w`/`u`/`h` (gehen), `schauen`, `untersuchen [ziel]`, `sprich mit [name]`, `frag [name] nach [thema]`, `brett`, `auftrag [1-3]`, `nimm [ding]`, `öffne kiste`, `laden`, `kaufen [ding]`, `rüste [waffe]`, `üben`, `tippen` (`abschreiben`), `ruhen`, `warten`, `rekrutiere [lukas/mira]`, `entlasse`, `angreifen`, `trinken`, `gegengift`, `inventar`, `aufgaben`, `speichern [1-3]`, `fortsetzen [1-3]`, `spielstand`.",
       "log-system"
     );
     return;
@@ -544,6 +550,16 @@ export function parseCommand(rawInput) {
     }
     track("command", { raw: trimmed, kind: "minigame_start", trainer: room.trainer });
     startMinigame(room.trainer);
+    return;
+  }
+
+  if (["tippen", "abschreiben", "schreiben", "typeracer"].includes(folded)) {
+    if (!room.typingStation) {
+      log("Hier gibt es kein Schreibpult. Besuche die Dorfbücherei, den Mineneingang oder den Turmvorhof!", "log-warn");
+      return;
+    }
+    track("command", { raw: trimmed, kind: "typing_start", station: room.typingStation });
+    startTypingGame(room.typingStation);
     return;
   }
 
@@ -1223,7 +1239,8 @@ export function parseCommand(rawInput) {
 
 const KNOWN_COMMANDS = [
   "schauen", "untersuchen", "sprich mit", "frag", "brett", "auftrag", "nimm",
-  "oeffne", "essen", "kaufen", "laden", "rueste", "ueben", "ruhen", "beten", "warten",
+  "oeffne", "essen", "kaufen", "laden", "rueste", "ueben", "tippen", "abschreiben",
+  "schreiben", "typeracer", "ruhen", "beten", "warten",
   "rekrutiere", "entlasse", "angreifen", "trinken", "gegengift", "schleifoel", "kraeutertee",
   "inventar", "aufgaben", "spielstand", "speichern", "fortsetzen", "hilfe"
 ];

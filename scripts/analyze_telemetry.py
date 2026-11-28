@@ -56,6 +56,11 @@ def analyze(path: pathlib.Path) -> dict:
     combat_triggers = Counter()
     mg_correct = 0
     mg_wrong = 0
+    typing_rounds = 0
+    typing_wpms = []
+    typing_accs = []
+    typing_gold = 0
+    typing_pbs = 0
     quests = []
     bounties = []
     time_shifts = 0
@@ -137,6 +142,16 @@ def analyze(path: pathlib.Path) -> dict:
                     mg_correct += 1
                 else:
                     mg_wrong += 1
+            elif etype == "typing_complete":
+                typing_rounds += 1
+                if _is_num(d.get("wpm")):
+                    typing_wpms.append(float(d["wpm"]))
+                if _is_num(d.get("accuracy")):
+                    typing_accs.append(float(d["accuracy"]))
+                if _is_num(d.get("gold")):
+                    typing_gold += int(d["gold"])
+                if d.get("personalBest"):
+                    typing_pbs += 1
             elif etype == "quest_update":
                 quests.append(f"{d.get('questId')}:{d.get('status')}")
             elif etype == "bounty_update":
@@ -165,6 +180,10 @@ def analyze(path: pathlib.Path) -> dict:
     )
     counter_pct = f"{round((telegraph_hits / telegraph_checks) * 100)}%" if telegraph_checks else "n/a"
     avg_inn_heal = f"{(sum(inn_rest_heals) / len(inn_rest_heals)):.1f}" if inn_rest_heals else "0.0"
+    avg_typing_wpm = round(sum(typing_wpms) / len(typing_wpms), 1) if typing_wpms else 0.0
+    best_typing_wpm = int(max(typing_wpms)) if typing_wpms else 0
+    avg_typing_acc = round(sum(typing_accs) / len(typing_accs), 1) if typing_accs else None
+    avg_typing_acc_str = f"{avg_typing_acc:.1f}%" if avg_typing_acc is not None else "n/a"
 
     print(f"=== Telemetry Summary ({path.name}) ===")
     print(f"Events: {total} | Sessions: {len(sessions)} | Unique rooms entered: {len(rooms)}")
@@ -184,6 +203,7 @@ def analyze(path: pathlib.Path) -> dict:
     print(f"Economy: gold=[{gold_summary}], spent={total_spent}g, buys={shop_buys}, equips={weapon_equips}")
     print(f"Inn rests: count={inn_rest_count}, totalCost={inn_rest_cost}g, avgHpHealed={avg_inn_heal}")
     print(f"Minigame answers: correct={mg_correct}, wrong={mg_wrong}")
+    print(f"Typing rounds: rounds={typing_rounds}, avgWpm={avg_typing_wpm:.1f}, bestWpm={best_typing_wpm}, avgAccuracy={avg_typing_acc_str}, totalGold={typing_gold}g, personalBests={typing_pbs}")
     print(f"Gloss lookups: hits={gloss_hits}, misses={sum(gloss_misses.values())} -> top misses: {gloss_misses.most_common(15)}")
     print(f"Unknown commands ({sum(unknown_cmds.values())}): {unknown_cmds.most_common(15)}")
     print(f"Quests: {quests}")
@@ -234,6 +254,14 @@ def analyze(path: pathlib.Path) -> dict:
         "unknown": unknown_cmds.most_common(15),
         "glossMisses": gloss_misses.most_common(15),
         "innRests": {"count": inn_rest_count, "totalCost": inn_rest_cost, "avgHpHealed": avg_inn_heal},
+        "typing": {
+            "rounds": typing_rounds,
+            "avgWpm": avg_typing_wpm,
+            "bestWpm": best_typing_wpm,
+            "avgAccuracy": avg_typing_acc,
+            "totalGold": typing_gold,
+            "personalBests": typing_pbs,
+        },
     }
 
 

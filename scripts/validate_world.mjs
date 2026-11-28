@@ -5,7 +5,7 @@ import { initGame } from "./headless_loader.mjs";
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { data, uiMod } = initGame();
-const { zones, rooms, items, enemies, companions, npcs, grammarDecks, dictionary } = data;
+const { zones, rooms, items, enemies, companions, npcs, grammarDecks, typingDecks, dictionary } = data;
 
 const errors = [];
 const opp = { n: "s", s: "n", o: "w", w: "o", u: "h", h: "u" };
@@ -78,6 +78,7 @@ for (const [id, r] of Object.entries(rooms)) {
   if (r.enemy && !enemies[r.enemy]) errors.push(`Unknown enemy ${r.enemy} in ${id}`);
   if (r.nightEnemy && !enemies[r.nightEnemy]) errors.push(`Unknown nightEnemy ${r.nightEnemy} in ${id}`);
   if (r.trainer && !grammarDecks[r.trainer]) errors.push(`Unknown trainer deck ${r.trainer} in ${id}`);
+  if (r.typingStation && !typingDecks?.[r.typingStation]) errors.push(`Unknown typing deck ${r.typingStation} in ${id}`);
   for (const npcId of [...(r.npcs || []), ...(r.nightNpcs || [])]) {
     if (!npcs[npcId] && !companions[npcId]) errors.push(`Unknown NPC ${npcId} in ${id}`);
   }
@@ -122,7 +123,7 @@ const stopWords = new Set([
   "hier","dort","da","noch","schon","sehr","so","nur","auch","nicht","kein","keine","keinen","ja","nein",
   "mal","ganz","mehr","viel","viele","alle","alles","etwas","nichts","man","jeder","jede","jedes","dieser","diese","dieses","diesen","diesem",
   "hin","her","ab","weiter","heute","früher","jetzt","gleich","sofort","immer","nie","oft","gut","besser","uhr",
-  "mud","wortwelt","anki","json","jsonl","tsv","atk","slot"
+  "mud","wortwelt","anki","json","jsonl","tsv","atk","slot","wpm"
 ]);
 
 const missing = new Map();
@@ -223,7 +224,7 @@ const srcTextClean = (raw) =>
     .replace(/\$\{[^}]*\}/g, " ")
     .replace(/`[^`]+`/g, " ")
     .replace(/\\n/g, " ");
-for (const srcFile of ["src/bounty.js", "src/combat.js", "src/parser.js", "src/minigame.js", "src/main.js"]) {
+for (const srcFile of ["src/bounty.js", "src/combat.js", "src/parser.js", "src/minigame.js", "src/typing_game.js", "src/main.js"]) {
   const src = fs.readFileSync(path.join(ROOT_DIR, srcFile), "utf8");
   for (const m of src.matchAll(/\blog\(\s*(["'`])((?:\\.|(?!\1)[^\\])*)\1/g)) {
     scanTokens(srcTextClean(m[2]), false);
@@ -246,10 +247,28 @@ for (const word of REQUIRED_USER_GLOSS_WORDS) {
   }
 }
 
+for (const [zoneId, entries] of Object.entries(typingDecks || {})) {
+  if (!zones[zoneId]) errors.push(`Typing deck unknown zone ${zoneId}`);
+  const seenIds = new Set();
+  entries.forEach((entry, idx) => {
+    for (const field of ["id", "text", "en", "cefr", "topic"]) {
+      if (!entry[field] || typeof entry[field] !== "string") {
+        errors.push(`Typing deck ${zoneId}[${idx}] missing ${field}`);
+      }
+    }
+    if (entry.id) {
+      if (seenIds.has(entry.id)) errors.push(`Duplicate typing phrase id ${entry.id}`);
+      seenIds.add(entry.id);
+    }
+    scanTokens(entry.text, zoneId === "dorf" || zoneId === "mine");
+  });
+}
+
 const coverage = (hitContent / totalContent) * 100;
 const allCoverage = (hitAll / totalAll) * 100;
 console.log("Zone rooms:", zoneCounts, `| Total: ${Object.keys(rooms).length}`);
 console.log("Grammar decks:", Object.fromEntries(Object.entries(grammarDecks).map(([k, v]) => [k, v.length])));
+console.log("Typing decks:", Object.fromEntries(Object.entries(typingDecks || {}).map(([k, v]) => [k, v.length])));
 console.log(
   `Dictionary entries: ${Object.keys(dictionary).length} | Core coverage: ${hitContent}/${totalContent} (${coverage.toFixed(1)}%) | All-surface coverage: ${hitAll}/${totalAll} (${allCoverage.toFixed(1)}%)`
 );
