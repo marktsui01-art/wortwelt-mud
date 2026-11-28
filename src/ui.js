@@ -1,7 +1,7 @@
 import { state, data, saveState, hasLight } from "./state.js";
 import { track } from "./telemetry.js";
 import { pauseCombatTimer } from "./combat.js";
-import { getEffectiveEnemyId, getActiveNpcs, getActiveExamine, isRoomConditionMet, isRoomItemAvailable } from "./parser.js";
+import { getEffectiveEnemyId, getEffectiveAggro, getActiveNpcs, getActiveExamine, isRoomConditionMet, isRoomItemAvailable } from "./parser.js";
 
 const el = {
   log: () => document.getElementById("log"),
@@ -468,13 +468,15 @@ function renderChips() {
 
   const isDark = !!((room.dark || (room.nightDark && state.world.timeOfDay === "nacht")) && !hasLight());
   const effEnemy = getEffectiveEnemyId(room);
-  const lootGuarded = !!(effEnemy && !data.enemies[effEnemy]?.repeatable);
+  const effAggro = effEnemy ? getEffectiveAggro(data.enemies[effEnemy]) : "passive";
+  const lootBlocked = !!(effEnemy && !data.enemies[effEnemy]?.repeatable && effAggro === "passive");
+  const lootRisk = !!(effEnemy && !data.enemies[effEnemy]?.repeatable && effAggro === "territorial");
   if (!isDark) {
-    if (!lootGuarded) {
+    if (!lootBlocked) {
       for (const itemId of room.items || []) {
         if (isRoomItemAvailable(room, itemId)) {
           const name = data.items[itemId]?.name || itemId;
-          addChip(`Nimm ${name}`, `nimm ${name}`);
+          addChip(lootRisk ? `Nimm ${name} (⚠️)` : `Nimm ${name}`, `nimm ${name}`);
         }
       }
     }

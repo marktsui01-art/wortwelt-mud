@@ -62,6 +62,18 @@ function getNpcStatusTag(npcId) {
   return "";
 }
 
+export function getEffectiveAggro(enemy) {
+  if (!enemy || enemy.repeatable) return "passive";
+  const base = enemy.aggro || "passive";
+  if (base === "aggressive" && enemy.aggroNightOnly && state.world.timeOfDay !== "nacht") {
+    return "territorial";
+  }
+  if (base === "aggressive" && !enemy.isBoss && state.level >= (enemy.targetLevel || 1) + 3) {
+    return "territorial";
+  }
+  return base;
+}
+
 export function getEffectiveEnemyId(room) {
   if (!room) return null;
   const bountyEnemy = getActiveBountyEnemy(room.id);
@@ -219,10 +231,35 @@ export function describeRoom(full = false) {
   const enemyId = getEffectiveEnemyId(room);
   if (enemyId) {
     const enemy = data.enemies[enemyId];
-    const msg = enemy.repeatable
-      ? `🥊 Übungsziel: ${enemy.name} steht bereit (\`angreifen\`).`
-      : `⚠️ Gefahr: ${enemy.name} lauert hier! Tippe \`angreifen\`, um den Kampf zu beginnen.`;
-    log(msg, enemy.repeatable ? "log-system" : "log-warn");
+    const effAggro = getEffectiveAggro(enemy);
+    if (enemy.repeatable) {
+      log(`🥊 Übungsziel: ${enemy.name} steht bereit (\`angreifen\`).`, "log-system");
+    } else if (
+      enemy.aggro === "aggressive" &&
+      !enemy.isBoss &&
+      (!enemy.aggroNightOnly || state.world.timeOfDay === "nacht") &&
+      state.level >= (enemy.targetLevel || 1) + 3
+    ) {
+      log(`⚠️ ${enemy.name} lauert hier—knurrt aber respektvoll und wagt bei deiner Stärke keinen sofortigen Angriff.`, "log-warn");
+    } else if (effAggro === "territorial") {
+      log(`⚠️ Gefahr (territorial): ${enemy.name} lauert hier und bewacht sein Revier (\`angreifen\` oder Vorräte anrühren)!`, "log-warn");
+    } else {
+      log(`⚠️ Gefahr: ${enemy.name} lauert hier! Tippe \`angreifen\`, um den Kampf zu beginnen.`, "log-warn");
+    }
+  }
+
+  // Signpost adjacent rooms with active aggressive enemies
+  const dirNames = { n: "Norden", s: "Süden", o: "Osten", w: "Westen", h: "Oben", u: "Unten" };
+  const dangerDirs = [];
+  for (const [dir, tid] of Object.entries(room.exits || {})) {
+    const tRoom = data.rooms[tid];
+    const tEnemyId = getEffectiveEnemyId(tRoom);
+    if (tEnemyId && getEffectiveAggro(data.enemies[tEnemyId]) === "aggressive") {
+      dangerDirs.push(dirNames[dir] || dir.toUpperCase());
+    }
+  }
+  if (dangerDirs.length) {
+    log(`👂 Warnung in der Nähe: Aus Richtung ${dangerDirs.join(", ")} droht ein sofortiger Angriff!`, "log-system");
   }
 
   if (state.companionId) {
@@ -673,7 +710,13 @@ export function parseCommand(rawInput) {
     }
     const chestGuard = getEffectiveEnemyId(room);
     if (chestGuard && !data.enemies[chestGuard]?.repeatable) {
-      log(`⚠️ ${data.enemies[chestGuard].name} bewacht die Kiste noch! Besiege den Gegner zuerst.`, "log-warn");
+      const enemy = data.enemies[chestGuard];
+      if (getEffectiveAggro(enemy) !== "passive") {
+        log(enemy.aggroText || `⚠️ ${enemy.name} verteidigt die Kiste und greift dich sofort an!`, "log-danger");
+        startCombat(chestGuard, { trigger: "territorial" });
+        return;
+      }
+      log(`⚠️ ${enemy.name} bewacht die Kiste noch! Besiege den Gegner zuerst.`, "log-warn");
       return;
     }
     const keyId = room.chest.requireItem;
@@ -750,6 +793,11 @@ export function parseCommand(rawInput) {
       const guardingEnemyId = getEffectiveEnemyId(room);
       if (guardingEnemyId && !data.enemies[guardingEnemyId]?.repeatable) {
         const enemy = data.enemies[guardingEnemyId];
+        if (getEffectiveAggro(enemy) !== "passive") {
+          log(enemy.aggroText || `⚠️ ${enemy.name} verteidigt sein Versteck und greift dich sofort an!`, "log-danger");
+          startCombat(guardingEnemyId, { trigger: "territorial" });
+          return;
+        }
         log(`⚠️ ${enemy.name} lässt dich hier nicht in Ruhe suchen! Besiege den Gegner zuerst (\`angreifen\`).`, "log-warn");
         return;
       }
@@ -884,6 +932,11 @@ export function parseCommand(rawInput) {
     const guardingEnemyId = getEffectiveEnemyId(room);
     if (guardingEnemyId && !data.enemies[guardingEnemyId]?.repeatable) {
       const enemy = data.enemies[guardingEnemyId];
+      if (getEffectiveAggro(enemy) !== "passive") {
+        log(enemy.aggroText || `⚠️ ${enemy.name} bewacht diesen Ort und greift dich sofort an!`, "log-danger");
+        startCombat(guardingEnemyId, { trigger: "territorial" });
+        return;
+      }
       log(`⚠️ ${enemy.name} bewacht diesen Raum noch! Besiege den Gegner zuerst (\`angreifen\`).`, "log-warn");
       return;
     }
@@ -1263,6 +1316,7 @@ export function move(dir) {
   }
 
   const fromId = state.roomId;
+  state.lastRoomId = fromId;
   state.pendingPrompt = null;
   state.roomId = nextId;
   if (!state.visited.includes(nextId)) state.visited.push(nextId);
@@ -1288,5 +1342,16 @@ export function move(dir) {
   track("room_enter", { from: fromId, to: nextId, dir });
   saveState();
   describeRoom();
+
+  const arrivedRoom = data.rooms[state.roomId];
+  const arrivedEnemyId = getEffectiveEnemyId(arrivedRoom);
+  if (arrivedEnemyId) {
+    const arrivedEnemy = data.enemies[arrivedEnemyId];
+    if (getEffectiveAggro(arrivedEnemy) === "aggressive") {
+      if (arrivedEnemy.aggroText) log(arrivedEnemy.aggroText, "log-danger");
+      startCombat(arrivedEnemyId, { trigger: "aggressive" });
+      return;
+    }
+  }
   renderHud();
 }

@@ -108,8 +108,7 @@ run("s"); // kraeutergarten
 run("sprich mit anneliese");
 const scheuneEnter = run("o"); // alte_scheune
 check("State-aware banter fires before scheune resolved", scheuneEnter.includes("raschelt etwas im Heu"));
-check("Steinmarder blocks searching heu before combat", run("untersuchen heu").includes("nicht in Ruhe suchen") && !game.state.inventory.includes("gewuerzkiste"));
-run("angreifen");
+check("Steinmarder territorial aggro triggers combat when searching heu", run("untersuchen heu").includes("Steinmarder") && game.state.combat?.enemyId === "steinmarder" && !game.state.inventory.includes("gewuerzkiste"));
 check("Defeated steinmarder", autoFight());
 check("Searching heu after steinmarder yields gewuerzkiste", run("untersuchen heu").includes("Gewürzkiste") && game.state.inventory.includes("gewuerzkiste"));
 const scheuneAfter = run("schauen");
@@ -160,8 +159,8 @@ run("läute mitternacht");
 run("schleuse öffnen");
 check("Crypt drained", game.state.world.roomFlags.cryptDrained);
 run("n"); // kellergewoelbe
-run("o"); // glockenkrypta
-run("angreifen");
+const cryptEntry = run("o"); // glockenkrypta -> aggressive ambush!
+check("Kellerwaechter aggressively ambushes on entry", cryptEntry.includes("Kellerwächter") && game.state.combat?.enemyId === "kellerwaechter");
 check("Defeated kellerwaechter", autoFight(50));
 run("s"); // schatzkammer_dorf
 run("nimm bronzeglocke");
@@ -179,8 +178,7 @@ run("angreifen");
 check("Defeated waldratte", autoFight());
 run("w"); // holzbruecke
 run("s"); // obstgarten
-check("Obstgarten enemy guards rote_aepfel before fight", run("nimm rote_aepfel").includes("bewacht diesen Raum"));
-run("angreifen");
+check("Obstgarten enemy territorial aggro triggers on nimm rote_aepfel", run("nimm rote_aepfel").includes("Dachs") && game.state.combat?.enemyId === "alter_dachs" && !game.state.inventory.includes("rote_aepfel"));
 check("Defeated alter_dachs", autoFight());
 run("nimm rote_aepfel");
 run("nimm kamille");
@@ -214,19 +212,18 @@ const afterPhase = run("s");
 check("Hunting room respawns after Day/Night transition", afterPhase.includes("lauert hier"));
 // Also test 16-move respawn without phase shift
 if (game.state.hp < game.state.maxHp * 0.7) game.state.hp = game.state.maxHp;
-run("angreifen");
 check("Defeated waldlichtung again", autoFight());
-for (let i = 0; i < 8; i++) {
+for (let i = 0; i < 7; i++) {
   run("n");
   run("s");
 }
 run("n");
-const respawn16 = run("s");
+const respawn16 = run("s"); // exact 16th move -> respawns & triggers night aggressive ambush!
 check("16+ moves respawns hunting room in same phase", respawn16.includes("lauert hier"));
-run("fliehen");
+run("fliehen"); // Safe retreat back to waldrand!
 
 // 2. Bounty Board
-run("n"); run("n"); run("n"); run("n"); // marktplatz
+run("n"); run("n"); run("n"); // waldrand -> trainingsplatz -> marktstand -> marktplatz
 check("At marktplatz for brett", game.state.roomId === "marktplatz");
 const brettOut = run("brett");
 check("Bounty board lists 3 bounties", brettOut.includes("1.") && brettOut.includes("2.") && brettOut.includes("3."));
@@ -276,9 +273,8 @@ for (let i = 0; i < 6 && game.state.minigame; i++) {
 const potAfter = game.state.inventory.filter((x) => x === "heiltrank").length;
 check("Mine streak 3 awards bonus heiltrank", potAfter === potBefore + 1);
 
-const darkEnter = run("o"); // dunkler_stollen
+const darkEnter = run("o"); // dunkler_stollen (aggressive hoehlenspinne ambushes!)
 check("Light illuminates dark mine", darkEnter.includes("warmen Schein"));
-run("angreifen");
 check("Defeated hoehlenspinne", autoFight());
 run("nimm heiltrank");
 
@@ -293,14 +289,14 @@ run("fliehen");
 
 // Visit remaining Mine rooms
 run("n"); // verlassene_kammer
-check("Minenkobold guards rostiger_schluessel before combat", run("nimm rostiger_schluessel").includes("bewacht diesen Raum"));
-run("angreifen");
+check("Minenkobold territorial aggro triggers on nimm rostiger_schluessel", run("nimm rostiger_schluessel").includes("Minenkobold") && game.state.combat?.enemyId === "minen_kobold" && !game.state.inventory.includes("rostiger_schluessel"));
 check("Defeated minen_kobold", autoFight());
 run("hebel ziehen");
 run("nimm rostiger_schluessel");
 check("Picked up rostiger_schluessel", game.state.inventory.includes("rostiger_schluessel"));
 run("o"); // schlafsaal
-run("s"); // lorenkreuzung
+run("s"); // lorenkreuzung (grubenfledermaus aggressive!)
+check("Defeated grubenfledermaus", autoFight());
 run("weiche stellen");
 run("o"); // kristallhoehle
 if (game.state.hp < game.state.maxHp * 0.75) game.state.hp = game.state.maxHp;
@@ -308,9 +304,8 @@ run("angreifen");
 check("Defeated kristallgeist", autoFight());
 run("nimm kristallsalz");
 run("w"); // lorenkreuzung
-run("s"); // tiefschacht
+run("s"); // tiefschacht (minentroll aggressive!)
 game.state.hp = game.state.maxHp;
-run("angreifen");
 check("Defeated minentroll", autoFight());
 run("öffne kiste");
 check("Tiefschacht chest grants silberamulett", game.state.inventory.includes("silberamulett"));
@@ -525,6 +520,36 @@ check("alpha_nebelwolf spawns at eichenring at night after nebelwolfCleared", ((
   const after = game.parserMod.getEffectiveEnemyId(game.data.rooms.eichenring);
   return before === "nebelwolf" && after === "alpha_nebelwolf";
 })());
+
+// 7d. T3 3-tier aggro, exit signposting, safe flee retreat, Turn-1 grace & +3 intimidation
+check("Aggressive ambush gives 1.5x Turn-1 reading grace & safe retreat on fliehen", (() => {
+  game.state.roomId = "waldrand";
+  game.state.world.timeOfDay = "nacht";
+  game.state.world.roomFlags.wildschweinCleared = false;
+  delete game.state.world.defeatedRespawns.waldlichtung;
+  game.state.level = 2;
+  game.state.combatSpeed = "fast";
+  const signpostOut = run("schauen");
+  const enterOut = run("s");
+  const timerState = game.getCombatTimerState();
+  const hadGrace = enterOut.includes("Nebelwolf") && game.state.combat?.enemyId === "nebelwolf" && timerState && timerState.totalMs > 12000;
+  run("fliehen");
+  game.state.combatSpeed = "relaxed";
+  return signpostOut.includes("droht ein sofortiger Angriff") && hadGrace && game.state.roomId === "waldrand" && !game.state.combat;
+})());
+{
+  game.state.roomId = "waldrand";
+  game.state.level = 5; // nebelwolf targetLevel=2 (+3)
+  game.state.world.timeOfDay = "nacht";
+  game.state.world.phaseMoves = 0;
+  game.state.world.bounties.active = [];
+  delete game.state.world.defeatedRespawns.waldlichtung;
+  const enterOut = run("s");
+  const noAmbush = !game.state.combat && enterOut.includes("wagt bei deiner Stärke keinen sofortigen Angriff");
+  const diag = `combat=${game.state.combat?.enemyId}, room=${game.state.roomId}, time=${game.state.world.timeOfDay}, out=${JSON.stringify(enterOut.slice(0, 200))}`;
+  if (game.state.combat) run("fliehen");
+  check("Overleveled (+3) player intimidates non-boss aggressive mob to territorial", noAmbush, diag);
+}
 
 // 8. Log & telemetry integrity
 const badUndef = logs.filter((l) => /\bundefined\b|\bNaN\b/.test(l.text));

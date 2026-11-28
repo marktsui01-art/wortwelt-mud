@@ -2,6 +2,7 @@ import { state, data, addXp, saveState, foldUmlauts, currentPhaseKey, hasLight }
 import { log, renderHud } from "./ui.js";
 import { track } from "./telemetry.js";
 import { onBountyKill } from "./bounty.js";
+import { describeRoom } from "./parser.js";
 
 const SPEED_BASE_MS = {
   relaxed: 0,
@@ -48,7 +49,11 @@ function getWindupDurationMs(combat) {
   const zoneMult = ZONE_SPEED_MULT[room?.zone] ?? 1.0;
   const tpl = data.enemies[combat.enemyId];
   const enemyMult = tpl?.windupMult ?? 1.0;
-  return Math.max(2500, Math.round(base * zoneMult * enemyMult));
+  let ms = Math.max(2500, Math.round(base * zoneMult * enemyMult));
+  if (combat.turn1Grace && combat.turns === 0) {
+    ms = Math.round(ms * 1.5);
+  }
+  return ms;
 }
 
 export function getCombatTimerState() {
@@ -310,9 +315,22 @@ export function applyPlayerCommand(rawVerb) {
 
   if (verb === "fliehen" || verb === "flee") {
     stopCombatTimer();
+    const shouldRetreat =
+      c.aggroTrigger === "aggressive" &&
+      state.lastRoomId &&
+      state.lastRoomId !== state.roomId &&
+      data.rooms[state.lastRoomId];
     log("Du ziehst dich vorsichtig aus dem Kampf zurück.", "log-system");
     track("combat_end", { enemyId: c.enemyId, outcome: "flee", turns: c.turns });
     state.combat = null;
+    if (shouldRetreat) {
+      state.roomId = state.lastRoomId;
+      log(`Du weichst hastig zurück in Richtung ${data.rooms[state.roomId].name}!`, "log-system");
+      saveState();
+      describeRoom();
+      renderHud();
+      return true;
+    }
     saveState();
     renderHud();
     return true;
@@ -672,6 +690,7 @@ export function resolveEnemyTurn() {
   c.wasConsecutiveBlock = false;
   c.playerDodging = false;
   c.poisonImmuneThisTurn = false;
+  c.turn1Grace = false;
   if (c.shieldTurns > 0) {
     c.shieldTurns -= 1;
     if (c.shieldTurns === 0 && c.shielded) {

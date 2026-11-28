@@ -31,6 +31,9 @@ for (const [id, en] of Object.entries(enemies)) {
   if (typeof en.targetLevel !== "number" || en.targetLevel < 1) {
     errors.push(`Enemy ${id} missing valid targetLevel (${en.targetLevel})`);
   }
+  if (!["passive", "territorial", "aggressive"].includes(en.aggro)) {
+    errors.push(`Enemy ${id} missing valid aggro (${en.aggro})`);
+  }
 }
 
 for (const [id, r] of Object.entries(rooms)) {
@@ -168,6 +171,7 @@ for (const r of Object.values(rooms)) {
 for (const e of Object.values(enemies)) {
   const isCore = ["dorf", "dorf_gewoelbe", "mine"].includes(e.zone);
   scanTokens(e.name, isCore);
+  if (e.aggroText) scanTokens(e.aggroText, isCore);
   for (const t of e.telegraphs || []) {
     scanTokens(t.warn, isCore);
     scanTokens(t.hitText, isCore);

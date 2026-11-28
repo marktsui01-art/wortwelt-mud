@@ -8323,5 +8323,120 @@
     "lemma": "die Raserei",
     "en": "frenzy / rage",
     "simpleDe": "Wilde Wut, die einen Gegner noch stärker macht."
+  },
+  "beute": {
+    "lemma": "die Beute",
+    "en": "prey / loot",
+    "simpleDe": "Dinge oder Tiere, die jemand gefangen oder gehortet hat."
+  },
+  "attackieren": {
+    "lemma": "attackieren (attackiert)",
+    "en": "to attack",
+    "simpleDe": "Einen Gegner direkt angreifen."
+  },
+  "treten": {
+    "lemma": "treten (tritt)",
+    "en": "to step",
+    "simpleDe": "Mit den Füßen irgendwohin gehen."
+  },
+  "fauchen": {
+    "lemma": "fauchen (faucht)",
+    "en": "to hiss / snarl",
+    "simpleDe": "Ein wütendes, zischendes Geräusch eines Tieres."
+  },
+  "zornig": {
+    "lemma": "zornig",
+    "en": "angry / furious",
+    "simpleDe": "Sehr wütend sein."
+  },
+  "verteidigen": {
+    "lemma": "verteidigen (verteidigt)",
+    "en": "to defend",
+    "simpleDe": "Sein Gebiet oder etwas gegen andere schützen."
+  },
+  "vorbei": {
+    "lemma": "vorbei",
+    "en": "past / over",
+    "simpleDe": "An jemandem oder etwas vorbeigehen."
+  },
+  "nachtnebel": {
+    "lemma": "der Nachtnebel",
+    "en": "night mist / fog",
+    "simpleDe": "Dichter grauer Nebel in der Nacht."
+  },
+  "funkeln": {
+    "lemma": "funkeln (funkelnd)",
+    "en": "sparkling / glinting",
+    "simpleDe": "Mit hellem, unruhigem Licht leuchten."
+  },
+  "knurren": {
+    "lemma": "knurren (knurrt)",
+    "en": "to growl / snarling",
+    "simpleDe": "Ein tiefes Warngeräusch von Tieren."
+  },
+  "drohen": {
+    "lemma": "drohen (droht / drohend)",
+    "en": "to threaten / threatening",
+    "simpleDe": "Zeigen, dass eine Gefahr bevorsteht."
+  },
+  "lautlos": {
+    "lemma": "lautlos",
+    "en": "soundless / silent",
+    "simpleDe": "Ganz ohne Geräusch."
+  },
+  "brüllen": {
+    "lemma": "brüllen (brüllt)",
+    "en": "to roar",
+    "simpleDe": "Sehr laut und tief schreien."
+  },
+  "schacht": {
+    "lemma": "der Schacht, -̈e",
+    "en": "mine shaft",
+    "simpleDe": "Ein tiefer Gang unter der Erde."
+  },
+  "salzkristall": {
+    "lemma": "der Salzkristall, -e (Salzkristalle)",
+    "en": "salt crystal",
+    "simpleDe": "Ein glitzernder, fester Salzstein in einer Höhle."
+  },
+  "zögern": {
+    "lemma": "zögern",
+    "en": "to hesitate",
+    "simpleDe": "Etwas nicht sofort tun und warten."
+  },
+  "erwachen": {
+    "lemma": "erwachen (erwacht)",
+    "en": "to awaken",
+    "simpleDe": "Aus dem Schlaf oder der Ruhe aufwachen."
+  },
+  "krachend": {
+    "lemma": "krachend",
+    "en": "with a crash / thunderous",
+    "simpleDe": "Mit einem lauten, schweren Geräusch."
+  },
+  "leben": {
+    "lemma": "das Leben / zum Leben",
+    "en": "life (to come alive)",
+    "simpleDe": "Lebendig werden und sich bewegen."
+  },
+  "territorial": {
+    "lemma": "territorial",
+    "en": "territorial",
+    "simpleDe": "Verteidigt sein Gebiet oder seine Vorräte bei Annäherung."
+  },
+  "respektvoll": {
+    "lemma": "respektvoll",
+    "en": "respectfully / warily",
+    "simpleDe": "Mit Vorsicht und Anerkennung vor Stärke."
+  },
+  "sofortig": {
+    "lemma": "sofortig (sofortigen)",
+    "en": "immediate",
+    "simpleDe": "Was ohne Wartezeit direkt passiert."
+  },
+  "hastig": {
+    "lemma": "hastig",
+    "en": "hastily / hurriedly",
+    "simpleDe": "Sehr schnell und in Eile."
   }
 }

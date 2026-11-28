@@ -80,6 +80,7 @@ export function createInitialState() {
   const world = createDefaultWorld();
   return {
     roomId: "marktplatz",
+    lastRoomId: "marktplatz",
     visited: ["marktplatz"],
     visitedPhase: {},
     hp: 60,
@@ -174,6 +175,9 @@ function normalizeLoadedState(parsed) {
 
   if (Object.keys(data.rooms).length > 0 && !data.rooms[merged.roomId]) {
     merged.roomId = "marktplatz";
+  }
+  if (!merged.lastRoomId || (Object.keys(data.rooms).length > 0 && !data.rooms[merged.lastRoomId])) {
+    merged.lastRoomId = merged.roomId;
   }
   if (!Array.isArray(merged.visited) || !merged.visited.length) {
     merged.visited = [merged.roomId];
