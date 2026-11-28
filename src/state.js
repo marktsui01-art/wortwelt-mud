@@ -118,7 +118,8 @@ export function createInitialState() {
     typingGame: null,
     typingStats: { rounds: 0, bestWpm: 0 },
     immersionMode: false,
-    vocabBook: {}
+    vocabBook: {},
+    srs: { cards: {}, reviews: 0 }
   };
 }
 
@@ -169,6 +170,10 @@ function normalizeLoadedState(parsed) {
     typingStats: {
       rounds: Number(safe.typingStats?.rounds) || 0,
       bestWpm: Number(safe.typingStats?.bestWpm) || 0
+    },
+    srs: {
+      cards: safe.srs?.cards && typeof safe.srs.cards === "object" ? { ...safe.srs.cards } : {},
+      reviews: Number(safe.srs?.reviews) || 0
     }
   };
 
@@ -271,7 +276,11 @@ export function hydrateState(rawState, { preserveRuntime = false } = {}) {
   if (preserveRuntime && rawState && typeof rawState === "object") {
     merged.combat = rawState.combat ? { ...rawState.combat } : null;
     merged.minigame = rawState.minigame
-      ? { ...rawState.minigame, queue: [...(rawState.minigame.queue || [])] }
+      ? {
+          ...rawState.minigame,
+          queue: [...(rawState.minigame.queue || [])],
+          missedIds: [...(rawState.minigame.missedIds || [])]
+        }
       : null;
     merged.typingGame = rawState.typingGame
       ? {

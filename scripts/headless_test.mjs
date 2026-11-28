@@ -797,6 +797,52 @@ check("Typing deck buildTypingQueue guarantees mixed conversational and world ph
   }
   return true;
 })());
+check("Grammar decks expanded 10x (dorf=240, mine=240, turm=160, total=640)", (() => {
+  const g = game.data.grammarDecks;
+  return g.dorf.length === 240 && g.mine.length === 240 && g.turm.length === 160;
+})());
+check("SRS recordSrsReview graduates intervals (4h -> 1d -> 3d) and resets on fail/retry", (() => {
+  game.state.srs = { cards: {}, reviews: 0 };
+  const t0 = 1_700_000_000_000;
+  const c1 = game.srsMod.recordSrsReview("test_card_1", "pass", t0);
+  const c2 = game.srsMod.recordSrsReview("test_card_1", "pass", t0 + c1.intervalMs);
+  const c3 = game.srsMod.recordSrsReview("test_card_1", "pass", t0 + c1.intervalMs + c2.intervalMs);
+  const graduated =
+    c1.reps === 1 && c1.intervalMs === 4 * 3600_000 &&
+    c2.reps === 2 && c2.intervalMs === 24 * 3600_000 &&
+    c3.reps === 3 && c3.intervalMs === 72 * 3600_000;
+  const fail = game.srsMod.recordSrsReview("test_card_2", "fail", t0);
+  const retry = game.srsMod.recordSrsReview("test_card_2", "retry", t0 + 1000);
+  return (
+    graduated &&
+    fail.reps === 0 && fail.lapses === 1 && fail.dueAt === t0 + 10 * 60_000 &&
+    retry.reps === 0 && retry.lapses === 1 && retry.dueAt === t0 + 1000 + 10 * 60_000
+  );
+})());
+check("SRS selectSrsQueue prioritizes due cards, prefers distinct topics, and skips recently passed cards", (() => {
+  game.state.srs = { cards: {}, reviews: 0 };
+  const now = 1_700_000_000_000;
+  const deck = game.data.grammarDecks.dorf.slice(0, 15);
+  // Make 4 due cards and 2 recently passed future cards
+  for (let i = 0; i < 4; i++) {
+    game.state.srs.cards[deck[i].id] = { reps: 1, lapses: 0, ease: 2.3, intervalMs: 3600_000, dueAt: now - (4 - i) * 1000, seen: 1, lastReviewedAt: now - 5000 };
+  }
+  game.srsMod.recordSrsReview(deck[4].id, "pass", now);
+  game.srsMod.recordSrsReview(deck[5].id, "pass", now);
+  const sel = game.srsMod.selectSrsQueue(deck, { count: 5, maxDue: 3, preferDistinctTopics: true, now: now + 1000 });
+  const ids = new Set(sel.queue.map((q) => q.id));
+  const passedSkipped = !ids.has(deck[4].id) && !ids.has(deck[5].id);
+  const dueIncluded = [deck[0].id, deck[1].id, deck[2].id].every((id) => ids.has(id));
+  return sel.queue.length === 5 && sel.dueCount === 3 && sel.newCount === 2 && passedSkipped && dueIncluded;
+})());
+check("Save/load JSON roundtrip preserves state.srs cards and review count", (() => {
+  game.state.srs = { cards: {}, reviews: 0 };
+  game.srsMod.recordSrsReview("dorf_g001", "pass", 1_700_000_000_000);
+  const exported = game.exportSaveJson();
+  game.state.srs = { cards: {}, reviews: 0 };
+  const impSrs = game.importSaveJson(exported);
+  return impSrs.ok && game.state.srs.reviews === 1 && game.state.srs.cards.dorf_g001?.reps === 1;
+})());
 
 const ms = (performance.now() - t0).toFixed(1);
 console.log(`Headless regression suite: ${passed}/${passed} checks PASS in ${ms}ms`);

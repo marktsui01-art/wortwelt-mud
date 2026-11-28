@@ -1,6 +1,7 @@
 import { state, data, saveState, foldUmlauts } from "./state.js";
 import { log, renderHud } from "./ui.js";
 import { track } from "./telemetry.js";
+import { selectSrsQueue, recordSrsReview } from "./srs.js";
 
 const PHRASES_PER_ROUND = 3;
 const TYPING_BASE_GOLD = {
@@ -234,16 +235,30 @@ function shuffleArray(items) {
 export function buildTypingQueue(deck, count = PHRASES_PER_ROUND) {
   if (!Array.isArray(deck) || deck.length === 0) return [];
   const targetCount = Math.min(count, deck.length);
-  const conv = shuffleArray(deck.filter((p) => p.style === "conversation"));
-  const world = shuffleArray(deck.filter((p) => p.style !== "conversation"));
+  const convPool = deck.filter((p) => p.style === "conversation");
+  const worldPool = deck.filter((p) => p.style !== "conversation");
 
-  if (targetCount >= 2 && conv.length > 0 && world.length > 0) {
-    const picked = [conv[0], world[0]];
-    const rest = shuffleArray([...conv.slice(1), ...world.slice(1)]);
-    picked.push(...rest.slice(0, targetCount - 2));
+  if (targetCount >= 2 && convPool.length > 0 && worldPool.length > 0) {
+    const convPick = selectSrsQueue(convPool, { count: 1, maxDue: 1, preferDistinctTopics: true }).queue;
+    const worldPick = selectSrsQueue(worldPool, { count: 1, maxDue: 1, preferDistinctTopics: true }).queue;
+    const picked = [...convPick, ...worldPick];
+    const pickedIds = new Set(picked.map((p) => p.id));
+    if (picked.length < targetCount) {
+      const remainingPool = deck.filter((p) => !pickedIds.has(p.id));
+      const extra = selectSrsQueue(remainingPool, {
+        count: targetCount - picked.length,
+        maxDue: Math.max(1, targetCount - picked.length),
+        preferDistinctTopics: true
+      }).queue;
+      picked.push(...extra);
+    }
     return shuffleArray(picked);
   }
-  return shuffleArray(deck).slice(0, targetCount);
+  return selectSrsQueue(deck, {
+    count: targetCount,
+    maxDue: Math.max(1, Math.ceil(targetCount / 2)),
+    preferDistinctTopics: true
+  }).queue;
 }
 
 export function startTypingGame(zoneId) {
@@ -307,6 +322,7 @@ export function handleTypingCommand(rawInput, { elapsedMs } = {}) {
       : Math.max(400, Date.now() - (tg.firstInputAt || tg.phraseStartedAt || Date.now()));
 
   const match = matchTypingInput(phrase.text, String(rawInput ?? "").trim());
+  recordSrsReview(phrase.id, match.accuracy >= 90 ? "pass" : "fail");
   const wpm = match.accuracy === 0 && !trimmed ? 0 : computeWpm(phrase.text, trimmed, usedMs);
   const accMult = getAccuracyMultiplier(match.accuracy);
   const speedMult = getSpeedMultiplier(wpm);

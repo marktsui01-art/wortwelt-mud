@@ -105,9 +105,28 @@ for (const [id, comp] of Object.entries(companions)) {
   }
 }
 
+const seenGrammarIds = new Set();
+const seenGrammarPrompts = new Set();
 for (const [zoneId, qs] of Object.entries(grammarDecks)) {
   qs.forEach((q, idx) => {
-    if (!q.options.includes(q.answer)) {
+    for (const f of ["id", "topic", "prompt", "answer", "explain"]) {
+      if (!q[f] || typeof q[f] !== "string" || !q[f].trim()) {
+        errors.push(`Deck ${zoneId}[${idx}] missing ${f}`);
+      }
+    }
+    if (q.id) {
+      if (seenGrammarIds.has(q.id)) errors.push(`Duplicate grammar id ${q.id}`);
+      seenGrammarIds.add(q.id);
+    }
+    if (q.prompt) {
+      const norm = q.prompt.toLowerCase().replace(/\s+/g, " ").trim();
+      if (seenGrammarPrompts.has(norm)) errors.push(`Duplicate grammar prompt on ${q.id || zoneId + "[" + idx + "]"}`);
+      seenGrammarPrompts.add(norm);
+    }
+    if (!Array.isArray(q.options) || q.options.length !== 3 || new Set(q.options.map((o) => String(o).trim().toLowerCase())).size !== 3) {
+      errors.push(`Deck ${zoneId}[${idx}] must have 3 unique options`);
+    }
+    if (!q.options?.includes(q.answer)) {
       errors.push(`Deck ${zoneId}[${idx}] answer "${q.answer}" not in options`);
     }
   });

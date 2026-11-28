@@ -125,7 +125,7 @@ class MudDevHandler(http.server.SimpleHTTPRequestHandler):
 
     def log_message(self, format, *args):
         # Keep daemon logs compact
-        if "/api/telemetry" in (args[0] if args else ""):
+        if args and "/api/telemetry" in str(args[0]):
             return
         super().log_message(format, *args)
 

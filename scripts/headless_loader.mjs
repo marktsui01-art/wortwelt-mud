@@ -9,6 +9,7 @@ import * as bountyMod from "../src/bounty.js";
 import * as telemetryMod from "../src/telemetry.js";
 import * as minigameMod from "../src/minigame.js";
 import * as typingMod from "../src/typing_game.js";
+import * as srsMod from "../src/srs.js";
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_DIR = path.join(ROOT_DIR, "data");
@@ -61,6 +62,7 @@ export function initGame({ reset = true, onLog = null, clockMode = "manual" } = 
     telemetryMod,
     minigameMod,
     typingMod,
+    srsMod,
     startTypingGame: typingMod.startTypingGame,
     handleTypingCommand: typingMod.handleTypingCommand,
     matchTypingInput: typingMod.matchTypingInput,

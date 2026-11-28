@@ -9403,5 +9403,30 @@
     "lemma": "übrigens",
     "en": "by the way",
     "simpleDe": "Leitet ein neues Nebenthema im Gespräch ein."
+  },
+  "wiederholung": {
+    "lemma": "die Wiederholung, -en",
+    "en": "review / repetition",
+    "simpleDe": "Man übt etwas noch einmal, um es nicht zu vergessen."
+  },
+  "wiederholungen": {
+    "lemma": "die Wiederholung, -en",
+    "en": "reviews / repetitions",
+    "simpleDe": "Mehrfaches Üben bekannter Fragen."
+  },
+  "fortschritt": {
+    "lemma": "der Fortschritt, -e",
+    "en": "progress",
+    "simpleDe": "Wie weit man beim Lernen schon gekommen ist."
+  },
+  "gemeistert": {
+    "lemma": "meistern (gemeistert)",
+    "en": "mastered",
+    "simpleDe": "Eine Aufgabe sicher und erfolgreich gelernt haben."
+  },
+  "festigung": {
+    "lemma": "die Festigung",
+    "en": "consolidation / reinforcement",
+    "simpleDe": "Bekanntes Wissen noch sicherer machen."
   }
 }
