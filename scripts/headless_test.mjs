@@ -975,6 +975,24 @@ check("Torch burns 12 dark steps, warns, auto-lights spares, goes dark when out,
   void warn3;
   return litStart && warn3Dark.includes("noch 3 Schritte") && swappedOk && nowDark && lanternOk;
 })());
+check("glockenkrypta switches to cleared prose after defeat and reverts when bounty respawns Kellerwächter", (() => {
+  if (!game.state.inventory.includes("laterne")) game.state.inventory.push("laterne");
+  game.state.roomId = "glockenkrypta";
+  game.state.world.bounties.active = [];
+  game.state.defeatedEnemies = game.state.defeatedEnemies.filter((id) => id !== "kellerwaechter" && id !== "glockenkrypta");
+  const aliveOut = run("schauen");
+  game.state.defeatedEnemies.push("glockenkrypta");
+  const clearedOut = run("schauen");
+  game.state.world.bounties.active = [{ id: "bounty_kellerwaechter", status: "active" }];
+  const bountyOut = run("schauen");
+  game.state.world.bounties.active = [];
+  return (
+    aliveOut.includes("bewacht ein alter Kellerwächter") &&
+    clearedOut.includes("Weg nach Süden ist frei") &&
+    !clearedOut.includes("bewacht ein alter Kellerwächter") &&
+    bountyOut.includes("bewacht ein alter Kellerwächter")
+  );
+})());
 
 const ms = (performance.now() - t0).toFixed(1);
 console.log(`Headless regression suite: ${passed}/${passed} checks PASS in ${ms}ms`);

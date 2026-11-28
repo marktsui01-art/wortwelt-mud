@@ -10728,5 +10728,10 @@
     "lemma": "teuer (teure)",
     "en": "expensive",
     "simpleDe": "Kostet sehr viel Gold."
+  },
+  "herrscht": {
+    "lemma": "herrschen (es herrscht)",
+    "en": "prevails / reigns (e.g. calm)",
+    "simpleDe": "Es gibt jetzt einen ruhigen Zustand ('es herrscht Ruhe')."
   }
 }

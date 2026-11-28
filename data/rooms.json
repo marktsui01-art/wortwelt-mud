@@ -57,8 +57,18 @@
       }
     },
     "items": [],
-    "npcs": ["greta", "lukas", "mira"],
-    "nightNpcs": ["greta", "lukas", "mira", "otto", "konrad"],
+    "npcs": [
+      "greta",
+      "lukas",
+      "mira"
+    ],
+    "nightNpcs": [
+      "greta",
+      "lukas",
+      "mira",
+      "otto",
+      "konrad"
+    ],
     "examine": {
       "kamin": {
         "label": "Kamin",
@@ -122,7 +132,9 @@
     },
     "typingStation": "dorf",
     "items": [],
-    "npcs": ["heinrich"],
+    "npcs": [
+      "heinrich"
+    ],
     "examine": {
       "chronik": {
         "label": "Dorfchronik",
@@ -145,7 +157,9 @@
       "o": "taverne"
     },
     "items": [],
-    "npcs": ["marta"],
+    "npcs": [
+      "marta"
+    ],
     "examine": {
       "ratsbuch": {
         "label": "Ratsbuch",
@@ -171,7 +185,9 @@
       "o": "kraeutergarten"
     },
     "items": [],
-    "npcs": ["anton"],
+    "npcs": [
+      "anton"
+    ],
     "examine": {
       "tagebuch": {
         "label": "Küster-Tagebuch",
@@ -228,9 +244,15 @@
       "o": "marktstand"
     },
     "shopName": "Ottos Bäckerei — Gebäck",
-    "shop": ["apfelkuchen", "brezel", "kraeutertee"],
+    "shop": [
+      "apfelkuchen",
+      "brezel",
+      "kraeutertee"
+    ],
     "items": [],
-    "npcs": ["otto"],
+    "npcs": [
+      "otto"
+    ],
     "examine": {
       "ofen": {
         "label": "Steinofen",
@@ -256,9 +278,20 @@
       "o": "dorfweg"
     },
     "shopName": "Konrads Schmiede — Waffen, Licht & Tränke",
-    "shop": ["zwillingsdolche", "streithammer", "runenstab", "heiltrank", "gegengift", "schleifoel", "fackel", "laterne"],
+    "shop": [
+      "zwillingsdolche",
+      "streithammer",
+      "runenstab",
+      "heiltrank",
+      "gegengift",
+      "schleifoel",
+      "fackel",
+      "laterne"
+    ],
     "items": [],
-    "npcs": ["konrad"],
+    "npcs": [
+      "konrad"
+    ],
     "examine": {
       "amboss": {
         "label": "Amboss",
@@ -288,7 +321,9 @@
     },
     "trainer": "dorf",
     "items": [],
-    "npcs": ["clara"],
+    "npcs": [
+      "clara"
+    ],
     "examine": {
       "kisten": {
         "label": "Marktkisten",
@@ -311,7 +346,9 @@
       "s": "waldrand"
     },
     "items": [],
-    "npcs": ["jonas"],
+    "npcs": [
+      "jonas"
+    ],
     "examine": {
       "tafel": {
         "label": "Übungstafel",
@@ -336,7 +373,9 @@
       "o": "alte_scheune"
     },
     "items": [],
-    "npcs": ["anneliese"],
+    "npcs": [
+      "anneliese"
+    ],
     "examine": {
       "beete": {
         "label": "Kräuterbeete",
@@ -428,7 +467,9 @@
       "o": "muehlenteich"
     },
     "items": [],
-    "npcs": ["helga"],
+    "npcs": [
+      "helga"
+    ],
     "examine": {
       "kornfeld": {
         "label": "Kornfeld",
@@ -499,8 +540,12 @@
       "n": "muehlenteich",
       "w": "alte_scheune"
     },
-    "items": ["mehl"],
-    "npcs": ["fritz"],
+    "items": [
+      "mehl"
+    ],
+    "npcs": [
+      "fritz"
+    ],
     "examine": {
       "muehlrad": {
         "label": "Mühlrad",
@@ -579,7 +624,10 @@
       "n": "holzbruecke",
       "w": "marktstand"
     },
-    "items": ["rote_aepfel", "kamille"],
+    "items": [
+      "rote_aepfel",
+      "kamille"
+    ],
     "npcs": [],
     "examine": {
       "apfelbaum": {
@@ -587,7 +635,11 @@
         "text": "Die unteren Zweige hängen so tief, dass man die leuchtend roten Äpfel bequem pflücken kann."
       }
     },
-    "enemy": "alter_dachs"
+    "enemy": "alter_dachs",
+    "resolvedDesc": {
+      "defeatedEnemy": true,
+      "text": "Alte Apfelbäume biegen sich unter schweren, roten Früchten. Im hohen Gras wachsen weiße Kamillenblüten. Zwischen den Wurzeln des größten Baumes ist es nun still."
+    }
   },
   "dorfausgang": {
     "id": "dorfausgang",
@@ -606,7 +658,9 @@
       "w": "holzbruecke",
       "o": "mineneingang"
     },
-    "blocksExits": ["o"],
+    "blocksExits": [
+      "o"
+    ],
     "lockedExits": {
       "n": {
         "target": "verlassene_kammer",
@@ -687,7 +741,9 @@
       "s": "eichenring"
     },
     "items": [],
-    "npcs": ["stefan"],
+    "npcs": [
+      "stefan"
+    ],
     "examine": {
       "jagdkarte": {
         "label": "Jagdkarte",
@@ -793,7 +849,9 @@
     "exits": {
       "n": "waldlichtung"
     },
-    "items": ["quellwasser"],
+    "items": [
+      "quellwasser"
+    ],
     "npcs": [],
     "examine": {
       "quelle": {
@@ -850,7 +908,9 @@
       "n": "weinkeller",
       "o": "unterirdischer_kanal"
     },
-    "items": ["heiltrank"],
+    "items": [
+      "heiltrank"
+    ],
     "npcs": [],
     "examine": {
       "notiz": {
@@ -862,7 +922,11 @@
         "text": "Zerbrochene Transportkisten und rostige Laternen zeugen von früheren Schmugglern."
       }
     },
-    "enemy": "kellerkaefer"
+    "enemy": "kellerkaefer",
+    "resolvedDesc": {
+      "defeatedEnemy": true,
+      "text": "Zerbrochene Holzkisten und verrostete Laternen liegen still in diesem alten Versteck. Im Osten plätschert ein unterirdischer Kanal."
+    }
   },
   "unterirdischer_kanal": {
     "id": "unterirdischer_kanal",
@@ -933,8 +997,12 @@
       "w": "kellergewoelbe",
       "s": "schatzkammer_dorf"
     },
-    "blocksExits": ["s"],
-    "items": ["eisenerz"],
+    "blocksExits": [
+      "s"
+    ],
+    "items": [
+      "eisenerz"
+    ],
     "npcs": [],
     "examine": {
       "spuren": {
@@ -942,7 +1010,11 @@
         "text": "Tiefe Rillen führen nach Süden direkt in die verborgene Turmkammer."
       }
     },
-    "enemy": "kellerwaechter"
+    "enemy": "kellerwaechter",
+    "resolvedDesc": {
+      "defeatedEnemy": true,
+      "text": "In dieser trockengelegten Steinhalle herrscht jetzt Ruhe—der alte Kellerwächter ist besiegt und der Weg nach Süden ist frei. Auf dem Boden liegen die Spuren einer schweren Glocke."
+    }
   },
   "schatzkammer_dorf": {
     "id": "schatzkammer_dorf",
@@ -957,7 +1029,9 @@
       "n": "glockenkrypta",
       "h": "kapelle"
     },
-    "items": ["bronzeglocke"],
+    "items": [
+      "bronzeglocke"
+    ],
     "npcs": [],
     "examine": {
       "podest": {
@@ -985,7 +1059,9 @@
     "typingStation": "mine",
     "roleplayStation": "mine",
     "items": [],
-    "npcs": ["bram"],
+    "npcs": [
+      "bram"
+    ],
     "examine": {
       "labor": {
         "label": "Feldlabor",
@@ -1010,8 +1086,12 @@
       "s": "gefluteter_gang",
       "o": "lorenkreuzung"
     },
-    "blocksExits": ["o"],
-    "items": ["heiltrank"],
+    "blocksExits": [
+      "o"
+    ],
+    "items": [
+      "heiltrank"
+    ],
     "npcs": [],
     "examine": {
       "schienen": {
@@ -1049,7 +1129,9 @@
       "flag": "mineShortcutOpen",
       "text": "Du ziehst kräftig am rostigen Hebel. Mit einem lauten Quietschen öffnet sich das Eisentor! Du hast eine Abkürzung zum Dorfausgang freigeschaltet."
     },
-    "items": ["rostiger_schluessel"],
+    "items": [
+      "rostiger_schluessel"
+    ],
     "npcs": [],
     "examine": {
       "wandinschrift": {
@@ -1077,7 +1159,9 @@
       "w": "verlassene_kammer",
       "s": "lorenkreuzung"
     },
-    "items": ["gegengift"],
+    "items": [
+      "gegengift"
+    ],
     "npcs": [],
     "examine": {
       "tagebuch": {
@@ -1153,7 +1237,9 @@
       "n": "dunkler_stollen",
       "o": "tiefschacht"
     },
-    "items": ["heiltrank"],
+    "items": [
+      "heiltrank"
+    ],
     "npcs": [],
     "examine": {
       "wasser": {
@@ -1182,16 +1268,23 @@
       "w": "gefluteter_gang",
       "o": "erzader"
     },
-    "blocksExits": ["o"],
+    "blocksExits": [
+      "o"
+    ],
     "chest": {
       "flag": "tiefschachtChestOpen",
       "label": "Schatzkiste",
       "requireItem": "rostiger_schluessel",
       "gold": 50,
-      "items": ["heiltrank", "silberamulett"],
+      "items": [
+        "heiltrank",
+        "silberamulett"
+      ],
       "openText": "Der rostige Schlüssel passt genau! In der Schatzkiste findest du 50 Gold, einen Heiltrank und das Silberamulett (+12 Max HP)!"
     },
-    "items": ["heiltrank"],
+    "items": [
+      "heiltrank"
+    ],
     "npcs": [],
     "examine": {
       "schatzkiste": {
@@ -1199,7 +1292,11 @@
         "text": "Die schwere Kiste hat ein altes Eisenschloss. Mit dem rostigen Schlüssel (`öffne kiste`) kannst du sie öffnen."
       }
     },
-    "enemy": "minentroll"
+    "enemy": "minentroll",
+    "resolvedDesc": {
+      "defeatedEnemy": true,
+      "text": "Hier unten tropft Wasser von der hohen Decke. Neben der schweren eisernen Schatzkiste herrscht nun Stille, und im Osten schimmert eine enge Passage zur Erzader."
+    }
   },
   "erzader": {
     "id": "erzader",
@@ -1214,7 +1311,9 @@
     "exits": {
       "w": "tiefschacht"
     },
-    "items": ["glimmererz"],
+    "items": [
+      "glimmererz"
+    ],
     "npcs": [],
     "examine": {
       "erzader": {
@@ -1240,7 +1339,9 @@
     "exits": {
       "w": "lorenkreuzung"
     },
-    "items": ["kristallsalz"],
+    "items": [
+      "kristallsalz"
+    ],
     "npcs": [],
     "examine": {
       "kristalle": {
@@ -1252,7 +1353,11 @@
         "text": "Am Rand der Quelle hat sich feines, leuchtendes Kristallsalz abgesetzt."
       }
     },
-    "enemy": "kristallgeist"
+    "enemy": "kristallgeist",
+    "resolvedDesc": {
+      "defeatedEnemy": true,
+      "text": "Riesige blaue und violette Kristalle tauchen diese natürliche Grotte in ruhiges, sanftes Licht. Eine stille Quelle plätschert über glatten Fels."
+    }
   },
   "turmvorhof": {
     "id": "turmvorhof",
@@ -1270,7 +1375,9 @@
     "typingStation": "turm",
     "roleplayStation": "turm",
     "items": [],
-    "npcs": ["helena"],
+    "npcs": [
+      "helena"
+    ],
     "examine": {
       "pult": {
         "label": "Pult & Pergamente",
@@ -1291,8 +1398,13 @@
       "s": "turmvorhof",
       "o": "wendeltreppe"
     },
-    "blocksExits": ["o"],
-    "items": ["heiltrank", "runensplitter"],
+    "blocksExits": [
+      "o"
+    ],
+    "items": [
+      "heiltrank",
+      "runensplitter"
+    ],
     "npcs": [],
     "examine": {
       "runen": {
@@ -1304,7 +1416,11 @@
         "text": "Uralte Lederbände berichten von Steingolems, die nur durch geschicktes Blocken, Ausweichen oder Zerschmettern fallen."
       }
     },
-    "enemy": "runenwaechter"
+    "enemy": "runenwaechter",
+    "resolvedDesc": {
+      "defeatedEnemy": true,
+      "text": "Staubige Bücherregale reichen bis zur Decke. Zwischen den Regalen schweben ruhige, leuchtende Runen. Im Osten beginnt eine enge Wendeltreppe."
+    }
   },
   "wendeltreppe": {
     "id": "wendeltreppe",
@@ -1341,6 +1457,10 @@
     },
     "items": [],
     "npcs": [],
-    "enemy": "steingolem"
+    "enemy": "steingolem",
+    "resolvedDesc": {
+      "defeatedEnemy": true,
+      "text": "Unter dem offenen Himmel liegen die zerbrochenen Steine des besiegten Golems still im Wind. Der Blick reicht weit über das ganze Dorf und die alte Mine."
+    }
   }
 }

@@ -183,6 +183,14 @@ function advanceTimePhase(reason = "moves") {
   track("time_shift", { timeOfDay: w.timeOfDay, dayCount: w.dayCount, reason });
 }
 
+function isResolvedDescActive(room) {
+  const rd = room?.resolvedDesc;
+  if (!rd) return false;
+  if (rd.flag) return !!state.world.roomFlags[rd.flag];
+  if (rd.defeatedEnemy) return !getEffectiveEnemyId(room);
+  return false;
+}
+
 export function describeRoom(full = false) {
   const room = data.rooms[state.roomId];
   const isNight = state.world.timeOfDay === "nacht";
@@ -198,12 +206,11 @@ export function describeRoom(full = false) {
     if (room.dark || (room.nightDark && isNight)) {
       log("🔥 Dein Licht wirft einen warmen Schein über den Weg.", "log-system");
     }
-    const baseDesc =
-      room.resolvedDesc && state.world.roomFlags[room.resolvedDesc.flag]
-        ? room.resolvedDesc.text
-        : isNight && room.nightDesc
-          ? room.nightDesc
-          : room.desc;
+    const baseDesc = isResolvedDescActive(room)
+      ? room.resolvedDesc.text
+      : isNight && room.nightDesc
+        ? room.nightDesc
+        : room.desc;
     const text = !full && seenThisPhase && room.shortDesc ? room.shortDesc : baseDesc;
     log(text, "log-room");
   }
