@@ -276,6 +276,20 @@ if (allMissing.size) {
   console.log(`All-surface unique missing (${allMissing.size}):`, [...allMissing.entries()].sort((a, b) => b[1] - a[1]).slice(0, 40));
 }
 
+const checkpointsPath = path.join(ROOT_DIR, "scripts", "checkpoints.json");
+if (fs.existsSync(checkpointsPath)) {
+  const cps = JSON.parse(fs.readFileSync(checkpointsPath, "utf8"));
+  for (const [id, cp] of Object.entries(cps)) {
+    const st = cp?.state || {};
+    if (!rooms[st.roomId]) errors.push(`Checkpoint ${id} unknown roomId ${st.roomId}`);
+    if (st.lastRoomId && !rooms[st.lastRoomId]) errors.push(`Checkpoint ${id} unknown lastRoomId ${st.lastRoomId}`);
+    if (st.weaponId && !items[st.weaponId]) errors.push(`Checkpoint ${id} unknown weaponId ${st.weaponId}`);
+    for (const w of st.ownedWeapons || []) if (!items[w]) errors.push(`Checkpoint ${id} unknown ownedWeapon ${w}`);
+    for (const it of st.inventory || []) if (!items[it]) errors.push(`Checkpoint ${id} unknown item ${it}`);
+    if (st.companionId && !companions[st.companionId]) errors.push(`Checkpoint ${id} unknown companion ${st.companionId}`);
+  }
+}
+
 if (coverage < 98) errors.push(`Core content coverage too low: ${coverage.toFixed(1)}%`);
 if (allCoverage < 96) errors.push(`All-surface coverage too low: ${allCoverage.toFixed(1)}%`);
 if (errors.length) {

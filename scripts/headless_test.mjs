@@ -727,5 +727,16 @@ check("Timeout telemetry logged positive responseMs", timeouts.length === 1 && t
 const unknownHelp = tel.filter((e) => e.type === "command" && e.data?.unknown && e.data?.raw === "hilfe");
 check("Combat hilfe NOT tracked as unknown command", unknownHelp.length === 0);
 
+// 9. Sector checkpoints & runtime preservation
+check("hydrateState preserveRuntime preserves typingGame session", (() => {
+  game.state.roomId = "dorfbuecherei";
+  run("tippen");
+  const snap = JSON.parse(JSON.stringify(game.state));
+  const hydrated = game.stateMod.hydrateState(snap, { preserveRuntime: true });
+  const ok = !!hydrated.typingGame && hydrated.typingGame.queue?.length === 3;
+  game.handleTypingCommand("abbrechen");
+  return ok;
+})());
+
 const ms = (performance.now() - t0).toFixed(1);
 console.log(`Headless regression suite: ${passed}/${passed} checks PASS in ${ms}ms`);

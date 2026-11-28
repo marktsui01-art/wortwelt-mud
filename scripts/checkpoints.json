@@ -1,0 +1,213 @@
+{
+  "dorf_start": {
+    "id": "dorf_start",
+    "label": "Das Dorf — Start",
+    "desc": "Fresh L1 start at Marktplatz (60 HP, Schwert & Schild, 25g, 1 Heiltrank).",
+    "state": {
+      "roomId": "marktplatz",
+      "lastRoomId": "marktplatz",
+      "visited": ["marktplatz"],
+      "hp": 60,
+      "maxHp": 60,
+      "stamina": 4,
+      "maxStamina": 4,
+      "level": 1,
+      "xp": 0,
+      "gold": 25,
+      "bonusAtk": 0,
+      "weaponId": "schwert_schild",
+      "ownedWeapons": ["schwert_schild"],
+      "inventory": ["heiltrank"]
+    }
+  },
+  "suedwald_hunt": {
+    "id": "suedwald_hunt",
+    "label": "Südwald — Jagd & Wölfe",
+    "desc": "L2 hunter at Waldrand with Zwillingsdolche, Lukas, Fackel, and 85g.",
+    "state": {
+      "roomId": "waldrand",
+      "lastRoomId": "trainingsplatz",
+      "visited": ["marktplatz", "taverne", "schmiede", "marktstand", "trainingsplatz", "waldrand"],
+      "hp": 72,
+      "maxHp": 72,
+      "stamina": 5,
+      "maxStamina": 5,
+      "level": 2,
+      "xp": 15,
+      "gold": 85,
+      "bonusAtk": 0,
+      "weaponId": "zwillingsdolche",
+      "ownedWeapons": ["schwert_schild", "zwillingsdolche"],
+      "inventory": ["fackel", "heiltrank", "heiltrank", "apfelkuchen"],
+      "companionId": "lukas",
+      "companionStance": "defensive",
+      "world": {
+        "timeOfDay": "tag",
+        "dayCount": 1,
+        "phaseMoves": 6,
+        "totalMoves": 12
+      }
+    }
+  },
+  "gewoelbe_crypt": {
+    "id": "gewoelbe_crypt",
+    "label": "Altes Gewölbe — Glockenrätsel",
+    "desc": "L2 delver at Taverne with Kellerschlüssel ready for the Weinkeller crypt.",
+    "state": {
+      "roomId": "taverne",
+      "lastRoomId": "rathaus",
+      "visited": ["marktplatz", "taverne", "westgasse", "kapelle", "dorfbuecherei", "rathaus", "muehlenteich"],
+      "hp": 72,
+      "maxHp": 72,
+      "stamina": 5,
+      "maxStamina": 5,
+      "level": 2,
+      "xp": 20,
+      "gold": 90,
+      "bonusAtk": 0,
+      "weaponId": "zwillingsdolche",
+      "ownedWeapons": ["schwert_schild", "zwillingsdolche"],
+      "inventory": ["fackel", "kellerschluessel", "heiltrank", "heiltrank"],
+      "companionId": "lukas",
+      "companionStance": "defensive",
+      "quests": {
+        "verschollene_dorfglocke": "active"
+      },
+      "world": {
+        "timeOfDay": "tag",
+        "dayCount": 1,
+        "phaseMoves": 8,
+        "totalMoves": 18,
+        "roomFlags": {
+          "clueChronikRead": true
+        }
+      }
+    }
+  },
+  "mine_delve": {
+    "id": "mine_delve",
+    "label": "Die alte Mine — Tiefe Stollen",
+    "desc": "L3 adventurer at Mineneingang (+2 Forge Tier 1, Streithammer/Zwillingsdolche, Mira, Gegengift).",
+    "state": {
+      "roomId": "mineneingang",
+      "lastRoomId": "dorfausgang",
+      "visited": ["marktplatz", "taverne", "schmiede", "kapelle", "glockenkrypta", "dorfausgang", "holzbruecke", "mineneingang"],
+      "hp": 96,
+      "maxHp": 96,
+      "stamina": 6,
+      "maxStamina": 6,
+      "level": 3,
+      "xp": 40,
+      "gold": 110,
+      "bonusAtk": 2,
+      "weaponId": "streithammer",
+      "ownedWeapons": ["schwert_schild", "zwillingsdolche", "streithammer"],
+      "inventory": ["fackel", "glockenamulett", "heiltrank", "heiltrank", "gegengift", "gegengift"],
+      "companionId": "mira",
+      "companionStance": "defensive",
+      "defeatedEnemies": ["glockenkrypta"],
+      "quests": {
+        "verschollene_dorfglocke": "completed"
+      },
+      "world": {
+        "timeOfDay": "tag",
+        "dayCount": 2,
+        "phaseMoves": 4,
+        "totalMoves": 28,
+        "roomFlags": {
+          "cellarUnlocked": true,
+          "smugglerDoorOpen": true,
+          "cryptDrained": true,
+          "cryptShortcutOpen": true,
+          "bellRestored": true,
+          "miraUnlocked": true,
+          "clueChronikRead": true,
+          "forgeTier1": true
+        }
+      }
+    }
+  },
+  "turm_ascent": {
+    "id": "turm_ascent",
+    "label": "Der Steinturm — Finale",
+    "desc": "L5 veteran at Turmvorhof (+5 Forge Tiers 1+2, all 4 weapons, Runenstab, Mira, Laterne).",
+    "state": {
+      "roomId": "turmvorhof",
+      "lastRoomId": "alter_friedhof",
+      "visited": ["marktplatz", "taverne", "schmiede", "kapelle", "alter_friedhof", "mineneingang", "dunkler_stollen", "tiefschacht", "erzader", "turmvorhof"],
+      "hp": 132,
+      "maxHp": 132,
+      "stamina": 6,
+      "maxStamina": 6,
+      "level": 5,
+      "xp": 50,
+      "gold": 160,
+      "bonusAtk": 5,
+      "weaponId": "runenstab",
+      "ownedWeapons": ["schwert_schild", "zwillingsdolche", "streithammer", "runenstab"],
+      "inventory": ["laterne", "glockenamulett", "silberamulett", "heiltrank", "heiltrank", "heiltrank", "kraeutertee", "schleifoel"],
+      "companionId": "mira",
+      "companionStance": "defensive",
+      "defeatedEnemies": ["glockenkrypta", "dunkler_stollen", "verlassene_kammer", "lorenkreuzung", "tiefschacht", "kristallhoehle"],
+      "quests": {
+        "verschollene_dorfglocke": "completed",
+        "konrads_erz": "completed"
+      },
+      "world": {
+        "timeOfDay": "tag",
+        "dayCount": 3,
+        "phaseMoves": 2,
+        "totalMoves": 50,
+        "roomFlags": {
+          "friedhofGateOpen": true,
+          "cellarUnlocked": true,
+          "smugglerDoorOpen": true,
+          "cryptDrained": true,
+          "cryptShortcutOpen": true,
+          "bellRestored": true,
+          "mineShortcutOpen": true,
+          "mineCartCleared": true,
+          "tiefschachtChestOpen": true,
+          "miraUnlocked": true,
+          "clueChronikRead": true,
+          "forgeTier1": true,
+          "forgeTier2": true,
+          "weaponSharpened": true
+        }
+      }
+    }
+  },
+  "rematch_veterans": {
+    "id": "rematch_veterans",
+    "label": "Veteranen-Jagd — Alter Keiler & Alpha-Nebelwolf",
+    "desc": "L3 hunter at Jägerhütte with cleared Südwald flags ready to rematch Alter Keiler & Alpha-Nebelwolf.",
+    "state": {
+      "roomId": "jaegerhuette",
+      "lastRoomId": "moospfad",
+      "visited": ["marktplatz", "taverne", "schmiede", "jaegerhuette"],
+      "hp": 96,
+      "maxHp": 96,
+      "stamina": 6,
+      "maxStamina": 6,
+      "level": 3,
+      "xp": 30,
+      "gold": 100,
+      "bonusAtk": 2,
+      "weaponId": "zwillingsdolche",
+      "ownedWeapons": ["schwert_schild", "zwillingsdolche", "streithammer"],
+      "inventory": ["laterne", "glockenamulett", "heiltrank", "heiltrank"],
+      "companionId": null,
+      "world": {
+        "timeOfDay": "tag",
+        "dayCount": 3,
+        "phaseMoves": 1,
+        "totalMoves": 35,
+        "roomFlags": {
+          "wildschweinCleared": true,
+          "nebelwolfCleared": true,
+          "forgeTier1": true
+        }
+      }
+    }
+  }
+}
