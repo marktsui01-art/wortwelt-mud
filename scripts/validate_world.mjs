@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import { initGame } from "./headless_loader.mjs";
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const { data, uiMod } = initGame();
+const { data, stateMod, uiMod, roleplayMod } = initGame();
+const validFlags = new Set(Object.keys(stateMod.createDefaultRoomFlags()));
 const { zones, rooms, items, enemies, companions, npcs, grammarDecks, typingDecks, roleplayDecks, dictionary } = data;
 
 const errors = [];
@@ -173,14 +174,45 @@ for (const r of Object.values(rooms)) {
   const isCore = ["dorf", "dorf_gewoelbe", "mine"].includes(r.zone);
   scanTokens(r.name, isCore);
   scanTokens(r.desc, isCore);
-  if (r.resolvedDesc?.text) scanTokens(r.resolvedDesc.text, isCore);
+  const rdList = Array.isArray(r.resolvedDesc) ? r.resolvedDesc : r.resolvedDesc ? [r.resolvedDesc] : [];
+  for (const rd of rdList) {
+    if (!rd || typeof rd.text !== "string" || !rd.text.trim()) {
+      errors.push(`Room ${id} resolvedDesc missing text`);
+      continue;
+    }
+    if (!rd.flag && !rd.takenItem && !rd.defeatedEnemy) {
+      errors.push(`Room ${id} resolvedDesc missing condition (flag/takenItem/defeatedEnemy)`);
+    }
+    if (rd.flag && !validFlags.has(rd.flag)) errors.push(`Room ${id} resolvedDesc unknown flag ${rd.flag}`);
+    if (rd.takenItem) {
+      const [tiRoom, tiItem] = String(rd.takenItem).split(":");
+      if (!rooms[tiRoom] || !items[tiItem]) errors.push(`Room ${id} resolvedDesc invalid takenItem ${rd.takenItem}`);
+    }
+    if (rd.defeatedEnemy && typeof rd.defeatedEnemy !== "boolean" && !enemies[rd.defeatedEnemy]) {
+      errors.push(`Room ${id} resolvedDesc unknown enemy ${rd.defeatedEnemy}`);
+    }
+    scanTokens(rd.text, isCore);
+    scanTokens(rd.nightText, isCore);
+    scanTokens(rd.nightClearedText, isCore);
+  }
   scanTokens(r.nightDesc, isCore);
   scanTokens(r.shortDesc, isCore);
   for (const ex of Object.values({ ...(r.examine || {}), ...(r.nightExamine || {}) })) {
     scanTokens(ex.label, isCore);
     scanTokens(ex.text, isCore);
     scanTokens(ex.grantText, isCore);
-    scanTokens(ex.resolvedText?.text, isCore);
+    if (ex.resolvedText) {
+      const rt = ex.resolvedText;
+      if (typeof rt.text !== "string" || !rt.text.trim()) errors.push(`Room ${id} examine resolvedText missing text`);
+      if (!rt.flag && !rt.takenItem && !rt.defeatedRoom) errors.push(`Room ${id} examine resolvedText missing condition`);
+      if (rt.flag && !validFlags.has(rt.flag)) errors.push(`Room ${id} examine resolvedText unknown flag ${rt.flag}`);
+      if (rt.takenItem) {
+        const [tiRoom, tiItem] = String(rt.takenItem).split(":");
+        if (!rooms[tiRoom] || !items[tiItem]) errors.push(`Room ${id} examine resolvedText invalid takenItem ${rt.takenItem}`);
+      }
+      if (rt.defeatedRoom && !rooms[rt.defeatedRoom]) errors.push(`Room ${id} examine resolvedText unknown defeatedRoom ${rt.defeatedRoom}`);
+      scanTokens(rt.text, isCore);
+    }
   }
   for (const le of Object.values(r.lockedExits || {})) scanTokens(le.desc, false);
   for (const sw of [r.lever, r.barrelSwitch, r.gateSwitch, r.trackSwitch]) {
@@ -200,10 +232,17 @@ for (const e of Object.values(enemies)) {
     scanTokens(t.hitText, isCore);
   }
 }
-for (const n of Object.values(npcs)) {
+for (const [npcId, n] of Object.entries(npcs)) {
   scanTokens(n.greeting, true);
   for (const val of Object.values(n.topics || {})) scanTokens(val, false);
-  for (const rt of Object.values(n.resolvedTopics || {})) scanTokens(rt?.text, false);
+  for (const [topicKey, rt] of Object.entries(n.resolvedTopics || {})) {
+    if (!n.topics?.[topicKey]) errors.push(`NPC ${npcId} resolvedTopics unknown key ${topicKey}`);
+    if (!rt || typeof rt.text !== "string" || !rt.text.trim()) errors.push(`NPC ${npcId} resolvedTopics.${topicKey} missing text`);
+    if (!rt?.flag && !rt?.defeatedRoom) errors.push(`NPC ${npcId} resolvedTopics.${topicKey} missing condition`);
+    if (rt?.flag && !validFlags.has(rt.flag)) errors.push(`NPC ${npcId} resolvedTopics.${topicKey} unknown flag ${rt.flag}`);
+    if (rt?.defeatedRoom && !rooms[rt.defeatedRoom]) errors.push(`NPC ${npcId} resolvedTopics.${topicKey} unknown defeatedRoom ${rt.defeatedRoom}`);
+    scanTokens(rt?.text, false);
+  }
   if (n.quest) {
     scanTokens(n.quest.offerText, true);
     scanTokens(n.quest.completeText, true);
@@ -270,9 +309,10 @@ for (const word of REQUIRED_USER_GLOSS_WORDS) {
   }
 }
 
+const seenTypingIds = new Set();
 for (const [zoneId, entries] of Object.entries(typingDecks || {})) {
   if (!zones[zoneId]) errors.push(`Typing deck unknown zone ${zoneId}`);
-  const seenIds = new Set();
+  const seenIds = seenTypingIds;
   entries.forEach((entry, idx) => {
     for (const field of ["id", "text", "en", "cefr", "topic"]) {
       if (!entry[field] || typeof entry[field] !== "string") {
@@ -287,9 +327,10 @@ for (const [zoneId, entries] of Object.entries(typingDecks || {})) {
   });
 }
 
+const seenRpIds = new Set();
 for (const [zoneId, scenarios] of Object.entries(roleplayDecks || {})) {
   if (!zones[zoneId]) errors.push(`Roleplay deck unknown zone ${zoneId}`);
-  const seenRpIds = new Set();
+  const isRpCore = zoneId === "dorf" || zoneId === "mine";
   scenarios.forEach((sc, idx) => {
     for (const f of ["id", "title", "npcName", "cefr", "topic", "setting"]) {
       if (!sc[f] || typeof sc[f] !== "string") errors.push(`Roleplay ${zoneId}[${idx}] missing ${f}`);
@@ -298,6 +339,8 @@ for (const [zoneId, scenarios] of Object.entries(roleplayDecks || {})) {
       if (seenRpIds.has(sc.id)) errors.push(`Duplicate roleplay id ${sc.id}`);
       seenRpIds.add(sc.id);
     }
+    scanTokens(sc.title, isRpCore);
+    scanTokens(sc.setting, isRpCore);
     if (!Array.isArray(sc.turns) || sc.turns.length < 2) {
       errors.push(`Roleplay ${sc.id} needs >=2 turns`);
     } else {
@@ -307,25 +350,53 @@ for (const [zoneId, scenarios] of Object.entries(roleplayDecks || {})) {
             errors.push(`Roleplay ${sc.id} turn ${tidx} needs 3 options`);
           } else {
             if (!t.options.some((o) => o.quality === "best")) {
-              errors.push(`Roleplay ${sc.id} turn ${tidx} missing 'best' option`);
+              errors.push(`Roleplay ${sc.id} turn ${tidx} missing best option`);
             }
             if (!t.options.some((o) => o.quality === "awkward")) {
-              errors.push(`Roleplay ${sc.id} turn ${tidx} missing 'awkward' option`);
+              errors.push(`Roleplay ${sc.id} turn ${tidx} missing awkward option`);
             }
+            t.options.forEach((o, oidx) => {
+              if (!["best", "ok", "awkward"].includes(o.quality)) {
+                errors.push(`Roleplay ${sc.id} turn ${tidx} option ${oidx} invalid quality ${o.quality}`);
+              }
+              for (const f of ["text", "reply", "note"]) {
+                if (typeof o[f] !== "string" || !o[f].trim()) {
+                  errors.push(`Roleplay ${sc.id} turn ${tidx} option ${oidx} missing ${f}`);
+                }
+              }
+              scanTokens(o.text, isRpCore);
+              scanTokens(o.reply, isRpCore);
+              scanTokens(o.note, isRpCore);
+            });
           }
         } else if (t.kind === "cloze") {
-          if (!t.template?.includes("___") || !Array.isArray(t.accepted) || !t.accepted.length || !t.displayAnswer) {
+          const blanks = String(t.template || "").split("___").length - 1;
+          if (blanks !== 1 || !Array.isArray(t.accepted) || !t.accepted.length || !t.displayAnswer) {
             errors.push(`Roleplay ${sc.id} turn ${tidx} invalid cloze turn`);
+          } else {
+            if (!roleplayMod.checkRoleplayCloze(t, t.displayAnswer)) {
+              errors.push(`Roleplay ${sc.id} turn ${tidx} displayAnswer fails checkRoleplayCloze`);
+            }
+            if (!roleplayMod.checkRoleplayCloze(t, t.template.replace("___", t.displayAnswer))) {
+              errors.push(`Roleplay ${sc.id} turn ${tidx} full-sentence displayAnswer fails checkRoleplayCloze`);
+            }
           }
+          for (const f of ["goodReply", "badReply", "note"]) {
+            if (typeof t[f] !== "string" || !t[f].trim()) {
+              errors.push(`Roleplay ${sc.id} turn ${tidx} missing ${f}`);
+            }
+          }
+          scanTokens(t.goodReply, isRpCore);
+          scanTokens(t.badReply, isRpCore);
+          scanTokens(t.note, isRpCore);
         } else {
           errors.push(`Roleplay ${sc.id} turn ${tidx} unknown kind ${t.kind}`);
         }
-        scanTokens(t.npcLine, zoneId === "dorf" || zoneId === "mine");
-        scanTokens(t.template, zoneId === "dorf" || zoneId === "mine");
-        scanTokens(t.hint, zoneId === "dorf" || zoneId === "mine");
+        scanTokens(t.npcLine, isRpCore);
+        scanTokens(t.template, isRpCore);
+        scanTokens(t.hint, isRpCore);
       });
     }
-    scanTokens(sc.setting, zoneId === "dorf" || zoneId === "mine");
   });
 }
 

@@ -179,7 +179,7 @@
               "text": "Lassen Sie uns jetzt trinken gehen!",
               "quality": "awkward",
               "reply": "Warum siezt du mich denn plötzlich? Geht's dir gut?",
-              "note": "Ihr seid Freunde ('du')—das formelle 'Sie' passt hier nicht."
+              "note": "Ihr seid Freunde ('du') – das formelle 'Sie' passt hier nicht."
             },
             {
               "text": "Erst trinken ist besser für mich.",
@@ -236,7 +236,7 @@
             {
               "text": "Wo liegt die Bahnhof hier?",
               "quality": "awkward",
-              "reply": "Der Bahnhof liegt dort vorn—es heißt übrigens 'der Bahnhof'.",
+              "reply": "Der Bahnhof liegt dort vorn – es heißt übrigens 'der Bahnhof'.",
               "note": "Falscher Artikel ('der Bahnhof') und ohne höfliche Ansprache."
             },
             {
@@ -275,7 +275,7 @@
               "text": "Danke sehr, dir auch schönen Tag!",
               "quality": "awkward",
               "reply": "Gern... und einen schönen Tag für Sie.",
-              "note": "Vorher wurde gesiezt—'dir' passt nicht zu Herrn Weber."
+              "note": "Vorher wurde gesiezt – 'dir' passt nicht zu Herrn Weber."
             },
             {
               "text": "Danke schön, tschüss!",
@@ -329,8 +329,8 @@
             "Größe"
           ],
           "displayAnswer": "Nummer",
-          "goodReply": "Ja, einen Moment—ich schaue sofort nach! Ah, da ist noch genau einer!",
-          "badReply": "Entschuldigung, was suchen Sie genau—eine Nummer größer?",
+          "goodReply": "Ja, einen Moment – ich schaue sofort nach! Ah, da ist noch genau einer!",
+          "badReply": "Entschuldigung, was suchen Sie genau – eine Nummer größer?",
           "note": "Im Kleiderladen fragt man nach 'eine Nummer größer' oder 'eine Größe größer'."
         },
         {
@@ -374,7 +374,7 @@
             {
               "text": "Ich habe noch nichts geplant. Hast du eine gute Idee?",
               "quality": "best",
-              "reply": "Ja! Das Wetter soll sonnig sein—wollen wir an den See fahren?",
+              "reply": "Ja! Das Wetter soll sonnig sein – wollen wir an den See fahren?",
               "note": "Natürliche Reaktion mit korrektem Perfekt ('habe ... geplant')."
             },
             {
@@ -409,7 +409,7 @@
           "npcLine": "Sollen wir morgen schon um neun Uhr mit dem Fahrrad losfahren?",
           "options": [
             {
-              "text": "Neun Uhr ist mir ehrlich gesagt ein bisschen zu früh—geht auch zehn Uhr?",
+              "text": "Neun Uhr ist mir ehrlich gesagt ein bisschen zu früh – geht auch zehn Uhr?",
               "quality": "best",
               "reply": "Klar, zehn Uhr ist auch völlig entspannt! Dann bis morgen früh!",
               "note": "Höflicher Gegenvorschlag unter Freunden."
@@ -517,7 +517,7 @@
           "npcLine": "Hey, warum ist die Liste noch nicht in meinem Postfach? Ich brauche die Zahlen gleich!",
           "options": [
             {
-              "text": "Oh, ich glaube, da haben wir uns missverstanden—ich dachte, wir prüfen sie erst heute zusammen.",
+              "text": "Oh, ich glaube, da haben wir uns missverstanden – ich dachte, wir prüfen sie erst heute zusammen.",
               "quality": "best",
               "reply": "Ach so! Dann habe ich das gestern falsch notiert. Kein Stress!",
               "note": "Ruhige, konstruktive Reaktion ohne Schuldzuweisung ('haben uns missverstanden')."
@@ -565,7 +565,7 @@
             {
               "text": "Ja, das klingt eine gute Idee für mich.",
               "quality": "awkward",
-              "reply": "Cool—übrigens sagt man 'klingt nach einer guten Idee'. Bis gleich!",
+              "reply": "Cool – übrigens sagt man 'klingt nach einer guten Idee'. Bis gleich!",
               "note": "'klingen' verlangt 'nach + Dativ': klingt nach einer guten Idee."
             },
             {
@@ -692,13 +692,13 @@
             "wäre"
           ],
           "displayAnswer": "Wäre",
-          "goodReply": "Natürlich! Hier ist gleich die neue Schlüsselkarte für Zimmer 12.",
+          "goodReply": "Natürlich! Ich mache Ihnen sofort Zimmer 12 fertig.",
           "badReply": "Wie bitte? Möchten Sie direkt in Zimmer 12 umziehen?",
           "note": "'Wäre es möglich, dass ...?' ist eine elegante B1-Bitte."
         },
         {
           "kind": "choice",
-          "npcLine": "Hier ist der Schlüssel für Zimmer 12. Kann ich Ihnen mit dem Gepäck helfen?",
+          "npcLine": "Hier ist die neue Schlüsselkarte für Zimmer 12. Kann ich Ihnen mit dem Gepäck helfen?",
           "options": [
             {
               "text": "Vielen Dank, aber meinen kleinen Koffer trage ich leicht selbst.",
@@ -709,7 +709,7 @@
             {
               "text": "Nein, mein kleines Koffer ist gar nicht schwer.",
               "quality": "awkward",
-              "reply": "Gern—übrigens heißt es „der Koffer“. Einen schönen, ruhigen Abend noch!",
+              "reply": "Gern – übrigens heißt es „der Koffer“. Einen schönen, ruhigen Abend noch!",
               "note": "Falscher Genus ('der Koffer' → mein kleiner Koffer)."
             },
             {
@@ -765,13 +765,13 @@
             "Ratschlag"
           ],
           "displayAnswer": "Tipp",
-          "goodReply": "Klar! Schreib zuerst im Kopf die Antwort, bevor du sie aussprichst—und übe jeden Tag fünf Minuten.",
-          "badReply": "Was genau möchtest du von mir haben—einen Tipp?",
+          "goodReply": "Klar! Schreib zuerst im Kopf die Antwort, bevor du sie aussprichst – und übe jeden Tag fünf Minuten.",
+          "badReply": "Was genau möchtest du von mir haben – einen Tipp?",
           "note": "Man gibt jemandem 'einen Tipp' oder 'einen Ratschlag'."
         },
         {
           "kind": "choice",
-          "npcLine": "Mach dir keine Sorgen—wenn wir nächste Woche zusammen lernen, üben wir einfach zwanzig Minuten Dialoge!",
+          "npcLine": "Mach dir keine Sorgen – wenn wir nächste Woche zusammen lernen, üben wir einfach zwanzig Minuten Dialoge!",
           "options": [
             {
               "text": "Vielen Dank, das motiviert mich wirklich sehr!",
@@ -890,7 +890,7 @@
             {
               "text": "Nein, das ist eine unmögliche Idee, wir sind nicht bereit.",
               "quality": "awkward",
-              "reply": "Hm, etwas konstruktiver bitte—was fehlt Ihnen konkret bis morgen?",
+              "reply": "Hm, etwas konstruktiver bitte – was fehlt Ihnen konkret bis morgen?",
               "note": "Zu schroff abgelehnt ohne Gegenargument."
             },
             {
@@ -952,7 +952,7 @@
           ],
           "displayAnswer": "wäre",
           "goodReply": "Verstehe. Darf ich kurz fragen, warum Sie diese Verlängerung brauchen?",
-          "badReply": "Bitte formulieren Sie Ihre Bitte etwas klarer—wie wäre es hilfreich?",
+          "badReply": "Bitte formulieren Sie Ihre Bitte etwas klarer – wie wäre es hilfreich?",
           "note": "'Es wäre hilfreich, wenn ...' ist höflicher als ein direkter Wunsch."
         },
         {
@@ -1029,7 +1029,7 @@
         },
         {
           "kind": "cloze",
-          "npcLine": "Ich bin ehrlich gesagt ziemlich froh—da ist nämlich ein Geschenk für meine Mutter drin.",
+          "npcLine": "Ich bin ehrlich gesagt ziemlich froh – da ist nämlich ein Geschenk für meine Mutter drin.",
           "template": "Wenn ich das früher gewusst ___, hätte ich es dir natürlich sofort vor die Tür gestellt!",
           "hint": "Hilfsverb für den Konjunktiv II der Vergangenheit ('gewusst ...').",
           "accepted": [
@@ -1043,8 +1043,8 @@
         },
         {
           "kind": "cloze",
-          "npcLine": "Übrigens, du siehst heute ziemlich erschöpft aus—hattest du viel Stress auf der Arbeit?",
-          "template": "___ gesagt, ja—die letzten drei Tage waren wirklich ziemlich anstrengend.",
+          "npcLine": "Übrigens, du siehst heute ziemlich erschöpft aus – hattest du viel Stress auf der Arbeit?",
+          "template": "___ gesagt, ja – die letzten drei Tage waren wirklich ziemlich anstrengend.",
           "hint": "Typische B1+-Gesprächseinleitung ('... gesagt').",
           "accepted": [
             "Ehrlich",
@@ -1054,7 +1054,7 @@
           ],
           "displayAnswer": "Ehrlich",
           "goodReply": "Dann leg heute Abend unbedingt die Füße hoch! Bis morgen!",
-          "badReply": "Wie meinst du das? Auf jeden Fall tut es mir leid—ruh dich heute Abend gut aus!",
+          "badReply": "Wie meinst du das? Auf jeden Fall tut es mir leid – ruh dich heute Abend gut aus!",
           "note": "'Ehrlich gesagt' leitet offene Antworten elegant auf Position 1 ein."
         }
       ]
@@ -1110,7 +1110,7 @@
         },
         {
           "kind": "cloze",
-          "npcLine": "Den defekten Schirm können Sie behalten oder entsorgen—Sie müssen ihn nicht zurücksenden.",
+          "npcLine": "Den defekten Schirm können Sie behalten oder entsorgen – Sie müssen ihn nicht zurücksenden.",
           "template": "Vielen Dank! ___ das Paket vor Freitag ankommt, klappt alles wunderbar.",
           "hint": "Konjunktion für eine Bedingung ('... das Paket ankommt').",
           "accepted": [
@@ -1138,7 +1138,7 @@
       "turns": [
         {
           "kind": "choice",
-          "npcLine": "Hey! Ich feiere am Samstag meinen Geburtstag in der kleinen Kneipe am Fluss—kommst du auch?",
+          "npcLine": "Hey! Ich feiere am Samstag meinen Geburtstag in der kleinen Kneipe am Fluss – kommst du auch?",
           "options": [
             {
               "text": "Wie lieb, dass du fragst! Leider kann ich am Samstag nicht, weil meine Familie zu Besuch kommt.",
@@ -1175,7 +1175,7 @@
         },
         {
           "kind": "cloze",
-          "npcLine": "Übrigens, falls deine Geschwister am Samstag noch etwas unternehmen wollen—der Weihnachtsmarkt öffnet schon!",
+          "npcLine": "Übrigens, falls deine Geschwister am Samstag noch etwas unternehmen wollen – der Weihnachtsmarkt öffnet schon!",
           "template": "Danke für den Hinweis! Ich wünsche dir ___ eine unvergessliche Feier!",
           "hint": "Adverb als Gegensatz zu „obwohl ich nicht kommen kann“ („Ich wünsche dir ... eine Feier!“).",
           "accepted": [
@@ -1186,7 +1186,7 @@
           ],
           "displayAnswer": "trotzdem",
           "goodReply": "Danke dir! Und richte deiner Familie liebe Grüße aus!",
-          "badReply": "Hä? Na ja, danke auf jeden Fall—und am Mittwoch stoßen wir dann nachträglich an!",
+          "badReply": "Hä? Na ja, danke auf jeden Fall – und am Mittwoch stoßen wir dann nachträglich an!",
           "note": "'trotzdem' drückt freundlich aus, dass man trotz Absage an jemanden denkt."
         }
       ]
@@ -1225,7 +1225,7 @@
         },
         {
           "kind": "cloze",
-          "npcLine": "Also sechzig Rollen am Freitag und vierzig am Dienstag—bleibt es dann beim gleichen Preis?",
+          "npcLine": "Also sechzig Rollen am Freitag und vierzig am Dienstag – bleibt es dann beim gleichen Preis?",
           "template": "Um die Sache fair zu regeln, lassen Sie uns einen ___ finden, mit dem beide Seiten zufrieden sind.",
           "hint": "Einvernehmliche Lösung in der Mitte ('einen ... finden').",
           "accepted": [
@@ -1235,7 +1235,7 @@
             "Konsens"
           ],
           "displayAnswer": "Kompromiss",
-          "goodReply": "Einverstanden—wir berechnen den zweiten Versand nicht extra, wenn der Stückpreis bleibt!",
+          "goodReply": "Einverstanden – wir berechnen den zweiten Versand nicht extra, wenn der Stückpreis bleibt!",
           "badReply": "Welche Art von Einigung schlagen Sie denn genau vor?",
           "note": "'einen Kompromiss finden' ist ein zentraler B1+-Begriff."
         },

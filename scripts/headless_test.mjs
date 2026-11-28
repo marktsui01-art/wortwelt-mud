@@ -863,10 +863,19 @@ check("Alter Friedhof schauen displays locked gate hint in day & night before to
   if (game.state.combat) run("fliehen");
   game.state.roomId = "alter_friedhof";
   run("tor öffnen");
-  const afterOpen = run("schauen");
+  const afterNightOpen = run("schauen");
   if (game.state.combat) run("fliehen");
   game.state.world.timeOfDay = "tag";
-  return dayOut.includes("tor öffnen") && nightOut.includes("tor öffnen") && !afterOpen.includes("noch verriegelt");
+  game.state.roomId = "alter_friedhof";
+  const afterDayOpen = run("schauen");
+  return (
+    dayOut.includes("tor öffnen") &&
+    nightOut.includes("tor öffnen") &&
+    !afterNightOpen.includes("tor öffnen") &&
+    afterNightOpen.includes("offenen schmiedeeisernen Tor") &&
+    !afterDayOpen.includes("tor öffnen") &&
+    afterDayOpen.includes("steht weit offen")
+  );
 })());
 check("Konrad Tier 2 glimmererz quest requires 320g forging fee without consuming ore when short", (() => {
   game.state.roomId = "schmiede";
@@ -934,7 +943,7 @@ check("Rollenspiel-Dialog supports choice/cloze/umlaut folding, mood, SRS, prese
     srsCard?.lapses === 1
   );
 })());
-check("Torch burns 12 dark steps, warns, auto-lights spares, goes dark when out, and Sturmlaterne (300g) never burns out", (() => {
+check("Torch burns full 12 dark steps, warns accurately, auto-lights spares, goes dark on step 13, saves/waits cleanly, and Sturmlaterne (300g) never burns out", (() => {
   const it = game.data.items;
   if (it.fackel.price !== 25 || it.laterne.price !== 300) return false;
   game.state.inventory = game.state.inventory.filter((id) => id !== "fackel" && id !== "laterne");
@@ -945,35 +954,54 @@ check("Torch burns 12 dark steps, warns, auto-lights spares, goes dark when out,
   game.state.defeatedEnemies.push("dunkler_stollen", "verlassene_kammer", "lorenkreuzung");
   game.state.inventory.push("fackel", "fackel");
 
-  // Enter dark cave (consumes 1 fackel -> 12 charges -> 11 remaining)
+  // Step 1: Enter dark cave (lights 1st fackel at 12 charges -> 11 further steps)
   game.state.roomId = "mineneingang";
-  run("o"); // dunkler_stollen (11 left)
-  const litStart = game.state.torchCharges === 11 && game.state.inventory.filter((x) => x === "fackel").length === 1;
+  run("o");
+  const litStart = game.state.torchCharges === 12 && game.state.inventory.filter((x) => x === "fackel").length === 1;
 
-  // Step down to 3 remaining (warning), then burn out at 0 and auto-light spare fackel
-  game.state.torchCharges = 4;
-  const warn3 = run("w"); // back to mineneingang (tag) -> Wait: mineneingang is NOT dark! Step to dark room!
+  // Step 2: Blocked exit must not consume torchCharges
+  run("n"); // invalid/no exit in dunkler_stollen
+  const noBurnBlocked = game.state.torchCharges === 12;
+
+  // Step down through warnings: 5 -> 4 (3 left), 2 -> 1 (last lit step!)
+  game.state.torchCharges = 5;
   game.state.roomId = "mineneingang";
-  const warn3Dark = run("o"); // 4 -> 3!
-  game.state.torchCharges = 1;
+  const warn3Dark = run("o"); // 5 -> 4
+  game.state.torchCharges = 2;
   game.state.roomId = "mineneingang";
-  const autoSwapOut = run("o"); // 1 -> 0 -> spare auto-lights -> 12 charges, 0 fackel spares left!
+  const step12Out = run("o"); // 2 -> 1: still lit on step 12!
+  const step12Lit = game.state.torchCharges === 1 && game.stateMod.hasLight() && step12Out.includes("warmen Schein") && step12Out.includes("verglimmt");
+
+  // Step 13 with spare fackel -> burns out 1 -> 0 -> spare auto-lights to 12
+  game.state.roomId = "mineneingang";
+  const autoSwapOut = run("o");
   const swappedOk = game.state.torchCharges === 12 && !game.state.inventory.includes("fackel") && autoSwapOut.includes("zündest sofort eine neue");
 
-  // Burn last torch out -> becomes pitch dark
+  // Step 13 on last torch -> 1 -> 0 -> pitch dark
   game.state.torchCharges = 1;
   game.state.roomId = "mineneingang";
   const burnOutMsg = run("o");
   const nowDark = game.state.torchCharges === 0 && !game.stateMod.hasLight() && burnOutMsg.includes("stockdunkel");
 
+  // Save/load JSON preserves torchCharges & waiting into night at muehlenteich lights unlit fackel
+  game.state.inventory.push("fackel");
+  game.state.torchCharges = 0;
+  game.state.roomId = "muehlenteich";
+  game.state.world.timeOfDay = "tag";
+  const waitOut = run("warte bis nacht");
+  const waitLitOk = game.state.torchCharges === 12 && waitOut.includes("zündest eine Fackel");
+  const roundtrip = game.importSaveJson(game.exportSaveJson());
+  const roundtripOk = roundtrip.ok && game.state.torchCharges === 12;
+
   // Permanent Sturmlaterne stays lit without torchCharges
+  game.state.torchCharges = 0;
+  game.state.world.timeOfDay = "tag";
   game.state.inventory.push("laterne");
   game.state.roomId = "mineneingang";
   const lanternOut = run("o");
   const lanternOk = game.stateMod.hasLight() && game.state.torchCharges === 0 && lanternOut.includes("warmen Schein");
 
-  void warn3;
-  return litStart && warn3Dark.includes("noch 3 Schritte") && swappedOk && nowDark && lanternOk;
+  return litStart && noBurnBlocked && warn3Dark.includes("noch 3 weitere Schritte") && step12Lit && swappedOk && nowDark && waitLitOk && roundtripOk && lanternOk;
 })());
 check("glockenkrypta switches to cleared prose after defeat and reverts when bounty respawns Kellerwächter", (() => {
   if (!game.state.inventory.includes("laterne")) game.state.inventory.push("laterne");
@@ -1041,6 +1069,105 @@ check("examine targets switch to resolvedText after puzzle/item/defeat resolutio
     runenBefore.includes("speisen die Rüstung des Wächters") &&
     runenAfter.includes("schweben friedlich")
   );
+})());
+
+check("Duplicate Sturmlaterne purchase is blocked and marked Im Besitz", (() => {
+  game.state.roomId = "schmiede";
+  game.state.gold = 900;
+  if (!game.state.inventory.includes("laterne")) game.state.inventory.push("laterne");
+  const countBefore = game.state.inventory.filter((x) => x === "laterne").length;
+  const shopOut = run("laden");
+  const buyOut = run("kaufen laterne");
+  const countAfter = game.state.inventory.filter((x) => x === "laterne").length;
+  return (
+    shopOut.includes("Sturmlaterne (300 Gold) [Im Besitz]") &&
+    buyOut.includes("besitzt die Sturmlaterne bereits") &&
+    game.state.gold === 900 &&
+    countAfter === countBefore
+  );
+})());
+check("schatzkammer_dorf switches prose after bell pickup and glockenturm re-entry shows resolvedDesc instead of shortDesc", (() => {
+  if (!game.state.inventory.includes("laterne")) game.state.inventory.push("laterne");
+  game.state.roomId = "schatzkammer_dorf";
+  game.state.takenItems["schatzkammer_dorf:bronzeglocke"] = false;
+  const beforeBell = run("schauen");
+  game.state.takenItems["schatzkammer_dorf:bronzeglocke"] = true;
+  const afterBell = run("schauen");
+
+  game.state.roomId = "glockenturm";
+  game.state.world.timeOfDay = "tag";
+  game.state.world.roomFlags.bellRestored = false;
+  delete game.state.visitedPhase["glockenturm:tag:r0"];
+  run("schauen"); // visit base variant
+  game.state.roomId = "dorfkapelle";
+  game.state.world.roomFlags.bellRestored = true;
+  game.state.roomId = "glockenturm";
+  const reentryOut = run("schauen");
+  return (
+    beforeBell.includes("ruht endlich die glänzende Bronzeglocke") &&
+    afterBell.includes("leere Eichenpodest") &&
+    reentryOut.includes("hängt wieder stolz")
+  );
+})());
+check("Rollenspiel 0/3 failure pays 0 gold without celebration, handles dash cloze, and suggests rollenspiel command", (() => {
+  game.state.roomId = "taverne";
+  game.state.srs = { cards: {}, reviews: 0 };
+  const goldBefore = game.state.gold;
+  run("rollenspiel");
+  let lastOut = "";
+  let guard = 0;
+  while (game.state.roleplayGame && guard++ < 6) {
+    const rp = game.state.roleplayGame;
+    const t = rp.turns[rp.index];
+    if (t.kind === "choice") {
+      const awkIdx = t.options.findIndex((o) => o.quality === "awkward") + 1;
+      lastOut = run(String(awkIdx));
+    } else {
+      lastOut = run("absichtlich falsch");
+    }
+  }
+  const turmCloze = game.data.roleplayDecks.turm.find((s) => s.id === "rp_turm_03").turns[2];
+  const dashClozeOk = game.roleplayMod.checkRoleplayCloze(
+    turmCloze,
+    "Ehrlich gesagt, ja - die letzten drei Tage waren wirklich ziemlich anstrengend."
+  );
+  const typoOut = run("rolenspiel");
+  return (
+    game.state.roleplayGame === null &&
+    game.state.gold === goldBefore &&
+    !lastOut.includes("🎉") &&
+    lastOut.includes("gescheitert") &&
+    dashClozeOk &&
+    typoOut.includes("rollenspiel")
+  );
+})());
+check("Dictionary lookupWord accurately resolves inflected/anti-collision words and untersuche anschlagbrett shows torch hint", (() => {
+  const checks = [
+    ["leisten", "leisten"],
+    ["wäre", "sein"],
+    ["hätte", "haben"],
+    ["dachte", "denken"],
+    ["lädt", "laden"],
+    ["tüte", "Tüte"],
+    ["küche", "Küche"],
+    ["tipp", "Tipp"],
+    ["buchen", "buchen"],
+    ["seiten", "Seite"],
+    ["schön", "schön"],
+    ["klingt", "klingen"],
+    ["neun", "neun"],
+    ["schade", "schade"],
+    ["längst", "längst"],
+    ["dialog", "Dialog"],
+    ["heute", "heute"]
+  ];
+  const glossOk = checks.every(([word, expectedSub]) => {
+    const entry = game.lookupWord(word);
+    return entry && entry.lemma.includes(expectedSub);
+  });
+  game.state.roomId = "marktplatz";
+  const abOut = run("untersuche anschlagbrett");
+  return glossOk && abOut.includes("Anschlagbrett") && abOut.includes("Fackel") && abOut.includes("Dorf-Aufträge");
 })());
 
 const ms = (performance.now() - t0).toFixed(1);

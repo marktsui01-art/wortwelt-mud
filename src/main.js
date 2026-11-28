@@ -24,7 +24,7 @@ import {
 import { track, exportTelemetryJsonl } from "./telemetry.js";
 import { ensureBounties } from "./bounty.js";
 import { abortTypingGame } from "./typing_game.js";
-import { abortRoleplayGame } from "./roleplay_game.js";
+import { abortRoleplayGame, handleRoleplayCommand } from "./roleplay_game.js";
 
 async function loadJson(path) {
   const res = await fetch(path);
@@ -229,7 +229,13 @@ async function boot() {
   document.getElementById("btn-save-close").addEventListener("click", closeSaveModal);
   document.getElementById("save-modal-backdrop").addEventListener("click", closeSaveModal);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeSaveModal();
+    if (e.key !== "Escape") return;
+    const modal = document.getElementById("save-modal");
+    if (modal && !modal.classList.contains("hidden")) {
+      closeSaveModal();
+    } else if (state.roleplayGame) {
+      handleRoleplayCommand("abbrechen");
+    }
   });
 
   document.getElementById("btn-save-export").addEventListener("click", () => {

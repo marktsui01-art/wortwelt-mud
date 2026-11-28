@@ -43,7 +43,7 @@ export function foldUmlauts(str) {
     .replace(/ß/g, "ss");
 }
 
-function createDefaultRoomFlags() {
+export function createDefaultRoomFlags() {
   return {
     mineShortcutOpen: false,
     mineCartCleared: false,

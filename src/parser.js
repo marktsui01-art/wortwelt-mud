@@ -52,7 +52,7 @@ function getQuestSummary(q) {
       return "Du hast den Kellerschlüssel! Finde die verschlossene Falltür im Dorf.";
     }
     if (state.world.roomFlags.clueChronikRead) {
-      return "Die Chronik deutet auf den Mühlenteich um Mitternacht—untersuche ihn nachts genau!";
+      return "Die Chronik deutet auf den Mühlenteich um Mitternacht – untersuche ihn nachts genau!";
     }
   }
   return q.summary;
@@ -183,12 +183,31 @@ function advanceTimePhase(reason = "moves") {
   track("time_shift", { timeOfDay: w.timeOfDay, dayCount: w.dayCount, reason });
 }
 
-function isResolvedDescActive(room) {
-  const rd = room?.resolvedDesc;
-  if (!rd) return false;
-  if (rd.flag) return !!state.world.roomFlags[rd.flag];
-  if (rd.defeatedEnemy) return !getEffectiveEnemyId(room);
-  return false;
+function resolveRoomDesc(room, isNight) {
+  const entries = Array.isArray(room?.resolvedDesc)
+    ? room.resolvedDesc
+    : room?.resolvedDesc
+      ? [room.resolvedDesc]
+      : [];
+  for (let idx = 0; idx < entries.length; idx++) {
+    const rd = entries[idx];
+    const hasCond = !!(rd && (rd.flag || rd.takenItem || rd.defeatedEnemy));
+    if (!hasCond) continue;
+    if (rd.flag && !state.world.roomFlags[rd.flag]) continue;
+    if (rd.takenItem && !state.takenItems[rd.takenItem]) continue;
+    if (rd.defeatedEnemy && getEffectiveEnemyId(room)) continue;
+    if (isNight && rd.nightClearedText && !getEffectiveEnemyId(room)) {
+      return { text: rd.nightClearedText, variantKey: "r" + idx + "nc" };
+    }
+    if (isNight && rd.nightText) {
+      return { text: rd.nightText, variantKey: "r" + idx + "n" };
+    }
+    return { text: rd.text, variantKey: "r" + idx };
+  }
+  return {
+    text: isNight && room.nightDesc ? room.nightDesc : room.desc,
+    variantKey: "base"
+  };
 }
 
 function resolveNpcTopic(npc, topicKey) {
@@ -218,7 +237,8 @@ export function describeRoom(full = false) {
   const room = data.rooms[state.roomId];
   const isNight = state.world.timeOfDay === "nacht";
   const isDark = !!((room.dark || (room.nightDark && isNight)) && !hasLight());
-  const phaseKey = `${room.id}:${state.world.timeOfDay}`;
+  const resolved = resolveRoomDesc(room, isNight);
+  const phaseKey = `${room.id}:${state.world.timeOfDay}:${resolved.variantKey}`;
   const seenThisPhase = !!state.visitedPhase[phaseKey];
   state.visitedPhase[phaseKey] = true;
 
@@ -229,12 +249,7 @@ export function describeRoom(full = false) {
     if (room.dark || (room.nightDark && isNight)) {
       log("🔥 Dein Licht wirft einen warmen Schein über den Weg.", "log-system");
     }
-    const baseDesc = isResolvedDescActive(room)
-      ? room.resolvedDesc.text
-      : isNight && room.nightDesc
-        ? room.nightDesc
-        : room.desc;
-    const text = !full && seenThisPhase && room.shortDesc ? room.shortDesc : baseDesc;
+    const text = !full && seenThisPhase && room.shortDesc ? room.shortDesc : resolved.text;
     log(text, "log-room");
   }
 
@@ -296,7 +311,7 @@ export function describeRoom(full = false) {
       (!enemy.aggroNightOnly || state.world.timeOfDay === "nacht") &&
       state.level >= (enemy.targetLevel || 1) + 3
     ) {
-      log(`⚠️ ${enemy.name} lauert hier—knurrt aber respektvoll und wagt bei deiner Stärke keinen sofortigen Angriff.`, "log-warn");
+      log(`⚠️ ${enemy.name} lauert hier – knurrt aber respektvoll und wagt bei deiner Stärke keinen sofortigen Angriff.`, "log-warn");
     } else if (effAggro === "territorial") {
       log(`⚠️ Gefahr (territorial): ${enemy.name} lauert hier und bewacht sein Revier (\`angreifen\` oder Vorräte anrühren)!`, "log-warn");
     } else if (effAggro === "aggressive") {
@@ -403,7 +418,7 @@ export function parseCommand(rawInput) {
     }
     if (applyPlayerCommand(trimmed)) return;
     if (["n", "s", "o", "w", "u", "h", "nord", "norden", "sued", "sueden", "ost", "osten", "west", "westen", "hoch", "unten"].includes(folded)) {
-      log("Im Kampf kannst du nicht einfach weitergehen—nutze `fliehen`, um dich zurückzuziehen!", "log-warn");
+      log("Im Kampf kannst du nicht einfach weitergehen – nutze `fliehen`, um dich zurückzuziehen!", "log-warn");
       return;
     }
     track("command", { raw: trimmed, unknown: true, inCombat: true });
@@ -546,7 +561,13 @@ export function parseCommand(rawInput) {
     if (abilitiesStr) log(`🛡️ Aktive Fähigkeiten (${curWeapon.name}): ${abilitiesStr}`, "log-system");
     if (state.bonusAtk > 0) log(`✨ Bonus-Schaden: +${state.bonusAtk} ATK`, "log-system");
     if (state.torchCharges > 0 && !state.inventory.includes("laterne")) {
-      log(`🔥 Brennende Fackel: noch ${state.torchCharges} Schritte Licht`, "log-system");
+      const rem = Math.max(0, state.torchCharges - 1);
+      log(
+        rem === 0
+          ? "🔥 Brennende Fackel: verglimmt bald (erlischt im nächsten dunklen Raum)"
+          : `🔥 Brennende Fackel: noch ${rem} ${rem === 1 ? "Schritt" : "Schritte"} Licht`,
+        "log-system"
+      );
     }
     if (state.playerPoisonTurns > 0) log(`☠️ Vergiftet (noch ${state.playerPoisonTurns} Runden)`, "log-danger");
     return;
@@ -688,6 +709,7 @@ export function parseCommand(rawInput) {
       return;
     }
     advanceTimePhase("wait");
+    consumeLightOnDarkStep(data.rooms[state.roomId]);
     saveState();
     describeRoom(true);
     renderHud();
@@ -777,7 +799,7 @@ export function parseCommand(rawInput) {
       }
     } else {
       state.chimeSequence = [];
-      log("💥 Ein dumpfer Ton ertönt—die Reihenfolge stimmt nicht! Alle Reliefs springen zurück (lies die 3 Hinweise aus Rathaus, Bücherei und Kapelle).", "log-warn");
+      log("💥 Ein dumpfer Ton ertönt – die Reihenfolge stimmt nicht! Alle Reliefs springen zurück (lies die 3 Hinweise aus Rathaus, Bücherei und Kapelle).", "log-warn");
     }
     saveState();
     renderHud();
@@ -895,6 +917,8 @@ export function parseCommand(rawInput) {
       return;
     }
     if (state.roomId === "marktplatz" && target.includes("anschlagbrett")) {
+      const ab = activeExamine.anschlagbrett;
+      if (ab) log(`🔍 ${ab.label}: ${resolveExamineText(ab)}`, "log-room");
       listBounties();
       return;
     }
@@ -991,7 +1015,7 @@ export function parseCommand(rawInput) {
     log(`🛒 ${shopTitle}:`, "log-room-title");
     room.shop.forEach((id) => {
       const it = data.items[id];
-      const owned = state.ownedWeapons.includes(id) ? " [Im Besitz]" : "";
+      const owned = state.ownedWeapons.includes(id) || (id === "laterne" && state.inventory.includes("laterne")) ? " [Im Besitz]" : "";
       log(`- ${it.name} (${it.price} Gold)${owned}: ${it.desc}`, "log-room");
     });
     log("Tippe `kaufen [name]` oder `rüste [waffe]`.", "log-system");
@@ -1019,6 +1043,10 @@ export function parseCommand(rawInput) {
       log(`Du rüstest ${item.name} wieder aus.`, "log-success");
       saveState();
       renderHud();
+      return;
+    }
+    if (foundId === "laterne" && state.inventory.includes("laterne")) {
+      log("Du besitzt die Sturmlaterne bereits – sie brennt dauerhaft und braucht keinen Nachschub.", "log-system");
       return;
     }
     if (state.gold < item.price) {
@@ -1333,7 +1361,7 @@ export function parseCommand(rawInput) {
 const KNOWN_COMMANDS = [
   "schauen", "schau", "untersuchen", "sprich mit", "frag", "brett", "auftrag", "nimm",
   "oeffne", "essen", "kaufen", "laden", "rueste", "ueben", "tippen", "abschreiben",
-  "schreiben", "typeracer", "ruhen", "beten", "warten", "entgiften",
+  "schreiben", "typeracer", "rollenspiel", "dialog", "gespraech", "ruhen", "beten", "warten", "entgiften",
   "rekrutiere", "entlasse", "angreifen", "trinken", "gegengift", "schleifoel", "kraeutertee",
   "inventar", "aufgaben", "spielstand", "speichern", "fortsetzen", "hilfe"
 ];
@@ -1539,25 +1567,28 @@ function consumeLightOnDarkStep(room) {
     state.inventory.splice(idx, 1);
     state.torchCharges = TORCH_MAX_CHARGES;
     log(`🔥 Du zündest eine Fackel an (${TORCH_MAX_CHARGES} Schritte Licht).`, "log-system");
+    return;
   }
 
   state.torchCharges = Math.max(0, (state.torchCharges || 0) - 1);
-  if (state.torchCharges === 3) {
-    log("🔥 Deine Fackel flackert schwach (noch 3 Schritte Licht)!", "log-warn");
+  if (state.torchCharges === 4) {
+    log("🔥 Deine Fackel flackert schwach (noch 3 weitere Schritte Licht)!", "log-warn");
+  } else if (state.torchCharges === 2) {
+    log("🔥 Deine Fackel brennt fast herunter (noch 1 weiterer Schritt Licht)!", "log-warn");
   } else if (state.torchCharges === 1) {
-    log("🔥 Deine Fackel brennt fast herunter (noch 1 Schritt Licht)!", "log-warn");
+    log("🔥 Deine Fackel verglimmt – im nächsten dunklen Raum erlischt sie!", "log-warn");
   } else if (state.torchCharges === 0) {
     const spareIdx = state.inventory.indexOf("fackel");
     if (spareIdx !== -1) {
       state.inventory.splice(spareIdx, 1);
       state.torchCharges = TORCH_MAX_CHARGES;
       log(
-        `🔥 Deine Fackel erlischt—du zündest sofort eine neue aus deiner Tasche an (${TORCH_MAX_CHARGES} Schritte Licht).`,
+        `🔥 Deine Fackel erlischt – du zündest sofort eine neue aus deiner Tasche an (${TORCH_MAX_CHARGES} Schritte Licht).`,
         "log-system"
       );
     } else {
       log(
-        "🌑 Deine letzte Fackel ist heruntergebrannt! Es wird stockdunkel—kaufe Nachschub oder die Sturmlaterne bei Konrad.",
+        "🌑 Deine letzte Fackel ist heruntergebrannt! Es wird stockdunkel – kaufe Nachschub oder die Sturmlaterne bei Konrad.",
         "log-danger"
       );
     }
@@ -1611,8 +1642,8 @@ export function move(dir) {
   if (state.world.phaseMoves === PHASE_LENGTH_MOVES - 3) {
     log(
       state.world.timeOfDay === "tag"
-        ? "🌅 Die Dämmerung beginnt—bald wird es Nacht."
-        : "🌄 Der Horizont wird heller—bald bricht der Tag an.",
+        ? "🌅 Die Dämmerung beginnt – bald wird es Nacht."
+        : "🌄 Der Horizont wird heller – bald bricht der Tag an.",
       "log-system"
     );
   } else if (state.world.phaseMoves >= PHASE_LENGTH_MOVES) {

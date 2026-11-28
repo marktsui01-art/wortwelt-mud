@@ -22,7 +22,7 @@ function shuffleArray(items) {
 }
 
 export function normalizeRoleplayInput(str) {
-  return foldUmlauts(String(str || "").replace(/[.!?,;:„“"']/g, " ").replace(/\s+/g, " "));
+  return foldUmlauts(String(str || "").replace(/[.!?,;:„“"'—–-]/g, " ").replace(/\s+/g, " "));
 }
 
 export function checkRoleplayCloze(turn, rawInput) {
@@ -185,11 +185,11 @@ export function abortRoleplayGame() {
 }
 
 function getMoodGoldMultiplier(mood, maxMood, perfectTurns, totalTurns) {
+  if (mood <= 0) return 0;
   if (mood >= maxMood && perfectTurns >= totalTurns) return 1.2;
   if (mood >= maxMood) return 1.05;
   if (mood === 2) return 0.9;
-  if (mood === 1) return 0.6;
-  return 0.25;
+  return 0.6;
 }
 
 function finishRoleplayGame(aborted = false) {
@@ -204,8 +204,8 @@ function finishRoleplayGame(aborted = false) {
     log(`💬 Rollenspiel „${rp.title}“ abgebrochen.`, "log-system");
   } else if (rp) {
     const mult = getMoodGoldMultiplier(rp.mood, rp.maxMood, rp.perfectTurns, rp.turns.length);
-    const goldEarned = Math.max(10, Math.round(rp.baseGold * mult));
-    state.gold += goldEarned;
+    const goldEarned = mult > 0 ? Math.max(10, Math.round(rp.baseGold * mult)) : 0;
+    if (goldEarned > 0) state.gold += goldEarned;
     recordSrsReview(rp.scenarioId, rp.mood >= rp.maxMood ? "pass" : "fail");
     track("roleplay_complete", {
       zoneId: rp.zoneId,
@@ -216,10 +216,17 @@ function finishRoleplayGame(aborted = false) {
       turns: rp.turns.length,
       gold: goldEarned
     });
-    log(
-      `🎉 Rollenspiel abgeschlossen! Stimmung: ${rp.mood}/${rp.maxMood} • Perfekte Züge: ${rp.perfectTurns}/${rp.turns.length} • +${goldEarned} Gold`,
-      "log-success"
-    );
+    if (goldEarned > 0) {
+      log(
+        `🎉 Rollenspiel abgeschlossen! Stimmung: ${rp.mood}/${rp.maxMood} • Perfekte Züge: ${rp.perfectTurns}/${rp.turns.length} • +${goldEarned} Gold`,
+        "log-success"
+      );
+    } else {
+      log(
+        `💬 Gespräch gescheitert – die Stimmung ist auf 0/${rp.maxMood} gefallen. Keine Goldbelohnung diesmal; versuch es gleich noch einmal!`,
+        "log-warn"
+      );
+    }
   }
 
   state.roleplayGame = null;
@@ -292,6 +299,7 @@ function renderRoleplayGame() {
     footer.appendChild(quitBtn);
 
     el.append(optBox, footer);
+    document.getElementById("cmd-input")?.focus();
   } else {
     const tplEl = document.createElement("div");
     tplEl.className = "rp-template";
@@ -333,6 +341,7 @@ function renderRoleplayGame() {
     input.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         e.preventDefault();
+        e.stopPropagation();
         finishRoleplayGame(true);
       }
     });

@@ -90,24 +90,45 @@ export function lookupWord(rawWord) {
   const key = rawWord.toLowerCase();
   if (data.dictionary[key]) return data.dictionary[key];
 
-  const deUmlaut = (s) => s.replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u");
-  const tryBase = (b) => {
-    for (const form of [b, deUmlaut(b)]) {
-      for (const cand of [form, `${form}en`, `${form}n`, `${form}e`]) {
-        if (data.dictionary[cand]) return data.dictionary[cand];
-      }
-    }
+  // Pass 2: exact-stem suffix matching without de-umlauting so unrelated words don't collide
+  const tryExactStem = (stem, allowFinalE) => {
+    if (data.dictionary[stem]) return data.dictionary[stem];
+    if (data.dictionary[`${stem}en`]) return data.dictionary[`${stem}en`];
+    if (data.dictionary[`${stem}n`]) return data.dictionary[`${stem}n`];
+    if (allowFinalE && data.dictionary[`${stem}e`]) return data.dictionary[`${stem}e`];
     return null;
   };
 
-  const direct = tryBase(key);
-  if (direct) return direct;
+  if (key.length >= 3) {
+    if (data.dictionary[`${key}en`]) return data.dictionary[`${key}en`];
+    if (data.dictionary[`${key}n`]) return data.dictionary[`${key}n`];
+  }
 
   const suffixes = ["ten", "test", "tet", "est", "end", "en", "er", "es", "em", "st", "te", "e", "n", "s", "t"];
+  const blockFinalE = new Set(["ten", "te", "t"]);
   for (const suf of suffixes) {
     if (key.length - suf.length >= 3 && key.endsWith(suf)) {
-      const hit = tryBase(key.slice(0, -suf.length));
+      const hit = tryExactStem(key.slice(0, -suf.length), !blockFinalE.has(suf));
       if (hit) return hit;
+    }
+  }
+
+  // Pass 3: conservative de-umlaut fallback only when the word actually has an umlaut
+  if (/[äöü]/.test(key)) {
+    const deUmlaut = (s) => s.replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u");
+    const tryDeUmlaut = (stem) => {
+      const u = deUmlaut(stem);
+      return data.dictionary[u] || data.dictionary[`${u}en`] || data.dictionary[`${u}n`] || null;
+    };
+    if (key.length >= 5) {
+      const hit = tryDeUmlaut(key);
+      if (hit) return hit;
+    }
+    for (const suf of suffixes) {
+      if (key.length - suf.length >= 4 && key.endsWith(suf)) {
+        const hit = tryDeUmlaut(key.slice(0, -suf.length));
+        if (hit) return hit;
+      }
     }
   }
   return null;
@@ -230,7 +251,8 @@ export function renderHud() {
     const fx = [];
     if (state.playerPoisonTurns > 0) fx.push(`☠️ Vergiftet (${state.playerPoisonTurns} Runden)`);
     if (state.torchCharges > 0 && !state.inventory.includes("laterne")) {
-      fx.push(`🔥 Fackel: ${state.torchCharges} Schritte`);
+      const rem = Math.max(0, state.torchCharges - 1);
+      fx.push(rem === 0 ? "🔥 Fackel: verglimmt" : `🔥 Fackel: ${rem} ${rem === 1 ? "Schritt" : "Schritte"}`);
     }
     if (fx.length) {
       fxBox.textContent = fx.join(" • ");

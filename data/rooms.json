@@ -195,7 +195,7 @@
     "examine": {
       "tagebuch": {
         "label": "Küster-Tagebuch",
-        "text": "Anton hat notiert: „**Morgens** um 7 Uhr hing unsere Bronzeglocke noch im Turm. Kurz danach war sie spurlos verschwunden—im **Rathaus** und in der **Dorfbücherei** liegen die übrigen Zeugenberichte.“"
+        "text": "Anton hat notiert: „**Morgens** um 7 Uhr hing unsere Bronzeglocke noch im Turm. Kurz danach war sie spurlos verschwunden – im **Rathaus** und in der **Dorfbücherei** liegen die übrigen Zeugenberichte.“"
       }
     },
     "enemy": null
@@ -207,11 +207,17 @@
     "zone": "dorf",
     "x": 1,
     "y": 0,
-    "desc": "Hoch oben über den Dächern weht ein kühler Wind durch die offenen Steinbögen. Der schwere Holzbalken in der Mitte ist leer—die alte Bronzeglocke fehlt. Im Osten versperrt die alte Friedhofspforte den Weg.",
-    "resolvedDesc": {
-      "flag": "bellRestored",
-      "text": "Hoch oben über den Dächern weht ein kühler Wind durch die offenen Steinbögen. Die gerettete Bronzeglocke hängt wieder stolz am schweren Holzbalken."
-    },
+    "desc": "Hoch oben über den Dächern weht ein kühler Wind durch die offenen Steinbögen. Der schwere Holzbalken in der Mitte ist leer – die alte Bronzeglocke fehlt. Im Osten versperrt die alte Friedhofspforte den Weg.",
+    "resolvedDesc": [
+      {
+        "flag": "bellRestored",
+        "text": "Hoch oben über den Dächern weht ein kühler Wind durch die offenen Steinbögen. Die gerettete Bronzeglocke hängt wieder stolz am schweren Holzbalken."
+      },
+      {
+        "flag": "friedhofGateOpen",
+        "text": "Hoch oben über den Dächern weht ein kühler Wind durch die offenen Steinbögen. Der schwere Holzbalken in der Mitte ist leer – die alte Bronzeglocke fehlt. Im Osten steht die alte Friedhofspforte offen."
+      }
+    ],
     "shortDesc": "Du stehst hoch oben im offenen Glockenturm über dem Dorf.",
     "exits": {
       "s": "kapelle"
@@ -431,7 +437,13 @@
       }
     },
     "enemy": null,
-    "nightEnemy": "irrlicht"
+    "nightEnemy": "irrlicht",
+    "resolvedDesc": {
+      "flag": "friedhofGateOpen",
+      "text": "Moosbedeckte Grabsteine stehen still unter alten Trauerweiden. Das schmiedeeiserne Tor im Westen steht weit offen Richtung Glockenturm.",
+      "nightText": "Kalter Nebel schleicht nachts über die Gräber. Zwischen den Weiden flackert ein gespenstisches blaues Licht neben dem offenen schmiedeeisernen Tor im Westen!",
+      "nightClearedText": "Kalter Nebel schleicht ruhig über die alten Gräber. Das schmiedeeiserne Tor im Westen steht weit offen Richtung Glockenturm."
+    }
   },
   "alte_scheune": {
     "id": "alte_scheune",
@@ -485,7 +497,7 @@
     "examine": {
       "kornfeld": {
         "label": "Kornfeld",
-        "text": "Hohe gelbe Ähren rascheln leise im Sommerwind—im Süden am Waldrand sieht man Spuren von Wildschweinen."
+        "text": "Hohe gelbe Ähren rascheln leise im Sommerwind – im Süden am Waldrand sieht man Spuren von Wildschweinen."
       }
     },
     "enemy": null
@@ -500,7 +512,7 @@
     "safeWait": true,
     "nightDark": true,
     "desc": "Am stillen Mühlenteich schwimmen zwei weiße Enten zwischen grünem Schilf. Ein alter Holzsteg ragt ins dunkle Wasser, und daneben liegt ein flacher Stein. Hier kannst du ruhig bis zur Nacht `warten`.",
-    "nightDesc": "Im silbernen Mondlicht liegt der Mühlenteich spiegelglatt. Unter dem alten Holzsteg glänzt etwas Metallisches—nicht im Schilf und nicht auf dem Stein!",
+    "nightDesc": "Im silbernen Mondlicht liegt der Mühlenteich spiegelglatt. Unter dem alten Holzsteg glänzt etwas Metallisches – nicht im Schilf und nicht auf dem Stein!",
     "shortDesc": "Du stehst am stillen Mühlenteich (`warten`).",
     "exits": {
       "w": "bauernhof",
@@ -511,7 +523,11 @@
     "examine": {
       "bootssteg": {
         "label": "Holzsteg",
-        "text": "Der alte Holzsteg liegt im hellen Sonnenlicht. Das Wasser glitzert zu stark—in der Nacht sieht man vielleicht genauer (`warten`)."
+        "text": "Der alte Holzsteg liegt im hellen Sonnenlicht. Das Wasser glitzert zu stark – in der Nacht sieht man vielleicht genauer (`warten`).",
+        "resolvedText": {
+          "takenItem": "muehlenteich:kellerschluessel",
+          "text": "Der alte Holzsteg liegt ruhig im Sonnenlicht – den schweren Kellerschlüssel darunter hast du bereits geborgen."
+        }
       },
       "schilf": {
         "label": "Schilf",
@@ -529,19 +545,28 @@
         "grantItem": "kellerschluessel",
         "resolvedText": {
           "takenItem": "muehlenteich:kellerschluessel",
-          "text": "Unter den feuchten Planken des Holzstegs liegt nur noch dunkles Wasser—den schweren Kellerschlüssel hast du bereits geborgen."
+          "text": "Unter den feuchten Planken des Holzstegs liegt nur noch dunkles Wasser – den schweren Kellerschlüssel hast du bereits geborgen."
         }
       },
       "schilf": {
         "label": "Schilf",
-        "text": "Im Schilf raschelt nur ein kleiner Frosch—der Schatz liegt woanders."
+        "text": "Im Schilf raschelt nur ein kleiner Frosch – der Schatz liegt woanders.",
+        "resolvedText": {
+          "takenItem": "muehlenteich:kellerschluessel",
+          "text": "Im Schilf raschelt nur ein kleiner Frosch im Mondlicht."
+        }
       },
       "stein": {
         "label": "Flacher Stein",
         "text": "Auf dem flachen Stein liegt nur feuchtes Moos."
       }
     },
-    "enemy": null
+    "enemy": null,
+    "resolvedDesc": {
+      "takenItem": "muehlenteich:kellerschluessel",
+      "text": "Am stillen Mühlenteich schwimmen zwei weiße Enten zwischen grünem Schilf. Der alte Holzsteg ragt ruhig ins dunkle Wasser, und daneben liegt ein flacher Stein.",
+      "nightText": "Im silbernen Mondlicht liegt der Mühlenteich spiegelglatt und still. Unter dem alten Holzsteg liegt nur noch dunkles Wasser."
+    }
   },
   "wassermuehle": {
     "id": "wassermuehle",
@@ -664,7 +689,7 @@
     "zone": "dorf",
     "x": 4,
     "y": 3,
-    "desc": "Ein hölzernes Schild zeigt nach Osten zur alten Mine. Ein schweres Eisentor im Norden ist von der anderen Seite verriegelt—vielleicht gibt es einen Hebel in der Mine?",
+    "desc": "Ein hölzernes Schild zeigt nach Osten zur alten Mine. Ein schweres Eisentor im Norden ist von der anderen Seite verriegelt – vielleicht gibt es einen Hebel in der Mine?",
     "resolvedDesc": {
       "flag": "mineShortcutOpen",
       "text": "Ein hölzernes Schild zeigt nach Osten zur alten Mine. Das schwere Eisentor im Norden steht nun weit offen und bietet eine Abkürzung in die Mine."
@@ -713,7 +738,7 @@
     "examine": {
       "farn": {
         "label": "Waldschild",
-        "text": "Jäger Stefan hat eingeritzt: „Achtung: Tiefer im Wald gibt es wilde Tiere—nachts sind Fackeln Pflicht!“"
+        "text": "Jäger Stefan hat eingeritzt: „Achtung: Tiefer im Wald gibt es wilde Tiere – nachts sind Fackeln Pflicht!“"
       }
     },
     "enemy": null
@@ -737,7 +762,7 @@
     "examine": {
       "tierspuren": {
         "label": "Tierspuren",
-        "text": "Im weichen Boden siehst du kleine Fuchspfoten—und daneben schwere Abdrücke von einem Wildschwein."
+        "text": "Im weichen Boden siehst du kleine Fuchspfoten – und daneben schwere Abdrücke von einem Wildschwein."
       }
     },
     "enemy": null
@@ -790,11 +815,16 @@
     "examine": {
       "straeucher": {
         "label": "Beerensträucher",
-        "text": "Die Sträucher sind frisch umgegraben—typische Spuren von Wildschweinen."
+        "text": "Die Sträucher sind frisch umgegraben – typische Spuren von Wildschweinen."
       }
     },
     "enemy": "wildschwein",
-    "nightEnemy": "nebelwolf"
+    "nightEnemy": "nebelwolf",
+    "resolvedDesc": {
+      "defeatedEnemy": true,
+      "text": "Sonnenstrahlen fallen auf hohes Gras und kleine Beerensträucher. Die Lichtung liegt still da, seit das Wildschwein vertrieben wurde. Im Süden plätschert die Waldbach-Quelle.",
+      "nightText": "Bei Nacht liegt die Lichtung still im kalten Mondschatten – kein Rascheln stört die Ruhe zwischen den Sträuchern."
+    }
   },
   "fuchsbaue": {
     "id": "fuchsbaue",
@@ -822,7 +852,12 @@
       }
     },
     "enemy": "rotfuchs",
-    "nightEnemy": "nebelwolf"
+    "nightEnemy": "nebelwolf",
+    "resolvedDesc": {
+      "defeatedEnemy": true,
+      "text": "Zwischen großen, bemoosten Baumwurzeln führen tiefe Erdlöcher unter die Erde. Am Hang ist es jetzt ruhig, seit der Rotfuchs vertrieben wurde.",
+      "nightText": "Nachts ziehen kalte Nebelschwaden ruhig um die Baumwurzeln – der Nebelwolf hat sich zurückgezogen."
+    }
   },
   "eichenring": {
     "id": "eichenring",
@@ -834,7 +869,7 @@
     "respawn": true,
     "nightDark": true,
     "desc": "Sieben uralte, riesige Eichen stehen im Kreis um einen bemoosten Stein. Der Wind flüstert hoch in den dichten Blättern.",
-    "nightDesc": "Im Licht des Mondes werfen die sieben Eichen lange Schatten—und ein hungriger Nebelwolf streift um den Steinring.",
+    "nightDesc": "Im Licht des Mondes werfen die sieben Eichen lange Schatten – und ein hungriger Nebelwolf streift um den Steinring.",
     "shortDesc": "Du stehst in der Stille des alten Eichenrings.",
     "exits": {
       "n": "jaegerhuette",
@@ -845,11 +880,16 @@
     "examine": {
       "ringstein": {
         "label": "Ringstein",
-        "text": "Alte, verwitterte Zeichen sind in den Stein geritzt—ein Treffpunkt der Waldwächter."
+        "text": "Alte, verwitterte Zeichen sind in den Stein geritzt – ein Treffpunkt der Waldwächter."
       }
     },
     "enemy": null,
-    "nightEnemy": "nebelwolf"
+    "nightEnemy": "nebelwolf",
+    "resolvedDesc": {
+      "defeatedEnemy": true,
+      "text": "Sieben uralte, riesige Eichen stehen im Kreis um einen bemoosten Stein. Der Wind flüstert hoch in den dichten Blättern.",
+      "nightText": "Im Licht des Mondes werfen die sieben Eichen lange Schatten über den stillen Steinring – der Nebelwolf ist fort."
+    }
   },
   "bachquelle": {
     "id": "bachquelle",
@@ -884,7 +924,7 @@
     "zone": "dorf_gewoelbe",
     "x": 0,
     "y": 0,
-    "desc": "Unter der Taverne riecht es nach feuchtem Stein und altem Eichenholz. Staubige Weinfässer lehnen an der Wand—und eines im Süden steht leicht schief (`fass drehen`). Die Holztreppe führt wieder hinauf (`h`).",
+    "desc": "Unter der Taverne riecht es nach feuchtem Stein und altem Eichenholz. Staubige Weinfässer lehnen an der Wand – und eines im Süden steht leicht schief (`fass drehen`). Die Holztreppe führt wieder hinauf (`h`).",
     "shortDesc": "Du bist im kühlen Weinkeller unter der Taverne (`h` nach oben).",
     "exits": {
       "h": "taverne"
@@ -893,7 +933,7 @@
       "s": {
         "target": "schmugglerkammer",
         "flag": "smugglerDoorOpen",
-        "desc": "Im Süden versperrt ein schweres Weinregal die Wand—vielleicht lässt sich ein Fass drehen (`fass drehen`)?"
+        "desc": "Im Süden versperrt ein schweres Weinregal die Wand – vielleicht lässt sich ein Fass drehen (`fass drehen`)?"
       }
     },
     "barrelSwitch": {
@@ -912,7 +952,11 @@
         }
       }
     },
-    "enemy": null
+    "enemy": null,
+    "resolvedDesc": {
+      "flag": "smugglerDoorOpen",
+      "text": "Unter der Taverne riecht es nach feuchtem Stein und altem Eichenholz. Im Süden steht das schwere Weinfass zur Seite gedreht und gibt den geheimen Durchgang frei. Die Holztreppe führt wieder hinauf (`h`)."
+    }
   },
   "schmugglerkammer": {
     "id": "schmugglerkammer",
@@ -935,7 +979,7 @@
     "examine": {
       "notiz": {
         "label": "Kritzelei",
-        "text": "Jemand hat ins Holz geritzt: „Wir haben die Glocke hinter die Schleuse gebracht—läute die drei Zeit-Reliefs genau in der zeitlichen Reihenfolge der Tat!“"
+        "text": "Jemand hat ins Holz geritzt: „Wir haben die Glocke hinter die Schleuse gebracht – läute die drei Zeit-Reliefs genau in der zeitlichen Reihenfolge der Tat!“"
       },
       "holzkisten": {
         "label": "Holzkisten",
@@ -977,11 +1021,15 @@
         "text": "Schwere Eisenriegel halten das Wasser zurück (`schleuse öffnen`, sobald alle drei Reliefs eingerastet sind).",
         "resolvedText": {
           "flag": "cryptDrained",
-          "text": "Die eiserne Schleuse steht offen—das Wasser ist längst abgeflossen und der Weg zur Krypta ist trocken."
+          "text": "Die eiserne Schleuse steht offen – das Wasser ist längst abgeflossen und der Weg zur Krypta ist trocken."
         }
       }
     },
-    "enemy": null
+    "enemy": null,
+    "resolvedDesc": {
+      "flag": "cryptDrained",
+      "text": "Der gemauerte Wasserkanal liegt trocken und führt nach Norden ins Kellergewölbe. An der Wand sind alle drei Bronzereliefs sauber eingerastet, und die eiserne Schleuse steht weit offen."
+    }
   },
   "kellergewoelbe": {
     "id": "kellergewoelbe",
@@ -1045,7 +1093,7 @@
     "enemy": "kellerwaechter",
     "resolvedDesc": {
       "defeatedEnemy": true,
-      "text": "In dieser trockengelegten Steinhalle herrscht jetzt Ruhe—der alte Kellerwächter ist besiegt und der Weg nach Süden ist frei. Auf dem Boden liegen die Spuren einer schweren Glocke."
+      "text": "In dieser trockengelegten Steinhalle herrscht jetzt Ruhe – der alte Kellerwächter ist besiegt und der Weg nach Süden ist frei. Auf dem Boden liegen die Spuren einer schweren Glocke."
     }
   },
   "schatzkammer_dorf": {
@@ -1075,7 +1123,11 @@
         }
       }
     },
-    "enemy": null
+    "enemy": null,
+    "resolvedDesc": {
+      "takenItem": "schatzkammer_dorf:bronzeglocke",
+      "text": "In der verborgenen Turmkammer steht nur noch das leere Eichenpodest, von dem du die Bronzeglocke geborgen hast. Eine schmale Steintreppe führt hinauf in die Dorfkapelle (`h`)."
+    }
   },
   "mineneingang": {
     "id": "mineneingang",
@@ -1183,7 +1235,11 @@
         }
       }
     },
-    "enemy": "minen_kobold"
+    "enemy": "minen_kobold",
+    "resolvedDesc": {
+      "flag": "mineShortcutOpen",
+      "text": "Eine alte Wachkammer mit zerbrochenen Kisten. An der Westwand ist der rostige Hebel umgelegt und hält das Abkürzungstor zum Dorfausgang offen. Im Osten führt eine Tür zum alten Schlafsaal."
+    }
   },
   "schlafsaal": {
     "id": "schlafsaal",
@@ -1340,7 +1396,7 @@
         "text": "Die schwere Kiste hat ein altes Eisenschloss. Mit dem rostigen Schlüssel (`öffne kiste`) kannst du sie öffnen.",
         "resolvedText": {
           "flag": "tiefschachtChestOpen",
-          "text": "Der schwere Eisendeckel steht offen—die alte Schatzkiste ist bereits geplündert."
+          "text": "Der schwere Eisendeckel steht offen – die alte Schatzkiste ist bereits geplündert."
         }
       }
     },
@@ -1370,14 +1426,22 @@
     "examine": {
       "erzader": {
         "label": "Erzader",
-        "text": "Im Fackelschein funkelt das harte Glimmererz metallisch—genau das, was Konrad für deine Klinge sucht."
+        "text": "Im Fackelschein funkelt das harte Glimmererz metallisch – genau das, was Konrad für deine Klinge sucht.",
+        "resolvedText": {
+          "takenItem": "erzader:glimmererz",
+          "text": "In den dunklen Felswänden schimmern nur noch schmale Restspuren – das reine Glimmererz hast du bereits geborgen."
+        }
       },
       "spitzhacke": {
         "label": "Spitzhacke",
         "text": "Eine stumpfe Spitzhacke liegt neben frischen Erzbrocken auf dem Boden."
       }
     },
-    "enemy": null
+    "enemy": null,
+    "resolvedDesc": {
+      "takenItem": "erzader:glimmererz",
+      "text": "In den dunklen Felswänden schimmern noch feine silbrig-goldene Spuren, wo du das reine Glimmererz geborgen hast. Alte Spitzhacken lehnen am Stein."
+    }
   },
   "kristallhoehle": {
     "id": "kristallhoehle",
@@ -1495,7 +1559,7 @@
     "examine": {
       "inschrift": {
         "label": "Inschrift",
-        "text": "In den Stein gemeißelt: „Bei seinem Erdbeben hilft kein Schild—nutze `ausweichen` oder `einfrieren`! Verhärtet der Golem seinen Stein, brich ihn mit `zerschmettern` oder `entzünden`!“"
+        "text": "In den Stein gemeißelt: „Bei seinem Erdbeben hilft kein Schild – nutze `ausweichen` oder `einfrieren`! Verhärtet der Golem seinen Stein, brich ihn mit `zerschmettern` oder `entzünden`!“"
       }
     },
     "enemy": null

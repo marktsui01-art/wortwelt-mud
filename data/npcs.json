@@ -2,15 +2,15 @@
   "greta": {
     "id": "greta",
     "name": "Wirtin Greta",
-    "greeting": "Setz dich ans Feuer! Gegen faires Gold für Zimmer und warmes Essen kannst du hier jederzeit `ruhen`, bis deine Kraft voll zurückkehrt—oder kostenlos `warten`.",
+    "greeting": "Setz dich ans Feuer! Gegen faires Gold für Zimmer und warmes Essen kannst du hier jederzeit `ruhen`, bis deine Kraft voll zurückkehrt – oder kostenlos `warten`.",
     "topics": {
       "dorf": "Unser Dorf hat jetzt viel zu entdecken: Im Westen stehen Rathaus und Bücherei, im Norden liegt die alte Kapelle und im Süden beginnt der Südwald.",
-      "taverne": "Manchmal hört man nachts Gerüchte über einen alten Weinkeller hier unten—aber die Falltür ist seit Jahren fest verschlossen."
+      "taverne": "Manchmal hört man nachts Gerüchte über einen alten Weinkeller hier unten – aber die Falltür ist seit Jahren fest verschlossen."
     },
     "resolvedTopics": {
       "taverne": {
         "flag": "cellarUnlocked",
-        "text": "Du hast die alte Falltür tatsächlich geöffnet! Sei dort unten vorsichtig—das Gewölbe lag viele Jahre lang unberührt."
+        "text": "Du hast die alte Falltür tatsächlich geöffnet! Sei dort unten vorsichtig – das Gewölbe lag viele Jahre lang unberührt."
       }
     }
   },
@@ -29,11 +29,11 @@
         "apfelkuchen"
       ],
       "rewardXp": 25,
-      "offerText": "Mir sind die Äpfel ausgegangen! Im Obstgarten hinter dem Marktstand hängen reife rote Äpfel—aber dort streunt ein alter Dachs herum. Bringst du mir welche?",
-      "preCollectedIntro": "Oh, schau einer an—du hast ja schon frische rote Äpfel aus dem Obstgarten dabei! Genau die brauche ich für meinen Teig!",
+      "offerText": "Mir sind die Äpfel ausgegangen! Im Obstgarten hinter dem Marktstand hängen reife rote Äpfel – aber dort streunt ein alter Dachs herum. Bringst du mir welche?",
+      "preCollectedIntro": "Oh, schau einer an – du hast ja schon frische rote Äpfel aus dem Obstgarten dabei! Genau die brauche ich für meinen Teig!",
       "reminderText": "Schau im Obstgarten östlich vom Marktstand nach den roten Äpfeln. Pass auf den Dachs auf!",
       "completeText": "Wunderbar, die Äpfel sind perfekt! Hier sind 60 Gold und zwei frische Apfelkuchen für deine Reise.",
-      "afterText": "Meine Öfen sind heiß—schau dir mein Angebot gern mit `laden` an!"
+      "afterText": "Meine Öfen sind heiß – schau dir mein Angebot gern mit `laden` an!"
     },
     "topics": {
       "kuchen": "Mein Apfelkuchen gibt dir sofort +20 HP, und eine Laugenbrezel bringt dir +10 HP und +1 Ausdauer."
@@ -54,7 +54,7 @@
       ],
       "rewardXp": 30,
       "offerText": "Meine letzte Lieferung aus der alten Scheune fehlt noch! Ein frecher Steinmarder hat sich dort eingenistet. Holst du mir die Gewürzkiste zurück?",
-      "preCollectedIntro": "Moment—ist das nicht meine vermisste Gewürzkiste aus der alten Scheune? Die hast du tatsächlich schon gerettet!",
+      "preCollectedIntro": "Moment – ist das nicht meine vermisste Gewürzkiste aus der alten Scheune? Die hast du tatsächlich schon gerettet!",
       "reminderText": "Die alte Scheune liegt im Nordosten des Dorfes, nördlich vom Dorfweg.",
       "completeText": "Tausend Dank! Endlich duftet der Stand wieder nach Zimt und Pfeffer. Nimm diese 80 Gold und einen Heiltrank!",
       "afterText": "Wenn du noch mehr Gold brauchst, tippe einfach wieder `üben`."
@@ -77,9 +77,9 @@
       "rewardBonusAtk": 3,
       "rewardXp": 70,
       "offerText": "Deine Waffe ist ordentlich, aber mit echtem Glimmererz aus der tiefen Mine und 320 Gold für meine Arbeit kann ich deine Klinge meisterhaft schärfen (+3 Schaden dauerhaft)!",
-      "preCollectedIntro": "Nanu—du trägst ja schon echtes Glimmererz bei dir! Für 320 Gold schärfe ich deine Klinge sofort (+3 Schaden dauerhaft)!",
+      "preCollectedIntro": "Nanu – du trägst ja schon echtes Glimmererz bei dir! Für 320 Gold schärfe ich deine Klinge sofort (+3 Schaden dauerhaft)!",
       "reminderText": "Tief hinter dem Tiefschacht der Mine liegt eine reiche Erzader. Bring das Glimmererz samt 320 Gold hierher!",
-      "completeText": "Was für ein Prachtstück! *Kling! Kling!* So—deine Waffen richten ab jetzt dauerhaft +3 Schaden mehr an!",
+      "completeText": "Was für ein Prachtstück! *Kling! Kling!* So – deine Waffen richten ab jetzt dauerhaft +3 Schaden mehr an!",
       "afterText": "Eine gut geschärfte Waffe öffnet selbst den härtesten Panzer."
     },
     "topics": {
@@ -103,17 +103,17 @@
       "offerText": "Für meinen Vorrat an Gegengift fehlt mir noch wilde Kamille. Im Obstgarten im Südosten wächst sie unter den Bäumen. Hilfst du mir?",
       "preCollectedIntro": "Oh, du hast ja schon wilde Kamille dabei! Genau die habe ich für meinen Vorrat an Gegengift gesucht!",
       "reminderText": "Die wilde Kamille wächst im Obstgarten, südöstlich vom Dorfplatz.",
-      "completeText": "Wie frisch sie duftet! Als Dank bekommst du 50 Gold und eine Flasche von meinem besten Gegengift—in der Mine wirst du es brauchen!",
-      "afterText": "Bleib wachsam bei den Spinnen in der Mine—ihr Gift brennt lange."
+      "completeText": "Wie frisch sie duftet! Als Dank bekommst du 50 Gold und eine Flasche von meinem besten Gegengift – in der Mine wirst du es brauchen!",
+      "afterText": "Bleib wachsam bei den Spinnen in der Mine – ihr Gift brennt lange."
     },
     "topics": {
-      "gift": "Gift brennt auch außerhalb des Kampfes bei jedem Schritt weiter (-4 HP)! Ein `gegengift` heilt dich sofort—oder komm zu mir in den Kräutergarten (`entgiften`)."
+      "gift": "Gift brennt auch außerhalb des Kampfes bei jedem Schritt weiter (-4 HP)! Ein `gegengift` heilt dich sofort – oder komm zu mir in den Kräutergarten (`entgiften`)."
     }
   },
   "jonas": {
     "id": "jonas",
     "name": "Wächter Jonas",
-    "greeting": "Hier am Übungsplatz trainieren neue Abenteurer. Im Süden beginnt der Südwald—nimm dich dort vor Wildschweinen und Wölfen in Acht!",
+    "greeting": "Hier am Übungsplatz trainieren neue Abenteurer. Im Süden beginnt der Südwald – nimm dich dort vor Wildschweinen und Wölfen in Acht!",
     "topics": {
       "kampf": "Lies immer genau die Warnung des Gegners! Wenn er weit ausholt, hilft `blocken` oder `ausweichen`. Baut er einen Schild auf, hilft `zerschmettern` oder `entzünden`."
     }
@@ -136,7 +136,7 @@
         "bellRestored"
       ],
       "offerText": "Vor Jahren wurde unsere alte Bronzeglocke gestohlen! Lies die alten Berichte im **Rathaus** und in der **Dorfbücherei**, und vergiss auch mein Tagebuch hier in der **Kapelle** nicht. Bringst du die Glocke zurück?",
-      "preCollectedIntro": "Unfassbar—trägst du da etwa unsere verschollene Bronzeglocke bei dir?! Du hast sie tatsächlich gefunden!",
+      "preCollectedIntro": "Unfassbar – trägst du da etwa unsere verschollene Bronzeglocke bei dir?! Du hast sie tatsächlich gefunden!",
       "reminderText": "Lies mein Tagebuch hier in der Kapelle sowie die alten Berichte im Rathaus und in der Dorfbücherei. Zusammen zeigen sie dir die richtige Spur!",
       "completeText": "Du hast die alte Bronzeglocke wirklich gerettet! Ihr klarer Klang wird bald wieder über das ganze Dorf läuten. Nimm 180 Gold und dieses gesegnete Glockenamulett (+12 Max HP)!",
       "afterText": "Hörst du das leise Echo? Das Dorf dankt dir von Herzen!"
@@ -169,7 +169,7 @@
   "heinrich": {
     "id": "heinrich",
     "name": "Bibliothekar Heinrich",
-    "greeting": "Psst—willkommen in der Dorfbücherei! Unsere Regale enthalten die ganze Dorfchronik (`untersuchen chronik`). Am Lesepult kannst du außerdem deutsche Sätze `abschreiben` oder `tippen` und damit Gold verdienen!",
+    "greeting": "Psst – willkommen in der Dorfbücherei! Unsere Regale enthalten die ganze Dorfchronik (`untersuchen chronik`). Am Lesepult kannst du außerdem deutsche Sätze `abschreiben` oder `tippen` und damit Gold verdienen!",
     "topics": {
       "chronik": "In der Chronik steht genau, wohin die Schmuggler damals den Kellerschlüssel geworfen haben.",
       "tippen": "Mit `tippen` oder `abschreiben` übst du ganze A2-Sätze auf Zeit. Auch ae, oe, ue und ss gelten statt ä, ö, ü und ß!"
@@ -177,7 +177,7 @@
     "resolvedTopics": {
       "chronik": {
         "flag": "bellRestored",
-        "text": "Die Dorfchronik bekommt jetzt ein neues Kapitel—über deine mutige Rettung der alten Bronzeglocke!"
+        "text": "Die Dorfchronik bekommt jetzt ein neues Kapitel – über deine mutige Rettung der alten Bronzeglocke!"
       }
     }
   },
@@ -202,7 +202,7 @@
     "name": "Jäger Stefan",
     "greeting": "Willkommen in meiner Jägerhütte! Hier kannst du sicher mit `warten` bis zur Dämmerung oder bis zum Morgen pausieren.",
     "topics": {
-      "tiere": "Tagsüber streifen Rotfüchse und Wildschweine durch den Wald. Nachts kommen graue Nebelwölfe heraus—dann brauchst du eine Fackel oder Laterne!",
+      "tiere": "Tagsüber streifen Rotfüchse und Wildschweine durch den Wald. Nachts kommen graue Nebelwölfe heraus – dann brauchst du eine Fackel oder Laterne!",
       "quelle": "Ganz im Süden sprudelt die Waldbach-Quelle. Ihr kaltes Wasser erfrischt dich einmal pro Tageszeit."
     }
   },
@@ -223,8 +223,8 @@
       ],
       "rewardXp": 60,
       "offerText": "Hinter der Lorenkreuzung liegt eine verborgene Kristallhöhle. Wenn du mir echtes Kristallsalz bringst, bezahle ich dich fürstlich mit Gold und Tränken!",
-      "preCollectedIntro": "Moment mal—du hast ja bereits Kristallsalz aus der geheimen Höhle dabei! Genau danach habe ich geforscht!",
-      "reminderText": "Suche im Schlafsaal der Mine nach dem Tagebuch—oder untersuche an der Lorenkreuzung die alte Weiche!",
+      "preCollectedIntro": "Moment mal – du hast ja bereits Kristallsalz aus der geheimen Höhle dabei! Genau danach habe ich geforscht!",
+      "reminderText": "Suche im Schlafsaal der Mine nach dem Tagebuch – oder untersuche an der Lorenkreuzung die alte Weiche!",
       "completeText": "Unglaublich, es leuchtet sogar im Schatten! Hier sind 140 Gold, zwei Heiltränke und ein Gegengift für den Steinturm.",
       "afterText": "Mit diesen Tränken bist du gut für den Steinturm im Norden gerüstet."
     },
@@ -235,7 +235,7 @@
     "resolvedTopics": {
       "schluessel": {
         "flag": "tiefschachtChestOpen",
-        "text": "Mit dem rostigen Schlüssel hast du die Schatzkiste im Tiefschacht ja schon geöffnet—das Silberamulett wird dir gute Dienste leisten!"
+        "text": "Mit dem rostigen Schlüssel hast du die Schatzkiste im Tiefschacht ja schon geöffnet – das Silberamulett wird dir gute Dienste leisten!"
       }
     }
   },
@@ -244,12 +244,12 @@
     "name": "Schreiberin Helena",
     "greeting": "Der Steinturm birgt uraltes Wissen. Mit `üben` stellst du dich B1-Nebensätzen und Adjektivendungen.",
     "topics": {
-      "golem": "Oben wartet der Steingolem. Gegen sein Erdbeben hilft kein Schild—nur `ausweichen` oder `einfrieren` schützt dich!"
+      "golem": "Oben wartet der Steingolem. Gegen sein Erdbeben hilft kein Schild – nur `ausweichen` oder `einfrieren` schützt dich!"
     },
     "resolvedTopics": {
       "golem": {
         "defeatedRoom": "turmspitze",
-        "text": "Unglaublich—du hast den uralten Steingolem auf der Turmspitze tatsächlich bezwungen! Der ganze Steinturm atmet wieder auf."
+        "text": "Unglaublich – du hast den uralten Steingolem auf der Turmspitze tatsächlich bezwungen! Der ganze Steinturm atmet wieder auf."
       }
     }
   }
