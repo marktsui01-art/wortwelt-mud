@@ -33,11 +33,11 @@ function autoFight(maxTurns = 45) {
       game.parseCommand("apfelkuchen");
     } else if (game.state.playerPoisonTurns > 0 && game.state.inventory.includes("gegengift")) {
       game.parseCommand("gegengift");
-    } else if (c.telegraph && c.telegraph.damage >= 16 && game.state.companionId === "lukas" && game.state.companionCooldown === 0) {
+    } else if (c.telegraph && c.telegraph.damage >= 16 && game.state.companionId === "lukas" && game.state.companionCooldown === 0 && (c.tauntsUsed || 0) < 2) {
       game.parseCommand("lenk ihn ab");
     } else if (c.counterReady && game.state.stamina >= 2) {
       game.parseCommand("kontern");
-    } else if (c.telegraph && !c.telegraph.grantsShield && game.state.stamina >= 1) {
+    } else if (c.telegraph && !c.telegraph.grantsShield && !c.lastBlocked && (c.telegraph.counters || []).includes("blocken") && game.state.stamina >= 1) {
       game.parseCommand("blocken");
     } else {
       game.parseCommand("angreifen");
@@ -202,6 +202,7 @@ run("w"); run("w");
 const afterPhase = run("s");
 check("Hunting room respawns after Day/Night transition", afterPhase.includes("lauert hier"));
 // Also test 16-move respawn without phase shift
+if (game.state.hp < game.state.maxHp * 0.7) game.state.hp = game.state.maxHp;
 run("angreifen");
 check("Defeated waldlichtung again", autoFight());
 for (let i = 0; i < 8; i++) {
@@ -395,6 +396,93 @@ check("Combat stun ability records hadTelegraph=true before clearing telegraph",
   const stunEv = game.getTelemetryEvents().slice(before).find((e) => e.type === "combat_action" && e.data?.action === "betäuben");
   if (game.state.combat) run("fliehen");
   return !!stunEv && stunEv.data.hadTelegraph === true && stunEv.data.countered === true;
+})());
+
+// 7b. T1 Anti-cheese combat & companion guardrails
+check("Normal untelegraphed blocken deals chip dmg & does not grant counterReady", (() => {
+  game.state.hp = game.state.maxHp;
+  game.state.stamina = 4;
+  game.state.weaponId = "schwert_schild";
+  game.state.companionId = null;
+  game.startCombat("waldratte");
+  game.state.combat.telegraph = null;
+  const hpBefore = game.state.hp;
+  const out = run("blocken");
+  const passedBlock = game.state.hp < hpBefore && game.state.combat.counterReady === false && out.includes("teilweise mit dem Schild");
+  if (game.state.combat) run("fliehen");
+  return passedBlock;
+})());
+check("Consecutive blocken suffers guard fatigue & grants no counterReady", (() => {
+  game.state.hp = game.state.maxHp;
+  game.state.stamina = 4;
+  game.startCombat("waldratte");
+  game.state.combat.telegraph = game.data.enemies.waldratte.telegraphs[0];
+  run("blocken");
+  const readyAfter1 = game.state.combat.counterReady;
+  game.state.combat.telegraph = game.data.enemies.waldratte.telegraphs[0];
+  const out2 = run("blocken");
+  const ok = readyAfter1 && out2.includes("Arm zittert noch vom letzten Block") && !game.state.combat.counterReady;
+  if (game.state.combat) run("fliehen");
+  return ok;
+})());
+check("counterReady expires after 1 unspent turn", (() => {
+  game.state.hp = game.state.maxHp;
+  game.state.stamina = 4;
+  game.startCombat("waldratte");
+  game.state.combat.telegraph = game.data.enemies.waldratte.telegraphs[0];
+  run("blocken");
+  const ready1 = game.state.combat.counterReady;
+  run("angreifen");
+  const expired = game.state.combat && !game.state.combat.counterReady;
+  if (game.state.combat) run("fliehen");
+  return ready1 && expired;
+})());
+check("ccImmune blocks back-to-back stun-lock", (() => {
+  game.state.weaponId = "streithammer";
+  game.state.stamina = 6;
+  game.startCombat("steinmarder");
+  game.state.combat.telegraph = game.data.enemies.steinmarder.telegraphs[0];
+  run("betäuben");
+  const out2 = run("betäuben");
+  const ok = out2.includes("unerschütterlich");
+  if (game.state.combat) run("fliehen");
+  return ok;
+})());
+check("Lukas aggressive does not fire on blocken and caps at 2 taunts", (() => {
+  game.state.companionId = "lukas";
+  game.state.companionStance = "aggressive";
+  game.state.companionCooldown = 0;
+  game.state.weaponId = "schwert_schild";
+  game.state.stamina = 4;
+  game.startCombat("waldratte");
+  const blockOut = run("blocken");
+  const noAssist = !blockOut.includes("Lukas greift mit an");
+  run("lenk ihn ab");
+  game.state.companionCooldown = 0;
+  run("lenk ihn ab");
+  game.state.companionCooldown = 0;
+  const thirdTaunt = run("lenk ihn ab");
+  const capped = thirdTaunt.includes("Verschnaufpause");
+  if (game.state.combat) run("fliehen");
+  game.state.companionId = null;
+  return noAssist && capped;
+})());
+check("Mira caps at 3 combat heals and defeat respawns at 50% HP", (() => {
+  game.state.companionId = "mira";
+  game.state.companionCooldown = 0;
+  game.startCombat("waldratte");
+  for (let i = 0; i < 3; i++) {
+    game.state.companionCooldown = 0;
+    run("heil mich");
+  }
+  game.state.companionCooldown = 0;
+  const capOut = run("heil mich");
+  game.state.hp = 1;
+  game.state.combat.telegraph = game.data.enemies.waldratte.telegraphs[0];
+  run("angreifen");
+  const respawn50 = game.state.roomId === "taverne" && game.state.hp === Math.ceil(game.state.maxHp * 0.5);
+  game.state.companionId = null;
+  return capOut.includes("Kampfphiolen") && respawn50;
 })());
 
 // 8. Log & telemetry integrity

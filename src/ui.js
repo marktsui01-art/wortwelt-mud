@@ -422,7 +422,10 @@ function renderChips() {
     if (state.inventory.includes("brezel")) addChip("Brezel (+10 HP/+1 Ausd.)", "brezel", "combat");
     if (state.companionId && state.companionCooldown === 0) {
       const comp = data.companions[state.companionId];
-      addChip(comp.order.label, comp.order.cmd, "companion");
+      const exhausted =
+        (comp.order.effect === "taunt" && (state.combat.tauntsUsed || 0) >= 2) ||
+        (comp.order.effect === "heal" && (state.combat.miraHealsUsed || 0) >= 3);
+      if (!exhausted) addChip(comp.order.label, comp.order.cmd, "companion");
     }
     addChip("Fliehen", "fliehen");
     return;

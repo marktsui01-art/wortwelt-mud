@@ -8173,5 +8173,60 @@
     "lemma": "übrig / die übrigen",
     "en": "remaining / the other",
     "simpleDe": "Was noch übrig bleibt."
+  },
+  "unerschütterlich": {
+    "lemma": "unerschütterlich",
+    "en": "unshakable / immune to stun",
+    "simpleDe": "So stark, dass man sich nicht betäuben lässt."
+  },
+  "schütteln": {
+    "lemma": "schütteln (schüttelt)",
+    "en": "to shake off",
+    "simpleDe": "Etwas durch schnelle Bewegung abwerfen."
+  },
+  "wirkung": {
+    "lemma": "die Wirkung, -en",
+    "en": "effect",
+    "simpleDe": "Das Ergebnis, das etwas auslöst."
+  },
+  "keuchen": {
+    "lemma": "keuchen (keucht)",
+    "en": "to pant / gasp",
+    "simpleDe": "Nach großer Anstrengung schwer atmen."
+  },
+  "schildarm": {
+    "lemma": "der Schildarm, -e",
+    "en": "shield arm",
+    "simpleDe": "Der Arm, mit dem man den Schild hält."
+  },
+  "verschnaufpause": {
+    "lemma": "die Verschnaufpause, -n",
+    "en": "breather / short rest",
+    "simpleDe": "Eine kurze Pause zum Ausruhen."
+  },
+  "kampfphiole": {
+    "lemma": "die Kampfphiole, -n (Kampfphiolen)",
+    "en": "combat vial",
+    "simpleDe": "Eine kleine Flasche mit Heiltrank für den Kampf."
+  },
+  "zittern": {
+    "lemma": "zittern (zittert)",
+    "en": "to tremble / shake",
+    "simpleDe": "Sich vor Erschöpfung leicht bewegen."
+  },
+  "fangen": {
+    "lemma": "fangen (fängst / fängt)",
+    "en": "to catch / absorb",
+    "simpleDe": "Etwas rechtzeitig mit den Händen oder dem Schild aufhalten."
+  },
+  "teilweise": {
+    "lemma": "teilweise",
+    "en": "partly / partially",
+    "simpleDe": "Nicht ganz, sondern nur zu einem Teil."
+  },
+  "stoß": {
+    "lemma": "der Stoß, -̈e",
+    "en": "shockwave / thrust",
+    "simpleDe": "Ein heftiger Schlag oder Druck."
   }
 }

@@ -163,6 +163,9 @@ function handleCombatTimeout(elapsedMs = 0) {
     responseMs: elapsedMs || timerTotalMs || 0
   });
   c.lastDodged = false;
+  c.lastBlocked = false;
+  c.wasConsecutiveBlock = false;
+  c.playerAttackedThisTurn = false;
   resolveEnemyTurn();
 }
 
@@ -174,7 +177,7 @@ export function syncCombatSpeedTimer() {
   startTurnTimer();
 }
 
-export function startCombat(enemyId) {
+export function startCombat(enemyId, opts = {}) {
   const tpl = data.enemies[enemyId];
   if (!tpl) return;
   state.combat = {
@@ -190,22 +193,33 @@ export function startCombat(enemyId) {
     poisonTurns: 0,
     burnTurns: 0,
     stunned: false,
+    ccImmune: 0,
     shielded: false,
     shieldTurns: 0,
     telegraph: null,
     playerBlocking: false,
     playerDodging: false,
     lastDodged: false,
+    lastBlocked: false,
+    wasConsecutiveBlock: false,
     poisonImmuneThisTurn: false,
+    counterWindow: 0,
     counterReady: false,
     taunted: false,
+    tauntsUsed: 0,
+    miraHealsUsed: 0,
+    playerAttackedThisTurn: false,
+    aggroTrigger: opts.trigger || "manual",
+    turn1Grace: opts.trigger === "aggressive",
+    potionsUsed: 0,
+    startHp: state.hp,
     turns: 0
   };
   log(`⚔️ Kampf begonnen gegen ${tpl.name} (${tpl.maxHp} HP)!`, "log-danger");
   if (isDarkWithoutLight()) {
     log("🌑 Es ist stockdunkel ohne Licht! (-2 eigener Schaden, +3 gegnerischer Schaden)", "log-warn");
   }
-  track("combat_start", { enemyId, combatSpeed: state.combatSpeed });
+  track("combat_start", { enemyId, combatSpeed: state.combatSpeed, aggroTrigger: state.combat.aggroTrigger });
   advanceTelegraph();
   startTurnTimer();
   saveState();
@@ -262,12 +276,29 @@ export function applyPlayerCommand(rawVerb) {
         log(`${comp.name} braucht noch ${state.companionCooldown} Runde(n) zum Erholen.`, "log-system");
         return true;
       }
+      if (order.effect === "taunt" && (c.tauntsUsed || 0) >= 2) {
+        log("Lukas keucht schwer: „Mein Schildarm braucht erst eine Verschnaufpause!“", "log-warn");
+        return true;
+      }
+      if (order.effect === "heal" && (c.miraHealsUsed || 0) >= 3) {
+        log("Mira ruft: „Meine Kampfphiolen sind für diesen Kampf leer!“", "log-warn");
+        return true;
+      }
       stopCombatTimer();
       c.lastDodged = false;
+      c.lastBlocked = false;
+      c.wasConsecutiveBlock = false;
+      c.playerAttackedThisTurn = false;
       log(order.echo, "log-companion");
       log(order.result, "log-companion");
-      if (order.effect === "taunt") c.taunted = true;
-      if (order.effect === "heal") state.hp = Math.min(state.maxHp, state.hp + order.healAmount);
+      if (order.effect === "taunt") {
+        c.taunted = true;
+        c.tauntsUsed = (c.tauntsUsed || 0) + 1;
+      }
+      if (order.effect === "heal") {
+        c.miraHealsUsed = (c.miraHealsUsed || 0) + 1;
+        state.hp = Math.min(state.maxHp, state.hp + order.healAmount);
+      }
       state.companionCooldown = order.cooldown + 1;
       track("combat_action", { enemyId: c.enemyId, action: order.cmd, responseMs });
       resolveEnemyTurn();
@@ -293,6 +324,10 @@ export function applyPlayerCommand(rawVerb) {
     }
     stopCombatTimer();
     c.lastDodged = false;
+    c.lastBlocked = false;
+    c.wasConsecutiveBlock = false;
+    c.playerAttackedThisTurn = false;
+    c.potionsUsed = (c.potionsUsed || 0) + 1;
     state.inventory.splice(idx, 1);
     state.hp = Math.min(state.maxHp, state.hp + 30);
     log("Du trinkst einen Heiltrank und gewinnst +30 HP!", "log-success");
@@ -309,6 +344,10 @@ export function applyPlayerCommand(rawVerb) {
     }
     stopCombatTimer();
     c.lastDodged = false;
+    c.lastBlocked = false;
+    c.wasConsecutiveBlock = false;
+    c.playerAttackedThisTurn = false;
+    c.potionsUsed = (c.potionsUsed || 0) + 1;
     c.poisonImmuneThisTurn = true;
     state.inventory.splice(idx, 1);
     state.playerPoisonTurns = 0;
@@ -326,6 +365,10 @@ export function applyPlayerCommand(rawVerb) {
     }
     stopCombatTimer();
     c.lastDodged = false;
+    c.lastBlocked = false;
+    c.wasConsecutiveBlock = false;
+    c.playerAttackedThisTurn = false;
+    c.potionsUsed = (c.potionsUsed || 0) + 1;
     track("combat_action", { enemyId: c.enemyId, action: "apfelkuchen", responseMs });
     resolveEnemyTurn();
     return true;
@@ -338,6 +381,10 @@ export function applyPlayerCommand(rawVerb) {
     }
     stopCombatTimer();
     c.lastDodged = false;
+    c.lastBlocked = false;
+    c.wasConsecutiveBlock = false;
+    c.playerAttackedThisTurn = false;
+    c.potionsUsed = (c.potionsUsed || 0) + 1;
     track("combat_action", { enemyId: c.enemyId, action: "brezel", responseMs });
     resolveEnemyTurn();
     return true;
@@ -346,6 +393,9 @@ export function applyPlayerCommand(rawVerb) {
   if (verb === "angreifen" || verb === "attack" || verb === "schlagen" || verb === "schlag" || verb === "hauen") {
     stopCombatTimer();
     c.lastDodged = false;
+    c.lastBlocked = false;
+    c.wasConsecutiveBlock = false;
+    c.playerAttackedThisTurn = true;
     const darkPenalty = isDarkWithoutLight() ? 2 : 0;
     let dmg = Math.max(1, weapon.atk + state.level + (state.bonusAtk || 0) - darkPenalty);
     if (c.shielded) {
@@ -376,6 +426,14 @@ export function applyPlayerCommand(rawVerb) {
     stopCombatTimer();
     state.stamina -= ability.stamina;
     c.lastDodged = ability.effect === "dodge";
+    if (ability.effect === "block") {
+      c.wasConsecutiveBlock = !!c.lastBlocked;
+      c.lastBlocked = true;
+    } else {
+      c.wasConsecutiveBlock = false;
+      c.lastBlocked = false;
+    }
+    c.playerAttackedThisTurn = !["block", "dodge"].includes(ability.effect);
     const hadTelegraph = !!c.telegraph;
     const countered = hadTelegraph && isCounterVerb(c.telegraph, ability.cmd);
     executePlayerAbility(ability, weapon);
@@ -407,7 +465,7 @@ function executePlayerAbility(ab, weapon) {
       log("Du hebst deinen Schild und gehst in Abwehrstellung!", "log-success");
       break;
     case "counter": {
-      const wasCounterReady = c.counterReady;
+      const wasCounterReady = c.counterReady || c.counterWindow > 0;
       const mult = wasCounterReady ? 2.2 : 1.2;
       let dmg = Math.max(1, Math.round((atkPower + state.level) * mult) - darkPenalty);
       if (c.shielded && !wasCounterReady) dmg = Math.max(2, Math.floor(dmg * 0.5));
@@ -418,6 +476,7 @@ function executePlayerAbility(ab, weapon) {
       } else {
         log(`Du konterst blitzschnell für ${dmg} Schaden!`, "log-success");
       }
+      c.counterWindow = 0;
       c.counterReady = false;
       c.hp -= dmg;
       break;
@@ -436,7 +495,9 @@ function executePlayerAbility(ab, weapon) {
     case "stun": {
       const dmg = Math.max(1, Math.round(atkPower * 0.9) - darkPenalty);
       c.hp -= dmg;
-      if (c.telegraph && !countered) {
+      if (c.ccImmune > 0) {
+        log(`Wuchtiger Treffer (${dmg} Schaden), aber ${c.name} ist noch unerschütterlich und schüttelt die Wirkung ab!`, "log-warn");
+      } else if (c.telegraph && !countered) {
         log(`Wuchtiger Treffer (${dmg} Schaden), aber ${c.name} lässt sich davon nicht unterbrechen!`, "log-warn");
       } else {
         c.stunned = true;
@@ -462,7 +523,9 @@ function executePlayerAbility(ab, weapon) {
     case "freeze": {
       const dmg = Math.max(1, Math.round(atkPower * 0.7) - darkPenalty);
       c.hp -= dmg;
-      if (c.telegraph && !countered) {
+      if (c.ccImmune > 0) {
+        log(`Eisige Runen treffen (${dmg} Schaden), aber ${c.name} ist noch unerschütterlich und schüttelt die Wirkung ab!`, "log-warn");
+      } else if (c.telegraph && !countered) {
         log(`Eisige Runen treffen (${dmg} Schaden), aber ${c.name} bricht durch das Eis!`, "log-warn");
       } else {
         c.stunned = true;
@@ -493,15 +556,19 @@ export function resolveEnemyTurn() {
   const c = state.combat;
   if (!c) return;
   c.turns += 1;
+  // Unspent counter windows expire after 1 player turn
+  c.counterWindow = 0;
+  c.counterReady = false;
 
-  if (state.companionId && c.hp > 0) {
+  if (state.companionId && c.hp > 0 && c.playerAttackedThisTurn) {
     const comp = data.companions[state.companionId];
     if (state.companionStance === "aggressive") {
-      const assist = 5 + state.level;
+      const assist = 3 + Math.floor(state.level / 2);
       c.hp -= assist;
       log(`${comp.name} greift mit an (${assist} Schaden).`, "log-companion");
     }
   }
+  c.playerAttackedThisTurn = false;
 
   if (c.poisonTurns > 0 && c.hp > 0) {
     c.hp -= 6;
@@ -522,18 +589,34 @@ export function resolveEnemyTurn() {
   if (c.stunned) {
     log(`${c.name} kann sich in dieser Runde nicht bewegen!`, "log-success");
     c.stunned = false;
+    c.ccImmune = 1;
   } else {
     const darkExtra = isDarkWithoutLight() ? 3 : 0;
     const incoming = (c.telegraph ? c.telegraph.damage : c.atk) + darkExtra;
 
     if (c.taunted) {
       const compName = data.companions[state.companionId]?.name || "Dein Begleiter";
-      log(`${compName} fängt den Angriff von ${c.name} ab! Du nimmst 0 Schaden.`, "log-companion");
+      if (c.isBoss || c.telegraph?.unstoppableTaunt) {
+        const splash = Math.max(1, Math.round(incoming * 0.4));
+        state.hp -= splash;
+        log(`${compName} fängt die Wucht teilweise ab, aber der Stoß trifft dich (-${splash} HP)!`, "log-warn");
+      } else {
+        log(`${compName} fängt den Angriff von ${c.name} ab! Du nimmst 0 Schaden.`, "log-companion");
+      }
       c.taunted = false;
     } else if (c.playerBlocking) {
-      if (isCounterVerb(c.telegraph, "blocken")) {
+      if (c.wasConsecutiveBlock) {
+        const fatigueDmg = Math.max(1, Math.floor(incoming * 0.5));
+        state.hp -= fatigueDmg;
+        log(`Dein Arm zittert noch vom letzten Block (-${fatigueDmg} HP)!`, "log-warn");
+      } else if (c.telegraph && isCounterVerb(c.telegraph, "blocken")) {
         log(`🎯 Du blockst den Angriff von ${c.name} perfekt ab! Dein Konter ist bereit.`, "log-success");
+        c.counterWindow = 1;
         c.counterReady = true;
+      } else if (!c.telegraph) {
+        const chip = Math.max(1, Math.round(incoming * 0.3));
+        state.hp -= chip;
+        log(`Du fängst den Schlag teilweise mit dem Schild ab (-${chip} HP).`, "log-warn");
       } else {
         const partial = Math.max(1, Math.floor(incoming * 0.5));
         state.hp -= partial;
@@ -553,7 +636,11 @@ export function resolveEnemyTurn() {
         log(`Du weichst halb aus, wirst aber noch gestreift (-${partial} HP).`, "log-warn");
       }
     } else {
-      const reduced = state.companionId && state.companionStance === "defensive" ? Math.max(1, incoming - 3) : incoming;
+      const defCut =
+        state.companionId && state.companionStance === "defensive"
+          ? Math.min(4, Math.max(1, Math.floor(incoming * 0.2)))
+          : 0;
+      const reduced = Math.max(1, incoming - defCut);
       state.hp -= reduced;
       log(`${c.telegraph ? c.telegraph.hitText : `${c.name} greift dich an!`} (-${reduced} HP)`, "log-danger");
       if (c.telegraph?.appliesPoison && !c.poisonImmuneThisTurn) {
@@ -563,6 +650,7 @@ export function resolveEnemyTurn() {
         log("🛡️ Dein Gegengift schützt dich in dieser Runde vor neuem Gift!", "log-success");
       }
     }
+    if (c.ccImmune > 0) c.ccImmune -= 1;
   }
 
   if (state.playerPoisonTurns > 0 && state.hp > 0) {
@@ -573,6 +661,7 @@ export function resolveEnemyTurn() {
   }
 
   c.playerBlocking = false;
+  c.wasConsecutiveBlock = false;
   c.playerDodging = false;
   c.poisonImmuneThisTurn = false;
   if (c.shieldTurns > 0) {
@@ -587,7 +676,7 @@ export function resolveEnemyTurn() {
   if (state.hp <= 0) {
     stopCombatTimer();
     track("combat_end", { enemyId: c.enemyId, outcome: "defeat", turns: c.turns });
-    state.hp = Math.ceil(state.maxHp * 0.6);
+    state.hp = Math.ceil(state.maxHp * 0.5);
     state.playerPoisonTurns = 0;
     state.roomId = "taverne";
     state.combat = null;
