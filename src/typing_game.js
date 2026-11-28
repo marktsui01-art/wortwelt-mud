@@ -218,6 +218,34 @@ function getSpeedMultiplier(wpm) {
   return 1.0;
 }
 
+function shuffleArray(items) {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+/**
+ * Builds a randomized typing round queue guaranteed to include a mix of
+ * conversational and world phrases when both styles exist in the deck.
+ */
+export function buildTypingQueue(deck, count = PHRASES_PER_ROUND) {
+  if (!Array.isArray(deck) || deck.length === 0) return [];
+  const targetCount = Math.min(count, deck.length);
+  const conv = shuffleArray(deck.filter((p) => p.style === "conversation"));
+  const world = shuffleArray(deck.filter((p) => p.style !== "conversation"));
+
+  if (targetCount >= 2 && conv.length > 0 && world.length > 0) {
+    const picked = [conv[0], world[0]];
+    const rest = shuffleArray([...conv.slice(1), ...world.slice(1)]);
+    picked.push(...rest.slice(0, targetCount - 2));
+    return shuffleArray(picked);
+  }
+  return shuffleArray(deck).slice(0, targetCount);
+}
+
 export function startTypingGame(zoneId) {
   if (state.combat || state.minigame) {
     log("Beende zuerst den laufenden Kampf oder die aktuelle Übung.", "log-warn");
@@ -230,7 +258,7 @@ export function startTypingGame(zoneId) {
     return false;
   }
 
-  const queue = [...deck].sort(() => Math.random() - 0.5).slice(0, PHRASES_PER_ROUND);
+  const queue = buildTypingQueue(deck, PHRASES_PER_ROUND);
   const baseGold = TYPING_BASE_GOLD[zoneId] || 10;
 
   state.typingGame = {
@@ -423,7 +451,8 @@ function renderTypingGame() {
 
   const hint = document.createElement("div");
   hint.className = "typing-hint";
-  hint.textContent = `${phrase.topic ? `[${phrase.topic}] ` : ""}${phrase.en}`;
+  const stylePrefix = phrase.style === "conversation" ? "💬 " : "";
+  hint.textContent = `${stylePrefix}${phrase.topic ? `[${phrase.topic}] ` : ""}${phrase.en}`;
   el.appendChild(hint);
 
   const form = document.createElement("form");

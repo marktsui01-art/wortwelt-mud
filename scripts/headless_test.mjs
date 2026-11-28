@@ -784,6 +784,19 @@ check("Resolved room descriptions update dynamically & aggressive rooms suppress
   const bossRoomOut = run("schau");
   return schauOut.includes("Abkürzung in die Mine") && bossRoomOut.includes("greift sofort an") && !bossRoomOut.includes("Tippe `angreifen`");
 })());
+check("Typing deck buildTypingQueue guarantees mixed conversational and world phrases in all zones", (() => {
+  for (const zoneId of ["dorf", "mine", "turm"]) {
+    const deck = game.data.typingDecks[zoneId];
+    for (let t = 0; t < 20; t++) {
+      const q = game.typingMod.buildTypingQueue(deck, 3);
+      const ids = new Set(q.map((x) => x.id));
+      const hasConv = q.some((x) => x.style === "conversation");
+      const hasWorld = q.some((x) => x.style !== "conversation");
+      if (q.length !== 3 || ids.size !== 3 || !hasConv || !hasWorld) return false;
+    }
+  }
+  return true;
+})());
 
 const ms = (performance.now() - t0).toFixed(1);
 console.log(`Headless regression suite: ${passed}/${passed} checks PASS in ${ms}ms`);

@@ -9033,5 +9033,375 @@
     "lemma": "die Abkürzung, -en",
     "en": "shortcut",
     "simpleDe": "Ein viel kürzerer Weg ans Ziel."
+  },
+  "andererseits": {
+    "lemma": "andererseits",
+    "en": "on the other hand",
+    "simpleDe": "Zeigt die zweite Seite oder einen Gegensatz."
+  },
+  "angekommen": {
+    "lemma": "ankommen (angekommen)",
+    "en": "arrived",
+    "simpleDe": "Man ist am Zielort eingetroffen."
+  },
+  "bahnhof": {
+    "lemma": "der Bahnhof, -höfe",
+    "en": "train station",
+    "simpleDe": "Ein Ort, an dem Züge abfahren und ankommen."
+  },
+  "bargeld": {
+    "lemma": "das Bargeld (Sg.)",
+    "en": "cash",
+    "simpleDe": "Münzen und Geldscheine zum Bezahlen."
+  },
+  "bisschen": {
+    "lemma": "ein bisschen",
+    "en": "a little bit",
+    "simpleDe": "Eine kleine Menge."
+  },
+  "donnerstag": {
+    "lemma": "der Donnerstag, -e",
+    "en": "Thursday",
+    "simpleDe": "Der vierte Tag der Arbeitswoche."
+  },
+  "ehrlich": {
+    "lemma": "ehrlich",
+    "en": "honest / honestly",
+    "simpleDe": "Wenn man offen und wahr spricht."
+  },
+  "einerseits": {
+    "lemma": "einerseits",
+    "en": "on the one hand",
+    "simpleDe": "Leitet den ersten Gesichtspunkt ein."
+  },
+  "ende": {
+    "lemma": "das Ende, -n",
+    "en": "end",
+    "simpleDe": "Der Schluss von einer Geschichte oder Zeit."
+  },
+  "entschuldige": {
+    "lemma": "entschuldigen (entschuldige)",
+    "en": "excuse me / pardon",
+    "simpleDe": "Eine höfliche Bitte um Verzeihung."
+  },
+  "erwartet": {
+    "lemma": "erwarten (erwartet)",
+    "en": "expected / awaits",
+    "simpleDe": "Etwas, womit man gerechnet hat."
+  },
+  "fand": {
+    "lemma": "finden (fand)",
+    "en": "found / thought",
+    "simpleDe": "Vergangenheitsform von finden."
+  },
+  "film": {
+    "lemma": "der Film, -e",
+    "en": "film / movie",
+    "simpleDe": "Bewegte Bilder und eine Geschichte im Kino."
+  },
+  "gar": {
+    "lemma": "gar (gar nicht)",
+    "en": "at all",
+    "simpleDe": "Verstärkt eine Verneinung, wie überhaupt nicht."
+  },
+  "gefällt": {
+    "lemma": "gefallen (gefällt)",
+    "en": "pleases / likes",
+    "simpleDe": "Etwas macht Freude oder wirkt angenehm."
+  },
+  "gelaufen": {
+    "lemma": "laufen (gelaufen)",
+    "en": "gone / ran / walked",
+    "simpleDe": "Wie ein Treffen oder Ereignis verlaufen ist."
+  },
+  "gesagt": {
+    "lemma": "sagen (gesagt)",
+    "en": "said",
+    "simpleDe": "Mit Worten ausgedrückt."
+  },
+  "gespräch": {
+    "lemma": "das Gespräch, -e",
+    "en": "conversation / talk",
+    "simpleDe": "Wenn Menschen miteinander reden."
+  },
+  "gewusst": {
+    "lemma": "wissen (gewusst)",
+    "en": "known",
+    "simpleDe": "Etwas früher schon gekannt oder gewusst haben."
+  },
+  "glaube": {
+    "lemma": "glauben (glaube)",
+    "en": "believe / think",
+    "simpleDe": "Etwas für wahrscheinlich oder richtig halten."
+  },
+  "großartig": {
+    "lemma": "großartig",
+    "en": "great / terrific",
+    "simpleDe": "Besonders gut oder beeindruckend."
+  },
+  "hilfreich": {
+    "lemma": "hilfreich",
+    "en": "helpful",
+    "simpleDe": "Nützlich bei einer Aufgabe oder einem Problem."
+  },
+  "idee": {
+    "lemma": "die Idee, -n",
+    "en": "idea",
+    "simpleDe": "Ein neuer Gedanke oder Vorschlag."
+  },
+  "kaffee": {
+    "lemma": "der Kaffee, -s",
+    "en": "coffee",
+    "simpleDe": "Ein heißes, dunkles Getränk am Morgen."
+  },
+  "klappt": {
+    "lemma": "klappen (klappt)",
+    "en": "works out / succeeds",
+    "simpleDe": "Etwas gelingt wie geplant."
+  },
+  "kochen": {
+    "lemma": "kochen",
+    "en": "to cook",
+    "simpleDe": "Essen mit Hitze zubereiten."
+  },
+  "kompromiss": {
+    "lemma": "der Kompromiss, -e",
+    "en": "compromise",
+    "simpleDe": "Eine Lösung in der Mitte, mit der alle leben können."
+  },
+  "kurzfristig": {
+    "lemma": "kurzfristig",
+    "en": "at short notice",
+    "simpleDe": "Erst kurz vor dem Termin oder sehr plötzlich."
+  },
+  "können": {
+    "lemma": "können",
+    "en": "can / to be able to",
+    "simpleDe": "Die Fähigkeit oder Möglichkeit zu etwas haben."
+  },
+  "leid": {
+    "lemma": "es tut mir leid",
+    "en": "sorry / pity",
+    "simpleDe": "Drückt Mitgefühl oder eine Entschuldigung aus."
+  },
+  "leider": {
+    "lemma": "leider",
+    "en": "unfortunately",
+    "simpleDe": "Etwas ist schade oder nicht so gut."
+  },
+  "lust": {
+    "lemma": "die Lust (Lust haben)",
+    "en": "desire / mood to",
+    "simpleDe": "Freude oder Interesse daran, etwas zu tun."
+  },
+  "lösung": {
+    "lemma": "die Lösung, -en",
+    "en": "solution",
+    "simpleDe": "Die Antwort auf ein Problem."
+  },
+  "meinung": {
+    "lemma": "die Meinung, -en",
+    "en": "opinion",
+    "simpleDe": "Was jemand über eine Sache denkt."
+  },
+  "minuten": {
+    "lemma": "die Minute, -n",
+    "en": "minutes",
+    "simpleDe": "Kurze Zeitabschnitte von sechzig Sekunden."
+  },
+  "missverstanden": {
+    "lemma": "missverstehen (missverstanden)",
+    "en": "misunderstood",
+    "simpleDe": "Etwas anders verstanden als gemeint."
+  },
+  "mitgenommen": {
+    "lemma": "mitnehmen (mitgenommen)",
+    "en": "brought along / took along",
+    "simpleDe": "Etwas bei sich getragen und eingepackt."
+  },
+  "möglichkeit": {
+    "lemma": "die Möglichkeit, -en",
+    "en": "possibility / option",
+    "simpleDe": "Etwas, das man tun könnte."
+  },
+  "nachfragen": {
+    "lemma": "nachfragen",
+    "en": "to ask / check back",
+    "simpleDe": "Noch einmal fragen, um sicher zu sein."
+  },
+  "nachgedacht": {
+    "lemma": "nachdenken (nachgedacht)",
+    "en": "thought about",
+    "simpleDe": "Über etwas ruhig überlegt."
+  },
+  "nachmittag": {
+    "lemma": "der Nachmittag, -e",
+    "en": "afternoon",
+    "simpleDe": "Die Zeit zwischen Mittag und Abend."
+  },
+  "nachsehen": {
+    "lemma": "nachsehen",
+    "en": "to check / look up",
+    "simpleDe": "Etwas prüfen, um sicher zu sein."
+  },
+  "nett": {
+    "lemma": "nett",
+    "en": "kind / nice",
+    "simpleDe": "Freundlich und angenehm im Umgang."
+  },
+  "pläne": {
+    "lemma": "der Plan, Pläne",
+    "en": "plans",
+    "simpleDe": "Was man für später vorhat."
+  },
+  "problem": {
+    "lemma": "das Problem, -e",
+    "en": "problem",
+    "simpleDe": "Eine Schwierigkeit, die man lösen muss."
+  },
+  "projekt": {
+    "lemma": "das Projekt, -e",
+    "en": "project",
+    "simpleDe": "Eine größere geplante Aufgabe."
+  },
+  "punkt": {
+    "lemma": "der Punkt, -e",
+    "en": "point",
+    "simpleDe": "Ein einzelner Gedanke oder Teil einer Sache."
+  },
+  "rechnung": {
+    "lemma": "die Rechnung, -en",
+    "en": "bill / check / invoice",
+    "simpleDe": "Der Zettel mit dem Preis, den man bezahlt."
+  },
+  "regnet": {
+    "lemma": "regnen (es regnet)",
+    "en": "rains",
+    "simpleDe": "Wasser fällt als Tropfen vom Himmel."
+  },
+  "restaurant": {
+    "lemma": "das Restaurant, -s",
+    "en": "restaurant",
+    "simpleDe": "Ein Lokal, in dem man essen gehen kann."
+  },
+  "schirm": {
+    "lemma": "der Schirm, -e (Regenschirm)",
+    "en": "umbrella",
+    "simpleDe": "Schützt den Kopf vor Regen."
+  },
+  "seltsam": {
+    "lemma": "seltsam",
+    "en": "strange / odd",
+    "simpleDe": "Ungewöhnlich oder schwer zu erklären."
+  },
+  "sorgen": {
+    "lemma": "die Sorge, -n (sich Sorgen machen)",
+    "en": "worries / to worry",
+    "simpleDe": "Unruhige Gedanken über etwas Ungewisses."
+  },
+  "spazieren": {
+    "lemma": "spazieren gehen",
+    "en": "to go for a walk",
+    "simpleDe": "Gemütlich und ohne Eile zu Fuß gehen."
+  },
+  "standpunkt": {
+    "lemma": "der Standpunkt, -e",
+    "en": "point of view / stance",
+    "simpleDe": "Die eigene Sichtweise in einer Diskussion."
+  },
+  "stressige": {
+    "lemma": "stressig",
+    "en": "stressful",
+    "simpleDe": "Mit viel Druck und wenig Ruhe."
+  },
+  "störung": {
+    "lemma": "die Störung, -en",
+    "en": "interruption / disturbance",
+    "simpleDe": "Wenn man jemanden bei etwas unterbricht."
+  },
+  "super": {
+    "lemma": "super",
+    "en": "great / super",
+    "simpleDe": "Umgangssprachlich für sehr gut."
+  },
+  "termin": {
+    "lemma": "der Termin, -e",
+    "en": "appointment / date",
+    "simpleDe": "Ein fest vereinbarter Zeitpunkt für ein Treffen."
+  },
+  "trotzdem": {
+    "lemma": "trotzdem",
+    "en": "nevertheless / still",
+    "simpleDe": "Obwohl es einen Grund dagegen gibt."
+  },
+  "tun": {
+    "lemma": "tun",
+    "en": "to do",
+    "simpleDe": "Etwas machen oder erledigen."
+  },
+  "tut": {
+    "lemma": "tun (tut)",
+    "en": "does (es tut mir leid = I'm sorry)",
+    "simpleDe": "Form von tun in Gegenwart."
+  },
+  "verschieben": {
+    "lemma": "verschieben",
+    "en": "to postpone / reschedule",
+    "simpleDe": "Einen Termin auf einen späteren Tag legen."
+  },
+  "verstanden": {
+    "lemma": "verstehen (verstanden)",
+    "en": "understood",
+    "simpleDe": "Begriffen haben, was jemand meint."
+  },
+  "vorschlag": {
+    "lemma": "der Vorschlag, -schläge",
+    "en": "suggestion / proposal",
+    "simpleDe": "Eine Idee, die man anderen anbietet."
+  },
+  "vorziehen": {
+    "lemma": "vorziehen",
+    "en": "to prefer",
+    "simpleDe": "Eine Möglichkeit lieber wählen als eine andere."
+  },
+  "wetter": {
+    "lemma": "das Wetter (Sg.)",
+    "en": "weather",
+    "simpleDe": "Sonne, Regen, Wind oder Temperatur draußen."
+  },
+  "woche": {
+    "lemma": "die Woche, -n",
+    "en": "week",
+    "simpleDe": "Ein Zeitraum von sieben Tagen."
+  },
+  "wochenende": {
+    "lemma": "das Wochenende, -n",
+    "en": "weekend",
+    "simpleDe": "Samstag und Sonntag am Ende der Woche."
+  },
+  "wohnst": {
+    "lemma": "wohnen (wohnst)",
+    "en": "live / reside",
+    "simpleDe": "An einem Ort sein Zuhause haben."
+  },
+  "zehn": {
+    "lemma": "zehn",
+    "en": "ten",
+    "simpleDe": "Die Zahl nach neun."
+  },
+  "zufrieden": {
+    "lemma": "zufrieden",
+    "en": "satisfied / content",
+    "simpleDe": "Mit einem Ergebnis glücklich und einverstanden."
+  },
+  "überraschung": {
+    "lemma": "die Überraschung, -en",
+    "en": "surprise",
+    "simpleDe": "Etwas Schönes oder Unerwartetes."
+  },
+  "übrigens": {
+    "lemma": "übrigens",
+    "en": "by the way",
+    "simpleDe": "Leitet ein neues Nebenthema im Gespräch ein."
   }
 }

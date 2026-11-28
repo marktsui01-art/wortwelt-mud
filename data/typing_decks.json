@@ -5,14 +5,16 @@
       "text": "Guten Morgen! Ich möchte bitte zwei frische Brötchen kaufen.",
       "en": "Good morning! I would like to buy two fresh bread rolls, please.",
       "cefr": "A2",
-      "topic": "Bäckerei & Einkaufen"
+      "topic": "Bäckerei & Einkaufen",
+      "style": "conversation"
     },
     {
       "id": "dorf_02",
       "text": "Entschuldigung, wie komme ich am schnellsten zum Dorfplatz?",
       "en": "Excuse me, what is the fastest way to the village square?",
       "cefr": "A2",
-      "topic": "Wegbeschreibung"
+      "topic": "Wegbeschreibung",
+      "style": "conversation"
     },
     {
       "id": "dorf_03",
@@ -40,7 +42,8 @@
       "text": "Kannst du mir bitte ein Glas kaltes Quellwasser bringen?",
       "en": "Can you please bring me a glass of cold spring water?",
       "cefr": "A2",
-      "topic": "Höfliche Bitte"
+      "topic": "Höfliche Bitte",
+      "style": "conversation"
     },
     {
       "id": "dorf_07",
@@ -82,7 +85,8 @@
       "text": "Wie viel kostet ein Zimmer für eine ruhige Nacht in der Taverne?",
       "en": "How much does a room for a quiet night in the tavern cost?",
       "cefr": "A2",
-      "topic": "Preise & Fragen"
+      "topic": "Preise & Fragen",
+      "style": "conversation"
     },
     {
       "id": "dorf_13",
@@ -110,7 +114,8 @@
       "text": "Möchtest du lieber einen warmen Apfelkuchen oder eine Brezel essen?",
       "en": "Would you rather eat a warm apple cake or a pretzel?",
       "cefr": "A2",
-      "topic": "Essen & Trinken"
+      "topic": "Essen & Trinken",
+      "style": "conversation"
     },
     {
       "id": "dorf_17",
@@ -139,6 +144,102 @@
       "en": "My friend is carrying a backpack because we are hiking over the mountain.",
       "cefr": "A2",
       "topic": "Reise"
+    },
+    {
+      "id": "dorf_21",
+      "text": "Hallo, wie geht es dir? Wir haben uns ja lange nicht gesehen!",
+      "en": "Hello, how are you? We haven't seen each other in a long time!",
+      "cefr": "A2",
+      "topic": "Smalltalk",
+      "style": "conversation"
+    },
+    {
+      "id": "dorf_22",
+      "text": "Entschuldigung, ich bin leider zehn Minuten zu spät.",
+      "en": "Sorry, I am unfortunately ten minutes late.",
+      "cefr": "A2",
+      "topic": "Entschuldigung",
+      "style": "conversation"
+    },
+    {
+      "id": "dorf_23",
+      "text": "Könntest du das bitte noch einmal etwas langsamer sagen?",
+      "en": "Could you please say that one more time a bit more slowly?",
+      "cefr": "A2",
+      "topic": "Nachfragen",
+      "style": "conversation"
+    },
+    {
+      "id": "dorf_24",
+      "text": "Was machst du am Wochenende? Hast du schon Pläne?",
+      "en": "What are you doing on the weekend? Do you already have plans?",
+      "cefr": "A2",
+      "topic": "Freizeit",
+      "style": "conversation"
+    },
+    {
+      "id": "dorf_25",
+      "text": "Ich hätte gern einen großen Kaffee und die Rechnung, bitte.",
+      "en": "I would like a large coffee and the bill, please.",
+      "cefr": "A2",
+      "topic": "Café & Restaurant",
+      "style": "conversation"
+    },
+    {
+      "id": "dorf_26",
+      "text": "Kann ich hier mit Karte bezahlen oder nehmen Sie nur Bargeld?",
+      "en": "Can I pay by card here, or do you only take cash?",
+      "cefr": "A2",
+      "topic": "Bezahlen",
+      "style": "conversation"
+    },
+    {
+      "id": "dorf_27",
+      "text": "Vielen Dank für deine Hilfe, das ist wirklich sehr nett von dir!",
+      "en": "Many thanks for your help, that is really very kind of you!",
+      "cefr": "A2",
+      "topic": "Dankbarkeit",
+      "style": "conversation"
+    },
+    {
+      "id": "dorf_28",
+      "text": "Tut mir leid, aber heute Abend habe ich leider keine Zeit.",
+      "en": "I'm sorry, but unfortunately I don't have time tonight.",
+      "cefr": "A2",
+      "topic": "Absagen",
+      "style": "conversation"
+    },
+    {
+      "id": "dorf_29",
+      "text": "Hast du Lust, morgen Nachmittag zusammen spazieren zu gehen?",
+      "en": "Do you feel like going for a walk together tomorrow afternoon?",
+      "cefr": "A2",
+      "topic": "Verabredung",
+      "style": "conversation"
+    },
+    {
+      "id": "dorf_30",
+      "text": "Das Wetter ist heute herrlich, lass uns kurz draußen sitzen!",
+      "en": "The weather is lovely today, let's sit outside for a bit!",
+      "cefr": "A2",
+      "topic": "Wetter & Alltag",
+      "style": "conversation"
+    },
+    {
+      "id": "dorf_31",
+      "text": "Wie lange wohnst du schon hier und gefällt es dir gut?",
+      "en": "How long have you lived here already, and do you like it?",
+      "cefr": "A2",
+      "topic": "Kennenlernen",
+      "style": "conversation"
+    },
+    {
+      "id": "dorf_32",
+      "text": "Kein Problem, wir können uns auch einfach nächste Woche treffen.",
+      "en": "No problem, we can also simply meet next week.",
+      "cefr": "A2",
+      "topic": "Terminplanung",
+      "style": "conversation"
     }
   ],
   "mine": [
@@ -231,7 +332,8 @@
       "text": "Könntest du mir sagen, ob der Weg nach Süden noch überflutet ist?",
       "en": "Could you tell me whether the path to the south is still flooded?",
       "cefr": "B1",
-      "topic": "Höfliche Frage"
+      "topic": "Höfliche Frage",
+      "style": "conversation"
     },
     {
       "id": "mine_14",
@@ -267,6 +369,102 @@
       "en": "After a long search, we have finally found the old key again.",
       "cefr": "A2+",
       "topic": "Erfolg"
+    },
+    {
+      "id": "mine_19",
+      "text": "Meiner Meinung nach sollten wir zuerst eine kurze Pause machen.",
+      "en": "In my opinion, we should take a short break first.",
+      "cefr": "B1",
+      "topic": "Meinung äußern",
+      "style": "conversation"
+    },
+    {
+      "id": "mine_20",
+      "text": "Wie wäre es, wenn wir heute Abend zusammen etwas kochen?",
+      "en": "How about if we cook something together tonight?",
+      "cefr": "B1",
+      "topic": "Vorschlag machen",
+      "style": "conversation"
+    },
+    {
+      "id": "mine_21",
+      "text": "Ich glaube, wir haben uns da ein bisschen missverstanden.",
+      "en": "I think we misunderstood each other a little bit there.",
+      "cefr": "B1",
+      "topic": "Missverständnis",
+      "style": "conversation"
+    },
+    {
+      "id": "mine_22",
+      "text": "Da bin ich mir nicht ganz sicher, lass uns lieber nachsehen.",
+      "en": "I'm not completely sure about that, let's better check.",
+      "cefr": "A2+",
+      "topic": "Unsicherheit",
+      "style": "conversation"
+    },
+    {
+      "id": "mine_23",
+      "text": "Ich hatte heute ziemlich viel zu tun und bin ziemlich müde.",
+      "en": "I had quite a lot to do today and am pretty tired.",
+      "cefr": "A2+",
+      "topic": "Arbeitsalltag",
+      "style": "conversation"
+    },
+    {
+      "id": "mine_24",
+      "text": "Kannst du mir einen Tipp geben, welches Restaurant hier gut ist?",
+      "en": "Can you give me a tip on which restaurant is good here?",
+      "cefr": "B1",
+      "topic": "Empfehlung",
+      "style": "conversation"
+    },
+    {
+      "id": "mine_25",
+      "text": "Schreib mir einfach kurz, sobald du am Bahnhof angekommen bist.",
+      "en": "Just write me a quick message as soon as you arrive at the station.",
+      "cefr": "B1",
+      "topic": "Unterwegs",
+      "style": "conversation"
+    },
+    {
+      "id": "mine_26",
+      "text": "Das klingt nach einer super Idee, da bin ich gern dabei!",
+      "en": "That sounds like a great idea, I'd love to join!",
+      "cefr": "A2+",
+      "topic": "Zustimmung",
+      "style": "conversation"
+    },
+    {
+      "id": "mine_27",
+      "text": "Wäre es in Ordnung, wenn wir unseren Termin auf Donnerstag verschieben?",
+      "en": "Would it be alright if we moved our appointment to Thursday?",
+      "cefr": "B1",
+      "topic": "Termin verschieben",
+      "style": "conversation"
+    },
+    {
+      "id": "mine_28",
+      "text": "Mach dir keine Sorgen, beim nächsten Mal klappt es bestimmt besser.",
+      "en": "Don't worry, next time it will definitely work out better.",
+      "cefr": "B1",
+      "topic": "Ermutigung",
+      "style": "conversation"
+    },
+    {
+      "id": "mine_29",
+      "text": "Entschuldige die Störung, hättest du vielleicht fünf Minuten Zeit für mich?",
+      "en": "Excuse the interruption, would you perhaps have five minutes for me?",
+      "cefr": "B1",
+      "topic": "Höfliche Frage",
+      "style": "conversation"
+    },
+    {
+      "id": "mine_30",
+      "text": "Ich fand den Film richtig spannend, obwohl das Ende etwas seltsam war.",
+      "en": "I found the movie really exciting, although the ending was a bit strange.",
+      "cefr": "B1",
+      "topic": "Freizeit & Meinung",
+      "style": "conversation"
     }
   ],
   "turm": [
@@ -338,7 +536,8 @@
       "text": "Würdest du bitte überprüfen, ob der blaue Runensplitter wirklich echt ist?",
       "en": "Would you please check whether the blue rune shard is really genuine?",
       "cefr": "B1",
-      "topic": "Höfliche Bitte"
+      "topic": "Höfliche Bitte",
+      "style": "conversation"
     },
     {
       "id": "turm_11",
@@ -381,6 +580,102 @@
       "en": "Practice makes perfect, especially with long German sentences with subordinate clauses.",
       "cefr": "B1",
       "topic": "Redewendung"
+    },
+    {
+      "id": "turm_17",
+      "text": "Einerseits klingt der Vorschlag großartig, andererseits fehlt uns die Zeit.",
+      "en": "On the one hand the proposal sounds great, on the other hand we lack the time.",
+      "cefr": "B1+",
+      "topic": "Abwägen",
+      "style": "conversation"
+    },
+    {
+      "id": "turm_18",
+      "text": "Es wäre wirklich hilfreich, wenn du mir bis morgen Bescheid geben könntest.",
+      "en": "It would be really helpful if you could let me know by tomorrow.",
+      "cefr": "B1+",
+      "topic": "Höfliche Bitte",
+      "style": "conversation"
+    },
+    {
+      "id": "turm_19",
+      "text": "Ehrlich gesagt habe ich über diese Möglichkeit noch gar nicht nachgedacht.",
+      "en": "Honestly, I haven't thought about that possibility at all yet.",
+      "cefr": "B1+",
+      "topic": "Offenes Gespräch",
+      "style": "conversation"
+    },
+    {
+      "id": "turm_20",
+      "text": "Wenn ich früher gewusst hätte, dass es regnet, hätte ich einen Schirm mitgenommen.",
+      "en": "If I had known earlier that it was going to rain, I would have brought an umbrella.",
+      "cefr": "B1+",
+      "topic": "Konjunktiv II",
+      "style": "conversation"
+    },
+    {
+      "id": "turm_21",
+      "text": "Im Großen und Ganzen bin ich sehr zufrieden damit, wie das Projekt läuft.",
+      "en": "On the whole, I am very satisfied with how the project is going.",
+      "cefr": "B1+",
+      "topic": "Zusammenfassen",
+      "style": "conversation"
+    },
+    {
+      "id": "turm_22",
+      "text": "Übrigens wollte ich dich noch fragen, wie dein Gespräch gestern gelaufen ist.",
+      "en": "By the way, I still wanted to ask you how your conversation went yesterday.",
+      "cefr": "B1",
+      "topic": "Gesprächswechsel",
+      "style": "conversation"
+    },
+    {
+      "id": "turm_23",
+      "text": "Ich verstehe deinen Standpunkt, trotzdem würde ich eine andere Lösung vorziehen.",
+      "en": "I understand your point of view; nevertheless, I would prefer a different solution.",
+      "cefr": "B1+",
+      "topic": "Diplomatisch diskutieren",
+      "style": "conversation"
+    },
+    {
+      "id": "turm_24",
+      "text": "Es tut mir wirklich leid zu hören, dass du so eine stressige Woche hattest.",
+      "en": "I am really sorry to hear that you had such a stressful week.",
+      "cefr": "B1",
+      "topic": "Mitgefühl",
+      "style": "conversation"
+    },
+    {
+      "id": "turm_25",
+      "text": "Falls sich deine Pläne kurzfristig ändern, ruf mich einfach jederzeit an.",
+      "en": "In case your plans change at short notice, just call me anytime.",
+      "cefr": "B1",
+      "topic": "Flexibilität",
+      "style": "conversation"
+    },
+    {
+      "id": "turm_26",
+      "text": "Darf ich kurz nachfragen, ob ich deinen letzten Punkt richtig verstanden habe?",
+      "en": "May I briefly check whether I understood your last point correctly?",
+      "cefr": "B1+",
+      "topic": "Verständigung",
+      "style": "conversation"
+    },
+    {
+      "id": "turm_27",
+      "text": "Das hätte ich wirklich nicht erwartet, vielen Dank für die schöne Überraschung!",
+      "en": "I really would not have expected that, thank you very much for the lovely surprise!",
+      "cefr": "B1",
+      "topic": "Überraschung",
+      "style": "conversation"
+    },
+    {
+      "id": "turm_28",
+      "text": "Lass uns doch einen Kompromiss finden, mit dem wir beide gut leben können.",
+      "en": "Let's find a compromise that we can both live with well.",
+      "cefr": "B1+",
+      "topic": "Kompromiss",
+      "style": "conversation"
     }
   ]
 }
