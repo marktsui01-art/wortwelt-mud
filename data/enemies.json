@@ -9,7 +9,7 @@
     "windupMult": 1.2,
     "maxHp": 22,
     "atk": 3,
-    "gold": 10,
+    "gold": 20,
     "xp": 15,
     "telegraphs": [
       {
@@ -31,7 +31,7 @@
     "windupMult": 1.05,
     "maxHp": 34,
     "atk": 7,
-    "gold": 18,
+    "gold": 40,
     "xp": 22,
     "telegraphs": [
       {
@@ -53,7 +53,7 @@
     "windupMult": 1.1,
     "maxHp": 36,
     "atk": 7,
-    "gold": 22,
+    "gold": 50,
     "xp": 28,
     "telegraphs": [
       {
@@ -82,7 +82,7 @@
     "windupMult": 1.1,
     "maxHp": 28,
     "atk": 6,
-    "gold": 14,
+    "gold": 30,
     "xp": 18,
     "telegraphs": [
       {
@@ -104,7 +104,7 @@
     "windupMult": 1.0,
     "maxHp": 69,
     "atk": 13,
-    "gold": 24,
+    "gold": 55,
     "xp": 30,
     "telegraphs": [
       {
@@ -125,7 +125,7 @@
     "windupMult": 0.95,
     "maxHp": 38,
     "atk": 8,
-    "gold": 18,
+    "gold": 40,
     "xp": 22,
     "telegraphs": [
       {
@@ -148,7 +148,7 @@
     "windupMult": 0.9,
     "maxHp": 68,
     "atk": 13,
-    "gold": 30,
+    "gold": 70,
     "xp": 36,
     "telegraphs": [
       {
@@ -171,7 +171,7 @@
     "windupMult": 1.0,
     "maxHp": 68,
     "atk": 13,
-    "gold": 28,
+    "gold": 65,
     "xp": 34,
     "telegraphs": [
       {
@@ -202,7 +202,7 @@
     "enrageAtHalf": true,
     "maxHp": 98,
     "atk": 14,
-    "gold": 42,
+    "gold": 95,
     "xp": 48,
     "telegraphs": [
       {
@@ -225,7 +225,7 @@
     "windupMult": 0.85,
     "maxHp": 120,
     "atk": 17,
-    "gold": 46,
+    "gold": 105,
     "xp": 54,
     "telegraphs": [
       {
@@ -247,7 +247,7 @@
     "windupMult": 1.05,
     "maxHp": 54,
     "atk": 10,
-    "gold": 25,
+    "gold": 55,
     "xp": 30,
     "telegraphs": [
       {
@@ -277,7 +277,7 @@
     "windupMult": 1.0,
     "maxHp": 64,
     "atk": 11,
-    "gold": 55,
+    "gold": 120,
     "xp": 60,
     "telegraphs": [
       {
@@ -307,7 +307,7 @@
     "windupMult": 1.0,
     "maxHp": 78,
     "atk": 13,
-    "gold": 28,
+    "gold": 65,
     "xp": 35,
     "telegraphs": [
       {
@@ -330,7 +330,7 @@
     "windupMult": 1.0,
     "maxHp": 82,
     "atk": 13,
-    "gold": 32,
+    "gold": 75,
     "xp": 38,
     "telegraphs": [
       {
@@ -360,7 +360,7 @@
     "windupMult": 0.9,
     "maxHp": 82,
     "atk": 14,
-    "gold": 34,
+    "gold": 80,
     "xp": 40,
     "telegraphs": [
       {
@@ -382,7 +382,7 @@
     "windupMult": 1.1,
     "maxHp": 106,
     "atk": 15,
-    "gold": 60,
+    "gold": 140,
     "xp": 65,
     "telegraphs": [
       {
@@ -405,7 +405,7 @@
     "windupMult": 0.95,
     "maxHp": 116,
     "atk": 16,
-    "gold": 68,
+    "gold": 160,
     "xp": 72,
     "telegraphs": [
       {
@@ -435,7 +435,7 @@
     "windupMult": 0.9,
     "maxHp": 146,
     "atk": 19,
-    "gold": 70,
+    "gold": 165,
     "xp": 80,
     "telegraphs": [
       {
@@ -466,7 +466,7 @@
     "windupMult": 1.0,
     "maxHp": 164,
     "atk": 18,
-    "gold": 200,
+    "gold": 450,
     "xp": 150,
     "telegraphs": [
       {

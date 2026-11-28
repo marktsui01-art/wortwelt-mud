@@ -1,0 +1,1259 @@
+{
+  "dorf": [
+    {
+      "id": "rp_dorf_01",
+      "title": "Im Dorfcafé bestellen",
+      "npcName": "Kellnerin Hannah",
+      "cefr": "A2",
+      "topic": "Café & Bezahlen",
+      "setting": "Du sitzt am Nachmittag im sonnigen Dorfcafé und möchtest einen Kaffee und ein Stück Kuchen bestellen.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Guten Tag! Haben Sie schon gewählt, oder brauchen Sie noch einen Moment?",
+          "options": [
+            {
+              "text": "Ich hätte gern einen großen Kaffee und ein Stück Apfelkuchen, bitte.",
+              "quality": "best",
+              "reply": "Sehr gern! Den Kaffee mit Milch oder schwarz?",
+              "note": "Höflich mit Konjunktiv II ('Ich hätte gern') und richtigem Akkusativ."
+            },
+            {
+              "text": "Ich nehme ein Kaffee und der Apfelkuchen.",
+              "quality": "awkward",
+              "reply": "Äh... einen Kaffee und den Apfelkuchen meinen Sie? Kommt sofort.",
+              "note": "Hier fehlt der Akkusativ Maskulin: 'einen Kaffee' und 'einen/den Apfelkuchen'."
+            },
+            {
+              "text": "Einen großen Kaffee und ein Stück Apfelkuchen, bitte.",
+              "quality": "ok",
+              "reply": "Gern! Möchten Sie den Kaffee mit Milch?",
+              "note": "Höflich und richtig, nur etwas knapper ohne Verb."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Hier ist Ihre Bestellung! Kann ich sonst noch etwas bringen, oder möchten Sie direkt bezahlen?",
+          "template": "Vielen Dank! Könnte ich bitte ___ haben?",
+          "hint": "Du möchtest nach dem Zettel mit dem Preis fragen (mit Artikel im Akkusativ).",
+          "accepted": [
+            "die Rechnung",
+            "Rechnung"
+          ],
+          "displayAnswer": "die Rechnung",
+          "goodReply": "Natürlich! Das macht zusammen acht Goldmünzen.",
+          "badReply": "Entschuldigung? Was genau meinen Sie damit? Wollen Sie bezahlen?",
+          "note": "Auf Deutsch bittet man beim Bezahlen um 'die Rechnung'."
+        },
+        {
+          "kind": "choice",
+          "npcLine": "Das macht acht Gold. Zahlen Sie lieber bar oder mit Karte?",
+          "options": [
+            {
+              "text": "Gern mit Karte, wenn das in Ordnung ist.",
+              "quality": "best",
+              "reply": "Kein Problem, ich hole kurz das Gerät. Vielen Dank!",
+              "note": "Natürliche, freundliche Antwort im passenden 'Sie'-Register."
+            },
+            {
+              "text": "Ich bezahle durch die Karte heute.",
+              "quality": "awkward",
+              "reply": "Ah, mit Karte meinen Sie. Moment bitte!",
+              "note": "Die feste Wendung heißt 'mit Karte bezahlen', nicht 'durch die Karte'."
+            },
+            {
+              "text": "Mit Karte, danke!",
+              "quality": "ok",
+              "reply": "Alles klar, ich bringe sofort das Lesegerät.",
+              "note": "Kurz und richtig, etwas knapper als ein ganzer Satz."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rp_dorf_02",
+      "title": "Morgens in der Bäckerei",
+      "npcName": "Bäcker Otto",
+      "cefr": "A2",
+      "topic": "Bäckerei & Einkaufen",
+      "setting": "Du gehst früh morgens in Ottos Backstube, weil du frisches Brot und etwas fürs Frühstück kaufen willst.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Guten Morgen! Was darf es heute für dich sein?",
+          "options": [
+            {
+              "text": "Guten Morgen! Ich möchte bitte vier frische Brötchen und ein Bauernbrot.",
+              "quality": "best",
+              "reply": "Kommt sofort! Möchtest du sonst noch etwas Süßes dazu?",
+              "note": "Freundlich, klar und mit richtiger Pluralform ('Brötchen')."
+            },
+            {
+              "text": "Guten Morgen! Ich will vier Brötchens, schnell.",
+              "quality": "awkward",
+              "reply": "Nur Brötchen, ohne '-s'! Hier, bitteschön...",
+              "note": "'Brötchen' hat im Plural kein '-s', und 'Ich will ... schnell' klingt unhöflich."
+            },
+            {
+              "text": "Vier Brötchen und ein Brot, bitte.",
+              "quality": "ok",
+              "reply": "Sehr gern, ich packe sie dir gleich ein.",
+              "note": "Richtig und höflich, allerdings ohne Begrüßung."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Diese Brezeln sind gerade erst aus dem Ofen gekommen.",
+          "template": "Oh, die sehen gut aus! Wie viel ___ eine Brezel?",
+          "hint": "Du möchtest nach dem Preis fragen (ein einzelnes Wort, Verb im Singular).",
+          "accepted": [
+            "kostet"
+          ],
+          "displayAnswer": "kostet",
+          "goodReply": "Nur drei Münzen! Ich lege dir gleich eine warme in die Tüte.",
+          "badReply": "Hm? Meinst du, wie viel eine Brezel kostet? Drei Münzen!",
+          "note": "Nach 'eine Brezel' (Singular) steht 'kostet'."
+        },
+        {
+          "kind": "choice",
+          "npcLine": "Sag mal, isst du Nüsse, oder hast du vielleicht eine Allergie?",
+          "options": [
+            {
+              "text": "Danke für die Frage! Nein, ich habe zum Glück keine Allergie.",
+              "quality": "best",
+              "reply": "Super, dann probier ruhig auch meine Nuss-Schnecken! Schönen Tag noch!",
+              "note": "Vor einem femininen Nomen ohne Artikel ('die Allergie') steht 'keine'."
+            },
+            {
+              "text": "Nein, ich habe nicht Allergie.",
+              "quality": "awkward",
+              "reply": "Ah, du hast keine Allergie! Gut zu wissen.",
+              "note": "Substantive ohne Artikel verneint man mit 'kein/keine', nicht mit 'nicht'."
+            },
+            {
+              "text": "Alles gut, Nüsse sind kein Problem für mich.",
+              "quality": "ok",
+              "reply": "Wunderbar! Bis zum nächsten Mal!",
+              "note": "Inhaltlich klar und natürlich."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rp_dorf_03",
+      "title": "Zu spät bei der Verabredung",
+      "npcName": "Freundin Lena",
+      "cefr": "A2",
+      "topic": "Entschuldigung & Termin",
+      "setting": "Du wolltest dich um drei Uhr mit deiner Freundin Lena auf dem Dorfplatz treffen, kommst aber fünfzehn Minuten zu spät.",
+      "turns": [
+        {
+          "kind": "cloze",
+          "npcLine": "Da bist du ja endlich! Ich warte schon seit einer Viertelstunde hier an der Bank.",
+          "template": "Es tut mir wirklich ___, mein Bus hat leider Verspätung gehabt!",
+          "hint": "Die typische deutsche Entschuldigung ('Es tut mir ...').",
+          "accepted": [
+            "leid",
+            "sehr leid"
+          ],
+          "displayAnswer": "leid",
+          "goodReply": "Schon gut, die Busse sind diese Woche wirklich unzuverlässig.",
+          "badReply": "Na ja, eine Entschuldigung wäre schon nett gewesen...",
+          "note": "Auf Deutsch entschuldigt man sich fest mit 'Es tut mir leid'."
+        },
+        {
+          "kind": "choice",
+          "npcLine": "Kein Problem! Wollen wir jetzt noch spazieren gehen oder lieber erst etwas trinken?",
+          "options": [
+            {
+              "text": "Ich habe Durst, lass uns zuerst einen Tee trinken!",
+              "quality": "best",
+              "reply": "Gute Idee! Ich kenne ein nettes Café direkt um die Ecke.",
+              "note": "Natürliche Einladung unter Freunden mit 'lass uns + Infinitiv'."
+            },
+            {
+              "text": "Lassen Sie uns jetzt trinken gehen!",
+              "quality": "awkward",
+              "reply": "Warum siezt du mich denn plötzlich? Geht's dir gut?",
+              "note": "Ihr seid Freunde ('du')—das formelle 'Sie' passt hier nicht."
+            },
+            {
+              "text": "Erst trinken ist besser für mich.",
+              "quality": "ok",
+              "reply": "Alles klar, dann gehen wir gleich ins Café.",
+              "note": "Verständlich, klingt aber etwas hölzern."
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "npcLine": "Hast du übrigens am nächsten Samstag noch Zeit, zusammen auf den Markt zu gehen?",
+          "options": [
+            {
+              "text": "Ja, sehr gern! Wollen wir uns um zehn Uhr treffen?",
+              "quality": "best",
+              "reply": "Perfekt, zehn Uhr passt mir super! Bis Samstag!",
+              "note": "Positiv, konkret und mit richtiger Zeitpräposition ('um zehn Uhr')."
+            },
+            {
+              "text": "Ja, ich treffe mich in Samstag an zehn Uhr.",
+              "quality": "awkward",
+              "reply": "Ähm, du meinst am Samstag um zehn? Alles klar!",
+              "note": "Wochentage stehen mit 'am' ('am Samstag'), Uhrzeiten mit 'um' ('um zehn Uhr')."
+            },
+            {
+              "text": "Am Samstag habe ich Zeit, denke ich.",
+              "quality": "ok",
+              "reply": "Gut, dann schreiben wir am Freitag noch mal kurz!",
+              "note": "Grammatisch richtig, aber etwas zögerlich."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rp_dorf_04",
+      "title": "Nach dem Weg fragen",
+      "npcName": "Passant Herr Weber",
+      "cefr": "A2",
+      "topic": "Wegbeschreibung",
+      "setting": "Du suchst den schnellsten Weg zum alten Bahnhof, kennst dich in diesem Teil der Stadt aber nicht aus.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Ja, bitte? Kann ich Ihnen helfen?",
+          "options": [
+            {
+              "text": "Entschuldigung, wie komme ich bitte zum Bahnhof?",
+              "quality": "best",
+              "reply": "Zum Bahnhof? Das ist ganz nah. Gehen Sie hier erst mal geradeaus.",
+              "note": "Die klassische, höfliche Frage nach dem Weg: 'wie komme ich zu ...?'"
+            },
+            {
+              "text": "Wo liegt die Bahnhof hier?",
+              "quality": "awkward",
+              "reply": "Der Bahnhof liegt dort vorn—es heißt übrigens 'der Bahnhof'.",
+              "note": "Falscher Artikel ('der Bahnhof') und ohne höfliche Ansprache."
+            },
+            {
+              "text": "Können Sie mir auf der Karte zeigen, wo der Bahnhof ist?",
+              "quality": "ok",
+              "reply": "Ich habe leider keine Karte dabei, aber ich erkläre es Ihnen gern kurz!",
+              "note": "Höflich und grammatisch korrekt, nur etwas umständlicher als nötig."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Sie gehen also zwei Straßen geradeaus, bis zur großen Ampel.",
+          "template": "Und nach der Ampel: Muss ich dann links oder ___ abbiegen?",
+          "hint": "Das Gegenteil von links.",
+          "accepted": [
+            "rechts",
+            "nach rechts"
+          ],
+          "displayAnswer": "rechts",
+          "goodReply": "Genau, dort biegen Sie rechts ab, und schon sehen Sie die große Uhr vom Bahnhof.",
+          "badReply": "Äh... neben links gibt es nur rechts! Dort müssen Sie abbiegen.",
+          "note": "Die Richtungen lauten 'links', 'rechts' und 'geradeaus'."
+        },
+        {
+          "kind": "choice",
+          "npcLine": "Zu Fuß brauchen Sie ungefähr fünf Minuten.",
+          "options": [
+            {
+              "text": "Vielen Dank für Ihre Hilfe! Ich wünsche Ihnen noch einen schönen Tag.",
+              "quality": "best",
+              "reply": "Sehr gern geschehen! Gute Reise und auf Wiedersehen!",
+              "note": "Sehr höflicher Abschied im 'Sie'-Register ('Ihre Hilfe', 'Ihnen')."
+            },
+            {
+              "text": "Danke sehr, dir auch schönen Tag!",
+              "quality": "awkward",
+              "reply": "Gern... und einen schönen Tag für Sie.",
+              "note": "Vorher wurde gesiezt—'dir' passt nicht zu Herrn Weber."
+            },
+            {
+              "text": "Danke schön, tschüss!",
+              "quality": "ok",
+              "reply": "Gern, auf Wiedersehen!",
+              "note": "Nett, unter Fremden ist 'Auf Wiedersehen' oder 'Schönen Tag' noch passender."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rp_dorf_05",
+      "title": "Im Kleiderladen umtauschen",
+      "npcName": "Verkäuferin Frau Klein",
+      "cefr": "A2",
+      "topic": "Einkaufen & Umtausch",
+      "setting": "Du hast gestern einen Pullover gekauft, aber zu Hause gemerkt, dass er leider zu klein ist.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Guten Tag! Wie kann ich Ihnen heute helfen?",
+          "options": [
+            {
+              "text": "Guten Tag! Ich habe diesen Pullover gestern gekauft, aber er passt mir leider nicht.",
+              "quality": "best",
+              "reply": "Das ist kein Problem! Möchten Sie ihn umtauschen?",
+              "note": "Klares Perfekt ('habe gekauft') und Dativ nach 'passen' ('passt mir')."
+            },
+            {
+              "text": "Hallo, ich kaufte diese Pullover und er ist schlecht.",
+              "quality": "awkward",
+              "reply": "Oh, tut mir leid... Was genau stört Sie an diesem Pullover?",
+              "note": "Falscher Artikel ('diesen Pullover') und ungeschickter Ton ('ist schlecht')."
+            },
+            {
+              "text": "Dieser Pullover hier ist leider zu klein für mich.",
+              "quality": "ok",
+              "reply": "Kein Problem! Haben Sie den Kassenzettel noch dabei?",
+              "note": "Grammatisch korrekt und klar."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Hier ist Ihre Größe leider ausverkauft, aber ich kann noch im Lager nachsehen.",
+          "template": "Haben Sie ihn vielleicht eine ___ größer im Lager?",
+          "hint": "Bei Kleidergrößen fragt man nach 'eine ... größer'.",
+          "accepted": [
+            "Nummer",
+            "Größe"
+          ],
+          "displayAnswer": "Nummer",
+          "goodReply": "Ja, einen Moment—ich schaue sofort nach! Ah, da ist noch genau einer!",
+          "badReply": "Entschuldigung, was suchen Sie genau—eine Nummer größer?",
+          "note": "Im Kleiderladen fragt man nach 'eine Nummer größer' oder 'eine Größe größer'."
+        },
+        {
+          "kind": "choice",
+          "npcLine": "Der neue Pullover passt viel besser! Haben Sie den Kassenbon dabei?",
+          "options": [
+            {
+              "text": "Ja, hier ist der Bon. Vielen Dank für den schnellen Umtausch!",
+              "quality": "best",
+              "reply": "Sehr gern! Viel Freude mit dem neuen Pullover!",
+              "note": "Freundlich und natürlich."
+            },
+            {
+              "text": "Nein, warum fragen Sie nach das Papier?",
+              "quality": "awkward",
+              "reply": "Ähm, für einen Umtausch brauchen wir normalerweise den Bon...",
+              "note": "Nach 'nach' steht immer Dativ ('nach dem Papier'), und der Ton wirkt gereizt."
+            },
+            {
+              "text": "Ja, bitteschön!",
+              "quality": "ok",
+              "reply": "Danke, damit ist alles erledigt. Auf Wiedersehen!",
+              "note": "Kurz und akzeptabel."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rp_dorf_06",
+      "title": "Wochenendpläne schmieden",
+      "npcName": "Mitbewohner Tim",
+      "cefr": "A2",
+      "topic": "Freizeit & Pläne",
+      "setting": "Es ist Freitagabend in eurer WG und Tim möchte das Wochenende planen.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Endlich Wochenende! Was machst du morgen? Hast du schon etwas vor?",
+          "options": [
+            {
+              "text": "Ich habe noch nichts geplant. Hast du eine gute Idee?",
+              "quality": "best",
+              "reply": "Ja! Das Wetter soll sonnig sein—wollen wir an den See fahren?",
+              "note": "Natürliche Reaktion mit korrektem Perfekt ('habe ... geplant')."
+            },
+            {
+              "text": "Ich bin frei, sag mir deine Pläne.",
+              "quality": "ok",
+              "reply": "Also, falls die Sonne scheint, könnten wir an den See radeln!",
+              "note": "Verständlich, aber etwas befehlend statt locker."
+            },
+            {
+              "text": "Ich mache gar kein Plan für morgen.",
+              "quality": "awkward",
+              "reply": "Hä? Meinst du, du hast noch keine Pläne? Dann komm mit an den See!",
+              "note": "'der Plan' (maskulin Akkusativ) verlangt 'keinen Plan' oder Plural 'keine Pläne'."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Am See könnten wir schwimmen gehen und am Nachmittag zusammen grillen.",
+          "template": "Das klingt super! Ich bringe gern frisches Brot und etwas Obst ___.",
+          "hint": "Trennbares Verb 'mitbringen' — welches Präfix gehört ans Satzende?",
+          "accepted": [
+            "mit"
+          ],
+          "displayAnswer": "mit",
+          "goodReply": "Klasse, dann kümmere ich mich um den Salat und Getränke!",
+          "badReply": "Ähm, du bringst Obst... wohin? Meinst du 'mit'?",
+          "note": "'mitbringen' trennt sich im Präsens: ich bringe ... mit."
+        },
+        {
+          "kind": "choice",
+          "npcLine": "Sollen wir morgen schon um neun Uhr mit dem Fahrrad losfahren?",
+          "options": [
+            {
+              "text": "Neun Uhr ist mir ehrlich gesagt ein bisschen zu früh—geht auch zehn Uhr?",
+              "quality": "best",
+              "reply": "Klar, zehn Uhr ist auch völlig entspannt! Dann bis morgen früh!",
+              "note": "Höflicher Gegenvorschlag unter Freunden."
+            },
+            {
+              "text": "Nein, neun Uhr ist sehr schlecht für mich, ich schlafe.",
+              "quality": "awkward",
+              "reply": "Na gut, dann fahr halt später... wann passt es dir denn?",
+              "note": "Wirkt schroff; außerdem macht man keinen Gegenvorschlag."
+            },
+            {
+              "text": "Können wir vielleicht um zehn Uhr fahren?",
+              "quality": "ok",
+              "reply": "Zehn Uhr geht klar! Ich stelle den Wecker.",
+              "note": "Kurz, freundlich und korrekt."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mine": [
+    {
+      "id": "rp_mine_01",
+      "title": "Einen Termin verschieben",
+      "npcName": "Praxis-Mitarbeiterin Frau Berg",
+      "cefr": "B1",
+      "topic": "Terminplanung",
+      "setting": "Du rufst an, weil du deinen Termin am Mittwochnachmittag leider verschieben musst.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Guten Tag, Praxis Dr. Sommer, Berg am Apparat. Wie kann ich Ihnen helfen?",
+          "options": [
+            {
+              "text": "Guten Tag! Ich habe am Mittwoch einen Termin, müsste ihn aber leider verschieben.",
+              "quality": "best",
+              "reply": "Kein Problem, dafür finden wir sicher eine Lösung. Wann hätten Sie denn wieder Zeit?",
+              "note": "Sehr höflich mit Konjunktiv II ('müsste') und klarem Grund."
+            },
+            {
+              "text": "Hallo, ich komme Mittwoch nicht. Geben Sie mir einen anderen Tag.",
+              "quality": "awkward",
+              "reply": "Moment mal, wie ist denn überhaupt Ihr Name? Und wann möchten Sie kommen?",
+              "note": "Zu fordernd im Ton ('Geben Sie mir') und ohne Begrüßungsformel/Erklärung."
+            },
+            {
+              "text": "Guten Tag, ich kann am Mittwoch leider nicht kommen und brauche einen neuen Termin.",
+              "quality": "ok",
+              "reply": "Alles klar, schauen wir gleich in den Kalender. Passt es Ihnen Donnerstag?",
+              "note": "Korrekt und verständlich, etwas direkter als nötig."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Am Donnerstag um 15 Uhr hätte ich noch einen freien Termin.",
+          "template": "Donnerstag um 15 Uhr passt mir gut. Wäre es in ___, wenn wir das so eintragen?",
+          "hint": "Typischer B1-Ausdruck für „gut / passend / akzeptabel“ („Wäre es in ...?“).",
+          "accepted": [
+            "Ordnung",
+            "ordnung"
+          ],
+          "displayAnswer": "Ordnung",
+          "goodReply": "Ja, selbstverständlich! Ich habe den neuen Termin direkt notiert.",
+          "badReply": "Wie bitte? Möchten Sie den Termin am Donnerstag jetzt fest buchen?",
+          "note": "„in Ordnung sein“ heißt einverstanden/akzeptabel sein (Nomen groß: Ordnung)."
+        },
+        {
+          "kind": "choice",
+          "npcLine": "Brauchen Sie vorab noch eine Erinnerung per Nachricht?",
+          "options": [
+            {
+              "text": "Das wäre sehr hilfreich, vielen Dank für Ihre Mühe!",
+              "quality": "best",
+              "reply": "Sehr gern! Dann sehen wir uns am Donnerstag um 15 Uhr. Auf Wiederhören!",
+              "note": "Perfekter höflicher B1-Abschluss."
+            },
+            {
+              "text": "Nein, ich vergesse niemals Termine, danke.",
+              "quality": "awkward",
+              "reply": "Gut, wie Sie wünschen. Auf Wiederhören!",
+              "note": "Wirkt unnötig defensiv auf ein freundliches Angebot."
+            },
+            {
+              "text": "Ja bitte, das ist gut.",
+              "quality": "ok",
+              "reply": "Alles klar, machen wir gern. Bis Donnerstag!",
+              "note": "Korrekt, aber stilistisch schlicht."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rp_mine_02",
+      "title": "Ein Missverständnis klären",
+      "npcName": "Kollege Jonas",
+      "cefr": "B1",
+      "topic": "Missverständnis",
+      "setting": "Jonas dachte, du hättest die Projektliste schon geschickt, aber du solltest sie erst heute prüfen.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Hey, warum ist die Liste noch nicht in meinem Postfach? Ich brauche die Zahlen gleich!",
+          "options": [
+            {
+              "text": "Oh, ich glaube, da haben wir uns missverstanden—ich dachte, wir prüfen sie erst heute zusammen.",
+              "quality": "best",
+              "reply": "Ach so! Dann habe ich das gestern falsch notiert. Kein Stress!",
+              "note": "Ruhige, konstruktive Reaktion ohne Schuldzuweisung ('haben uns missverstanden')."
+            },
+            {
+              "text": "Das ist dein Fehler, du hast nicht richtig zugehört!",
+              "quality": "awkward",
+              "reply": "Na hör mal, wir wollten doch zusammen arbeiten, kein Grund für den Ton...",
+              "note": "Vorwurfsvoll; verhindert ein konstruktives Gespräch."
+            },
+            {
+              "text": "Tut mir leid, ich habe die Liste heute erst fertig gemacht.",
+              "quality": "ok",
+              "reply": "Okay, kannst du sie mir in den nächsten zehn Minuten schicken?",
+              "note": "Nett, erklärt aber das eigentliche Missverständnis nicht."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Sollen wir die restlichen Punkte jetzt einfach schnell gemeinsam durchgehen?",
+          "template": "Meiner ___ nach sollten wir uns zehn Minuten Zeit nehmen, damit kein Fehler passiert.",
+          "hint": "Wie drückt man auf B1 seine Ansicht aus? ('Meiner ... nach').",
+          "accepted": [
+            "Meinung",
+            "Ansicht",
+            "Auffassung",
+            "Einschätzung"
+          ],
+          "displayAnswer": "Meinung",
+          "goodReply": "Da hast du recht. Lieber zehn Minuten genau prüfen als später doppelt arbeiten!",
+          "badReply": "Hm? Nach welcher Sache sollten wir das machen?",
+          "note": "„Meiner Meinung nach“ (Dativ Feminin) steht auf Position 1, direkt vor dem konjugierten Verb auf Position 2."
+        },
+        {
+          "kind": "choice",
+          "npcLine": "Wollen wir uns danach noch einen kurzen Kaffee in der Pause holen?",
+          "options": [
+            {
+              "text": "Das klingt nach einer super Idee, da bin ich gern dabei!",
+              "quality": "best",
+              "reply": "Perfekt! Dann machen wir erst die Liste fertig und gönnen uns eine Pause.",
+              "note": "Sehr idiomatische Zustimmung ('da bin ich dabei')."
+            },
+            {
+              "text": "Ja, das klingt eine gute Idee für mich.",
+              "quality": "awkward",
+              "reply": "Cool—übrigens sagt man 'klingt nach einer guten Idee'. Bis gleich!",
+              "note": "'klingen' verlangt 'nach + Dativ': klingt nach einer guten Idee."
+            },
+            {
+              "text": "Gern, ich brauche sowieso einen Kaffee.",
+              "quality": "ok",
+              "reply": "Super, dann bis in zehn Minuten in der Küche!",
+              "note": "Natürlich und korrekt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rp_mine_03",
+      "title": "Anschlusszug verpasst",
+      "npcName": "Schaffnerin Frau Vogel",
+      "cefr": "B1",
+      "topic": "Reise & Bahnhof",
+      "setting": "Dein erster Zug hatte Verspätung und dein Anschlusszug nach Basel ist gerade abgefahren.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Guten Tag! Wie kann ich Ihnen am Schalter weiterhelfen?",
+          "options": [
+            {
+              "text": "Guten Tag! Mein Zug hatte Verspätung, deshalb habe ich meinen Anschluss verpasst.",
+              "quality": "best",
+              "reply": "Das tut mir leid! Zeigen Sie mir bitte Ihr Ticket, dann suche ich gleich die nächste Verbindung.",
+              "note": "Klares Ursache-Folge-Satzgefüge mit 'deshalb' + Verb auf Pos. 2."
+            },
+            {
+              "text": "Der Zug war langsam, deshalb ich habe den anderen Zug verloren.",
+              "quality": "awkward",
+              "reply": "Ah, Sie haben den Anschluss verpasst? Geben Sie mir bitte kurz Ihre Fahrkarte.",
+              "note": "Nach 'deshalb' steht das Verb auf Position 2 ('deshalb habe ich'), und einen Zug 'verpasst' man."
+            },
+            {
+              "text": "Hallo, wann fährt der nächste Zug nach Basel ab?",
+              "quality": "ok",
+              "reply": "In zwanzig Minuten fährt ein ICE. Brauchen Sie eine Bestätigung für Ihr Ticket?",
+              "note": "Verständlich, nennt aber den Grund wegen des bestehenden Tickets nicht."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Der nächste Zug fährt in zwanzig Minuten auf Gleis 4.",
+          "template": "Muss ich dafür eine neue Fahrkarte kaufen, ___ gilt mein altes Ticket noch?",
+          "hint": "Konjunktion für eine Alternative zwischen zwei Fragen.",
+          "accepted": [
+            "oder"
+          ],
+          "displayAnswer": "oder",
+          "goodReply": "Ihr altes Ticket gilt selbstverständlich weiter! Ich stemple es Ihnen kurz ab.",
+          "badReply": "Entschuldigung, meinen Sie 'oder'? Nein, Sie brauchen kein neues Ticket!",
+          "note": "Zwei alternative Fragen verbindet man mit 'oder'."
+        },
+        {
+          "kind": "choice",
+          "npcLine": "Hier ist der Stempel. Wünschen Sie auch noch eine Sitzplatzreservierung?",
+          "options": [
+            {
+              "text": "Falls noch ein Fensterplatz frei ist, nehme ich den sehr gern.",
+              "quality": "best",
+              "reply": "Ja, in Wagen 7 gibt es noch einen freien Fensterplatz! Gute Weiterfahrt!",
+              "note": "Saubere B1-Struktur mit 'falls' + Verb am Nebensatzende."
+            },
+            {
+              "text": "Wenn ist ein Platz frei, will ich ihn.",
+              "quality": "awkward",
+              "reply": "Einen Moment, ich schaue nach... hier ist noch einer in Wagen 7.",
+              "note": "Im 'wenn'-Nebensatz muss das Verb ans Satzende ('wenn ein Platz frei ist')."
+            },
+            {
+              "text": "Nein danke, das ist nicht nötig.",
+              "quality": "ok",
+              "reply": "Alles klar, dann eine gute Reise nach Basel!",
+              "note": "Kurz, höflich und richtig."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rp_mine_04",
+      "title": "Reklamation im Gasthof",
+      "npcName": "Rezeptionist Herr Meier",
+      "cefr": "A2+",
+      "topic": "Unterkunft & Höfliche Bitte",
+      "setting": "Dein Zimmer liegt direkt über der lauten Straße und das Fenster schließt nicht richtig.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Guten Abend! Ist in Ihrem Zimmer alles zu Ihrer Zufriedenheit?",
+          "options": [
+            {
+              "text": "Guten Abend! Leider schließt das Fenster in meinem Zimmer nicht richtig, und es ist sehr laut.",
+              "quality": "best",
+              "reply": "Oh, das tut mir aufrichtig leid! Ich prüfe sofort, ob wir ein ruhigeres Zimmer frei haben.",
+              "note": "Höfliche, sachliche Problembeschreibung."
+            },
+            {
+              "text": "Das Zimmer ist furchtbar laut, machen Sie sofort etwas!",
+              "quality": "awkward",
+              "reply": "Ich verstehe Ihren Ärger, aber lassen Sie mich bitte nach einer Lösung schauen.",
+              "note": "Zu aggressiv; sachliche Höflichkeit hilft im Deutschen meist schneller."
+            },
+            {
+              "text": "Es ist ein bisschen kalt und laut am Fenster.",
+              "quality": "ok",
+              "reply": "Oh, soll ich jemanden schicken, um das Fenster nachzusehen?",
+              "note": "Freundlich, allerdings noch etwas vage."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Wir hätten noch ein schönes Zimmer nach hinten zum Garten frei.",
+          "template": "Das wäre großartig! ___ es möglich, dass ich direkt umziehe?",
+          "hint": "Höfliche Konjunktiv-II-Form von 'sein' ('... es möglich?').",
+          "accepted": [
+            "Wäre",
+            "waere",
+            "wäre"
+          ],
+          "displayAnswer": "Wäre",
+          "goodReply": "Natürlich! Hier ist gleich die neue Schlüsselkarte für Zimmer 12.",
+          "badReply": "Wie bitte? Möchten Sie direkt in Zimmer 12 umziehen?",
+          "note": "'Wäre es möglich, dass ...?' ist eine elegante B1-Bitte."
+        },
+        {
+          "kind": "choice",
+          "npcLine": "Hier ist der Schlüssel für Zimmer 12. Kann ich Ihnen mit dem Gepäck helfen?",
+          "options": [
+            {
+              "text": "Vielen Dank, aber meinen kleinen Koffer trage ich leicht selbst.",
+              "quality": "best",
+              "reply": "Sehr gern! Ich wünsche Ihnen eine ruhige und erholsame Nacht!",
+              "note": "Höfliche Ablehnung mit richtigem Akkusativ Maskulin ('meinen kleinen Koffer')."
+            },
+            {
+              "text": "Nein, mein kleines Koffer ist gar nicht schwer.",
+              "quality": "awkward",
+              "reply": "Gern—übrigens heißt es „der Koffer“. Einen schönen, ruhigen Abend noch!",
+              "note": "Falscher Genus ('der Koffer' → mein kleiner Koffer)."
+            },
+            {
+              "text": "Nein danke, ich schaffe das schon allein.",
+              "quality": "ok",
+              "reply": "In Ordnung, schlafen Sie gut!",
+              "note": "Freundlich und korrekt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rp_mine_05",
+      "title": "Um Rat fragen",
+      "npcName": "Kommilitonin Mia",
+      "cefr": "B1",
+      "topic": "Meinung & Empfehlung",
+      "setting": "Du lernst jeden Tag Deutsch, fühlst dich beim freien Sprechen aber noch etwas unsicher.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Hey, wie läuft denn dein Deutschkurs diese Woche so?",
+          "options": [
+            {
+              "text": "Beim Lesen klappt es schon gut, obwohl ich beim Sprechen noch oft zögere.",
+              "quality": "best",
+              "reply": "Das kenne ich total! Willst du ein paar Tipps, was mir geholfen hat?",
+              "note": "Exakter Nebensatz mit 'obwohl' und Verb am Ende."
+            },
+            {
+              "text": "Lesen ist gut, aber Sprechen mache ich Angst.",
+              "quality": "awkward",
+              "reply": "Du meinst, du hast beim Sprechen noch ein bisschen Angst? Das ist ganz normal!",
+              "note": "Es heißt 'Angst haben' (oder 'etwas macht mir Angst'), nicht 'Angst machen' für sich selbst."
+            },
+            {
+              "text": "Ganz gut, nur Sprechen finde ich schwer.",
+              "quality": "ok",
+              "reply": "Stimmt, Sprechen braucht am meisten Übung! Soll ich dir einen Tipp geben?",
+              "note": "Inhaltlich klar, stilistisch einfach."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Mir hat es riesig geholfen, kurze Alltagssätze laut mitzusprechen.",
+          "template": "Kannst du mir noch einen ___ geben, welche App oder Übung dir besonders gefällt?",
+          "hint": "Ein kurzes Wort für eine Empfehlung oder einen Ratschlag ('einen ... geben').",
+          "accepted": [
+            "Tipp",
+            "Rat",
+            "Ratschlag"
+          ],
+          "displayAnswer": "Tipp",
+          "goodReply": "Klar! Schreib zuerst im Kopf die Antwort, bevor du sie aussprichst—und übe jeden Tag fünf Minuten.",
+          "badReply": "Was genau möchtest du von mir haben—einen Tipp?",
+          "note": "Man gibt jemandem 'einen Tipp' oder 'einen Ratschlag'."
+        },
+        {
+          "kind": "choice",
+          "npcLine": "Mach dir keine Sorgen—wenn wir nächste Woche zusammen lernen, üben wir einfach zwanzig Minuten Dialoge!",
+          "options": [
+            {
+              "text": "Vielen Dank, das motiviert mich wirklich sehr!",
+              "quality": "best",
+              "reply": "Super! Dann bis Montag in der Bibliothek!",
+              "note": "Natürlich, dankbar und motiviert."
+            },
+            {
+              "text": "Ja gut, vielleicht habe ich nächste Woche Zeit oder nicht.",
+              "quality": "awkward",
+              "reply": "Okay... sag einfach Bescheid, falls du Lust hast.",
+              "note": "Wirkt unmotiviert auf ein hilfsbereites Angebot."
+            },
+            {
+              "text": "Ja, gute Idee, lass uns das probieren.",
+              "quality": "ok",
+              "reply": "Alles klar, wir schreiben noch wegen der Uhrzeit!",
+              "note": "Nett und direkt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rp_mine_06",
+      "title": "Im Restaurant reklamieren",
+      "npcName": "Kellner Marco",
+      "cefr": "B1",
+      "topic": "Restaurant & Reklamation",
+      "setting": "Du hast vegetarische Pasta mit Tomatensoße bestellt, bekommst aber ein Gericht mit Schinken.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Bitteschön, einmal die Pasta! Guten Appetit!",
+          "options": [
+            {
+              "text": "Entschuldigen Sie bitte, aber ich glaube, hier liegt eine Verwechslung vor.",
+              "quality": "best",
+              "reply": "Oh nein, wirklich? Was genau stimmt denn nicht?",
+              "note": "Sehr höfliche, typisch deutsche Formel bei einem Fehler."
+            },
+            {
+              "text": "Das ist falsch! Nehmen Sie diesen Teller weg!",
+              "quality": "awkward",
+              "reply": "Oh, entschuldigen Sie... Was haben Sie denn stattdessen bestellt?",
+              "note": "Sehr barsch und unhöflich gegenüber dem Service."
+            },
+            {
+              "text": "Hallo, ich habe eigentlich etwas anderes bestellt.",
+              "quality": "ok",
+              "reply": "Ach, tut mir leid! Was hatten Sie denn gewählt?",
+              "note": "Freundlich und klar."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Ach, Sie hatten die vegetarische Pasta bestellt? Lassen Sie mich kurz nachsehen!",
+          "template": "Genau, ich hatte die vegetarischen Nudeln mit Tomatensoße, aber ___ Schinken bestellt.",
+          "hint": "Präposition für das Fehlen von etwas (+ Akkusativ).",
+          "accepted": [
+            "ohne",
+            "ohne den"
+          ],
+          "displayAnswer": "ohne",
+          "goodReply": "Es tut mir wirklich sehr leid! Die Küche bereitet Ihren Teller sofort neu zu.",
+          "badReply": "Oh, Sie meinen ohne Schinken? Entschuldigung, das mache ich sofort!",
+          "note": "Nach 'ohne' steht im Deutschen der Akkusativ (ohne Schinken)."
+        },
+        {
+          "kind": "choice",
+          "npcLine": "Hier ist jetzt die richtige Pasta. Als Entschuldigung geht ein Getränk auf das Haus!",
+          "options": [
+            {
+              "text": "Vielen Dank, das ist wirklich sehr aufmerksam von Ihnen!",
+              "quality": "best",
+              "reply": "Gern geschehen! Lassen Sie es sich schmecken!",
+              "note": "Wertschätzend und im korrekten 'Sie'-Ton."
+            },
+            {
+              "text": "Das war auch das Minimum nach so ein Fehler.",
+              "quality": "awkward",
+              "reply": "Nochmals Entschuldigung. Guten Appetit.",
+              "note": "Unfreundlich und falscher Kasus nach 'nach' ('nach so einem Fehler')."
+            },
+            {
+              "text": "Danke, dann nehme ich gern noch ein Wasser.",
+              "quality": "ok",
+              "reply": "Kommt sofort!",
+              "note": "Direkt und völlig in Ordnung."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "turm": [
+    {
+      "id": "rp_turm_01",
+      "title": "Diplomatisch widersprechen",
+      "npcName": "Teamleiterin Dr. Falk",
+      "cefr": "B1+",
+      "topic": "Diskussion & Meinung",
+      "setting": "Dr. Falk schlägt vor, die ganze Projektpräsentation schon morgen früh zu halten, aber wichtige Daten fehlen noch.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Ich schlage vor, wir halten die Präsentation schon morgen um acht Uhr. Einverstanden?",
+          "options": [
+            {
+              "text": "Einerseits klingt ein früher Termin gut, andererseits fehlen uns noch wichtige Zahlen.",
+              "quality": "best",
+              "reply": "Ein berechtigter Punkt. Wann denken Sie denn, sind alle Daten geprüft?",
+              "note": "Sehr professionelles Abwägen mit 'einerseits ... andererseits'."
+            },
+            {
+              "text": "Nein, das ist eine unmögliche Idee, wir sind nicht bereit.",
+              "quality": "awkward",
+              "reply": "Hm, etwas konstruktiver bitte—was fehlt Ihnen konkret bis morgen?",
+              "note": "Zu schroff abgelehnt ohne Gegenargument."
+            },
+            {
+              "text": "Ich verstehe Ihren Wunsch, aber ich halte morgen für ziemlich riskant.",
+              "quality": "ok",
+              "reply": "Verstehe. Wie viel zusätzliche Zeit bräuchten wir denn?",
+              "note": "Diplomatisch, allerdings noch ohne den konkreten Grund."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Wie viel Zeit bräuchten Sie also, damit alles sauber vorbereitet ist?",
+          "template": "Ich verstehe Ihren Standpunkt, ___ würde ich einen Termin am Donnerstag vorziehen.",
+          "hint": "Konjunktionaladverb des Gegensatzes auf Position 1 vor dem Verb („Ich verstehe ..., ... würde ich“).",
+          "accepted": [
+            "trotzdem",
+            "dennoch",
+            "allerdings",
+            "jedoch"
+          ],
+          "displayAnswer": "trotzdem",
+          "goodReply": "Gut, dann nehmen wir uns den Mittwoch noch zum Prüfen und präsentieren am Donnerstag.",
+          "badReply": "Ähm, meinen Sie 'trotzdem' vor 'würde ich'? Wann genau wäre es besser?",
+          "note": "Mit 'trotzdem' oder 'dennoch' auf Pos. 1 folgt direkt das Verb ('würde')."
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Geben Sie mir bitte Bescheid, sobald das Team alle Folien freigegeben hat.",
+          "template": "Selbstverständlich! Ich gebe Ihnen sofort ___, sobald alles fertig ist.",
+          "hint": "Feste Wendung: 'jemandem ... geben' (jemanden informieren).",
+          "accepted": [
+            "Bescheid",
+            "bescheid"
+          ],
+          "displayAnswer": "Bescheid",
+          "goodReply": "Perfekt, danke für Ihre Umsicht!",
+          "badReply": "Wie bitte? Geben Sie mir bitte einfach kurz Bescheid, ja?",
+          "note": "Die Standardwendung lautet 'Bescheid geben' (Nomen groß: Bescheid)."
+        }
+      ]
+    },
+    {
+      "id": "rp_turm_02",
+      "title": "Fristverlängerung erbitten",
+      "npcName": "Dozent Prof. Lange",
+      "cefr": "B1+",
+      "topic": "Höfliche Bitte",
+      "setting": "Deine Seminararbeit soll am Freitag fertig sein, aber zwei Bücher aus der Bibliothek waren tagelang nicht verfügbar.",
+      "turns": [
+        {
+          "kind": "cloze",
+          "npcLine": "Guten Tag! Sie wollten mit mir über den Abgabetermin Ihrer Arbeit sprechen?",
+          "template": "Genau. Es ___ wirklich hilfreich, wenn ich die Arbeit erst am Montag abgeben könnte.",
+          "hint": "Konjunktiv II von 'sein' ('Es ... wirklich hilfreich').",
+          "accepted": [
+            "wäre",
+            "waere"
+          ],
+          "displayAnswer": "wäre",
+          "goodReply": "Verstehe. Darf ich kurz fragen, warum Sie diese Verlängerung brauchen?",
+          "badReply": "Bitte formulieren Sie Ihre Bitte etwas klarer—wie wäre es hilfreich?",
+          "note": "'Es wäre hilfreich, wenn ...' ist höflicher als ein direkter Wunsch."
+        },
+        {
+          "kind": "choice",
+          "npcLine": "Warum genau benötigen Sie denn die drei zusätzlichen Tage?",
+          "options": [
+            {
+              "text": "Die Literatur ist erst gestern eingetroffen, sodass ich noch zwei Quellen gründlich prüfen möchte.",
+              "quality": "best",
+              "reply": "Das ist ein nachvollziehbarer Grund. Qualität geht vor Geschwindigkeit.",
+              "note": "Präzise Begründung im Konsekutivsatz mit 'sodass'."
+            },
+            {
+              "text": "Ich war beschäftigt und konnte das Buch nicht nehmen.",
+              "quality": "awkward",
+              "reply": "Hm, Zeitmanagement gehört zum Studium dazu... warum waren die Bücher nicht da?",
+              "note": "Klingt nach Ausrede statt sachlicher Information."
+            },
+            {
+              "text": "Zwei wichtige Bücher waren leider bis gestern verliehen.",
+              "quality": "ok",
+              "reply": "Gut, in diesem Fall verstehe ich die Verzögerung.",
+              "note": "Sachlich und korrekt, wenn auch etwas knapp."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "In Ordnung, ich trage für Sie Montag um zwölf Uhr als neue Frist ein.",
+          "template": "Herzlichen Dank für Ihr ___! Ich schicke Ihnen das Dokument pünktlich.",
+          "hint": "Substantiv zu 'verstehen' ('für Ihr ...').",
+          "accepted": [
+            "Verständnis",
+            "Verstaendnis"
+          ],
+          "displayAnswer": "Verständnis",
+          "goodReply": "Sehr gern, viel Erfolg beim Schreiben!",
+          "badReply": "Entschuldigung, was meinten Sie? Auf jeden Fall erwarte ich die Arbeit am Montag.",
+          "note": "Nach 'für' steht 'Ihr Verständnis' (Neutrum)."
+        }
+      ]
+    },
+    {
+      "id": "rp_turm_03",
+      "title": "Ein Missgeschick klären",
+      "npcName": "Nachbarin Sarah",
+      "cefr": "B1",
+      "topic": "Mitgefühl & Verantwortung",
+      "setting": "Du hast aus Versehen ein Paket für Sarah angenommen und erst zwei Tage später bemerkt, dass es bei dir im Flur steht.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Hi! Hast du zufällig gesehen, ob der Postbote vorgestern ein Paket für mich abgegeben hat?",
+          "options": [
+            {
+              "text": "Oh je, entschuldige bitte! Es stand hinter meinem Schuhregal und ich habe es völlig übersehen.",
+              "quality": "best",
+              "reply": "Ach, gut, dass es aufgetaucht ist! Hauptsache, es ist nichts Verdorbenes drin.",
+              "note": "Ehrliche Entschuldigung mit sauberem untrennbarem Perfekt ('habe übersehen')."
+            },
+            {
+              "text": "Ja, hier ist es, ich hatte keine Lust dir gestern zu geben.",
+              "quality": "awkward",
+              "reply": "Ernsthaft? Ich habe gestern überall danach gesucht...",
+              "note": "Unfreundlich und außerdem fehlt das Akkusativpronomen 'es'."
+            },
+            {
+              "text": "Ja, tut mir leid, ich habe ganz vergessen, dir Bescheid zu sagen.",
+              "quality": "ok",
+              "reply": "Kein Problem, danke, dass du es jetzt gebracht hast!",
+              "note": "Korrekt und mit gutem 'zu + Infinitiv'."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Ich bin ehrlich gesagt ziemlich froh—da ist nämlich ein Geschenk für meine Mutter drin.",
+          "template": "Wenn ich das früher gewusst ___, hätte ich es dir natürlich sofort vor die Tür gestellt!",
+          "hint": "Hilfsverb für den Konjunktiv II der Vergangenheit ('gewusst ...').",
+          "accepted": [
+            "hätte",
+            "haette"
+          ],
+          "displayAnswer": "hätte",
+          "goodReply": "Alles gut, das Geburtstagsfest ist ja erst am Sonntag!",
+          "badReply": "Wie meinst du? Na ja, Hauptsache, jetzt habe ich das Paket rechtzeitig!",
+          "note": "'wissen' bildet den Konjunktiv II der Vergangenheit mit 'hätte': gewusst hätte."
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Übrigens, du siehst heute ziemlich erschöpft aus—hattest du viel Stress auf der Arbeit?",
+          "template": "___ gesagt, ja—die letzten drei Tage waren wirklich ziemlich anstrengend.",
+          "hint": "Typische B1+-Gesprächseinleitung ('... gesagt').",
+          "accepted": [
+            "Ehrlich",
+            "ehrlich",
+            "Offen",
+            "offen"
+          ],
+          "displayAnswer": "Ehrlich",
+          "goodReply": "Dann leg heute Abend unbedingt die Füße hoch! Bis morgen!",
+          "badReply": "Wie meinst du das? Auf jeden Fall tut es mir leid—ruh dich heute Abend gut aus!",
+          "note": "'Ehrlich gesagt' leitet offene Antworten elegant auf Position 1 ein."
+        }
+      ]
+    },
+    {
+      "id": "rp_turm_04",
+      "title": "Lieferung reklamieren",
+      "npcName": "Kundenberater Herr Roth",
+      "cefr": "B1+",
+      "topic": "Reklamation & Garantie",
+      "setting": "Deine online bestellte Leselampe kam heute an, aber der Glasschirm hat einen Riss.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Kundenservice Lichtwerk, Roth am Apparat. Womit darf ich Ihnen behilflich sein?",
+          "options": [
+            {
+              "text": "Guten Tag! Meine Bestellung ist heute angekommen, jedoch wurde der Schirm leider beschädigt.",
+              "quality": "best",
+              "reply": "Das bedauere ich sehr! Haben Sie die Bestellnummer gerade zur Hand?",
+              "note": "Sehr sauberes B1+-Passiv Präteritum ('wurde beschädigt') ohne 'ge-'."
+            },
+            {
+              "text": "Die Lampe wurde kaputt gemacht und Sie schicken mir eine neue!",
+              "quality": "awkward",
+              "reply": "Selbstverständlich helfen wir Ihnen, aber nennen Sie mir bitte zuerst Ihre Bestellnummer.",
+              "note": "Zu schroff im Befehlston."
+            },
+            {
+              "text": "Guten Tag, meine neue Lampe ist beim Transport kaputtgegangen.",
+              "quality": "ok",
+              "reply": "Oh, das tut mir leid! Wie lautet bitte Ihre Bestellnummer?",
+              "note": "Freundlich und korrekt."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Ich sehe Ihre Bestellung hier im System. Möchten Sie das Geld zurück oder ein Ersatzteil?",
+          "template": "Anstatt mein Geld zurückzufordern, ___ ich lieber einen unbeschädigten Ersatzschirm.",
+          "hint": "Konjunktiv II von 'haben' ('... ich lieber').",
+          "accepted": [
+            "hätte",
+            "haette",
+            "möchte",
+            "moechte",
+            "nehme"
+          ],
+          "displayAnswer": "hätte",
+          "goodReply": "Gern! Wir senden Ihnen noch heute kostenlos einen neuen Schirm zu.",
+          "badReply": "Entschuldigung, was genau bevorzugen Sie jetzt?",
+          "note": "Nach 'Anstatt ... zu' (Pos. 1) folgt sofort das konjugierte Verb ('hätte ich lieber')."
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Den defekten Schirm können Sie behalten oder entsorgen—Sie müssen ihn nicht zurücksenden.",
+          "template": "Vielen Dank! ___ das Paket vor Freitag ankommt, klappt alles wunderbar.",
+          "hint": "Konjunktion für eine Bedingung ('... das Paket ankommt').",
+          "accepted": [
+            "Wenn",
+            "wenn",
+            "Falls",
+            "falls",
+            "Sofern",
+            "sofern"
+          ],
+          "displayAnswer": "Wenn",
+          "goodReply": "Der Expressversand dauert ein bis zwei Werktage. Einen angenehmen Tag noch!",
+          "badReply": "Entschuldigung, wie meinen Sie das? Wir schicken es per Express vor Freitag.",
+          "note": "'Wenn' oder 'Falls' leiten einen realen Bedingungssatz ein."
+        }
+      ]
+    },
+    {
+      "id": "rp_turm_05",
+      "title": "Einladung diplomatisch absagen",
+      "npcName": "Freund Paul",
+      "cefr": "B1",
+      "topic": "Einladung & Alternativen",
+      "setting": "Paul lädt dich zu seiner Geburtstagsfeier am Samstag ein, aber genau an diesem Abend besucht dich deine Familie.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Hey! Ich feiere am Samstag meinen Geburtstag in der kleinen Kneipe am Fluss—kommst du auch?",
+          "options": [
+            {
+              "text": "Wie lieb, dass du fragst! Leider kann ich am Samstag nicht, weil meine Familie zu Besuch kommt.",
+              "quality": "best",
+              "reply": "Oh schade! Aber Familie geht natürlich vor. Feiert schön zusammen!",
+              "note": "Warmherzige Absage + genauer Grund mit 'weil'-Nebensatz."
+            },
+            {
+              "text": "Nein, am Samstag geht nicht, ich bleibe bei Familie.",
+              "quality": "awkward",
+              "reply": "Oh, okay... na dann viel Spaß am Samstag.",
+              "note": "Sehr knapp, ohne Dank für die Einladung und ohne Artikel ('bei meiner Familie')."
+            },
+            {
+              "text": "Ich würde sehr gern kommen, aber am Samstag habe ich schon Besuch.",
+              "quality": "ok",
+              "reply": "Schade! Vielleicht klappt es ja nächste Woche auf ein Getränk?",
+              "note": "Höflich mit Konjunktiv II ('würde ... kommen')."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Könnten wir deinen Nachfeier-Kaffee einfach auf nächste Woche schieben?",
+          "template": "Auf jeden Fall! Wie wäre ___, wenn wir uns am Mittwoch treffen?",
+          "hint": "Unpersönliches Pronomen für einen Vorschlag ('Wie wäre ...').",
+          "accepted": [
+            "es"
+          ],
+          "displayAnswer": "es",
+          "goodReply": "Mittwoch klingt perfekt! Sag mir einfach Bescheid, wann es dir passt.",
+          "badReply": "Wie meinst du? Sollen wir den Mittwoch nehmen?",
+          "note": "Die Wendung lautet 'Wie wäre es, wenn ...?'."
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Übrigens, falls deine Geschwister am Samstag noch etwas unternehmen wollen—der Weihnachtsmarkt öffnet schon!",
+          "template": "Danke für den Hinweis! Ich wünsche dir ___ eine unvergessliche Feier!",
+          "hint": "Adverb als Gegensatz zu „obwohl ich nicht kommen kann“ („Ich wünsche dir ... eine Feier!“).",
+          "accepted": [
+            "trotzdem",
+            "dennoch",
+            "jedenfalls",
+            "auf jeden Fall"
+          ],
+          "displayAnswer": "trotzdem",
+          "goodReply": "Danke dir! Und richte deiner Familie liebe Grüße aus!",
+          "badReply": "Hä? Na ja, danke auf jeden Fall—und am Mittwoch stoßen wir dann nachträglich an!",
+          "note": "'trotzdem' drückt freundlich aus, dass man trotz Absage an jemanden denkt."
+        }
+      ]
+    },
+    {
+      "id": "rp_turm_06",
+      "title": "Einen Kompromiss aushandeln",
+      "npcName": "Geschäftspartnerin Frau König",
+      "cefr": "B1+",
+      "topic": "Verhandlung & Kompromiss",
+      "setting": "Ihr verhandelt über eine größere Lieferung Pergament: Sie will alles sofort, ihr könnt aber nur in zwei Teilen liefern.",
+      "turns": [
+        {
+          "kind": "choice",
+          "npcLine": "Für unser Archiv benötigen wir eigentlich alle hundert Rollen Pergament schon Ende dieser Woche.",
+          "options": [
+            {
+              "text": "Hundert Rollen bis Freitag sind nicht machbar, jedoch könnten wir sechzig sofort und vierzig am Dienstag liefern.",
+              "quality": "best",
+              "reply": "Eine Teillieferung! Wenn die ersten sechzig am Freitag hier sind, könnten wir tatsächlich schon anfangen.",
+              "note": "Statt eines bloßen 'Nein' bietet man direkt einen konstruktiven Gegenvorschlag."
+            },
+            {
+              "text": "Das ist unmöglich, niemand arbeitet so schnell wie Sie wollen.",
+              "quality": "awkward",
+              "reply": "Nun, dann müssen wir uns wohl leider nach einem anderen Lieferanten umsehen...",
+              "note": "Kategorische Ablehnung ohne Lösungsvorschlag gefährdet das Gespräch."
+            },
+            {
+              "text": "Wir schaffen diese Woche höchstens sechzig Stück, den Rest erst nächste Woche.",
+              "quality": "ok",
+              "reply": "Hm, wann nächste Woche käme denn die zweite Lieferung genau?",
+              "note": "Realistisch, aber noch etwas ungenau beim zweiten Termin."
+            }
+          ]
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Also sechzig Rollen am Freitag und vierzig am Dienstag—bleibt es dann beim gleichen Preis?",
+          "template": "Um die Sache fair zu regeln, lassen Sie uns einen ___ finden, mit dem beide Seiten zufrieden sind.",
+          "hint": "Einvernehmliche Lösung in der Mitte ('einen ... finden').",
+          "accepted": [
+            "Kompromiss",
+            "Mittelweg",
+            "Weg",
+            "Konsens"
+          ],
+          "displayAnswer": "Kompromiss",
+          "goodReply": "Einverstanden—wir berechnen den zweiten Versand nicht extra, wenn der Stückpreis bleibt!",
+          "badReply": "Welche Art von Einigung schlagen Sie denn genau vor?",
+          "note": "'einen Kompromiss finden' ist ein zentraler B1+-Begriff."
+        },
+        {
+          "kind": "cloze",
+          "npcLine": "Darf ich noch kurz nachfragen, ob die zweite Lieferung garantiert bis zwölf Uhr eintrifft?",
+          "template": "Ja, natürlich! Im Großen und ___ läuft alles genau nach diesem Plan.",
+          "hint": "Feste Wendung für 'insgesamt / alles zusammengenommen' ('Im Großen und ...').",
+          "accepted": [
+            "Ganzen",
+            "ganzen"
+          ],
+          "displayAnswer": "Ganzen",
+          "goodReply": "Hervorragend, dann freue ich mich auf die Zusammenarbeit!",
+          "badReply": "Entschuldigung, wie genau meinen Sie das? Hauptsache pünktlich um zwölf!",
+          "note": "'Im Großen und Ganzen' bedeutet 'zusammenfassend / insgesamt' (großgeschrieben)."
+        }
+      ]
+    }
+  ]
+}

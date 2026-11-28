@@ -175,7 +175,7 @@ run("h"); // kapelle shortcut
 check("Shortcut h reaches kapelle", game.state.roomId === "kapelle");
 const g0 = game.state.gold;
 run("sprich mit anton");
-check("Anton completes glocke quest (+80 gold, glockenamulett)", game.state.gold >= g0 + 80 && game.state.inventory.includes("glockenamulett"));
+check("Anton completes glocke quest (+180 gold, glockenamulett)", game.state.gold >= g0 + 180 && game.state.inventory.includes("glockenamulett"));
 
 // Südwald, healing spring, timed respawns (phase change AND 16-move timer)
 run("s"); run("s"); run("o"); // marktplatz
@@ -192,6 +192,7 @@ run("w"); // marktstand
 run("w"); // baeckerei
 run("n"); // taverne
 run("ruhen");
+game.state.gold = Math.max(game.state.gold, 260);
 run("o"); run("n"); run("kaufen zwillingsdolche"); run("s"); // buy zwillingsdolche for Südwald Guard-Breakers
 game.state.world.timeOfDay = "tag";
 game.state.world.phaseMoves = 0;
@@ -273,6 +274,7 @@ for (let i = 0; i < 10 && game.state.minigame; i++) {
 check("Minigame completes cleanly", game.state.minigame === null);
 
 // 5. NightDark + Die alte Mine + Gegengift immunity
+game.state.gold = Math.max(game.state.gold, 620);
 run("n"); run("w"); run("ruhen"); run("o"); run("n"); run("kaufen streithammer"); run("s"); run("o"); run("o"); run("o"); // buy Mine weapon at schmiede then enter mineneingang
 check("Reached mineneingang", game.state.roomId === "mineneingang");
 const potBefore = game.state.inventory.filter((x) => x === "heiltrank").length;
@@ -391,7 +393,7 @@ check("Solo-Mut +20% gold bonus granted on solo win", autoFight() && game.state.
 
 // #30 & live-telemetry parser polish
 game.state.roomId = "schmiede";
-game.state.gold = 200;
+game.state.gold = 300;
 check("Shop buy zwillingsdolche tracks shop_buy & weapon_equip", run("kaufen zwillingsdolche").includes("rüstest") && game.state.weaponId === "zwillingsdolche");
 check("rüste schwert tracks weapon_equip", run("rüste schwert").includes("rüstest") && game.state.weaponId === "schwert_schild");
 check("schlagen out of combat handled gracefully", run("schlagen").includes("nicht in einem Kampf"));
@@ -570,13 +572,13 @@ check("Sidegrade weapon ATKs are flattened to 8/9/10/10", (() => {
 check("Paid tavern ruhen deducts cost and rejects insufficient gold cleanly", (() => {
   game.state.roomId = "taverne";
   game.state.level = 2;
-  const cost = game.parserMod.getRestCost(); // 40g
+  const cost = game.parserMod.getRestCost(); // 95g
   game.state.gold = 10;
   game.state.hp = 20;
   const lowOut = run("ruhen");
-  game.state.gold = 100;
+  game.state.gold = 150;
   const okOut = run("ruhen");
-  return lowOut.includes(`${cost} Gold`) && game.state.gold === 100 - cost && game.state.hp === game.state.maxHp && okOut.includes("Zimmer und warmes Essen");
+  return cost === 95 && lowOut.includes(`${cost} Gold`) && game.state.gold === 150 - cost && game.state.hp === game.state.maxHp && okOut.includes("Zimmer und warmes Essen");
 })());
 check("Kapelle prayer grants +15 HP once per phase (no full free rest)", (() => {
   game.state.roomId = "kapelle";
@@ -587,16 +589,20 @@ check("Kapelle prayer grants +15 HP once per phase (no full free rest)", (() => 
   const p2 = run("ruhen");
   return hpAfter1 === 35 && p1.includes("+15 HP") && p2.includes("schon still gebetet");
 })());
-check("Konrad 3-tier forging grants +2/+3 bonusAtk and legacy weaponSharpened migrates to forgeTier2", (() => {
+check("Konrad 3-tier forging costs gold (160/320/550), guards insufficient gold, & preserves legacy forgeTier2", (() => {
   game.state.roomId = "schmiede";
   const b0 = game.state.bonusAtk || 0;
   game.state.inventory.push("eisenerz", "runensplitter");
   game.state.world.roomFlags.forgeTier1 = false;
   game.state.world.roomFlags.forgeTier3 = false;
+  game.state.gold = 50;
+  const poorOut = run("sprich mit konrad");
+  const keptOres = game.state.inventory.includes("eisenerz") && game.state.inventory.includes("runensplitter") && game.state.bonusAtk === b0;
+  game.state.gold = 800;
   run("sprich mit konrad");
-  const forgedOk = game.state.bonusAtk === b0 + 5 && game.state.world.roomFlags.forgeTier1 && game.state.world.roomFlags.forgeTier3;
+  const forgedOk = game.state.bonusAtk === b0 + 5 && game.state.gold === 800 - 160 - 550 && game.state.world.roomFlags.forgeTier1 && game.state.world.roomFlags.forgeTier3;
   const legacyRes = game.importSaveJson(JSON.stringify({ roomId: "marktplatz", world: { roomFlags: { weaponSharpened: true } } }));
-  return forgedOk && legacyRes.ok && game.state.world.roomFlags.forgeTier2 === true;
+  return keptOres && poorOut.includes("160 Gold") && forgedOk && legacyRes.ok && game.state.world.roomFlags.forgeTier2 === true;
 })());
 check("Schleiföl boosts combat ATK once and Kräutertee restores +15 HP / +2 Ausdauer", (() => {
   game.state.roomId = "marktplatz";
@@ -842,6 +848,89 @@ check("Save/load JSON roundtrip preserves state.srs cards and review count", (()
   game.state.srs = { cards: {}, reviews: 0 };
   const impSrs = game.importSaveJson(exported);
   return impSrs.ok && game.state.srs.reviews === 1 && game.state.srs.cards.dorf_g001?.reps === 1;
+})());
+check("Alter Friedhof schauen displays locked gate hint in day & night before tor öffnen, then hides after", (() => {
+  game.state.roomId = "alter_friedhof";
+  game.state.world.roomFlags.friedhofGateOpen = false;
+  if (!game.state.inventory.includes("fackel")) game.state.inventory.push("fackel");
+  game.state.world.timeOfDay = "tag";
+  const dayOut = run("schauen");
+  game.state.world.timeOfDay = "nacht";
+  delete game.state.world.defeatedRespawns.alter_friedhof;
+  const nightOut = run("schauen");
+  if (game.state.combat) run("fliehen");
+  game.state.roomId = "alter_friedhof";
+  run("tor öffnen");
+  const afterOpen = run("schauen");
+  if (game.state.combat) run("fliehen");
+  game.state.world.timeOfDay = "tag";
+  return dayOut.includes("tor öffnen") && nightOut.includes("tor öffnen") && !afterOpen.includes("noch verriegelt");
+})());
+check("Konrad Tier 2 glimmererz quest requires 320g forging fee without consuming ore when short", (() => {
+  game.state.roomId = "schmiede";
+  delete game.state.quests.konrads_erz;
+  if (!game.state.inventory.includes("glimmererz")) game.state.inventory.push("glimmererz");
+  const b0 = game.state.bonusAtk || 0;
+  game.state.gold = 100;
+  const shortOut = run("sprich mit konrad");
+  const stillHasOre = game.state.inventory.includes("glimmererz") && game.state.bonusAtk === b0 && game.state.quests.konrads_erz !== "completed";
+  game.state.gold = 400;
+  run("sprich mit konrad");
+  return stillHasOre && shortOut.includes("320 Gold") && game.state.gold === 80 && game.state.bonusAtk === b0 + 3 && game.state.quests.konrads_erz === "completed";
+})());
+check("Rollenspiel-Dialog supports choice/cloze/umlaut folding, mood, SRS, preserveRuntime & telemetry", (() => {
+  const toDigraph = (s) => s
+    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+    .replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue");
+  game.state.roomId = "taverne";
+  game.state.srs = { cards: {}, reviews: 0 };
+  const startOk = game.startRoleplayGame("dorf");
+  if (!startOk || !game.state.roleplayGame) return false;
+  const scId = game.state.roleplayGame.scenarioId;
+
+  // preserveRuntime & empty submit + abort check
+  const snap = JSON.parse(JSON.stringify(game.state));
+  const hyd = game.stateMod.hydrateState(snap, { preserveRuntime: true });
+  const preserved = !!hyd.roleplayGame?.turns?.length;
+  const emptyHandled = game.handleRoleplayCommand("   ") === true && game.state.roleplayGame?.index === 0;
+  run("abbrechen");
+  const abortedClean = game.state.roleplayGame === null && preserved;
+
+  // Complete a full scenario intentionally triggering 1 awkward drop + cloze digraph pass
+  game.state.srs = { cards: {}, reviews: 0 };
+  const goldBefore = game.state.gold;
+  run("rollenspiel");
+  let usedAwkward = false;
+  let guard = 0;
+  while (game.state.roleplayGame && guard++ < 6) {
+    const rp = game.state.roleplayGame;
+    const t = rp.turns[rp.index];
+    if (t.kind === "choice") {
+      if (!usedAwkward) {
+        const awkIdx = t.options.findIndex((o) => o.quality === "awkward") + 1;
+        usedAwkward = true;
+        run(String(awkIdx));
+      } else {
+        const bestIdx = t.options.findIndex((o) => o.quality === "best") + 1;
+        run(String(bestIdx));
+      }
+    } else {
+      game.handleRoleplayCommand(toDigraph(t.accepted[0]));
+    }
+  }
+  const telEv = game.getTelemetryEvents().filter((e) => e.type === "roleplay_complete").pop();
+  const srsCard = game.state.srs.cards[game.data.roleplayDecks.dorf.find((x) => x.id === telEv?.data?.scenarioId)?.id];
+  return (
+    startOk &&
+    scId.startsWith("rp_dorf_") &&
+    emptyHandled &&
+    abortedClean &&
+    game.state.roleplayGame === null &&
+    game.state.gold > goldBefore &&
+    !!telEv &&
+    telEv.data.mood === 2 &&
+    srsCard?.lapses === 1
+  );
 })());
 
 const ms = (performance.now() - t0).toFixed(1);

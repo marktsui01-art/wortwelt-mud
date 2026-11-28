@@ -36,7 +36,7 @@
     "gender": "f",
     "style": "Tempo / Gift",
     "atk": 9,
-    "price": 60,
+    "price": 220,
     "desc": "Schneller Stil. Schaltet `ausweichen` und `vergiften` frei.",
     "abilities": [
       {
@@ -63,7 +63,7 @@
     "gender": "m",
     "style": "Schwer / Kontrolle",
     "atk": 10,
-    "price": 110,
+    "price": 480,
     "desc": "Wuchtiger Stil. Schaltet `betäuben` und `zerschmettern` frei.",
     "abilities": [
       {
@@ -90,7 +90,7 @@
     "gender": "m",
     "style": "Magie / Taktik",
     "atk": 10,
-    "price": 150,
+    "price": 850,
     "desc": "Taktischer Stil. Schaltet `einfrieren` und `entzünden` frei.",
     "abilities": [
       {
@@ -116,7 +116,7 @@
     "bind": "tradeable",
     "gender": "m",
     "heal": 30,
-    "price": 20,
+    "price": 50,
     "desc": "Stellt sofort 30 HP wieder her (`trinken`)."
   },
   "gegengift": {
@@ -127,7 +127,7 @@
     "gender": "n",
     "cure": true,
     "heal": 10,
-    "price": 25,
+    "price": 60,
     "desc": "Heilt Vergiftung sofort und gibt +10 HP (`gegengift`)."
   },
   "apfelkuchen": {
@@ -137,7 +137,7 @@
     "bind": "tradeable",
     "gender": "m",
     "heal": 20,
-    "price": 14,
+    "price": 35,
     "desc": "Warmer Kuchen von Otto. Gibt +20 HP (`essen apfelkuchen`)."
   },
   "brezel": {
@@ -148,7 +148,7 @@
     "gender": "f",
     "heal": 10,
     "stamina": 1,
-    "price": 10,
+    "price": 25,
     "desc": "Knusprige Brezel. Gibt +10 HP und +1 Ausdauer (`essen brezel`)."
   },
   "fackel": {
@@ -157,7 +157,7 @@
     "type": "utility",
     "bind": "tradeable",
     "gender": "f",
-    "price": 10,
+    "price": 25,
     "desc": "Spendet warmes Licht in dunklen Stollen und bei Nacht."
   },
   "laterne": {
@@ -166,7 +166,7 @@
     "type": "utility",
     "bind": "tradeable",
     "gender": "f",
-    "price": 35,
+    "price": 90,
     "desc": "Helle Messinglaterne für Nachtwachen und tiefe Keller."
   },
   "rostiger_schluessel": {
@@ -248,7 +248,7 @@
     "bind": "soulbound",
     "gender": "n",
     "price": 0,
-    "desc": "Seltenes, hartes Erz aus der Tiefe für Schmied Konrad."
+    "desc": "Seltenes, hartes Erz aus der Tiefe für Schmied Konrad (320 Gold Schmiedelohn, +3 Angriff dauerhaft)."
   },
   "kristallsalz": {
     "id": "kristallsalz",
@@ -286,7 +286,7 @@
     "bind": "soulbound",
     "gender": "n",
     "price": 0,
-    "desc": "Hartes Eisenerz aus dem Alten Gewölbe für Schmied Konrad (+2 Angriff dauerhaft)."
+    "desc": "Hartes Eisenerz aus dem Alten Gewölbe für Schmied Konrad (160 Gold Schmiedelohn, +2 Angriff dauerhaft)."
   },
   "runensplitter": {
     "id": "runensplitter",
@@ -295,7 +295,7 @@
     "bind": "soulbound",
     "gender": "m",
     "price": 0,
-    "desc": "Ein magischer Splitter aus dem Steinturm für Schmied Konrad (+3 Angriff dauerhaft)."
+    "desc": "Ein magischer Splitter aus dem Steinturm für Schmied Konrad (550 Gold Schmiedelohn, +3 Angriff dauerhaft)."
   },
   "schleifoel": {
     "id": "schleifoel",
@@ -304,7 +304,7 @@
     "bind": "tradeable",
     "gender": "n",
     "atkBonus": 2,
-    "price": 25,
+    "price": 70,
     "desc": "Ölt deine Waffe für den nächsten Kampf (+2 Angriff für 1 Kampf, `benutze schleiföl`)."
   },
   "kraeutertee": {
@@ -315,7 +315,7 @@
     "gender": "m",
     "heal": 15,
     "stamina": 2,
-    "price": 18,
+    "price": 40,
     "desc": "Beruhigender heißer Tee. Gibt +15 HP und +2 Ausdauer (`trinke kräutertee`)."
   }
 }

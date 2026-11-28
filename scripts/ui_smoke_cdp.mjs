@@ -144,6 +144,37 @@ const out = await withPage(async ({ send, on, evaluate, goto, clickVisible }) =>
   const typingDone = await evaluate(`document.getElementById("minigame-panel")?.classList.contains("hidden") && (document.getElementById("log")?.innerText || "").includes("Schreibrunde abgeschlossen")`);
   assert("TypeRacer UI renders #typing-input & completes 3 phrases cleanly", hasTypingChip && typingOpened && typingDone, `chip=${hasTypingChip}, open=${typingOpened}, done=${typingDone}`);
 
+  // Rollenspiel-Dialog UI smoke test at Taverne (chip + inline click-to-gloss + choice + cloze)
+  await cmd("s", 60); // rathaus
+  await cmd("o", 60); // taverne
+  const hasRpChip = await evaluate(`Array.from(document.querySelectorAll("#action-chips .chip")).some((c) => c.innerText.includes("Rollenspiel"))`);
+  await cmd("rollenspiel", 80);
+  const rpOpened = await evaluate(`!document.getElementById("minigame-panel")?.classList.contains("hidden") && ((document.querySelectorAll("#minigame-panel .rp-option-btn").length === 3) || !!document.getElementById("roleplay-input"))`);
+  const glossBeforeRp = await evaluate(`Number(document.getElementById("vocab-count")?.innerText || "0")`);
+  const clickedRpGloss = await clickVisible(`document.querySelectorAll("#minigame-panel .gloss-word")`, `e.innerText.trim().length >= 5 && !e.closest("button")`);
+  await sleep(60);
+  const rpStillOpen = await evaluate(`!document.getElementById("minigame-panel")?.classList.contains("hidden")`);
+  for (let i = 0; i < 4; i++) {
+    const done = await evaluate(`document.getElementById("minigame-panel")?.classList.contains("hidden")`);
+    if (done) break;
+    const isChoice = await evaluate(`document.querySelectorAll("#minigame-panel .rp-option-btn").length > 0`);
+    if (isChoice) {
+      await clickVisible(`document.querySelectorAll("#minigame-panel .rp-option-btn")`, "true");
+    } else {
+      await evaluate(`(() => {
+        const inp = document.getElementById("roleplay-input");
+        const form = document.getElementById("roleplay-form");
+        if (inp && form) {
+          inp.value = "bitte";
+          form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+        }
+      })()`);
+    }
+    await sleep(60);
+  }
+  const rpDone = await evaluate(`document.getElementById("minigame-panel")?.classList.contains("hidden") && (document.getElementById("log")?.innerText || "").includes("Rollenspiel abgeschlossen")`);
+  assert("Rollenspiel UI supports glossing, choices & cloze turns to completion", hasRpChip && rpOpened && clickedRpGloss && rpStillOpen && rpDone, `chip=${hasRpChip}, open=${rpOpened}, gloss=${clickedRpGloss}, vocabBefore=${glossBeforeRp}, done=${rpDone}`);
+
   await evaluate(`window.__wortweltTelemetry.flush()`);
   await sleep(300);
 

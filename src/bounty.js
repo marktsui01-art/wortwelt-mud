@@ -13,7 +13,7 @@ const BOUNTY_POOL = [
     when: "Jederzeit",
     roomId: "waldlichtung",
     enemyId: "wildschwein",
-    rewardGold: 30,
+    rewardGold: 65,
     rewardXp: 30,
     rewardItems: ["apfelkuchen"]
   },
@@ -27,7 +27,7 @@ const BOUNTY_POOL = [
     when: "Jederzeit (besonders nachts)",
     roomId: "fuchsbaue",
     enemyId: "nebelwolf",
-    rewardGold: 42,
+    rewardGold: 90,
     rewardXp: 38,
     rewardItems: ["heiltrank"]
   },
@@ -42,7 +42,7 @@ const BOUNTY_POOL = [
     sourceRoomId: "wassermuehle",
     itemId: "mehl",
     targetNpcId: "otto",
-    rewardGold: 28,
+    rewardGold: 60,
     rewardXp: 25,
     rewardItems: ["brezel"]
   },
@@ -57,7 +57,7 @@ const BOUNTY_POOL = [
     sourceRoomId: "bachquelle",
     itemId: "quellwasser",
     targetNpcId: "anneliese",
-    rewardGold: 32,
+    rewardGold: 70,
     rewardXp: 30,
     rewardItems: ["gegengift"]
   },
@@ -72,7 +72,7 @@ const BOUNTY_POOL = [
     roomId: "alter_friedhof",
     enemyId: "irrlicht",
     requireNight: true,
-    rewardGold: 40,
+    rewardGold: 85,
     rewardXp: 35,
     rewardItems: ["gegengift"]
   },
@@ -87,7 +87,7 @@ const BOUNTY_POOL = [
     roomId: "muehlenteich",
     examineKeys: ["bootssteg", "steg"],
     requireNight: true,
-    rewardGold: 30,
+    rewardGold: 65,
     rewardXp: 28,
     rewardItems: ["heiltrank"]
   },
@@ -102,7 +102,7 @@ const BOUNTY_POOL = [
     when: "Jederzeit",
     roomId: "waldlichtung",
     enemyId: "alter_keiler",
-    rewardGold: 55,
+    rewardGold: 120,
     rewardXp: 55,
     rewardItems: ["heiltrank"]
   },
@@ -117,7 +117,7 @@ const BOUNTY_POOL = [
     when: "Jederzeit",
     roomId: "glockenkrypta",
     enemyId: "kellerwaechter",
-    rewardGold: 60,
+    rewardGold: 130,
     rewardXp: 60,
     rewardItems: ["heiltrank"]
   },
@@ -132,7 +132,7 @@ const BOUNTY_POOL = [
     when: "Jederzeit",
     roomId: "dunkler_stollen",
     enemyId: "hoehlenspinne",
-    rewardGold: 50,
+    rewardGold: 110,
     rewardXp: 50,
     rewardItems: ["gegengift"]
   },
@@ -147,7 +147,7 @@ const BOUNTY_POOL = [
     when: "Jederzeit",
     roomId: "verlassene_kammer",
     enemyId: "minen_kobold",
-    rewardGold: 52,
+    rewardGold: 115,
     rewardXp: 52,
     rewardItems: ["apfelkuchen"]
   },
@@ -162,7 +162,7 @@ const BOUNTY_POOL = [
     when: "Jederzeit",
     roomId: "tiefschacht",
     enemyId: "minentroll",
-    rewardGold: 75,
+    rewardGold: 165,
     rewardXp: 75,
     rewardItems: ["heiltrank", "heiltrank"]
   }

@@ -9428,5 +9428,1270 @@
     "lemma": "die Festigung",
     "en": "consolidation / reinforcement",
     "simpleDe": "Bekanntes Wissen noch sicherer machen."
+  },
+  "abbiegen": {
+    "lemma": "abbiegen",
+    "en": "to turn (corner/street)",
+    "simpleDe": "Nach links oder rechts in eine andere Straße gehen."
+  },
+  "abgabetermin": {
+    "lemma": "der Abgabetermin, -e",
+    "en": "submission deadline",
+    "simpleDe": "Der Tag, bis zu dem eine Arbeit fertig sein muss."
+  },
+  "abgeben": {
+    "lemma": "abgeben",
+    "en": "to hand in / submit",
+    "simpleDe": "Etwas abliefern oder einreichen."
+  },
+  "abgebrochen": {
+    "lemma": "abbrechen (abgebrochen)",
+    "en": "aborted / cancelled",
+    "simpleDe": "Vorzeitig beendet."
+  },
+  "abgefahren": {
+    "lemma": "abfahren (abgefahren)",
+    "en": "departed / left",
+    "simpleDe": "Ein Zug oder Bus ist schon weggefahren."
+  },
+  "abgegeben": {
+    "lemma": "abgeben (abgegeben)",
+    "en": "handed in / dropped off",
+    "simpleDe": "Jemandem ein Paket oder Dokument überreicht."
+  },
+  "ach": {
+    "lemma": "ach",
+    "en": "oh / ah",
+    "simpleDe": "Ein Ausruf bei Überraschung oder Verstehen."
+  },
+  "akzeptabel": {
+    "lemma": "akzeptabel",
+    "en": "acceptable",
+    "simpleDe": "Gut genug, um zuzustimmen."
+  },
+  "allergie": {
+    "lemma": "die Allergie, -n",
+    "en": "allergy",
+    "simpleDe": "Wenn der Körper auf bestimmtes Essen empfindlich reagiert."
+  },
+  "alltagsgespräch": {
+    "lemma": "das Alltagsgespräch, -e",
+    "en": "everyday conversation",
+    "simpleDe": "Ein normales Gespräch im täglichen Leben."
+  },
+  "alltagsgespräche": {
+    "lemma": "das Alltagsgespräch, -e",
+    "en": "everyday conversations",
+    "simpleDe": "Normale Gespräche im täglichen Leben."
+  },
+  "alltagssätze": {
+    "lemma": "der Alltagssatz, -sätze",
+    "en": "everyday sentences",
+    "simpleDe": "Nützliche Sätze aus dem täglichen Leben."
+  },
+  "also": {
+    "lemma": "also",
+    "en": "so / therefore / well",
+    "simpleDe": "Fasst zusammen oder leitet eine Folge ein."
+  },
+  "alternative": {
+    "lemma": "die Alternative, -n",
+    "en": "alternative",
+    "simpleDe": "Eine zweite Möglichkeit oder Wahl."
+  },
+  "ampel": {
+    "lemma": "die Ampel, -n",
+    "en": "traffic light",
+    "simpleDe": "Das rote, gelbe und grüne Licht an der Straße."
+  },
+  "ankommt": {
+    "lemma": "ankommen (ankommt)",
+    "en": "arrives",
+    "simpleDe": "Am Ziel eintrifft."
+  },
+  "anschlusszug": {
+    "lemma": "der Anschlusszug, -züge",
+    "en": "connecting train",
+    "simpleDe": "Der nächste Zug nach dem Umsteigen."
+  },
+  "ansicht": {
+    "lemma": "die Ansicht, -en",
+    "en": "opinion / view",
+    "simpleDe": "Was jemand über eine Sache denkt."
+  },
+  "anstrengend": {
+    "lemma": "anstrengend",
+    "en": "exhausting / tiring",
+    "simpleDe": "Kostet viel Kraft und Mühe."
+  },
+  "app": {
+    "lemma": "die App, -s",
+    "en": "app",
+    "simpleDe": "Ein kleines Programm auf dem Handy."
+  },
+  "apparat": {
+    "lemma": "am Apparat",
+    "en": "speaking / on the line",
+    "simpleDe": "Formel am Telefon, wenn man seinen Namen nennt."
+  },
+  "appetit": {
+    "lemma": "der Appetit (Guten Appetit!)",
+    "en": "appetite (Enjoy your meal!)",
+    "simpleDe": "Lust auf gutes Essen."
+  },
+  "archiv": {
+    "lemma": "das Archiv, -e",
+    "en": "archive",
+    "simpleDe": "Ein Ort für wichtige alte Dokumente."
+  },
+  "ausdruck": {
+    "lemma": "der Ausdruck, -drücke",
+    "en": "expression / phrase",
+    "simpleDe": "Ein bestimmtes Wort oder eine Redewendung."
+  },
+  "ausverkauft": {
+    "lemma": "ausverkauft",
+    "en": "sold out",
+    "simpleDe": "Im Laden ist nichts mehr davon übrig."
+  },
+  "bank": {
+    "lemma": "die Bank, Bänke",
+    "en": "bench",
+    "simpleDe": "Eine Sitzgelegenheit für mehrere Personen."
+  },
+  "bar": {
+    "lemma": "bar (bar bezahlen)",
+    "en": "in cash",
+    "simpleDe": "Mit Münzen und Scheinen statt mit Karte."
+  },
+  "basel": {
+    "lemma": "Basel",
+    "en": "Basel (Swiss city)",
+    "simpleDe": "Eine große Stadt in der Schweiz am Rhein."
+  },
+  "bedingung": {
+    "lemma": "die Bedingung, -en",
+    "en": "condition",
+    "simpleDe": "Etwas, das zuerst erfüllt sein muss."
+  },
+  "begutachtet": {
+    "lemma": "begutachten (begutachtet)",
+    "en": "inspects / examines",
+    "simpleDe": "Prüft den Wert oder die Qualität genau."
+  },
+  "behilflich": {
+    "lemma": "behilflich sein",
+    "en": "to be of assistance / helpful",
+    "simpleDe": "Höfliches Wort für hilfreich sein."
+  },
+  "benötigen": {
+    "lemma": "benötigen",
+    "en": "to need / require",
+    "simpleDe": "Etwas dringend oder bestimmt brauchen."
+  },
+  "bestellen": {
+    "lemma": "bestellen",
+    "en": "to order",
+    "simpleDe": "Im Café oder online um etwas bitten."
+  },
+  "bestellt": {
+    "lemma": "bestellen (bestellt)",
+    "en": "ordered",
+    "simpleDe": "Schon im Restaurant gewünscht."
+  },
+  "bestellte": {
+    "lemma": "bestellt (bestellte)",
+    "en": "ordered",
+    "simpleDe": "Als Adjektiv: die Ware, die man bestellt hat."
+  },
+  "bestellung": {
+    "lemma": "die Bestellung, -en",
+    "en": "order",
+    "simpleDe": "Die Speisen oder Waren, die man bestellt hat."
+  },
+  "bitteschön": {
+    "lemma": "bitteschön",
+    "en": "here you go / you're welcome",
+    "simpleDe": "Freundliches Wort, wenn man etwas überreicht."
+  },
+  "bus": {
+    "lemma": "der Bus, -se",
+    "en": "bus",
+    "simpleDe": "Ein großes Fahrzeug für viele Fahrgäste."
+  },
+  "dafür": {
+    "lemma": "dafür",
+    "en": "for that / for it",
+    "simpleDe": "Bezieht sich auf eine Sache ('für + das')."
+  },
+  "daraus": {
+    "lemma": "daraus",
+    "en": "from that / out of it",
+    "simpleDe": "Zeigt das Material oder die Folge ('aus + dem')."
+  },
+  "defekten": {
+    "lemma": "defekt (defekten)",
+    "en": "defective / broken",
+    "simpleDe": "Kaputt oder nicht richtig funktionierend."
+  },
+  "dennoch": {
+    "lemma": "dennoch",
+    "en": "nevertheless / yet",
+    "simpleDe": "Gehobenes Wort für trotzdem."
+  },
+  "deutschkurs": {
+    "lemma": "der Deutschkurs, -e",
+    "en": "German course",
+    "simpleDe": "Unterricht zum Deutschlernen."
+  },
+  "dialoge": {
+    "lemma": "der Dialog, -e",
+    "en": "dialogues",
+    "simpleDe": "Gespräche zwischen zwei Personen."
+  },
+  "dienstag": {
+    "lemma": "der Dienstag, -e",
+    "en": "Tuesday",
+    "simpleDe": "Der zweite Tag der Woche."
+  },
+  "dokument": {
+    "lemma": "das Dokument, -e",
+    "en": "document",
+    "simpleDe": "Eine wichtige Datei oder ein Schriftstück."
+  },
+  "dorfcafé": {
+    "lemma": "das Dorfcafé, -s",
+    "en": "village café",
+    "simpleDe": "Ein gemütliches Kaffeehaus im Dorf."
+  },
+  "drin": {
+    "lemma": "drin (darin)",
+    "en": "inside it",
+    "simpleDe": "Im Inneren einer Sache oder eines Pakets."
+  },
+  "durchgehen": {
+    "lemma": "durchgehen",
+    "en": "to go through / review",
+    "simpleDe": "Punkt für Punkt gemeinsam prüfen."
+  },
+  "eigentlich": {
+    "lemma": "eigentlich",
+    "en": "actually / originally",
+    "simpleDe": "So wie es geplant oder gedacht war."
+  },
+  "eintrifft": {
+    "lemma": "eintreffen (trifft ein)",
+    "en": "arrives",
+    "simpleDe": "Pünktlich am Ziel ankommt."
+  },
+  "einvernehmliche": {
+    "lemma": "einvernehmlich",
+    "en": "amicable / mutually agreed",
+    "simpleDe": "Eine Lösung, der beide Seiten zustimmen."
+  },
+  "einverstanden": {
+    "lemma": "einverstanden",
+    "en": "agreed / okay with it",
+    "simpleDe": "Man stimmt einem Vorschlag zu."
+  },
+  "einzelnes": {
+    "lemma": "einzeln",
+    "en": "single / individual",
+    "simpleDe": "Nur ein einziges Stück oder Wort."
+  },
+  "empfehlung": {
+    "lemma": "die Empfehlung, -en",
+    "en": "recommendation",
+    "simpleDe": "Ein guter Rat, was man wählen soll."
+  },
+  "entsorgen": {
+    "lemma": "entsorgen",
+    "en": "to dispose of / throw away",
+    "simpleDe": "Defekte oder alte Dinge ordentlich wegwerfen."
+  },
+  "erinnerung": {
+    "lemma": "die Erinnerung, -en",
+    "en": "reminder / memory",
+    "simpleDe": "Hilft dabei, einen Termin nicht zu vergessen."
+  },
+  "ersatzschirm": {
+    "lemma": "der Ersatzschirm, -e",
+    "en": "replacement lampshade",
+    "simpleDe": "Ein neuer Lampenschirm statt des kaputten."
+  },
+  "ersatzteil": {
+    "lemma": "das Ersatzteil, -e",
+    "en": "spare / replacement part",
+    "simpleDe": "Ein neues Teil für ein kaputtes Gerät."
+  },
+  "eurer": {
+    "lemma": "euer (eurer)",
+    "en": "your (plural)",
+    "simpleDe": "Possessivartikel von 'ihr' im Dativ Feminin."
+  },
+  "fahrkarte": {
+    "lemma": "die Fahrkarte, -n",
+    "en": "ticket",
+    "simpleDe": "Der Zettel oder das Ticket für den Zug."
+  },
+  "fahrrad": {
+    "lemma": "das Fahrrad, -räder",
+    "en": "bicycle",
+    "simpleDe": "Ein Fahrzeug mit zwei Rädern und Pedalen."
+  },
+  "falk": {
+    "lemma": "Dr. Falk",
+    "en": "Dr. Falk (surname)",
+    "simpleDe": "Der Name der Teamleiterin."
+  },
+  "familie": {
+    "lemma": "die Familie, -n",
+    "en": "family",
+    "simpleDe": "Eltern, Geschwister und Verwandte."
+  },
+  "fehlenden": {
+    "lemma": "fehlend (fehlenden)",
+    "en": "missing",
+    "simpleDe": "Was noch nicht da ist."
+  },
+  "feiere": {
+    "lemma": "feiern (feiere)",
+    "en": "celebrate",
+    "simpleDe": "Ein Fest oder einen Geburtstag begehen."
+  },
+  "fertig": {
+    "lemma": "fertig",
+    "en": "finished / ready",
+    "simpleDe": "Ganz abgeschlossen oder bereit."
+  },
+  "flur": {
+    "lemma": "der Flur, -e",
+    "en": "hallway / corridor",
+    "simpleDe": "Der schmale Eingangsbereich einer Wohnung."
+  },
+  "fluss": {
+    "lemma": "der Fluss, Flüsse",
+    "en": "river",
+    "simpleDe": "Fließendes Wasser durch eine Stadt oder Landschaft."
+  },
+  "folien": {
+    "lemma": "die Folie, -n",
+    "en": "slides",
+    "simpleDe": "Die Seiten einer Präsentation."
+  },
+  "form": {
+    "lemma": "die Form, -en",
+    "en": "form",
+    "simpleDe": "Eine bestimmte Grammatikform eines Verbs."
+  },
+  "freigegeben": {
+    "lemma": "freigeben (freigegeben)",
+    "en": "approved / released",
+    "simpleDe": "Offiziell bestätigt und zur Nutzung erlaubt."
+  },
+  "freitag": {
+    "lemma": "der Freitag, -e",
+    "en": "Friday",
+    "simpleDe": "Der fünfte Tag der Arbeitswoche."
+  },
+  "freitagabend": {
+    "lemma": "der Freitagabend, -e",
+    "en": "Friday evening",
+    "simpleDe": "Der Abend vor dem Wochenende."
+  },
+  "freundin": {
+    "lemma": "die Freundin, -nen",
+    "en": "friend (female)",
+    "simpleDe": "Eine gute Bekannte oder Kameradin."
+  },
+  "frist": {
+    "lemma": "die Frist, -en",
+    "en": "deadline",
+    "simpleDe": "Die feste Zeitgrenze für eine Abgabe."
+  },
+  "froh": {
+    "lemma": "froh",
+    "en": "glad / relieved",
+    "simpleDe": "Glücklich und erleichtert."
+  },
+  "frühstück": {
+    "lemma": "das Frühstück, -e",
+    "en": "breakfast",
+    "simpleDe": "Das erste Essen am Morgen."
+  },
+  "fuß": {
+    "lemma": "der Fuß, Füße (zu Fuß)",
+    "en": "foot / on foot",
+    "simpleDe": "Ohne Fahrzeug gehend ('zu Fuß')."
+  },
+  "fünfzehn": {
+    "lemma": "fünfzehn",
+    "en": "fifteen",
+    "simpleDe": "Die Zahl 15."
+  },
+  "garantiert": {
+    "lemma": "garantiert",
+    "en": "guaranteed / definitely",
+    "simpleDe": "Ganz sicher und zuverlässig."
+  },
+  "geburtstag": {
+    "lemma": "der Geburtstag, -e",
+    "en": "birthday",
+    "simpleDe": "Der Jahrestag der Geburt."
+  },
+  "geburtstagsfeier": {
+    "lemma": "die Geburtstagsfeier, -n",
+    "en": "birthday party",
+    "simpleDe": "Ein Fest zum Geburtstag."
+  },
+  "gegensatz": {
+    "lemma": "der Gegensatz, -sätze",
+    "en": "contrast / opposite",
+    "simpleDe": "Zwei Dinge, die genau verschieden sind."
+  },
+  "gegenteil": {
+    "lemma": "das Gegenteil, -e",
+    "en": "opposite",
+    "simpleDe": "Das genaue Umgekehrte von einem Wort."
+  },
+  "gehabt": {
+    "lemma": "haben (gehabt)",
+    "en": "had",
+    "simpleDe": "Partizip II von 'haben'."
+  },
+  "geholfen": {
+    "lemma": "helfen (geholfen)",
+    "en": "helped",
+    "simpleDe": "Partizip II von 'helfen'."
+  },
+  "gekommen": {
+    "lemma": "kommen (gekommen)",
+    "en": "come / arrived",
+    "simpleDe": "Partizip II von 'kommen'."
+  },
+  "geld": {
+    "lemma": "das Geld (Sg.)",
+    "en": "money",
+    "simpleDe": "Scheine, Münzen oder Gold zum Bezahlen."
+  },
+  "gemeinsam": {
+    "lemma": "gemeinsam",
+    "en": "together / jointly",
+    "simpleDe": "Zusammen mit anderen."
+  },
+  "gemerkt": {
+    "lemma": "merken (gemerkt)",
+    "en": "noticed / remembered",
+    "simpleDe": "Etwas plötzlich bemerkt oder behalten."
+  },
+  "gepäck": {
+    "lemma": "das Gepäck (Sg.)",
+    "en": "luggage / baggage",
+    "simpleDe": "Koffer und Taschen auf einer Reise."
+  },
+  "geradeaus": {
+    "lemma": "geradeaus",
+    "en": "straight ahead",
+    "simpleDe": "Immer weiter nach vorn ohne Abbiegen."
+  },
+  "gericht": {
+    "lemma": "das Gericht, -e",
+    "en": "dish / meal",
+    "simpleDe": "Ein gekochtes Essen im Restaurant."
+  },
+  "geschenk": {
+    "lemma": "das Geschenk, -e",
+    "en": "gift / present",
+    "simpleDe": "Etwas Schönes für jemanden zum Fest."
+  },
+  "geschwister": {
+    "lemma": "die Geschwister (Pl.)",
+    "en": "siblings",
+    "simpleDe": "Brüder und Schwestern zusammen."
+  },
+  "gesprächseinleitung": {
+    "lemma": "die Gesprächseinleitung, -en",
+    "en": "conversation starter / opener",
+    "simpleDe": "Ein Ausdruck am Anfang einer Antwort."
+  },
+  "gestellt": {
+    "lemma": "stellen (gestellt)",
+    "en": "placed / put",
+    "simpleDe": "Aufrecht an einen Platz gesetzt."
+  },
+  "getränk": {
+    "lemma": "das Getränk, -e",
+    "en": "drink / beverage",
+    "simpleDe": "Etwas zum Trinken wie Wasser oder Saft."
+  },
+  "gewählt": {
+    "lemma": "wählen (gewählt)",
+    "en": "chosen / selected",
+    "simpleDe": "Sich für eine Speise oder Option entschieden."
+  },
+  "gilt": {
+    "lemma": "gelten (gilt)",
+    "en": "is valid / applies",
+    "simpleDe": "Ein Ticket bleibt noch gültig."
+  },
+  "glasschirm": {
+    "lemma": "der Glasschirm, -e",
+    "en": "glass lampshade",
+    "simpleDe": "Die gläserne Hülle einer Lampe."
+  },
+  "gleichen": {
+    "lemma": "gleich (beim gleichen)",
+    "en": "same",
+    "simpleDe": "Unverändert, derselbe Preis."
+  },
+  "grillen": {
+    "lemma": "grillen",
+    "en": "to barbecue",
+    "simpleDe": "Essen draußen über heißer Glut braten."
+  },
+  "größere": {
+    "lemma": "größer (größere)",
+    "en": "larger / bigger",
+    "simpleDe": "Mit mehr Umfang oder Größe."
+  },
+  "haus": {
+    "lemma": "das Haus, Häuser (auf das Haus)",
+    "en": "house / on the house",
+    "simpleDe": "Vom Restaurant kostenlos bezahlt ('auf das Haus')."
+  },
+  "hause": {
+    "lemma": "zu Hause / nach Hause",
+    "en": "at home / home",
+    "simpleDe": "In der eigenen Wohnung."
+  },
+  "herzlichen": {
+    "lemma": "herzlich (herzlichen Dank)",
+    "en": "sincere / warm (many thanks)",
+    "simpleDe": "Sehr freundlicher Dank."
+  },
+  "hierher": {
+    "lemma": "hierher",
+    "en": "here / to this place",
+    "simpleDe": "In Richtung zu diesem Ort."
+  },
+  "hilfsverb": {
+    "lemma": "das Hilfsverb, -en",
+    "en": "auxiliary verb",
+    "simpleDe": "Verben wie haben, sein oder werden für Zeitformen."
+  },
+  "hinten": {
+    "lemma": "hinten (nach hinten)",
+    "en": "at/to the back",
+    "simpleDe": "Auf der Rückseite eines Hauses."
+  },
+  "hundert": {
+    "lemma": "hundert",
+    "en": "one hundred",
+    "simpleDe": "Die Zahl 100."
+  },
+  "höfliche": {
+    "lemma": "höflich",
+    "en": "polite",
+    "simpleDe": "Freundlich und respektvoll formuliert."
+  },
+  "informieren": {
+    "lemma": "informieren",
+    "en": "to inform",
+    "simpleDe": "Jemandem eine Nachricht oder Information geben."
+  },
+  "insgesamt": {
+    "lemma": "insgesamt",
+    "en": "altogether / on the whole",
+    "simpleDe": "Alles zusammengenommen."
+  },
+  "jedenfalls": {
+    "lemma": "jedenfalls",
+    "en": "in any case / anyway",
+    "simpleDe": "Auf jeden Fall."
+  },
+  "kam": {
+    "lemma": "kommen (kam)",
+    "en": "came / arrived",
+    "simpleDe": "Präteritum von kommen."
+  },
+  "kassenbon": {
+    "lemma": "der Kassenbon, -s",
+    "en": "receipt",
+    "simpleDe": "Der gedruckte Zettel beim Einkaufen."
+  },
+  "kleidergrößen": {
+    "lemma": "die Kleidergröße, -n",
+    "en": "clothing sizes",
+    "simpleDe": "Nummern wie S, M, L oder 38 bei Kleidung."
+  },
+  "kneipe": {
+    "lemma": "die Kneipe, -n",
+    "en": "pub / local bar",
+    "simpleDe": "Ein gemütliches Lokal für Getränke."
+  },
+  "konjunktion": {
+    "lemma": "die Konjunktion, -en",
+    "en": "conjunction",
+    "simpleDe": "Ein Bindewort zwischen Sätzen wie und, oder, weil."
+  },
+  "konjunktionaladverb": {
+    "lemma": "das Konjunktionaladverb, -ien",
+    "en": "conjunctive adverb",
+    "simpleDe": "Wörter wie trotzdem oder deshalb auf Position 1."
+  },
+  "konjunktiv": {
+    "lemma": "der Konjunktiv II",
+    "en": "subjunctive mood",
+    "simpleDe": "Höfliche oder irreale Form wie wäre, hätte, könnte."
+  },
+  "kundenservice": {
+    "lemma": "der Kundenservice (Sg.)",
+    "en": "customer service",
+    "simpleDe": "Die Abteilung, die Käufern bei Problemen hilft."
+  },
+  "lager": {
+    "lemma": "das Lager, -",
+    "en": "storage / stockroom",
+    "simpleDe": "Der Raum hinter dem Laden für weitere Waren."
+  },
+  "laufenden": {
+    "lemma": "laufend",
+    "en": "ongoing / current",
+    "simpleDe": "Was gerade noch aktiv ist."
+  },
+  "lena": {
+    "lemma": "Lena",
+    "en": "Lena (given name)",
+    "simpleDe": "Vorname einer Freundin."
+  },
+  "lernen": {
+    "lemma": "lernen",
+    "en": "to learn / study",
+    "simpleDe": "Neues Wissen oder eine Sprache üben."
+  },
+  "lernst": {
+    "lemma": "lernen (lernst)",
+    "en": "learn / study",
+    "simpleDe": "Du übst und erwirbst neues Wissen."
+  },
+  "leselampe": {
+    "lemma": "die Leselampe, -n",
+    "en": "reading lamp",
+    "simpleDe": "Eine kleine Lampe für den Schreibtisch oder das Bett."
+  },
+  "lichtwerk": {
+    "lemma": "Lichtwerk",
+    "en": "Lichtwerk (shop name)",
+    "simpleDe": "Name des Lampengeschäfts."
+  },
+  "liefern": {
+    "lemma": "liefern",
+    "en": "to deliver",
+    "simpleDe": "Bestellte Waren zum Kunden bringen."
+  },
+  "links": {
+    "lemma": "links",
+    "en": "left",
+    "simpleDe": "Die Richtung auf der linken Seite."
+  },
+  "liste": {
+    "lemma": "die Liste, -n",
+    "en": "list",
+    "simpleDe": "Eine geordnete Aufzählung von Punkten."
+  },
+  "losfahren": {
+    "lemma": "losfahren",
+    "en": "to set off / depart",
+    "simpleDe": "Mit Fahrrad, Bus oder Zug abfahren."
+  },
+  "markt": {
+    "lemma": "der Markt, Märkte",
+    "en": "market",
+    "simpleDe": "Stände mit frischem Essen auf einem Platz."
+  },
+  "mitbringen": {
+    "lemma": "mitbringen",
+    "en": "to bring along",
+    "simpleDe": "Etwas zu einem Treffen mitnehmen."
+  },
+  "mittwoch": {
+    "lemma": "der Mittwoch, -e",
+    "en": "Wednesday",
+    "simpleDe": "Die Mitte der Arbeitswoche."
+  },
+  "mittwochnachmittag": {
+    "lemma": "der Mittwochnachmittag, -e",
+    "en": "Wednesday afternoon",
+    "simpleDe": "Der Nachmittag am Mittwoch."
+  },
+  "mitzusprechen": {
+    "lemma": "mitsprechen",
+    "en": "to speak along / repeat aloud",
+    "simpleDe": "Gehörte Sätze laut nachsprechen."
+  },
+  "montag": {
+    "lemma": "der Montag, -e",
+    "en": "Monday",
+    "simpleDe": "Der erste Tag der Arbeitswoche."
+  },
+  "mutter": {
+    "lemma": "die Mutter, Mütter",
+    "en": "mother",
+    "simpleDe": "Elternteil."
+  },
+  "möglich": {
+    "lemma": "möglich",
+    "en": "possible",
+    "simpleDe": "Kann gemacht werden."
+  },
+  "nachfeier": {
+    "lemma": "die Nachfeier, -n",
+    "en": "belated celebration",
+    "simpleDe": "Ein kleines Treffen nach dem eigentlichen Fest."
+  },
+  "nachricht": {
+    "lemma": "die Nachricht, -en",
+    "en": "message / news",
+    "simpleDe": "Eine schriftliche oder mündliche Information."
+  },
+  "nudeln": {
+    "lemma": "die Nudel, -n",
+    "en": "pasta / noodles",
+    "simpleDe": "Italienisches Essen aus Teig."
+  },
+  "nämlich": {
+    "lemma": "nämlich",
+    "en": "you see / because",
+    "simpleDe": "Erklärt einen Grund genauer."
+  },
+  "nüsse": {
+    "lemma": "die Nuss, Nüsse",
+    "en": "nuts",
+    "simpleDe": "Harte Früchte wie Haselnüsse oder Walnüsse."
+  },
+  "obst": {
+    "lemma": "das Obst (Sg.)",
+    "en": "fruit",
+    "simpleDe": "Äpfel, Birnen, Beeren und Ähnliches."
+  },
+  "okay": {
+    "lemma": "okay",
+    "en": "okay / alright",
+    "simpleDe": "Einverstanden oder akzeptabel."
+  },
+  "online": {
+    "lemma": "online",
+    "en": "online",
+    "simpleDe": "Über das Internet."
+  },
+  "option": {
+    "lemma": "die Option, -en",
+    "en": "option",
+    "simpleDe": "Eine der verfügbaren Wahlmöglichkeiten."
+  },
+  "paket": {
+    "lemma": "das Paket, -e",
+    "en": "package / parcel",
+    "simpleDe": "Ein geschlossener Karton von der Post."
+  },
+  "passiert": {
+    "lemma": "passieren (passiert)",
+    "en": "happens",
+    "simpleDe": "Etwas geschieht oder findet statt."
+  },
+  "pasta": {
+    "lemma": "die Pasta (Sg.)",
+    "en": "pasta",
+    "simpleDe": "Nudeln mit Soße."
+  },
+  "paul": {
+    "lemma": "Paul",
+    "en": "Paul (given name)",
+    "simpleDe": "Vorname eines Freundes."
+  },
+  "per": {
+    "lemma": "per",
+    "en": "by / via",
+    "simpleDe": "Präposition für den Weg oder das Mittel (per Post/Nachricht)."
+  },
+  "pilze": {
+    "lemma": "der Pilz, -e",
+    "en": "mushrooms",
+    "simpleDe": "Essbare Pilze im Essen oder Wald."
+  },
+  "plan": {
+    "lemma": "der Plan, Pläne",
+    "en": "plan",
+    "simpleDe": "Wie etwas ablaufen soll."
+  },
+  "planen": {
+    "lemma": "planen",
+    "en": "to plan",
+    "simpleDe": "Sich überlegen, was man bald machen will."
+  },
+  "position": {
+    "lemma": "die Position, -en",
+    "en": "position",
+    "simpleDe": "Die genaue Stelle eines Wortes im Satz."
+  },
+  "postbote": {
+    "lemma": "der Postbote, -n",
+    "en": "mailman / courier",
+    "simpleDe": "Die Person, die Briefe und Pakete bringt."
+  },
+  "postfach": {
+    "lemma": "das Postfach, -fächer",
+    "en": "inbox / mailbox",
+    "simpleDe": "Der Ordner für empfangene Nachrichten."
+  },
+  "praxis": {
+    "lemma": "die Praxis, Praxen",
+    "en": "doctor's office / practice",
+    "simpleDe": "Der Ort, wo Ärzte arbeiten."
+  },
+  "preis": {
+    "lemma": "der Preis, -e",
+    "en": "price / cost",
+    "simpleDe": "Wie viel Geld etwas kostet."
+  },
+  "projektliste": {
+    "lemma": "die Projektliste, -n",
+    "en": "project list",
+    "simpleDe": "Eine Liste mit Aufgaben für ein Projekt."
+  },
+  "projektpräsentation": {
+    "lemma": "die Projektpräsentation, -en",
+    "en": "project presentation",
+    "simpleDe": "Ein Vortrag über die Ergebnisse eines Projekts."
+  },
+  "pronomen": {
+    "lemma": "das Pronomen, -",
+    "en": "pronoun",
+    "simpleDe": "Ein Stellvertreterwort wie ich, er, es, sie."
+  },
+  "präfix": {
+    "lemma": "das Präfix, -e",
+    "en": "prefix",
+    "simpleDe": "Die Vorsilbe vor einem Verb wie 'mit-' oder 'auf-'."
+  },
+  "präposition": {
+    "lemma": "die Präposition, -en",
+    "en": "preposition",
+    "simpleDe": "Ein kurzes Wort wie mit, ohne, auf oder für."
+  },
+  "präsentation": {
+    "lemma": "die Präsentation, -en",
+    "en": "presentation",
+    "simpleDe": "Ein Vortrag mit Folien vor Kollegen."
+  },
+  "pullover": {
+    "lemma": "der Pullover, -",
+    "en": "sweater / jumper",
+    "simpleDe": "Ein warmes Kleidungsstück für den Oberkörper."
+  },
+  "pünktlich": {
+    "lemma": "pünktlich",
+    "en": "punctual / on time",
+    "simpleDe": "Genau zur vereinbarten Uhrzeit."
+  },
+  "ratschlag": {
+    "lemma": "der Ratschlag, -schläge",
+    "en": "piece of advice",
+    "simpleDe": "Ein hilfreicher Tipp für eine Entscheidung."
+  },
+  "regeln": {
+    "lemma": "regeln",
+    "en": "to settle / arrange",
+    "simpleDe": "Eine Sache ordentlich klären oder lösen."
+  },
+  "rollenspiel": {
+    "lemma": "das Rollenspiel, -e",
+    "en": "roleplay (dialogue exercise)",
+    "simpleDe": "Ein geübtes Alltagsgespräch in verschiedenen Situationen."
+  },
+  "roth": {
+    "lemma": "Herr Roth",
+    "en": "Mr. Roth (surname)",
+    "simpleDe": "Name des Kundenberaters."
+  },
+  "sache": {
+    "lemma": "die Sache, -n",
+    "en": "matter / thing",
+    "simpleDe": "Eine Angelegenheit oder ein Ding."
+  },
+  "samstag": {
+    "lemma": "der Samstag, -e",
+    "en": "Saturday",
+    "simpleDe": "Der erste Tag des Wochenendes."
+  },
+  "samt": {
+    "lemma": "samt",
+    "en": "along with / including",
+    "simpleDe": "Zusammen mit einer anderen Sache (+ Dativ)."
+  },
+  "sarah": {
+    "lemma": "Sarah",
+    "en": "Sarah (given name)",
+    "simpleDe": "Vorname der Nachbarin."
+  },
+  "satzende": {
+    "lemma": "das Satzende, -n",
+    "en": "end of the sentence",
+    "simpleDe": "Die letzte Position in einem Satz."
+  },
+  "schalter": {
+    "lemma": "der Schalter, -",
+    "en": "ticket counter / service desk",
+    "simpleDe": "Das Informationsfenster am Bahnhof."
+  },
+  "schicke": {
+    "lemma": "schicken (schicke)",
+    "en": "send",
+    "simpleDe": "Etwas absenden oder übermitteln."
+  },
+  "schicken": {
+    "lemma": "schicken",
+    "en": "to send",
+    "simpleDe": "Einen Brief oder ein Paket auf den Weg geben."
+  },
+  "schieben": {
+    "lemma": "schieben",
+    "en": "to push / move / postpone",
+    "simpleDe": "Etwas verschieben oder wegschieben."
+  },
+  "schinken": {
+    "lemma": "der Schinken, -",
+    "en": "ham",
+    "simpleDe": "Fleisch, das oft auf Pizza oder in Nudeln ist."
+  },
+  "schmiedearbeit": {
+    "lemma": "die Schmiedearbeit, -en",
+    "en": "smithing work / forging",
+    "simpleDe": "Das Handwerk, eine Waffe am Amboss zu verbessern."
+  },
+  "schmiedelohn": {
+    "lemma": "der Schmiedelohn, -löhne",
+    "en": "forging fee / smith's wage",
+    "simpleDe": "Das Gold, das man dem Schmied für seine Arbeit zahlt."
+  },
+  "sechzig": {
+    "lemma": "sechzig",
+    "en": "sixty",
+    "simpleDe": "Die Zahl 60."
+  },
+  "see": {
+    "lemma": "der See, -n",
+    "en": "lake",
+    "simpleDe": "Ein großes stilles Gewässer im Land."
+  },
+  "selbstverständlich": {
+    "lemma": "selbstverständlich",
+    "en": "of course / naturally",
+    "simpleDe": "Ganz klar und ohne Zweifel."
+  },
+  "seminararbeit": {
+    "lemma": "die Seminararbeit, -en",
+    "en": "term paper / seminar paper",
+    "simpleDe": "Eine längere schriftliche Arbeit für einen Kurs."
+  },
+  "singular": {
+    "lemma": "der Singular (Sg.)",
+    "en": "singular",
+    "simpleDe": "Die Einzahl (nur eine Sache oder Person)."
+  },
+  "sitzplatzreservierung": {
+    "lemma": "die Sitzplatzreservierung, -en",
+    "en": "seat reservation",
+    "simpleDe": "Ein fest gebuchter Platz im Zug."
+  },
+  "sommer": {
+    "lemma": "der Sommer, -",
+    "en": "summer",
+    "simpleDe": "Die wärmste Jahreszeit."
+  },
+  "sonst": {
+    "lemma": "sonst",
+    "en": "else / otherwise",
+    "simpleDe": "Außer dem, was man schon genannt hat."
+  },
+  "sprechen": {
+    "lemma": "sprechen",
+    "en": "to speak",
+    "simpleDe": "Worte laut sagen oder ein Gespräch führen."
+  },
+  "stadt": {
+    "lemma": "die Stadt, Städte",
+    "en": "city / town",
+    "simpleDe": "Ein großer Ort mit vielen Straßen und Häusern."
+  },
+  "stempel": {
+    "lemma": "der Stempel, -",
+    "en": "stamp",
+    "simpleDe": "Ein offizieller Aufdruck auf einem Ticket."
+  },
+  "stimmung": {
+    "lemma": "die Stimmung, -en",
+    "en": "mood / atmosphere",
+    "simpleDe": "Wie geduldig oder freundlich jemand gerade gelaunt ist."
+  },
+  "straße": {
+    "lemma": "die Straße, -n",
+    "en": "street / road",
+    "simpleDe": "Ein Weg für Autos und Fußgänger in einer Stadt."
+  },
+  "straßen": {
+    "lemma": "die Straße, -n",
+    "en": "streets",
+    "simpleDe": "Mehrzahl von Straße."
+  },
+  "stress": {
+    "lemma": "der Stress (Sg.)",
+    "en": "stress",
+    "simpleDe": "Viel Zeitdruck und Belastung."
+  },
+  "stück": {
+    "lemma": "das Stück, -e",
+    "en": "piece / slice",
+    "simpleDe": "Ein Teil von einem Kuchen oder einer Menge."
+  },
+  "substantiv": {
+    "lemma": "das Substantiv, -e",
+    "en": "noun",
+    "simpleDe": "Ein Nomen oder Hauptwort, das großgeschrieben wird."
+  },
+  "system": {
+    "lemma": "das System, -e",
+    "en": "system / computer system",
+    "simpleDe": "Ein geordnetes Ganzes oder ein Computerprogramm."
+  },
+  "szene": {
+    "lemma": "die Szene, -n",
+    "en": "scene / situation",
+    "simpleDe": "Die Ausgangslage eines Rollenspiels."
+  },
+  "tagelang": {
+    "lemma": "tagelang",
+    "en": "for days",
+    "simpleDe": "Über viele Tage hinweg."
+  },
+  "team": {
+    "lemma": "das Team, -s",
+    "en": "team",
+    "simpleDe": "Eine Gruppe von Kollegen, die zusammenarbeiten."
+  },
+  "teil": {
+    "lemma": "der Teil, -e",
+    "en": "part",
+    "simpleDe": "Ein Stück vom Ganzen."
+  },
+  "teilen": {
+    "lemma": "der Teil, -e (in zwei Teilen)",
+    "en": "parts / installments",
+    "simpleDe": "In mehreren Lieferungen."
+  },
+  "themen": {
+    "lemma": "das Thema, Themen",
+    "en": "topics",
+    "simpleDe": "Worüber man mit jemandem sprechen kann."
+  },
+  "ticket": {
+    "lemma": "das Ticket, -s",
+    "en": "ticket",
+    "simpleDe": "Die Fahrkarte für Bahn oder Bus."
+  },
+  "tim": {
+    "lemma": "Tim",
+    "en": "Tim (given name)",
+    "simpleDe": "Vorname des Mitbewohners."
+  },
+  "tolle": {
+    "lemma": "toll (tolle)",
+    "en": "great / awesome",
+    "simpleDe": "Sehr gut oder schön."
+  },
+  "tomatensoße": {
+    "lemma": "die Tomatensoße, -n",
+    "en": "tomato sauce",
+    "simpleDe": "Rote Soße aus Tomaten für Nudeln."
+  },
+  "trennbares": {
+    "lemma": "trennbar (trennbares Verb)",
+    "en": "separable (verb)",
+    "simpleDe": "Ein Verb, dessen Vorsilbe im Hauptsatz ans Ende wandert."
+  },
+  "umziehe": {
+    "lemma": "umziehen (umziehe)",
+    "en": "move (rooms/house)",
+    "simpleDe": "In ein anderes Zimmer wechseln."
+  },
+  "unbeschädigten": {
+    "lemma": "unbeschädigt",
+    "en": "undamaged / intact",
+    "simpleDe": "Ganz heil und ohne Riss."
+  },
+  "ungefähr": {
+    "lemma": "ungefähr",
+    "en": "approximately / about",
+    "simpleDe": "Nicht ganz genau, sondern etwa."
+  },
+  "unpersönliches": {
+    "lemma": "unpersönlich",
+    "en": "impersonal",
+    "simpleDe": "Ein allgemeiner Ausdruck mit 'es' ohne bestimmte Person."
+  },
+  "unternehmen": {
+    "lemma": "unternehmen",
+    "en": "to do / undertake (an activity)",
+    "simpleDe": "Etwas Schönes in der Freizeit machen."
+  },
+  "unvergessliche": {
+    "lemma": "unvergesslich",
+    "en": "unforgettable",
+    "simpleDe": "So schön, dass man es nie vergisst."
+  },
+  "vegetarische": {
+    "lemma": "vegetarisch",
+    "en": "vegetarian",
+    "simpleDe": "Ohne Fleisch und ohne Fisch."
+  },
+  "verfügbar": {
+    "lemma": "verfügbar",
+    "en": "available",
+    "simpleDe": "Vorhanden und frei zum Ausleihen."
+  },
+  "vergangenheit": {
+    "lemma": "die Vergangenheit (Sg.)",
+    "en": "past tense / the past",
+    "simpleDe": "Die Zeit, die schon vorüber ist."
+  },
+  "verhandelt": {
+    "lemma": "verhandeln (verhandelt)",
+    "en": "negotiate",
+    "simpleDe": "Über Bedingungen und einen Kompromiss sprechen."
+  },
+  "versehen": {
+    "lemma": "das Versehen (aus Versehen)",
+    "en": "by mistake / accidentally",
+    "simpleDe": "Nicht absichtlich gemacht."
+  },
+  "verspätung": {
+    "lemma": "die Verspätung, -en",
+    "en": "delay",
+    "simpleDe": "Wenn ein Zug oder Bus zu spät ankommt."
+  },
+  "viertelstunde": {
+    "lemma": "die Viertelstunde, -n",
+    "en": "quarter of an hour (15 min)",
+    "simpleDe": "Fünfzehn Minuten."
+  },
+  "vierzig": {
+    "lemma": "vierzig",
+    "en": "forty",
+    "simpleDe": "Die Zahl 40."
+  },
+  "vorab": {
+    "lemma": "vorab",
+    "en": "in advance / beforehand",
+    "simpleDe": "Schon vor dem eigentlichen Termin."
+  },
+  "vorbereitet": {
+    "lemma": "vorbereiten (vorbereitet)",
+    "en": "prepared",
+    "simpleDe": "Alles Nötige im Voraus fertig gemacht."
+  },
+  "vorgestern": {
+    "lemma": "vorgestern",
+    "en": "the day before yesterday",
+    "simpleDe": "Vor zwei Tagen."
+  },
+  "warum": {
+    "lemma": "warum",
+    "en": "why",
+    "simpleDe": "Fragewort nach dem Grund."
+  },
+  "weihnachtsmarkt": {
+    "lemma": "der Weihnachtsmarkt, -märkte",
+    "en": "Christmas market",
+    "simpleDe": "Ein festlicher Wintermarkt mit Buden und Lichtern."
+  },
+  "weiterhelfen": {
+    "lemma": "weiterhelfen",
+    "en": "to help out / assist",
+    "simpleDe": "Jemandem mit Rat oder Auskunft helfen."
+  },
+  "wendung": {
+    "lemma": "die Wendung, -en",
+    "en": "phrase / idiom",
+    "simpleDe": "Eine feste Wortgruppe im Deutschen."
+  },
+  "wiederum": {
+    "lemma": "wiederum",
+    "en": "on the other hand / in turn",
+    "simpleDe": "Zeigt eine andere Seite oder einen Gegensatz."
+  },
+  "willst": {
+    "lemma": "wollen (willst)",
+    "en": "want to",
+    "simpleDe": "Wunsch oder Plan in der 2. Person Singular."
+  },
+  "womit": {
+    "lemma": "womit",
+    "en": "with what / how",
+    "simpleDe": "Fragewort: Womit kann ich helfen?"
+  },
+  "wünsche": {
+    "lemma": "wünschen (wünsche)",
+    "en": "wish",
+    "simpleDe": "Jemandem etwas Gutes wünschen."
+  },
+  "wünschen": {
+    "lemma": "wünschen",
+    "en": "to wish / would like",
+    "simpleDe": "Höfliche Frage nach einem Wunsch."
+  },
+  "zahlen": {
+    "lemma": "zahlen",
+    "en": "to pay (or numbers)",
+    "simpleDe": "Bezahlen (oder mehrere Zahlen)."
+  },
+  "zufriedenheit": {
+    "lemma": "die Zufriedenheit (Sg.)",
+    "en": "satisfaction",
+    "simpleDe": "Wenn alles in Ordnung und angenehm ist."
+  },
+  "zufällig": {
+    "lemma": "zufällig",
+    "en": "by chance / happen to",
+    "simpleDe": "Ohne Absicht oder Planung."
+  },
+  "zurücksenden": {
+    "lemma": "zurücksenden",
+    "en": "to send back / return",
+    "simpleDe": "Ein Paket wieder an die Firma schicken."
+  },
+  "zurückzufordern": {
+    "lemma": "zurückfordern",
+    "en": "to demand back / claim refund",
+    "simpleDe": "Sein Geld wieder verlangen."
+  },
+  "zusammengenommen": {
+    "lemma": "zusammengenommen",
+    "en": "taken together / altogether",
+    "simpleDe": "Alle Teile zusammen betrachtet."
+  },
+  "zusätzlichen": {
+    "lemma": "zusätzlich",
+    "en": "additional / extra",
+    "simpleDe": "Was noch dazukommt."
+  },
+  "zwanzig": {
+    "lemma": "zwanzig",
+    "en": "twenty",
+    "simpleDe": "Die Zahl 20."
+  },
+  "zwölf": {
+    "lemma": "zwölf",
+    "en": "twelve",
+    "simpleDe": "Die Zahl 12."
   }
 }

@@ -39,7 +39,8 @@
     "y": 3,
     "safeRest": true,
     "safeWait": true,
-    "desc": "Es riecht nach warmem Brot und Holzfeuer. Wirtin Greta wischt Gläser ab, während am Holztisch Lukas (A2) und Mira (B1) sitzen. Hier kannst du ausruhen (`ruhen`), warten (`warten`) oder einen Begleiter rekrutieren. Im Westen liegt das Rathaus, im Norden die Westgasse, im Süden die Bäckerei.",
+    "roleplayStation": "dorf",
+    "desc": "Es riecht nach warmem Brot und Holzfeuer. Wirtin Greta wischt Gläser ab, während am Holztisch Lukas (A2) und Mira (B1) sitzen. Hier kannst du ausruhen (`ruhen`), warten (`warten`), ein Alltagsgespräch üben (`rollenspiel`) oder einen Begleiter rekrutieren. Im Westen liegt das Rathaus, im Norden die Westgasse, im Süden die Bäckerei.",
     "nightDesc": "Abends ist die Taverne voll und gemütlich! Auch Otto und Konrad sitzen nach Feierabend am Tisch neben Greta, Lukas und Mira und erzählen Geschichten.",
     "shortDesc": "Du bist wieder in der warmen Taverne (`ruhen` / `warten`).",
     "exits": {
@@ -358,7 +359,7 @@
     "respawn": true,
     "nightDark": true,
     "desc": "Moosbedeckte Grabsteine stehen still unter alten Trauerweiden. Ein schmiedeeisernes Tor im Westen lässt sich von hier aus aufschieben (`tor öffnen`).",
-    "nightDesc": "Kalter Nebel schleicht nachts über die Gräber. Zwischen den Weiden flackert ein gespenstisches blaues Licht!",
+    "nightDesc": "Kalter Nebel schleicht nachts über die Gräber. Zwischen den Weiden flackert ein gespenstisches blaues Licht nahe dem schmiedeeisernen Tor im Westen (`tor öffnen`)!",
     "shortDesc": "Du bist auf dem stillen alten Friedhof nördlich vom Kräutergarten.",
     "exits": {
       "s": "kraeutergarten"
@@ -973,7 +974,7 @@
     "zone": "mine",
     "x": 0,
     "y": 1,
-    "desc": "Kalte Luft strömt aus dem dunklen Berg. Alchemist Bram hat hier ein kleines Feldlabor aufgebaut (`üben` für A2+/B1-Aufgaben, mehr Gold und Bonus-Heiltränke). Nach Norden führt ein Pfad zum Steinturm, nach Osten geht es tief in den dunklen Stollen.",
+    "desc": "Kalte Luft strömt aus dem dunklen Berg. Alchemist Bram hat hier ein kleines Feldlabor aufgebaut (`üben` für A2+/B1-Aufgaben, `tippen` oder `rollenspiel` für Alltagsgespräche). Nach Norden führt ein Pfad zum Steinturm, nach Osten geht es tief in den dunklen Stollen.",
     "shortDesc": "Du bist am kalten Mineneingang bei Alchemist Bram (`üben`).",
     "exits": {
       "w": "dorfausgang",
@@ -982,6 +983,7 @@
     },
     "trainer": "mine",
     "typingStation": "mine",
+    "roleplayStation": "mine",
     "items": [],
     "npcs": ["bram"],
     "examine": {
@@ -1259,13 +1261,14 @@
     "zone": "turm",
     "x": 0,
     "y": 1,
-    "desc": "Hohe Steinmauern ragen in den grauen Himmel. Schreiberin Helena sitzt an einem Pult und restauriert beschädigte Pergamente (`üben` für B1/B1+-Aufgaben und hohe Goldbelohnungen). Im Norden führt eine schwere Tür in die Bibliothek.",
+    "desc": "Hohe Steinmauern ragen in den grauen Himmel. Schreiberin Helena sitzt an einem Pult und restauriert beschädigte Pergamente (`üben` für B1/B1+-Aufgaben, `tippen` oder `rollenspiel` für Alltagsgespräche). Im Norden führt eine schwere Tür in die Bibliothek.",
     "exits": {
       "s": "mineneingang",
       "n": "bibliothek"
     },
     "trainer": "turm",
     "typingStation": "turm",
+    "roleplayStation": "turm",
     "items": [],
     "npcs": ["helena"],
     "examine": {

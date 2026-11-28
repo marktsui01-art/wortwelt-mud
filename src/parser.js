@@ -14,6 +14,7 @@ import { log, renderHud } from "./ui.js";
 import { startCombat, applyPlayerCommand, resumeCombatTimer } from "./combat.js";
 import { startMinigame, handleMinigameCommand } from "./minigame.js";
 import { startTypingGame, handleTypingCommand } from "./typing_game.js";
+import { startRoleplayGame, handleRoleplayCommand } from "./roleplay_game.js";
 import { track } from "./telemetry.js";
 import {
   ensureBounties,
@@ -29,7 +30,7 @@ const RESPAWN_MOVES = 16;
 const PHASE_LENGTH_MOVES = 24;
 
 export function getRestCost() {
-  return 35 + 5 * (state.level - 1);
+  return 80 + 15 * (state.level - 1);
 }
 
 function getPronoun(item) {
@@ -236,6 +237,15 @@ export function describeRoom(full = false) {
     log(`Untersuchen: ${objs} (tippe \`untersuchen [ziel]\`).`, "log-system");
   }
 
+  if (room.gateSwitch && !state.world.roomFlags[room.gateSwitch.flag]) {
+    log("🚪 Ein schmiedeeisernes Tor im Westen ist noch verriegelt und lässt sich von hier aufschieben (`tor öffnen`).", "log-system");
+  }
+  if (room.lever && !state.world.roomFlags[room.lever.flag]) {
+    log("⚙️ An der Westwand sitzt ein großer rostiger Hebel (`hebel ziehen`).", "log-system");
+  }
+  if (room.barrelSwitch && !state.world.roomFlags[room.barrelSwitch.flag]) {
+    log("🛢️ Ein schweres Weinfass im Süden steht leicht schief (`fass drehen`).", "log-system");
+  }
   if (room.trackSwitch && !state.world.roomFlags[room.trackSwitch.flag]) {
     log("🛤️ Eine verrostete Weiche blockiert die Gleise nach Osten (`weiche stellen`).", "log-system");
   }
@@ -302,6 +312,11 @@ export function parseCommand(rawInput) {
 
   if (state.typingGame) {
     handleTypingCommand(trimmed);
+    return;
+  }
+
+  if (state.roleplayGame) {
+    handleRoleplayCommand(trimmed);
     return;
   }
 
@@ -402,7 +417,7 @@ export function parseCommand(rawInput) {
   if (["hilfe", "help", "?"].includes(folded)) {
     track("command", { raw: trimmed, kind: "help" });
     log(
-      "Befehle: `n`/`s`/`o`/`w`/`u`/`h` (gehen), `schauen`, `untersuchen [ziel]`, `sprich mit [name]`, `frag [name] nach [thema]`, `brett`, `auftrag [1-3]`, `nimm [ding]`, `öffne kiste`, `laden`, `kaufen [ding]`, `rüste [waffe]`, `üben`, `tippen` (`abschreiben`), `ruhen`, `warten`, `rekrutiere [lukas/mira]`, `entlasse`, `angreifen`, `trinken`, `gegengift`, `inventar`, `aufgaben`, `speichern [1-3]`, `fortsetzen [1-3]`, `spielstand`.",
+      "Befehle: `n`/`s`/`o`/`w`/`u`/`h` (gehen), `schauen`, `untersuchen [ziel]`, `sprich mit [name]`, `frag [name] nach [thema]`, `brett`, `auftrag [1-3]`, `nimm [ding]`, `öffne kiste`, `laden`, `kaufen [ding]`, `rüste [waffe]`, `üben`, `tippen` (`abschreiben`), `rollenspiel` (`dialog`), `ruhen`, `warten`, `rekrutiere [lukas/mira]`, `entlasse`, `angreifen`, `trinken`, `gegengift`, `inventar`, `aufgaben`, `speichern [1-3]`, `fortsetzen [1-3]`, `spielstand`.",
       "log-system"
     );
     return;
@@ -565,6 +580,16 @@ export function parseCommand(rawInput) {
     }
     track("command", { raw: trimmed, kind: "typing_start", station: room.typingStation });
     startTypingGame(room.typingStation);
+    return;
+  }
+
+  if (["rollenspiel", "gespraech", "dialog", "roleplay"].includes(folded)) {
+    if (!room.roleplayStation) {
+      log("Hier gibt es kein Rollenspiel. Besuche die Taverne, den Mineneingang oder den Turmvorhof!", "log-warn");
+      return;
+    }
+    track("command", { raw: trimmed, kind: "roleplay_start", station: room.roleplayStation });
+    startRoleplayGame(room.roleplayStation);
     return;
   }
 
@@ -1357,19 +1382,27 @@ function handleNpcTalk(npcId) {
 
   if (npcId === "konrad") {
     const forgeTiers = [
-      { itemId: "eisenerz", flag: "forgeTier1", bonus: 2, gold: 30, xp: 35, line: "Aus diesem Eisenerz aus dem Gewölbe schmiede ich dir +2 Angriff dauerhaft dazu!" },
-      { itemId: "runensplitter", flag: "forgeTier3", bonus: 3, gold: 60, xp: 65, line: "Blauer Runensplitter! *Kling!* Deine Klinge gewinnt +3 Angriff dauerhaft dazu!" }
+      { itemId: "eisenerz", flag: "forgeTier1", bonus: 2, cost: 160, xp: 45, line: "Aus diesem Eisenerz aus dem Gewölbe schmiede ich dir +2 Angriff dauerhaft dazu!" },
+      { itemId: "runensplitter", flag: "forgeTier3", bonus: 3, cost: 550, xp: 90, line: "Blauer Runensplitter! *Kling!* Deine Klinge gewinnt +3 Angriff dauerhaft dazu!" }
     ];
     let forgedAny = false;
     for (const ft of forgeTiers) {
       const idx = state.inventory.indexOf(ft.itemId);
       if (idx !== -1 && !state.world.roomFlags[ft.flag]) {
+        const itemName = data.items[ft.itemId]?.name || ft.itemId;
+        if (state.gold < ft.cost) {
+          log(
+            `🔨 Schmied Konrad begutachtet **${itemName}**: „Daraus schmiede ich dir +${ft.bonus} Angriff dauerhaft! Für meine Schmiedearbeit brauche ich ${ft.cost} Gold (aktuell: ${state.gold} Gold).“`,
+            "log-warn"
+          );
+          continue;
+        }
+        state.gold -= ft.cost;
         state.inventory.splice(idx, 1);
         state.world.roomFlags[ft.flag] = true;
         state.bonusAtk = (state.bonusAtk || 0) + ft.bonus;
-        state.gold += ft.gold;
-        log(`🔨 Du übergibst **${data.items[ft.itemId]?.name || ft.itemId}** an Konrad.`, "log-system");
-        log(`💬 Schmied Konrad: „${ft.line} Hier noch ${ft.gold} Gold Lohn!“`, "log-success");
+        log(`🔨 Du gibst Konrad **${itemName}** und zahlst ${ft.cost} Gold.`, "log-system");
+        log(`💬 Schmied Konrad: „${ft.line}“`, "log-success");
         const gained = addXp(ft.xp);
         if (gained > 0) {
           log(`✨ LEVEL UP! Du bist jetzt Level ${state.level} (Max HP: ${state.maxHp}, Ausdauer: ${state.maxStamina}).`, "log-success");
@@ -1391,9 +1424,17 @@ function handleNpcTalk(npcId) {
     if (status === "completed") {
       log(`💬 ${npc.name}: „${q.afterText || npc.greeting}“`, "log-room");
     } else if (q.requireItem && state.inventory.includes(q.requireItem)) {
+      const handedItemName = data.items[q.requireItem]?.name || q.requireItem;
+      if (q.costGold && state.gold < q.costGold) {
+        log(
+          `🔨 ${npc.name} begutachtet **${handedItemName}**: „Perfekt! Für die Schmiedearbeit (+${q.rewardBonusAtk || 0} Angriff dauerhaft) brauche ich ${q.costGold} Gold (aktuell: ${state.gold} Gold).“`,
+          "log-warn"
+        );
+        return;
+      }
+      if (q.costGold) state.gold -= q.costGold;
       const wasActive = status === "active";
       const idx = state.inventory.indexOf(q.requireItem);
-      const handedItemName = data.items[q.requireItem]?.name || q.requireItem;
       state.inventory.splice(idx, 1);
       state.quests[q.id] = "completed";
       if (q.rewardGold) state.gold += q.rewardGold;

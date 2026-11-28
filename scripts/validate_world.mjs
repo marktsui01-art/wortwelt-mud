@@ -5,7 +5,7 @@ import { initGame } from "./headless_loader.mjs";
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { data, uiMod } = initGame();
-const { zones, rooms, items, enemies, companions, npcs, grammarDecks, typingDecks, dictionary } = data;
+const { zones, rooms, items, enemies, companions, npcs, grammarDecks, typingDecks, roleplayDecks, dictionary } = data;
 
 const errors = [];
 const opp = { n: "s", s: "n", o: "w", w: "o", u: "h", h: "u" };
@@ -79,6 +79,7 @@ for (const [id, r] of Object.entries(rooms)) {
   if (r.nightEnemy && !enemies[r.nightEnemy]) errors.push(`Unknown nightEnemy ${r.nightEnemy} in ${id}`);
   if (r.trainer && !grammarDecks[r.trainer]) errors.push(`Unknown trainer deck ${r.trainer} in ${id}`);
   if (r.typingStation && !typingDecks?.[r.typingStation]) errors.push(`Unknown typing deck ${r.typingStation} in ${id}`);
+  if (r.roleplayStation && !roleplayDecks?.[r.roleplayStation]) errors.push(`Unknown roleplay deck ${r.roleplayStation} in ${id}`);
   for (const npcId of [...(r.npcs || []), ...(r.nightNpcs || [])]) {
     if (!npcs[npcId] && !companions[npcId]) errors.push(`Unknown NPC ${npcId} in ${id}`);
   }
@@ -153,7 +154,7 @@ let totalAll = 0;
 let hitAll = 0;
 
 const scanTokens = (txt, isCore = false) => {
-  for (const w of String(txt || "").match(/[A-Za-zÄÖÜäöüß]+/g) || []) {
+  for (const w of String(txt || "").match(/[A-Za-zÄÖÜäöüßÉé]+/g) || []) {
     const low = w.toLowerCase();
     if (stopWords.has(low) || low.length < 3) continue;
     const ok = !!uiMod.lookupWord(low);
@@ -244,7 +245,7 @@ const srcTextClean = (raw) =>
     .replace(/\$\{[^}]*\}/g, " ")
     .replace(/`[^`]+`/g, " ")
     .replace(/\\n/g, " ");
-for (const srcFile of ["src/bounty.js", "src/combat.js", "src/parser.js", "src/minigame.js", "src/typing_game.js", "src/main.js"]) {
+for (const srcFile of ["src/bounty.js", "src/combat.js", "src/parser.js", "src/minigame.js", "src/typing_game.js", "src/roleplay_game.js", "src/main.js"]) {
   const src = fs.readFileSync(path.join(ROOT_DIR, srcFile), "utf8");
   for (const m of src.matchAll(/\blog\(\s*(["'`])((?:\\.|(?!\1)[^\\])*)\1/g)) {
     scanTokens(srcTextClean(m[2]), false);
@@ -284,11 +285,54 @@ for (const [zoneId, entries] of Object.entries(typingDecks || {})) {
   });
 }
 
+for (const [zoneId, scenarios] of Object.entries(roleplayDecks || {})) {
+  if (!zones[zoneId]) errors.push(`Roleplay deck unknown zone ${zoneId}`);
+  const seenRpIds = new Set();
+  scenarios.forEach((sc, idx) => {
+    for (const f of ["id", "title", "npcName", "cefr", "topic", "setting"]) {
+      if (!sc[f] || typeof sc[f] !== "string") errors.push(`Roleplay ${zoneId}[${idx}] missing ${f}`);
+    }
+    if (sc.id) {
+      if (seenRpIds.has(sc.id)) errors.push(`Duplicate roleplay id ${sc.id}`);
+      seenRpIds.add(sc.id);
+    }
+    if (!Array.isArray(sc.turns) || sc.turns.length < 2) {
+      errors.push(`Roleplay ${sc.id} needs >=2 turns`);
+    } else {
+      sc.turns.forEach((t, tidx) => {
+        if (t.kind === "choice") {
+          if (!Array.isArray(t.options) || t.options.length !== 3) {
+            errors.push(`Roleplay ${sc.id} turn ${tidx} needs 3 options`);
+          } else {
+            if (!t.options.some((o) => o.quality === "best")) {
+              errors.push(`Roleplay ${sc.id} turn ${tidx} missing 'best' option`);
+            }
+            if (!t.options.some((o) => o.quality === "awkward")) {
+              errors.push(`Roleplay ${sc.id} turn ${tidx} missing 'awkward' option`);
+            }
+          }
+        } else if (t.kind === "cloze") {
+          if (!t.template?.includes("___") || !Array.isArray(t.accepted) || !t.accepted.length || !t.displayAnswer) {
+            errors.push(`Roleplay ${sc.id} turn ${tidx} invalid cloze turn`);
+          }
+        } else {
+          errors.push(`Roleplay ${sc.id} turn ${tidx} unknown kind ${t.kind}`);
+        }
+        scanTokens(t.npcLine, zoneId === "dorf" || zoneId === "mine");
+        scanTokens(t.template, zoneId === "dorf" || zoneId === "mine");
+        scanTokens(t.hint, zoneId === "dorf" || zoneId === "mine");
+      });
+    }
+    scanTokens(sc.setting, zoneId === "dorf" || zoneId === "mine");
+  });
+}
+
 const coverage = (hitContent / totalContent) * 100;
 const allCoverage = (hitAll / totalAll) * 100;
 console.log("Zone rooms:", zoneCounts, `| Total: ${Object.keys(rooms).length}`);
 console.log("Grammar decks:", Object.fromEntries(Object.entries(grammarDecks).map(([k, v]) => [k, v.length])));
 console.log("Typing decks:", Object.fromEntries(Object.entries(typingDecks || {}).map(([k, v]) => [k, v.length])));
+console.log("Roleplay decks:", Object.fromEntries(Object.entries(roleplayDecks || {}).map(([k, v]) => [k, v.length])));
 console.log(
   `Dictionary entries: ${Object.keys(dictionary).length} | Core coverage: ${hitContent}/${totalContent} (${coverage.toFixed(1)}%) | All-surface coverage: ${hitAll}/${totalAll} (${allCoverage.toFixed(1)}%)`
 );

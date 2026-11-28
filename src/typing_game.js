@@ -262,7 +262,7 @@ export function buildTypingQueue(deck, count = PHRASES_PER_ROUND) {
 }
 
 export function startTypingGame(zoneId) {
-  if (state.combat || state.minigame) {
+  if (state.combat || state.minigame || state.typingGame || state.roleplayGame) {
     log("Beende zuerst den laufenden Kampf oder die aktuelle Übung.", "log-warn");
     return false;
   }

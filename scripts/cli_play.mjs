@@ -145,3 +145,15 @@ if (s.typingGame?.queue && s.typingGame.index < s.typingGame.queue.length) {
   console.log(`Satz: ${p.text}`);
   console.log(`Bedeutung: ${p.en}`);
 }
+if (s.roleplayGame?.turns && s.roleplayGame.index < s.roleplayGame.turns.length) {
+  const rp = s.roleplayGame;
+  const t = rp.turns[rp.index];
+  console.log(`\n[ROLLENSPIEL AKTIV — ${rp.title} (${rp.cefr}) • Zug ${rp.index + 1}/${rp.turns.length} • Stimmung ${rp.mood}/${rp.maxMood}]`);
+  console.log(`${rp.npcName}: „${t.npcLine}“`);
+  if (t.kind === "choice") {
+    console.log(t.options.map((opt, idx) => `[${idx + 1}] ${opt.text}`).join("\n"));
+  } else {
+    console.log(`Vorlage: ${t.template}`);
+    console.log(`Hinweis: ${t.hint}`);
+  }
+}

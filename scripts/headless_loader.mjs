@@ -9,6 +9,7 @@ import * as bountyMod from "../src/bounty.js";
 import * as telemetryMod from "../src/telemetry.js";
 import * as minigameMod from "../src/minigame.js";
 import * as typingMod from "../src/typing_game.js";
+import * as roleplayMod from "../src/roleplay_game.js";
 import * as srsMod from "../src/srs.js";
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -28,6 +29,7 @@ export function loadAllData() {
     npcs: readJson("npcs.json"),
     grammarDecks: readJson("grammar_decks.json"),
     typingDecks: readJson("typing_decks.json"),
+    roleplayDecks: readJson("roleplay_decks.json"),
     dictionary: readJson("dictionary.json")
   });
   dataLoaded = true;
@@ -62,10 +64,13 @@ export function initGame({ reset = true, onLog = null, clockMode = "manual" } = 
     telemetryMod,
     minigameMod,
     typingMod,
+    roleplayMod,
     srsMod,
     startTypingGame: typingMod.startTypingGame,
     handleTypingCommand: typingMod.handleTypingCommand,
     matchTypingInput: typingMod.matchTypingInput,
+    startRoleplayGame: roleplayMod.startRoleplayGame,
+    handleRoleplayCommand: roleplayMod.handleRoleplayCommand,
     parseCommand: parserMod.parseCommand,
     describeRoom: parserMod.describeRoom,
     showGloss: uiMod.showGloss,

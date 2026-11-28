@@ -24,6 +24,7 @@ import {
 import { track, exportTelemetryJsonl } from "./telemetry.js";
 import { ensureBounties } from "./bounty.js";
 import { abortTypingGame } from "./typing_game.js";
+import { abortRoleplayGame } from "./roleplay_game.js";
 
 async function loadJson(path) {
   const res = await fetch(path);
@@ -103,6 +104,7 @@ function renderSaveModal() {
         if (res.ok) {
           stopCombatTimer();
           abortTypingGame();
+          abortRoleplayGame();
           closeSaveModal();
           document.getElementById("log").innerHTML = "";
           log(`💾 Spielstand aus Slot ${slot.id} fortgesetzt (Level ${res.meta.level}, ${res.meta.gold} Gold).`, "log-success");
@@ -139,7 +141,7 @@ function closeSaveModal() {
 
 async function boot() {
   try {
-    const [zones, rooms, items, enemies, companions, npcs, grammarDecks, typingDecks, dictionary] = await Promise.all([
+    const [zones, rooms, items, enemies, companions, npcs, grammarDecks, typingDecks, roleplayDecks, dictionary] = await Promise.all([
       loadJson("data/zones.json"),
       loadJson("data/rooms.json"),
       loadJson("data/items.json"),
@@ -148,9 +150,10 @@ async function boot() {
       loadJson("data/npcs.json"),
       loadJson("data/grammar_decks.json"),
       loadJson("data/typing_decks.json"),
+      loadJson("data/roleplay_decks.json"),
       loadJson("data/dictionary.json")
     ]);
-    Object.assign(data, { zones, rooms, items, enemies, companions, npcs, grammarDecks, typingDecks, dictionary });
+    Object.assign(data, { zones, rooms, items, enemies, companions, npcs, grammarDecks, typingDecks, roleplayDecks, dictionary });
   } catch (err) {
     log("Fehler beim Laden der JSON-Daten. Bitte starte `python3 scripts/dev_server.py` oder `python3 -m http.server 8000`.", "log-danger");
     console.error(err);
@@ -202,6 +205,12 @@ async function boot() {
   document.getElementById("log").addEventListener("click", (e) => {
     if (e.target.classList.contains("gloss-word")) {
       showGloss(e.target.dataset.word);
+    }
+  });
+  document.getElementById("minigame-panel")?.addEventListener("click", (e) => {
+    const gw = e.target.closest?.(".gloss-word");
+    if (gw && !gw.closest("button")) {
+      showGloss(gw.dataset.word);
     }
   });
 
@@ -272,6 +281,7 @@ async function boot() {
     }
     stopCombatTimer();
     abortTypingGame();
+    abortRoleplayGame();
     closeSaveModal();
     document.getElementById("log").innerHTML = "";
     log(`💾 Spielstand aus Datei geladen (${res.meta.roomName}, Level ${res.meta.level}, ${res.meta.gold} Gold).`, "log-success");
@@ -305,6 +315,7 @@ async function boot() {
     if (!confirm("Spielstand wirklich zurücksetzen?")) return;
     stopCombatTimer();
     abortTypingGame();
+    abortRoleplayGame();
     resetState();
     ensureBounties();
     document.getElementById("log").innerHTML = "";

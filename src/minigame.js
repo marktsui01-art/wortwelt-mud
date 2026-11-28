@@ -6,6 +6,10 @@ import { selectSrsQueue, recordSrsReview, getCardStatus, getDeckSrsStats } from 
 const panel = () => document.getElementById("minigame-panel");
 
 export function startMinigame(zoneId) {
+  if (state.combat || state.minigame || state.typingGame || state.roleplayGame) {
+    log("Beende zuerst den laufenden Kampf oder die aktuelle Übung.", "log-warn");
+    return;
+  }
   const deck = data.grammarDecks[zoneId];
   const zone = data.zones[zoneId];
   if (!deck || !zone) return;
