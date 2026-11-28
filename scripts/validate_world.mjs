@@ -180,6 +180,7 @@ for (const r of Object.values(rooms)) {
     scanTokens(ex.label, isCore);
     scanTokens(ex.text, isCore);
     scanTokens(ex.grantText, isCore);
+    scanTokens(ex.resolvedText?.text, isCore);
   }
   for (const le of Object.values(r.lockedExits || {})) scanTokens(le.desc, false);
   for (const sw of [r.lever, r.barrelSwitch, r.gateSwitch, r.trackSwitch]) {

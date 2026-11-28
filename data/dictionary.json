@@ -10778,5 +10778,50 @@
     "lemma": "vermerken (vermerkt)",
     "en": "noted / recorded",
     "simpleDe": "Offiziell in ein Buch eingetragen."
+  },
+  "geborgen": {
+    "lemma": "bergen (geborgen)",
+    "en": "recovered / salvaged",
+    "simpleDe": "Sicher aus einem Versteck herausgeholt."
+  },
+  "aufgeschlossen": {
+    "lemma": "aufschließen (aufgeschlossen)",
+    "en": "unlocked",
+    "simpleDe": "Mit einem Schlüssel geöffnet."
+  },
+  "windstoß": {
+    "lemma": "der Windstoß",
+    "en": "gust of wind",
+    "simpleDe": "Ein kurzer, kräftiger Luftzug."
+  },
+  "gedreht": {
+    "lemma": "drehen (gedreht)",
+    "en": "turned / rotated",
+    "simpleDe": "Im Kreis oder zur Seite bewegt."
+  },
+  "abgeflossen": {
+    "lemma": "abfließen (abgeflossen)",
+    "en": "drained away",
+    "simpleDe": "Vollständig weggelaufen (wie Wasser)."
+  },
+  "umgelegt": {
+    "lemma": "umlegen (umgelegt)",
+    "en": "flipped / thrown (a lever)",
+    "simpleDe": "Einen Hebel auf die andere Seite gedrückt."
+  },
+  "umgestellt": {
+    "lemma": "umstellen (umgestellt)",
+    "en": "switched / shifted (track switch)",
+    "simpleDe": "In eine andere Richtung gestellt."
+  },
+  "eisendeckel": {
+    "lemma": "der Eisendeckel",
+    "en": "iron lid",
+    "simpleDe": "Ein schwerer Deckel aus Eisen."
+  },
+  "geplündert": {
+    "lemma": "plündern (geplündert)",
+    "en": "looted / plundered",
+    "simpleDe": "Alles Wertvolle herausgenommen."
   }
 }

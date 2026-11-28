@@ -80,7 +80,11 @@
       },
       "falltuer": {
         "label": "Falltür",
-        "text": "Unter dem Teppich neben der Theke sitzt eine alte Eichenfalltür mit einem Messingschloss (`u` zum Hinabsteigen)."
+        "text": "Unter dem Teppich neben der Theke sitzt eine alte Eichenfalltür mit einem Messingschloss (`u` zum Hinabsteigen).",
+        "resolvedText": {
+          "flag": "cellarUnlocked",
+          "text": "Die alte Eichenfalltür unter dem Teppich ist aufgeschlossen und führt über die Holztreppe hinab in den Weinkeller (`u`)."
+        }
       }
     },
     "enemy": null
@@ -224,7 +228,11 @@
     "examine": {
       "balken": {
         "label": "Glockenbalken",
-        "text": "Dicke Eisenhaken warten darauf, dass die verschollene Bronzeglocke endlich zurückkehrt."
+        "text": "Dicke Eisenhaken warten darauf, dass die verschollene Bronzeglocke endlich zurückkehrt.",
+        "resolvedText": {
+          "flag": "bellRestored",
+          "text": "An den dicken Eisenhaken hängt jetzt wieder stolz die alte Bronzeglocke. Schon ein leichter Windstoß lässt sie leise summen."
+        }
       }
     },
     "enemy": null
@@ -448,7 +456,11 @@
         "label": "Heuhaufen",
         "text": "Im trockenen Heu glänzen kleine Nagespuren. Jemand hat hier Vorräte versteckt.",
         "grantItem": "gewuerzkiste",
-        "grantText": "📦 Du durchwühlst das raschelnde Heu und ziehst Claras vermisste Gewürzkiste hervor!"
+        "grantText": "📦 Du durchwühlst das raschelnde Heu und ziehst Claras vermisste Gewürzkiste hervor!",
+        "resolvedText": {
+          "takenItem": "alte_scheune:gewuerzkiste",
+          "text": "Im trockenen Heu sieht man nur noch die leere Stelle, an der Claras Gewürzkiste versteckt war."
+        }
       }
     },
     "enemy": "steinmarder"
@@ -514,7 +526,11 @@
       "bootssteg": {
         "label": "Holzsteg",
         "text": "Im Mondlicht blitzt es deutlich **unter dem Holzsteg**! Du greifst unter die feuchten Planken und ziehst einen schweren Kellerschlüssel hervor.",
-        "grantItem": "kellerschluessel"
+        "grantItem": "kellerschluessel",
+        "resolvedText": {
+          "takenItem": "muehlenteich:kellerschluessel",
+          "text": "Unter den feuchten Planken des Holzstegs liegt nur noch dunkles Wasser—den schweren Kellerschlüssel hast du bereits geborgen."
+        }
       },
       "schilf": {
         "label": "Schilf",
@@ -889,7 +905,11 @@
     "examine": {
       "weinfass": {
         "label": "Weinfass",
-        "text": "Auf dem Boden ziehen sich frische Kratzspuren im Halbkreis. Mit `fass drehen` bewegt es sich."
+        "text": "Auf dem Boden ziehen sich frische Kratzspuren im Halbkreis. Mit `fass drehen` bewegt es sich.",
+        "resolvedText": {
+          "flag": "smugglerDoorOpen",
+          "text": "Das schwere Weinfass steht zur Seite gedreht und gibt den geheimen Durchgang nach Süden frei."
+        }
       }
     },
     "enemy": null
@@ -946,11 +966,19 @@
     "examine": {
       "reliefs": {
         "label": "Zeit-Reliefs",
-        "text": "Die drei Bronzetafeln zeigen Sonne (`morgen`), Brücke (`abend`) und Mond (`mitternacht`). Läute sie in der richtigen Reihenfolge!"
+        "text": "Die drei Bronzetafeln zeigen Sonne (`morgen`), Brücke (`abend`) und Mond (`mitternacht`). Läute sie in der richtigen Reihenfolge!",
+        "resolvedText": {
+          "flag": "cryptDrained",
+          "text": "Die drei Bronzetafeln (Sonne, Brücke und Mond) sind alle sauber eingerastet."
+        }
       },
       "schleuse": {
         "label": "Eiserne Schleuse",
-        "text": "Schwere Eisenriegel halten das Wasser zurück (`schleuse öffnen`, sobald alle drei Reliefs eingerastet sind)."
+        "text": "Schwere Eisenriegel halten das Wasser zurück (`schleuse öffnen`, sobald alle drei Reliefs eingerastet sind).",
+        "resolvedText": {
+          "flag": "cryptDrained",
+          "text": "Die eiserne Schleuse steht offen—das Wasser ist längst abgeflossen und der Weg zur Krypta ist trocken."
+        }
       }
     },
     "enemy": null
@@ -979,7 +1007,11 @@
     "examine": {
       "gitter": {
         "label": "Eisengitter",
-        "text": "Das Gitter öffnet sich erst, wenn der Wasserstand über die Schleuse im Kanal abgelassen wurde."
+        "text": "Das Gitter öffnet sich erst, wenn der Wasserstand über die Schleuse im Kanal abgelassen wurde.",
+        "resolvedText": {
+          "flag": "cryptDrained",
+          "text": "Das schwere Eisengitter steht weit offen, seit das Wasser im Kanal abgelassen wurde."
+        }
       }
     },
     "enemy": null
@@ -1036,7 +1068,11 @@
     "examine": {
       "podest": {
         "label": "Eichenpodest",
-        "text": "Die Schmuggler haben die Glocke hier sicher abgestellt, konnten sie aber wegen des alten Wächters nie wegschaffen."
+        "text": "Die Schmuggler haben die Glocke hier sicher abgestellt, konnten sie aber wegen des alten Wächters nie wegschaffen.",
+        "resolvedText": {
+          "takenItem": "schatzkammer_dorf:bronzeglocke",
+          "text": "Das leere Eichenpodest zeigt noch den runden Abdruck der alten Bronzeglocke, die du hier geborgen hast."
+        }
       }
     },
     "enemy": null
@@ -1140,7 +1176,11 @@
       },
       "hebel": {
         "label": "Rostiger Hebel",
-        "text": "Starke Ketten verbinden den Hebel mit dem westlichen Eisentor (`hebel ziehen`)."
+        "text": "Starke Ketten verbinden den Hebel mit dem westlichen Eisentor (`hebel ziehen`).",
+        "resolvedText": {
+          "flag": "mineShortcutOpen",
+          "text": "Der rostige Hebel ist umgelegt, und die starken Ketten halten das westliche Abkürzungstor dauerhaft offen."
+        }
       }
     },
     "enemy": "minen_kobold"
@@ -1214,11 +1254,19 @@
     "examine": {
       "lore": {
         "label": "Erz-Lore",
-        "text": "Die rostige Lore steht schief auf dem Hauptgleis, lässt sich aber über die Weiche zur Seite lenken."
+        "text": "Die rostige Lore steht schief auf dem Hauptgleis, lässt sich aber über die Weiche zur Seite lenken.",
+        "resolvedText": {
+          "flag": "mineCartCleared",
+          "text": "Die schwere Erz-Lore steht jetzt sauber auf dem Nebengleis, und der Weg nach Osten ist frei."
+        }
       },
       "weiche": {
         "label": "Weiche",
-        "text": "Ein langer Eisenhebel am Boden steuert die Schienen Richtung Osten (`weiche stellen`)."
+        "text": "Ein langer Eisenhebel am Boden steuert die Schienen Richtung Osten (`weiche stellen`).",
+        "resolvedText": {
+          "flag": "mineCartCleared",
+          "text": "Die eiserne Weiche ist umgestellt und lenkt die Schienen jetzt frei in die Kristallhöhle im Osten."
+        }
       }
     },
     "enemy": "grubenfledermaus"
@@ -1289,7 +1337,11 @@
     "examine": {
       "schatzkiste": {
         "label": "Schatzkiste",
-        "text": "Die schwere Kiste hat ein altes Eisenschloss. Mit dem rostigen Schlüssel (`öffne kiste`) kannst du sie öffnen."
+        "text": "Die schwere Kiste hat ein altes Eisenschloss. Mit dem rostigen Schlüssel (`öffne kiste`) kannst du sie öffnen.",
+        "resolvedText": {
+          "flag": "tiefschachtChestOpen",
+          "text": "Der schwere Eisendeckel steht offen—die alte Schatzkiste ist bereits geplündert."
+        }
       }
     },
     "enemy": "minentroll",
@@ -1409,7 +1461,11 @@
     "examine": {
       "runen": {
         "label": "Leuchtende Runen",
-        "text": "Blaue Schriftzeichen schweben langsam durch die Luft und speisen die Rüstung des Wächters."
+        "text": "Blaue Schriftzeichen schweben langsam durch die Luft und speisen die Rüstung des Wächters.",
+        "resolvedText": {
+          "defeatedRoom": "bibliothek",
+          "text": "Die blauen Schriftzeichen schweben friedlich und still durch die Luft, seit der eiserne Wächter besiegt wurde."
+        }
       },
       "regale": {
         "label": "Bücherregale",

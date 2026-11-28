@@ -1013,6 +1013,35 @@ check("NPC resolvedTopics update frag replies after quest/flag/boss milestones",
     helenaAfter.includes("tatsächlich bezwungen")
   );
 })());
+check("examine targets switch to resolvedText after puzzle/item/defeat resolution", (() => {
+  game.state.roomId = "glockenturm";
+  game.state.world.roomFlags.bellRestored = false;
+  const balkenBefore = run("untersuche glockenbalken");
+  game.state.world.roomFlags.bellRestored = true;
+  const balkenAfter = run("untersuche glockenbalken");
+
+  if (!game.state.inventory.includes("laterne")) game.state.inventory.push("laterne");
+  game.state.roomId = "schatzkammer_dorf";
+  game.state.takenItems["schatzkammer_dorf:bronzeglocke"] = false;
+  const podestBefore = run("untersuche podest");
+  game.state.takenItems["schatzkammer_dorf:bronzeglocke"] = true;
+  const podestAfter = run("untersuche podest");
+
+  game.state.roomId = "bibliothek";
+  game.state.defeatedEnemies = game.state.defeatedEnemies.filter((id) => id !== "bibliothek");
+  const runenBefore = run("untersuche runen");
+  game.state.defeatedEnemies.push("bibliothek");
+  const runenAfter = run("untersuche runen");
+
+  return (
+    balkenBefore.includes("Eisenhaken warten darauf") &&
+    balkenAfter.includes("hängt jetzt wieder stolz") &&
+    podestBefore.includes("hier sicher abgestellt") &&
+    podestAfter.includes("zeigt noch den runden Abdruck") &&
+    runenBefore.includes("speisen die Rüstung des Wächters") &&
+    runenAfter.includes("schweben friedlich")
+  );
+})());
 
 const ms = (performance.now() - t0).toFixed(1);
 console.log(`Headless regression suite: ${passed}/${passed} checks PASS in ${ms}ms`);

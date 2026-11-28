@@ -200,6 +200,20 @@ function resolveNpcTopic(npc, topicKey) {
   return npc?.topics?.[topicKey] || "";
 }
 
+/**
+ * Returns the examine description for an inspectable target, swapping in
+ * post-resolution text once its puzzle flag, looted item, or defeated enemy is set.
+ */
+function resolveExamineText(exVal) {
+  const rt = exVal?.resolvedText;
+  if (rt) {
+    if (rt.flag && state.world.roomFlags[rt.flag]) return rt.text;
+    if (rt.takenItem && state.takenItems[rt.takenItem]) return rt.text;
+    if (rt.defeatedRoom && state.defeatedEnemies.includes(rt.defeatedRoom)) return rt.text;
+  }
+  return exVal?.text || "";
+}
+
 export function describeRoom(full = false) {
   const room = data.rooms[state.roomId];
   const isNight = state.world.timeOfDay === "nacht";
@@ -892,7 +906,7 @@ export function parseCommand(rawInput) {
       return;
     }
     const [exKey, exVal] = match;
-    log(`🔍 ${exVal.label}: ${exVal.text}`, "log-room");
+    log(`🔍 ${exVal.label}: ${resolveExamineText(exVal)}`, "log-room");
     onBountyExamine(state.roomId, exKey);
     if (room.id === "dorfbuecherei" && exKey === "chronik" && !state.world.roomFlags.clueChronikRead) {
       state.world.roomFlags.clueChronikRead = true;
