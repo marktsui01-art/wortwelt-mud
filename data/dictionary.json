@@ -10733,5 +10733,50 @@
     "lemma": "herrschen (es herrscht)",
     "en": "prevails / reigns (e.g. calm)",
     "simpleDe": "Es gibt jetzt einen ruhigen Zustand ('es herrscht Ruhe')."
+  },
+  "beruhigt": {
+    "lemma": "beruhigen (beruhigt)",
+    "en": "calms / soothes",
+    "simpleDe": "Schenkt Frieden und nimmt Angst weg."
+  },
+  "bezwungen": {
+    "lemma": "bezwingen (bezwungen)",
+    "en": "vanquished / defeated",
+    "simpleDe": "Einen sehr starken Gegner erfolgreich besiegt."
+  },
+  "dienste": {
+    "lemma": "der Dienst, -e (gute Dienste leisten)",
+    "en": "service (serve well)",
+    "simpleDe": "Nützlich sein und zuverlässig helfen."
+  },
+  "kapitel": {
+    "lemma": "das Kapitel, -",
+    "en": "chapter",
+    "simpleDe": "Ein neuer Abschnitt in einem Buch oder einer Chronik."
+  },
+  "lag": {
+    "lemma": "liegen (lag)",
+    "en": "lay / was located",
+    "simpleDe": "Vergangenheitsform von liegen."
+  },
+  "mutige": {
+    "lemma": "mutig (mutige)",
+    "en": "brave / courageous",
+    "simpleDe": "Ohne Angst vor einer schweren Aufgabe."
+  },
+  "rettung": {
+    "lemma": "die Rettung (Sg.)",
+    "en": "rescue / salvation",
+    "simpleDe": "Wenn etwas Verlorenes sicher zurückgebracht wird."
+  },
+  "unberührt": {
+    "lemma": "unberührt",
+    "en": "untouched / undisturbed",
+    "simpleDe": "Viele Jahre lang von niemandem betreten oder verändert."
+  },
+  "vermerkt": {
+    "lemma": "vermerken (vermerkt)",
+    "en": "noted / recorded",
+    "simpleDe": "Offiziell in ein Buch eingetragen."
   }
 }

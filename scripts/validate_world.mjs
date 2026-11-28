@@ -202,6 +202,7 @@ for (const e of Object.values(enemies)) {
 for (const n of Object.values(npcs)) {
   scanTokens(n.greeting, true);
   for (const val of Object.values(n.topics || {})) scanTokens(val, false);
+  for (const rt of Object.values(n.resolvedTopics || {})) scanTokens(rt?.text, false);
   if (n.quest) {
     scanTokens(n.quest.offerText, true);
     scanTokens(n.quest.completeText, true);

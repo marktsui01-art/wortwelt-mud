@@ -191,6 +191,15 @@ function isResolvedDescActive(room) {
   return false;
 }
 
+function resolveNpcTopic(npc, topicKey) {
+  const rt = npc?.resolvedTopics?.[topicKey];
+  if (rt) {
+    if (rt.flag && state.world.roomFlags[rt.flag]) return rt.text;
+    if (rt.defeatedRoom && state.defeatedEnemies.includes(rt.defeatedRoom)) return rt.text;
+  }
+  return npc?.topics?.[topicKey] || "";
+}
+
 export function describeRoom(full = false) {
   const room = data.rooms[state.roomId];
   const isNight = state.world.timeOfDay === "nacht";
@@ -1190,7 +1199,7 @@ export function parseCommand(rawInput) {
       if (folded.includes(foldUmlauts(npc.name)) || folded.includes(foldUmlauts(npcId))) {
         const hit = Object.entries(npc.topics).find(([topic]) => folded.includes(foldUmlauts(topic)));
         if (hit) {
-          log(`💬 ${npc.name}: „${hit[1]}“`, "log-room");
+          log(`💬 ${npc.name}: „${resolveNpcTopic(npc, hit[0])}“`, "log-room");
           return;
         }
       }

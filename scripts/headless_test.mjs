@@ -993,6 +993,26 @@ check("glockenkrypta switches to cleared prose after defeat and reverts when bou
     bountyOut.includes("bewacht ein alter Kellerwächter")
   );
 })());
+check("NPC resolvedTopics update frag replies after quest/flag/boss milestones", (() => {
+  game.state.roomId = "kapelle";
+  game.state.world.roomFlags.bellRestored = false;
+  const antonBefore = run("frag küster anton nach glocke");
+  game.state.world.roomFlags.bellRestored = true;
+  const antonAfter = run("frag küster anton nach glocke");
+
+  game.state.roomId = "turmvorhof";
+  game.state.defeatedEnemies = game.state.defeatedEnemies.filter((id) => id !== "turmspitze");
+  const helenaBefore = run("frag helena nach golem");
+  game.state.defeatedEnemies.push("turmspitze");
+  const helenaAfter = run("frag helena nach golem");
+
+  return (
+    antonBefore.includes("drei Zeugenberichte") &&
+    antonAfter.includes("wieder hoch oben im Glockenturm") &&
+    helenaBefore.includes("Gegen sein Erdbeben") &&
+    helenaAfter.includes("tatsächlich bezwungen")
+  );
+})());
 
 const ms = (performance.now() - t0).toFixed(1);
 console.log(`Headless regression suite: ${passed}/${passed} checks PASS in ${ms}ms`);

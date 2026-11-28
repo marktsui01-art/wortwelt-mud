@@ -6,6 +6,12 @@
     "topics": {
       "dorf": "Unser Dorf hat jetzt viel zu entdecken: Im Westen stehen Rathaus und Bücherei, im Norden liegt die alte Kapelle und im Süden beginnt der Südwald.",
       "taverne": "Manchmal hört man nachts Gerüchte über einen alten Weinkeller hier unten—aber die Falltür ist seit Jahren fest verschlossen."
+    },
+    "resolvedTopics": {
+      "taverne": {
+        "flag": "cellarUnlocked",
+        "text": "Du hast die alte Falltür tatsächlich geöffnet! Sei dort unten vorsichtig—das Gewölbe lag viele Jahre lang unberührt."
+      }
     }
   },
   "otto": {
@@ -18,7 +24,10 @@
       "summary": "Bringe Otto rote Äpfel aus dem Obstgarten im Osten.",
       "requireItem": "rote_aepfel",
       "rewardGold": 60,
-      "rewardItems": ["apfelkuchen", "apfelkuchen"],
+      "rewardItems": [
+        "apfelkuchen",
+        "apfelkuchen"
+      ],
       "rewardXp": 25,
       "offerText": "Mir sind die Äpfel ausgegangen! Im Obstgarten hinter dem Marktstand hängen reife rote Äpfel—aber dort streunt ein alter Dachs herum. Bringst du mir welche?",
       "preCollectedIntro": "Oh, schau einer an—du hast ja schon frische rote Äpfel aus dem Obstgarten dabei! Genau die brauche ich für meinen Teig!",
@@ -40,7 +49,9 @@
       "summary": "Finde Claras Gewürzkiste in der alten Scheune im Nordosten.",
       "requireItem": "gewuerzkiste",
       "rewardGold": 80,
-      "rewardItems": ["heiltrank"],
+      "rewardItems": [
+        "heiltrank"
+      ],
       "rewardXp": 30,
       "offerText": "Meine letzte Lieferung aus der alten Scheune fehlt noch! Ein frecher Steinmarder hat sich dort eingenistet. Holst du mir die Gewürzkiste zurück?",
       "preCollectedIntro": "Moment—ist das nicht meine vermisste Gewürzkiste aus der alten Scheune? Die hast du tatsächlich schon gerettet!",
@@ -85,7 +96,9 @@
       "summary": "Pflücke wilde Kamille im Obstgarten für Anneliese.",
       "requireItem": "kamille",
       "rewardGold": 50,
-      "rewardItems": ["gegengift"],
+      "rewardItems": [
+        "gegengift"
+      ],
       "rewardXp": 25,
       "offerText": "Für meinen Vorrat an Gegengift fehlt mir noch wilde Kamille. Im Obstgarten im Südosten wächst sie unter den Bäumen. Hilfst du mir?",
       "preCollectedIntro": "Oh, du hast ja schon wilde Kamille dabei! Genau die habe ich für meinen Vorrat an Gegengift gesucht!",
@@ -115,9 +128,13 @@
       "summary": "Lies die alten Berichte in Kapelle, Rathaus und Dorfbücherei, um die Spur der Bronzeglocke zu finden.",
       "requireItem": "bronzeglocke",
       "rewardGold": 180,
-      "rewardItems": ["glockenamulett"],
+      "rewardItems": [
+        "glockenamulett"
+      ],
       "rewardXp": 80,
-      "setFlags": ["bellRestored"],
+      "setFlags": [
+        "bellRestored"
+      ],
       "offerText": "Vor Jahren wurde unsere alte Bronzeglocke gestohlen! Lies die alten Berichte im **Rathaus** und in der **Dorfbücherei**, und vergiss auch mein Tagebuch hier in der **Kapelle** nicht. Bringst du die Glocke zurück?",
       "preCollectedIntro": "Unfassbar—trägst du da etwa unsere verschollene Bronzeglocke bei dir?! Du hast sie tatsächlich gefunden!",
       "reminderText": "Lies mein Tagebuch hier in der Kapelle sowie die alten Berichte im Rathaus und in der Dorfbücherei. Zusammen zeigen sie dir die richtige Spur!",
@@ -126,6 +143,12 @@
     },
     "topics": {
       "glocke": "Die drei Zeugenberichte in Rathaus, Bücherei und Kapelle nennen die genaue Uhrzeit und den Ort des Verstecks."
+    },
+    "resolvedTopics": {
+      "glocke": {
+        "flag": "bellRestored",
+        "text": "Dank deiner Hilfe hängt unsere alte Bronzeglocke wieder hoch oben im Glockenturm! Ihr warmer Klang beruhigt das ganze Dorf."
+      }
     }
   },
   "marta": {
@@ -135,6 +158,12 @@
     "topics": {
       "akten": "Im Ratsbuch steht noch der alte Polizeibericht über den Diebstahl der Dorfglocke.",
       "auftraege": "Auf dem Dorfplatz hängt das Anschlagbrett (`brett`). Dort suchen Bewohner regelmäßig Hilfe."
+    },
+    "resolvedTopics": {
+      "akten": {
+        "flag": "bellRestored",
+        "text": "Ich habe im Ratsbuch gerade den neuen Eintrag vermerkt: Die verschollene Dorfglocke ist dank dir endlich zurück!"
+      }
     }
   },
   "heinrich": {
@@ -144,6 +173,12 @@
     "topics": {
       "chronik": "In der Chronik steht genau, wohin die Schmuggler damals den Kellerschlüssel geworfen haben.",
       "tippen": "Mit `tippen` oder `abschreiben` übst du ganze A2-Sätze auf Zeit. Auch ae, oe, ue und ss gelten statt ä, ö, ü und ß!"
+    },
+    "resolvedTopics": {
+      "chronik": {
+        "flag": "bellRestored",
+        "text": "Die Dorfchronik bekommt jetzt ein neues Kapitel—über deine mutige Rettung der alten Bronzeglocke!"
+      }
     }
   },
   "fritz": {
@@ -181,7 +216,11 @@
       "summary": "Stelle die Weiche an der Lorenkreuzung und hole Kristallsalz aus der Kristallhöhle.",
       "requireItem": "kristallsalz",
       "rewardGold": 140,
-      "rewardItems": ["heiltrank", "heiltrank", "gegengift"],
+      "rewardItems": [
+        "heiltrank",
+        "heiltrank",
+        "gegengift"
+      ],
       "rewardXp": 60,
       "offerText": "Hinter der Lorenkreuzung liegt eine verborgene Kristallhöhle. Wenn du mir echtes Kristallsalz bringst, bezahle ich dich fürstlich mit Gold und Tränken!",
       "preCollectedIntro": "Moment mal—du hast ja bereits Kristallsalz aus der geheimen Höhle dabei! Genau danach habe ich geforscht!",
@@ -192,6 +231,12 @@
     "topics": {
       "fackel": "Ohne `Fackel` aus der Schmiede siehst du in den tiefen Stollen fast nichts und machst weniger Schaden.",
       "schluessel": "In der verlassenen Kammer im Norden liegt ein rostiger Schlüssel. Er passt zur alten Schatzkiste im Tiefschacht!"
+    },
+    "resolvedTopics": {
+      "schluessel": {
+        "flag": "tiefschachtChestOpen",
+        "text": "Mit dem rostigen Schlüssel hast du die Schatzkiste im Tiefschacht ja schon geöffnet—das Silberamulett wird dir gute Dienste leisten!"
+      }
     }
   },
   "helena": {
@@ -200,6 +245,12 @@
     "greeting": "Der Steinturm birgt uraltes Wissen. Mit `üben` stellst du dich B1-Nebensätzen und Adjektivendungen.",
     "topics": {
       "golem": "Oben wartet der Steingolem. Gegen sein Erdbeben hilft kein Schild—nur `ausweichen` oder `einfrieren` schützt dich!"
+    },
+    "resolvedTopics": {
+      "golem": {
+        "defeatedRoom": "turmspitze",
+        "text": "Unglaublich—du hast den uralten Steingolem auf der Turmspitze tatsächlich bezwungen! Der ganze Steinturm atmet wieder auf."
+      }
     }
   }
 }
