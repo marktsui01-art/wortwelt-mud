@@ -90,6 +90,81 @@ const BOUNTY_POOL = [
     rewardGold: 30,
     rewardXp: 28,
     rewardItems: ["heiltrank"]
+  },
+  {
+    id: "bounty_alter_keiler",
+    archetype: "Jagdauftrag",
+    kind: "hunt",
+    requiresFlag: "wildschweinCleared",
+    title: "Der alte Keiler auf der Lichtung",
+    desc: "Stelle dich dem gefürchteten Alten Keiler auf der Waldlichtung im Südwald.",
+    where: "Waldlichtung (Südwald)",
+    when: "Jederzeit",
+    roomId: "waldlichtung",
+    enemyId: "alter_keiler",
+    rewardGold: 55,
+    rewardXp: 55,
+    rewardItems: ["heiltrank"]
+  },
+  {
+    id: "bounty_kellerwaechter",
+    archetype: "Jagdauftrag",
+    kind: "hunt",
+    requiresDefeatedRoom: "glockenkrypta",
+    title: "Rückkehr in die Glockenkrypta",
+    desc: "Prüfe das Alte Gewölbe und vertreibe den rastlosen Kellerwächter erneut.",
+    where: "Glockenkrypta (Gewölbe)",
+    when: "Jederzeit",
+    roomId: "glockenkrypta",
+    enemyId: "kellerwaechter",
+    rewardGold: 60,
+    rewardXp: 60,
+    rewardItems: ["heiltrank"]
+  },
+  {
+    id: "bounty_hoehlenspinne",
+    archetype: "Jagdauftrag",
+    kind: "hunt",
+    requiresDefeatedRoom: "dunkler_stollen",
+    title: "Spinnennest im Stollen",
+    desc: "Sichere den dunklen Stollen der alten Mine vor einer weiteren Höhlenspinne.",
+    where: "Dunkler Stollen (Mine)",
+    when: "Jederzeit",
+    roomId: "dunkler_stollen",
+    enemyId: "hoehlenspinne",
+    rewardGold: 50,
+    rewardXp: 50,
+    rewardItems: ["gegengift"]
+  },
+  {
+    id: "bounty_minen_kobold",
+    archetype: "Jagdauftrag",
+    kind: "hunt",
+    requiresDefeatedRoom: "verlassene_kammer",
+    title: "Plünderer in der Wachkammer",
+    desc: "Vertreibe einen dreisten Minenkobold aus der verlassenen Kammer.",
+    where: "Verlassene Kammer (Mine)",
+    when: "Jederzeit",
+    roomId: "verlassene_kammer",
+    enemyId: "minen_kobold",
+    rewardGold: 52,
+    rewardXp: 52,
+    rewardItems: ["apfelkuchen"]
+  },
+  {
+    id: "bounty_minentroll",
+    archetype: "Jagdauftrag",
+    kind: "hunt",
+    requiresDefeatedRoom: "tiefschacht",
+    title: "Herausforderung im Tiefschacht",
+    desc: "Stelle dich erneut einem mächtigen Minentroll tief unten in der Mine.",
+    where: "Tiefschacht (Mine)",
+    when: "Jederzeit",
+    roomId: "tiefschacht",
+    enemyId: "minentroll",
+    rewardGold: 75,
+    rewardXp: 75,
+    rewardItems: ["heiltrank", "heiltrank"]
   }
 ];
 
@@ -97,10 +172,18 @@ function findTemplate(id) {
   return BOUNTY_POOL.find((b) => b.id === id);
 }
 
+function isBountyUnlocked(tpl) {
+  if (!tpl) return false;
+  if (tpl.requiresFlag && !state.world.roomFlags?.[tpl.requiresFlag]) return false;
+  if (tpl.requiresDefeatedRoom && !state.defeatedEnemies.includes(tpl.requiresDefeatedRoom)) return false;
+  return true;
+}
+
 function buildActiveList(existingActive = []) {
   const keep = existingActive.filter((b) => b.status === "active");
   const keepIds = new Set(keep.map((b) => b.id));
   const usedKinds = new Set(keep.map((b) => findTemplate(b.id)?.archetype));
+  const unlockedPool = BOUNTY_POOL.filter((tpl) => isBountyUnlocked(tpl));
 
   const desiredArchetypes = ["Jagdauftrag", "Lieferung", "Nachtwache"];
   const picked = [...keep];
@@ -108,7 +191,7 @@ function buildActiveList(existingActive = []) {
   for (const arch of desiredArchetypes) {
     if (picked.length >= 3) break;
     if (usedKinds.has(arch)) continue;
-    const candidates = BOUNTY_POOL.filter(
+    const candidates = unlockedPool.filter(
       (tpl) => !keepIds.has(tpl.id) && (tpl.archetype === arch || (arch === "Lieferung" && tpl.archetype === "Sammlung"))
     );
     if (candidates.length) {
@@ -119,7 +202,7 @@ function buildActiveList(existingActive = []) {
     }
   }
 
-  for (const tpl of BOUNTY_POOL) {
+  for (const tpl of unlockedPool) {
     if (picked.length >= 3) break;
     if (!keepIds.has(tpl.id)) {
       picked.push({ id: tpl.id, status: "open" });

@@ -68,8 +68,14 @@ export function getEffectiveEnemyId(room) {
   if (bountyEnemy) return bountyEnemy;
 
   const isNight = state.world.timeOfDay === "nacht";
-  const baseEnemyId = isNight && room.nightEnemy !== undefined ? room.nightEnemy : room.enemy;
+  let baseEnemyId = isNight && room.nightEnemy !== undefined ? room.nightEnemy : room.enemy;
   if (!baseEnemyId) return null;
+
+  if (room.id === "waldlichtung" && !isNight && state.world.roomFlags?.wildschweinCleared) {
+    baseEnemyId = state.world.dayCount % 2 === 1 ? "alter_keiler" : "wildschwein";
+  } else if (room.id === "eichenring" && isNight && state.world.roomFlags?.nebelwolfCleared) {
+    baseEnemyId = "alpha_nebelwolf";
+  }
 
   if (room.respawn) {
     const rec = state.world.defeatedRespawns[room.id];

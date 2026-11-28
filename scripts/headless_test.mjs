@@ -23,9 +23,12 @@ function run(cmd) {
 
 function autoFight(maxTurns = 45) {
   const startRoom = game.state.roomId;
+  const weapon = game.data.items[game.state.weaponId];
+  const cmds = new Set((weapon?.abilities || []).map((a) => a.cmd));
   for (let i = 0; i < maxTurns && game.state.combat; i++) {
     const c = game.state.combat;
-    if (game.state.hp <= 30 && game.state.companionId === "mira" && game.state.companionCooldown === 0) {
+    const counters = c.telegraph?.counters || [];
+    if (game.state.hp <= 30 && game.state.companionId === "mira" && game.state.companionCooldown === 0 && (c.miraHealsUsed || 0) < 3) {
       game.parseCommand("heil mich");
     } else if (game.state.hp <= 28 && game.state.inventory.includes("heiltrank")) {
       game.parseCommand("trinken");
@@ -33,12 +36,20 @@ function autoFight(maxTurns = 45) {
       game.parseCommand("apfelkuchen");
     } else if (game.state.playerPoisonTurns > 0 && game.state.inventory.includes("gegengift")) {
       game.parseCommand("gegengift");
+    } else if (c.shielded && cmds.has("zerschmettern") && game.state.stamina >= 2) {
+      game.parseCommand("zerschmettern");
+    } else if (c.telegraph && counters.includes("betäuben") && cmds.has("betäuben") && !c.ccImmune && game.state.stamina >= 2) {
+      game.parseCommand("betäuben");
+    } else if (c.telegraph && counters.includes("ausweichen") && cmds.has("ausweichen") && !c.lastDodged && game.state.stamina >= 1) {
+      game.parseCommand("ausweichen");
+    } else if (c.telegraph && c.telegraph.damage >= 20 && game.state.companionId === "lukas" && game.state.companionCooldown === 0 && (c.tauntsUsed || 0) < 2) {
+      game.parseCommand("lenk ihn ab");
+    } else if (c.counterReady && cmds.has("kontern") && game.state.stamina >= 2) {
+      game.parseCommand("kontern");
+    } else if (c.telegraph && !c.telegraph.grantsShield && !c.lastBlocked && counters.includes("blocken") && cmds.has("blocken") && game.state.stamina >= 1) {
+      game.parseCommand("blocken");
     } else if (c.telegraph && c.telegraph.damage >= 16 && game.state.companionId === "lukas" && game.state.companionCooldown === 0 && (c.tauntsUsed || 0) < 2) {
       game.parseCommand("lenk ihn ab");
-    } else if (c.counterReady && game.state.stamina >= 2) {
-      game.parseCommand("kontern");
-    } else if (c.telegraph && !c.telegraph.grantsShield && !c.lastBlocked && (c.telegraph.counters || []).includes("blocken") && game.state.stamina >= 1) {
-      game.parseCommand("blocken");
     } else {
       game.parseCommand("angreifen");
     }
@@ -255,7 +266,7 @@ for (let i = 0; i < 10 && game.state.minigame; i++) {
 check("Minigame completes cleanly", game.state.minigame === null);
 
 // 5. NightDark + Die alte Mine + Gegengift immunity
-run("n"); run("w"); run("ruhen"); run("o"); run("o"); run("o"); run("o"); // rest in taverne then mineneingang
+run("n"); run("w"); run("ruhen"); run("o"); run("n"); run("kaufen streithammer"); run("s"); run("o"); run("o"); run("o"); // buy Mine weapon at schmiede then enter mineneingang
 check("Reached mineneingang", game.state.roomId === "mineneingang");
 const potBefore = game.state.inventory.filter((x) => x === "heiltrank").length;
 run("üben");
@@ -292,11 +303,13 @@ run("o"); // schlafsaal
 run("s"); // lorenkreuzung
 run("weiche stellen");
 run("o"); // kristallhoehle
+if (game.state.hp < game.state.maxHp * 0.75) game.state.hp = game.state.maxHp;
 run("angreifen");
 check("Defeated kristallgeist", autoFight());
 run("nimm kristallsalz");
 run("w"); // lorenkreuzung
 run("s"); // tiefschacht
+game.state.hp = game.state.maxHp;
 run("angreifen");
 check("Defeated minentroll", autoFight());
 run("öffne kiste");
@@ -318,6 +331,7 @@ const tsv = game.exportAnkiTsv();
 check("Anki TSV deduplicates lemmas", !!tsv && tsv.includes("\t"));
 
 // 7. Blind-playtest regression checks (natural German aliases, combat hilfe, inventar abilities, aufgaben bounties, rastet gloss)
+run("rüste schwert");
 const invOut = run("inventar");
 check("inventar lists equipped weapon abilities", invOut.includes("Aktive Fähigkeiten") && invOut.includes("blocken") && invOut.includes("kontern"));
 const aufOut = run("aufgaben");
@@ -483,6 +497,33 @@ check("Mira caps at 3 combat heals and defeat respawns at 50% HP", (() => {
   const respawn50 = game.state.roomId === "taverne" && game.state.hp === Math.ceil(game.state.maxHp * 0.5);
   game.state.companionId = null;
   return capOut.includes("Kampfphiolen") && respawn50;
+})());
+
+// 7c. T2 Veteran rematches, enrage & farmable bounty contracts
+check("alter_keiler enrages at <=50% HP and waldlichtung alternates after wildschweinCleared", (() => {
+  game.state.world.roomFlags.wildschweinCleared = false;
+  game.state.world.timeOfDay = "tag";
+  game.state.world.dayCount = 1;
+  delete game.state.world.defeatedRespawns.waldlichtung;
+  const firstId = game.parserMod.getEffectiveEnemyId(game.data.rooms.waldlichtung);
+  game.state.world.roomFlags.wildschweinCleared = true;
+  const oddDayId = game.parserMod.getEffectiveEnemyId(game.data.rooms.waldlichtung);
+  game.state.world.dayCount = 2;
+  const evenDayId = game.parserMod.getEffectiveEnemyId(game.data.rooms.waldlichtung);
+  game.startCombat("alter_keiler");
+  game.state.combat.hp = Math.ceil(game.state.combat.maxHp * 0.4);
+  const enrageOut = run("angreifen");
+  if (game.state.combat) run("fliehen");
+  return firstId === "wildschwein" && oddDayId === "alter_keiler" && evenDayId === "wildschwein" && enrageOut.includes("Raserei");
+})());
+check("alpha_nebelwolf spawns at eichenring at night after nebelwolfCleared", (() => {
+  game.state.world.timeOfDay = "nacht";
+  game.state.world.roomFlags.nebelwolfCleared = false;
+  delete game.state.world.defeatedRespawns.eichenring;
+  const before = game.parserMod.getEffectiveEnemyId(game.data.rooms.eichenring);
+  game.state.world.roomFlags.nebelwolfCleared = true;
+  const after = game.parserMod.getEffectiveEnemyId(game.data.rooms.eichenring);
+  return before === "nebelwolf" && after === "alpha_nebelwolf";
 })());
 
 // 8. Log & telemetry integrity

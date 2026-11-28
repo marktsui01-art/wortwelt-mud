@@ -28,6 +28,9 @@ for (const [id, en] of Object.entries(enemies)) {
   if (typeof en.windupMult !== "number" || en.windupMult <= 0) {
     errors.push(`Enemy ${id} missing valid windupMult (${en.windupMult})`);
   }
+  if (typeof en.targetLevel !== "number" || en.targetLevel < 1) {
+    errors.push(`Enemy ${id} missing valid targetLevel (${en.targetLevel})`);
+  }
 }
 
 for (const [id, r] of Object.entries(rooms)) {

@@ -190,6 +190,8 @@ export function startCombat(enemyId, opts = {}) {
     xp: tpl.xp,
     isBoss: !!tpl.isBoss,
     repeatable: !!tpl.repeatable,
+    enrageAtHalf: !!tpl.enrageAtHalf,
+    enraged: false,
     poisonTurns: 0,
     burnTurns: 0,
     stunned: false,
@@ -586,6 +588,12 @@ export function resolveEnemyTurn() {
     return;
   }
 
+  if (c.enrageAtHalf && !c.enraged && c.hp <= Math.ceil(c.maxHp * 0.5)) {
+    c.enraged = true;
+    c.atk += 3;
+    log(`🔥 ${c.name} gerät in Raserei (+3 Angriff)!`, "log-danger");
+  }
+
   if (c.stunned) {
     log(`${c.name} kann sich in dieser Runde nicht bewegen!`, "log-success");
     c.stunned = false;
@@ -723,6 +731,8 @@ function winCombat() {
   }
 
   state.gold += goldGain;
+  if (c.enemyId === "wildschwein") state.world.roomFlags.wildschweinCleared = true;
+  if (c.enemyId === "nebelwolf") state.world.roomFlags.nebelwolfCleared = true;
   if (room?.respawn) {
     state.world.defeatedRespawns[state.roomId] = {
       atMove: state.world.totalMoves,

@@ -54,7 +54,9 @@ function createDefaultRoomFlags() {
     cryptShortcutOpen: false,
     bellRestored: false,
     miraUnlocked: false,
-    clueChronikRead: false
+    clueChronikRead: false,
+    wildschweinCleared: false,
+    nebelwolfCleared: false
   };
 }
 

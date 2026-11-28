@@ -3,6 +3,7 @@
     "id": "strohpuppe",
     "name": "Alte Strohpuppe",
     "zone": "dorf",
+    "targetLevel": 1,
     "repeatable": true,
     "windupMult": 1.2,
     "maxHp": 22,
@@ -23,17 +24,18 @@
     "id": "steinmarder",
     "name": "Flinker Steinmarder",
     "zone": "dorf",
+    "targetLevel": 1,
     "windupMult": 1.05,
-    "maxHp": 28,
-    "atk": 6,
-    "gold": 16,
-    "xp": 20,
+    "maxHp": 34,
+    "atk": 7,
+    "gold": 18,
+    "xp": 22,
     "telegraphs": [
       {
         "type": "heavy",
         "warn": "Der Steinmarder springt hoch auf einen Balken und stürzt sich auf dich!",
         "counters": ["blocken", "ausweichen", "betäuben", "einfrieren"],
-        "damage": 12,
+        "damage": 14,
         "hitText": "Der Steinmarder kratzt dich im Sprung!"
       }
     ]
@@ -42,24 +44,25 @@
     "id": "alter_dachs",
     "name": "Wütender Dachs",
     "zone": "dorf",
+    "targetLevel": 1,
     "windupMult": 1.1,
-    "maxHp": 30,
-    "atk": 7,
-    "gold": 20,
-    "xp": 25,
+    "maxHp": 40,
+    "atk": 8,
+    "gold": 22,
+    "xp": 28,
     "telegraphs": [
       {
         "type": "heavy",
         "warn": "Der Dachs scharrt im Gras und stürmt mit gesenktem Kopf los!",
         "counters": ["blocken", "ausweichen", "betäuben", "einfrieren"],
-        "damage": 12,
+        "damage": 15,
         "hitText": "Der Dachs rammt dich mit voller Wucht!"
       },
       {
         "type": "shield",
         "warn": "Der Dachs zieht sich zwischen dichte Wurzeln zurück und deckt seine Flanke!",
         "counters": ["zerschmettern", "entzünden", "vergiften"],
-        "damage": 6,
+        "damage": 8,
         "grantsShield": true,
         "hitText": "Die harten Wurzeln fangen deinen Schlag ab!"
       }
@@ -69,6 +72,7 @@
     "id": "waldratte",
     "name": "Große Waldratte",
     "zone": "dorf",
+    "targetLevel": 1,
     "windupMult": 1.1,
     "maxHp": 28,
     "atk": 6,
@@ -88,18 +92,19 @@
     "id": "wildschwein",
     "name": "Wildes Wildschwein",
     "zone": "dorf",
-    "windupMult": 1.05,
-    "maxHp": 36,
-    "atk": 7,
-    "gold": 18,
-    "xp": 24,
+    "targetLevel": 2,
+    "windupMult": 1.0,
+    "maxHp": 48,
+    "atk": 9,
+    "gold": 24,
+    "xp": 30,
     "telegraphs": [
       {
-        "type": "heavy",
-        "warn": "Das Wildschwein senkt seine Stoßzähne und schnaubt laut zum Angriff!",
-        "counters": ["blocken", "ausweichen", "betäuben", "einfrieren"],
-        "damage": 14,
-        "hitText": "Die Stoßzähne des Wildschweins streifen dich hart!"
+        "type": "charge",
+        "warn": "Das Wildschwein senkt seine scharfen Stoßzähne zu einem unaufhaltsamen Sturmangriff!",
+        "counters": ["ausweichen", "betäuben", "einfrieren"],
+        "damage": 17,
+        "hitText": "Die Stoßzähne des Wildschweins durchbrechen jede Deckung!"
       }
     ]
   },
@@ -107,17 +112,18 @@
     "id": "rotfuchs",
     "name": "Listiger Rotfuchs",
     "zone": "dorf",
+    "targetLevel": 2,
     "windupMult": 0.95,
-    "maxHp": 30,
-    "atk": 7,
-    "gold": 16,
-    "xp": 20,
+    "maxHp": 36,
+    "atk": 8,
+    "gold": 18,
+    "xp": 22,
     "telegraphs": [
       {
         "type": "charge",
         "warn": "Der Rotfuchs schleicht geduckt durch das Moos und setzt zum Sprung an!",
         "counters": ["ausweichen", "blocken", "betäuben", "einfrieren"],
-        "damage": 13,
+        "damage": 15,
         "hitText": "Der schnelle Fuchs schnappt nach deinem Arm!"
       }
     ]
@@ -126,18 +132,19 @@
     "id": "nebelwolf",
     "name": "Grauer Nebelwolf",
     "zone": "dorf",
+    "targetLevel": 2,
     "windupMult": 0.9,
-    "maxHp": 42,
-    "atk": 9,
-    "gold": 26,
-    "xp": 30,
+    "maxHp": 52,
+    "atk": 10,
+    "gold": 30,
+    "xp": 36,
     "telegraphs": [
       {
         "type": "charge",
-        "warn": "Der Nebelwolf heult leise in die Nacht und springt aus dem Schatten!",
-        "counters": ["blocken", "ausweichen", "betäuben", "einfrieren"],
-        "damage": 16,
-        "hitText": "Die scharfen Zähne des Nebelwolfs treffen dich!"
+        "warn": "Der Nebelwolf heult in die Nacht und schnellt tief über den Boden auf dich zu!",
+        "counters": ["ausweichen", "betäuben", "einfrieren"],
+        "damage": 19,
+        "hitText": "Der schnelle Schattenbiss des Nebelwolfs trifft dich hart!"
       }
     ]
   },
@@ -145,26 +152,68 @@
     "id": "irrlicht",
     "name": "Kaltes Irrlicht",
     "zone": "dorf",
+    "targetLevel": 2,
     "windupMult": 1.0,
-    "maxHp": 38,
-    "atk": 8,
-    "gold": 25,
-    "xp": 28,
+    "maxHp": 44,
+    "atk": 9,
+    "gold": 28,
+    "xp": 34,
     "telegraphs": [
       {
         "type": "shield",
         "warn": "Das Irrlicht hüllt sich in einen kalten Ring aus blauem Nebel!",
         "counters": ["zerschmettern", "entzünden", "vergiften"],
-        "damage": 9,
+        "damage": 10,
         "grantsShield": true,
         "hitText": "Der kalte Nebel lässt deine Schläge abprallen!"
       },
       {
         "type": "charge",
-        "warn": "Das Irrlicht flackert grell und schießt einen Funkenstrahl auf dich!",
-        "counters": ["ausweichen", "blocken", "einfrieren"],
-        "damage": 15,
-        "hitText": "Ein eisiger Lichtfunke brennt auf deiner Haut!"
+        "warn": "Das Irrlicht flackert grell und schießt einen eisigen Funkenstrahl direkt durch Schilde!",
+        "counters": ["ausweichen", "einfrieren", "betäuben"],
+        "damage": 17,
+        "hitText": "Ein eisiger Lichtfunke durchschlägt deine Deckung!"
+      }
+    ]
+  },
+  "alter_keiler": {
+    "id": "alter_keiler",
+    "name": "Alter Keiler",
+    "zone": "dorf",
+    "targetLevel": 3,
+    "windupMult": 1.0,
+    "enrageAtHalf": true,
+    "maxHp": 70,
+    "atk": 12,
+    "gold": 42,
+    "xp": 48,
+    "telegraphs": [
+      {
+        "type": "charge",
+        "warn": "Der Alte Keiler stampft tief und stürmt mit gewaltigen Hauern auf dich los!",
+        "counters": ["ausweichen", "betäuben", "einfrieren"],
+        "damage": 22,
+        "hitText": "Die langen Hauer des Alten Keilers schleudern dich zurück!"
+      }
+    ]
+  },
+  "alpha_nebelwolf": {
+    "id": "alpha_nebelwolf",
+    "name": "Alpha-Nebelwolf",
+    "zone": "dorf",
+    "targetLevel": 4,
+    "windupMult": 0.85,
+    "maxHp": 74,
+    "atk": 13,
+    "gold": 46,
+    "xp": 54,
+    "telegraphs": [
+      {
+        "type": "charge",
+        "warn": "Der Alpha-Nebelwolf setzt zu einem blitzschnellen Doppelsprung aus dem Dunkel an!",
+        "counters": ["ausweichen", "einfrieren", "betäuben"],
+        "damage": 23,
+        "hitText": "Die Fänge des Alpha-Nebelwolfs reißen tief in deine Rüstung!"
       }
     ]
   },
@@ -172,17 +221,18 @@
     "id": "kellerkaefer",
     "name": "Gepanzerter Kellerkäfer",
     "zone": "dorf_gewoelbe",
+    "targetLevel": 2,
     "windupMult": 1.05,
-    "maxHp": 38,
-    "atk": 8,
-    "gold": 22,
-    "xp": 26,
+    "maxHp": 46,
+    "atk": 9,
+    "gold": 25,
+    "xp": 30,
     "telegraphs": [
       {
         "type": "shield",
         "warn": "Der Kellerkäfer zieht seinen harten Chitinpanzer fest zusammen!",
         "counters": ["zerschmettern", "entzünden", "vergiften"],
-        "damage": 8,
+        "damage": 10,
         "grantsShield": true,
         "hitText": "Der harte Panzer fängt deinen Angriff ab!"
       },
@@ -190,7 +240,7 @@
         "type": "heavy",
         "warn": "Der Kellerkäfer schnappt mit seinen scharfen Zangen blitzschnell nach dir!",
         "counters": ["blocken", "ausweichen", "betäuben", "einfrieren"],
-        "damage": 14,
+        "damage": 16,
         "hitText": "Die harten Zangen des Kellerkäfers klemmen dich ein!"
       }
     ]
@@ -199,24 +249,25 @@
     "id": "kellerwaechter",
     "name": "Alter Kellerwächter",
     "zone": "dorf_gewoelbe",
+    "targetLevel": 3,
     "windupMult": 1.0,
-    "maxHp": 62,
-    "atk": 11,
-    "gold": 50,
-    "xp": 55,
+    "maxHp": 68,
+    "atk": 12,
+    "gold": 55,
+    "xp": 60,
     "telegraphs": [
       {
         "type": "heavy",
         "warn": "Der Kellerwächter hebt seine rostige Hellebarde zu einem weiten Schwung!",
         "counters": ["blocken", "ausweichen", "betäuben", "einfrieren"],
-        "damage": 20,
+        "damage": 22,
         "hitText": "Die schwere Klinge des Wächters trifft dich hart!"
       },
       {
         "type": "shield",
         "warn": "Der Kellerwächter stellt seinen großen Bronzeschild vor sich auf!",
         "counters": ["zerschmettern", "entzünden"],
-        "damage": 10,
+        "damage": 12,
         "grantsShield": true,
         "hitText": "Der Bronzeschild stößt dich zurück!"
       }
@@ -226,17 +277,18 @@
     "id": "hoehlenspinne",
     "name": "Höhlenspinne",
     "zone": "mine",
+    "targetLevel": 3,
     "windupMult": 1.0,
-    "maxHp": 44,
-    "atk": 9,
-    "gold": 25,
-    "xp": 30,
+    "maxHp": 52,
+    "atk": 10,
+    "gold": 28,
+    "xp": 35,
     "telegraphs": [
       {
         "type": "charge",
         "warn": "Die Höhlenspinne sammelt grünes Gift in ihren Kiefern!",
         "counters": ["betäuben", "ausweichen", "einfrieren", "blocken"],
-        "damage": 14,
+        "damage": 16,
         "appliesPoison": true,
         "hitText": "Die Spinne spuckt brennendes Gift auf dich!"
       }
@@ -246,19 +298,27 @@
     "id": "minen_kobold",
     "name": "Minenkobold",
     "zone": "mine",
+    "targetLevel": 3,
     "windupMult": 1.0,
-    "maxHp": 48,
-    "atk": 10,
-    "gold": 30,
-    "xp": 35,
+    "maxHp": 54,
+    "atk": 11,
+    "gold": 32,
+    "xp": 38,
     "telegraphs": [
       {
         "type": "shield",
         "warn": "Der Minenkobold hebt seinen Eisenschild und geht in Deckung!",
         "counters": ["zerschmettern", "entzünden", "vergiften"],
-        "damage": 8,
+        "damage": 11,
         "grantsShield": true,
         "hitText": "Der Kobold stößt dich mit dem Schild zurück!"
+      },
+      {
+        "type": "heavy",
+        "warn": "Der Minenkobold schwingt seine Spitzhacke hoch über den Kopf!",
+        "counters": ["blocken", "ausweichen", "betäuben", "einfrieren"],
+        "damage": 18,
+        "hitText": "Die Spitzhacke des Kobolds trifft dich schmerzhaft!"
       }
     ]
   },
@@ -266,17 +326,18 @@
     "id": "grubenfledermaus",
     "name": "Riesige Grubenfledermaus",
     "zone": "mine",
+    "targetLevel": 3,
     "windupMult": 0.9,
-    "maxHp": 52,
+    "maxHp": 56,
     "atk": 11,
-    "gold": 32,
-    "xp": 38,
+    "gold": 34,
+    "xp": 40,
     "telegraphs": [
       {
         "type": "charge",
         "warn": "Die Grubenfledermaus kreischt schrill und stürzt von der Decke herab!",
-        "counters": ["ausweichen", "blocken", "einfrieren", "betäuben"],
-        "damage": 18,
+        "counters": ["ausweichen", "einfrieren", "betäuben"],
+        "damage": 20,
         "hitText": "Die scharfen Flügel der Fledermaus treffen dich im Sturzflug!"
       }
     ]
@@ -285,18 +346,20 @@
     "id": "minentroll",
     "name": "Minentroll",
     "zone": "mine",
+    "targetLevel": 4,
     "windupMult": 1.1,
-    "maxHp": 72,
-    "atk": 13,
-    "gold": 55,
-    "xp": 60,
+    "maxHp": 80,
+    "atk": 14,
+    "gold": 60,
+    "xp": 65,
     "telegraphs": [
       {
         "type": "heavy",
-        "warn": "Der Minentroll hebt seine gewaltige Keule für einen schweren Schlag!",
-        "counters": ["blocken", "ausweichen", "betäuben", "einfrieren"],
-        "damage": 24,
-        "hitText": "Die Keule des Trolls trifft dich mit voller Wucht!"
+        "warn": "Der Minentroll hebt seine gewaltige Keule für einen bodenerschütternden Schlag!",
+        "counters": ["ausweichen", "betäuben", "einfrieren"],
+        "damage": 26,
+        "unstoppableTaunt": true,
+        "hitText": "Die Keule des Trolls zerschmettert deine Deckung mit voller Wucht!"
       }
     ]
   },
@@ -304,26 +367,27 @@
     "id": "kristallgeist",
     "name": "Leuchtender Kristallgeist",
     "zone": "mine",
+    "targetLevel": 4,
     "windupMult": 0.95,
-    "maxHp": 78,
+    "maxHp": 82,
     "atk": 13,
-    "gold": 65,
-    "xp": 70,
+    "gold": 68,
+    "xp": 72,
     "telegraphs": [
       {
         "type": "shield",
         "warn": "Der Kristallgeist zieht scharfe Quarzscherben wie einen Panzer um sich!",
         "counters": ["zerschmettern", "entzünden", "vergiften"],
-        "damage": 10,
+        "damage": 12,
         "grantsShield": true,
         "hitText": "Die Kristallsplitter schneiden durch die Luft!"
       },
       {
         "type": "charge",
-        "warn": "Blaues Licht sammelt sich im Kern des Kristallgeists!",
-        "counters": ["ausweichen", "blocken", "betäuben", "einfrieren"],
-        "damage": 20,
-        "hitText": "Ein blendender Lichtblitz trifft dich!"
+        "warn": "Blaues Licht sammelt sich im Kern des Kristallgeists zu einem durchdringenden Strahl!",
+        "counters": ["ausweichen", "betäuben", "einfrieren"],
+        "damage": 22,
+        "hitText": "Ein blendender Lichtstrahl durchdringt deinen Schild!"
       }
     ]
   },
@@ -331,24 +395,25 @@
     "id": "runenwaechter",
     "name": "Runenwächter",
     "zone": "turm",
+    "targetLevel": 5,
     "windupMult": 0.9,
-    "maxHp": 85,
-    "atk": 14,
-    "gold": 65,
-    "xp": 75,
+    "maxHp": 90,
+    "atk": 15,
+    "gold": 70,
+    "xp": 80,
     "telegraphs": [
       {
         "type": "shield",
         "warn": "Der Runenwächter erschafft eine schimmernde Runenbarriere!",
         "counters": ["zerschmettern", "entzünden", "einfrieren"],
-        "damage": 12,
+        "damage": 13,
         "grantsShield": true,
         "hitText": "Die Runenbarriere entlädt sich mit einem Blitz!"
       },
       {
         "type": "charge",
-        "warn": "Die Klinge des Runenwächters lädt sich mit blauer Energie auf!",
-        "counters": ["betäuben", "einfrieren", "ausweichen", "blocken"],
+        "warn": "Die Klinge des Runenwächters lädt sich mit blauer Energie zu einer Schutzbrecher-Lanze auf!",
+        "counters": ["betäuben", "einfrieren", "ausweichen"],
         "damage": 26,
         "hitText": "Ein blauer Energiestrahl trifft dich!"
       }
@@ -358,25 +423,27 @@
     "id": "steingolem",
     "name": "Der Steingolem",
     "zone": "turm",
+    "targetLevel": 6,
     "isBoss": true,
     "windupMult": 1.0,
-    "maxHp": 130,
+    "maxHp": 140,
     "atk": 17,
     "gold": 200,
     "xp": 150,
     "telegraphs": [
       {
         "type": "heavy",
-        "warn": "Der Steingolem hebt beide Fäuste für ein verheerendes Erdbeben!",
-        "counters": ["blocken", "ausweichen", "einfrieren"],
-        "damage": 32,
-        "hitText": "Der Boden zittert—der Schlag des Golems trifft dich hart!"
+        "warn": "Der Steingolem hebt beide Fäuste für ein unaufhaltsames Erdbeben!",
+        "counters": ["ausweichen", "einfrieren"],
+        "damage": 34,
+        "unstoppableTaunt": true,
+        "hitText": "Der Boden zittert—der Schlag des Golems durchbricht jede Abwehr!"
       },
       {
         "type": "shield",
         "warn": "Der Steingolem verhärtet seine steinerne Haut zu einer Rüstung!",
         "counters": ["zerschmettern", "entzünden"],
-        "damage": 14,
+        "damage": 15,
         "grantsShield": true,
         "hitText": "Deine normalen Schläge prallen am Stein ab!"
       }

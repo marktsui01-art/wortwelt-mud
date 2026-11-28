@@ -8228,5 +8228,100 @@
     "lemma": "der Stoß, -̈e",
     "en": "shockwave / thrust",
     "simpleDe": "Ein heftiger Schlag oder Druck."
+  },
+  "keiler": {
+    "lemma": "der Keiler, - (Keilers)",
+    "en": "wild boar (adult male)",
+    "simpleDe": "Ein großes, altes und starkes Wildschwein."
+  },
+  "alpha": {
+    "lemma": "Alpha- (z.B. Alpha-Nebelwolf)",
+    "en": "alpha / pack leader",
+    "simpleDe": "Das stärkste Leittier eines Rudels."
+  },
+  "unaufhaltsam": {
+    "lemma": "unaufhaltsam (unaufhaltsamen / unaufhaltsames)",
+    "en": "unstoppable",
+    "simpleDe": "So stark, dass man es nicht direkt aufhalten kann."
+  },
+  "sturmangriff": {
+    "lemma": "der Sturmangriff, -e",
+    "en": "rush / charge attack",
+    "simpleDe": "Ein sehr schneller, heftiger Angriff nach vorn."
+  },
+  "schattenbiss": {
+    "lemma": "der Schattenbiss, -e",
+    "en": "shadow bite",
+    "simpleDe": "Ein plötzlicher Biss aus dem Dunkel."
+  },
+  "durchschlagen": {
+    "lemma": "durchschlagen (durchschlägt)",
+    "en": "to pierce / break through",
+    "simpleDe": "Durch einen Schild oder eine Deckung hindurchgehen."
+  },
+  "stampfen": {
+    "lemma": "stampfen (stampft)",
+    "en": "to stomp",
+    "simpleDe": "Fest und schwer mit dem Fuß auf den Boden treten."
+  },
+  "hauer": {
+    "lemma": "der Hauer, - (Hauern)",
+    "en": "tusks (boar tusks)",
+    "simpleDe": "Große, gebogene Zähne eines Wildschweins."
+  },
+  "schleudern": {
+    "lemma": "schleudern",
+    "en": "to hurl / fling",
+    "simpleDe": "Jemanden oder etwas mit Wucht wegschubsen."
+  },
+  "doppelsprung": {
+    "lemma": "der Doppelsprung, -̈e",
+    "en": "double lunge / leap",
+    "simpleDe": "Zwei schnelle Sprünge direkt hintereinander."
+  },
+  "reißen": {
+    "lemma": "reißen (reißt)",
+    "en": "to tear / rip",
+    "simpleDe": "Mit scharfen Zähnen oder Krallen verletzen."
+  },
+  "schmerzhaft": {
+    "lemma": "schmerzhaft",
+    "en": "painful",
+    "simpleDe": "Etwas, das stark wehtut."
+  },
+  "bodenerschütternd": {
+    "lemma": "bodenerschütternd (bodenerschütternden)",
+    "en": "earth-shaking",
+    "simpleDe": "So schwer, dass die Erde unter den Füßen zittert."
+  },
+  "durchdringend": {
+    "lemma": "durchdringend (durchdringenden)",
+    "en": "piercing / penetrating",
+    "simpleDe": "Was durch Hindernisse einfach hindurchdringt."
+  },
+  "durchdringen": {
+    "lemma": "durchdringen (durchdringt)",
+    "en": "to penetrate / pierce",
+    "simpleDe": "Durch eine Schutzschicht hindurchstoßen."
+  },
+  "lichtstrahl": {
+    "lemma": "der Lichtstrahl, -en",
+    "en": "beam of light",
+    "simpleDe": "Ein heller, gebündelter Strahl aus Licht."
+  },
+  "schutzbrecher": {
+    "lemma": "Schutzbrecher- (z.B. Schutzbrecher-Lanze)",
+    "en": "guard-breaking",
+    "simpleDe": "Ein Angriff, der Schilde durchbricht."
+  },
+  "lanze": {
+    "lemma": "die Lanze, -n",
+    "en": "lance / spear",
+    "simpleDe": "Eine lange, spitze Stoßwaffe."
+  },
+  "raserei": {
+    "lemma": "die Raserei",
+    "en": "frenzy / rage",
+    "simpleDe": "Wilde Wut, die einen Gegner noch stärker macht."
   }
 }
