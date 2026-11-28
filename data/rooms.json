@@ -187,6 +187,10 @@
     "x": 1,
     "y": 0,
     "desc": "Hoch oben über den Dächern weht ein kühler Wind durch die offenen Steinbögen. Der schwere Holzbalken in der Mitte ist leer—die alte Bronzeglocke fehlt. Im Osten versperrt die alte Friedhofspforte den Weg.",
+    "resolvedDesc": {
+      "flag": "bellRestored",
+      "text": "Hoch oben über den Dächern weht ein kühler Wind durch die offenen Steinbögen. Die gerettete Bronzeglocke hängt wieder stolz am schweren Holzbalken."
+    },
     "shortDesc": "Du stehst hoch oben im offenen Glockenturm über dem Dorf.",
     "exits": {
       "s": "kapelle"
@@ -592,6 +596,10 @@
     "x": 4,
     "y": 3,
     "desc": "Ein hölzernes Schild zeigt nach Osten zur alten Mine. Ein schweres Eisentor im Norden ist von der anderen Seite verriegelt—vielleicht gibt es einen Hebel in der Mine?",
+    "resolvedDesc": {
+      "flag": "mineShortcutOpen",
+      "text": "Ein hölzernes Schild zeigt nach Osten zur alten Mine. Das schwere Eisentor im Norden steht nun weit offen und bietet eine Abkürzung in die Mine."
+    },
     "shortDesc": "Du stehst am östlichen Dorfausgang vor dem Pfad zur Mine.",
     "exits": {
       "w": "holzbruecke",
@@ -1094,6 +1102,10 @@
     "y": 1,
     "dark": true,
     "desc": "Drei Schienenwege treffen in dieser hohen Halle aufeinander. Eine umgekippte Erz-Lore versperrt den Durchgang nach Osten hinter einer eisernen Weiche. Nach Norden geht es in den Schlafsaal, nach Süden hinab in den Tiefschacht.",
+    "resolvedDesc": {
+      "flag": "mineCartCleared",
+      "text": "Drei Schienenwege treffen in dieser hohen Halle aufeinander. Die alte Erz-Lore steht nun auf dem Nebengleis und der Tunnel nach Osten zur Kristallhöhle ist frei."
+    },
     "shortDesc": "Du stehst an der Lorenkreuzung in der Mine.",
     "exits": {
       "w": "dunkler_stollen",

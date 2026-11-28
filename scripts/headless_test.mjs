@@ -738,5 +738,52 @@ check("hydrateState preserveRuntime preserves typingGame session", (() => {
   return ok;
 })());
 
+// 10. Blind-playtest polish batch
+check("Grammar deck uses backt cleanly without bäckt ambiguity", (() => {
+  const q = game.data.grammarDecks.dorf.find((x) => x.prompt.includes("backen"));
+  return !!q && q.answer === "backt" && !q.options.includes("bäckt");
+})());
+check("Out-of-combat poison ticks on room move & triggers 50% tavern respawn if lethal", (() => {
+  game.state.roomId = "marktplatz";
+  game.state.hp = 50;
+  game.state.maxHp = 60;
+  game.state.playerPoisonTurns = 2;
+  const stepOut = run("w"); // taverne
+  const ticked = game.state.hp === 46 && game.state.playerPoisonTurns === 1 && stepOut.includes("Gift brennt bei jedem Schritt");
+  game.state.hp = 3;
+  game.state.playerPoisonTurns = 2;
+  game.state.roomId = "marktplatz";
+  const fatalOut = run("o");
+  const diedToTaverne = game.state.roomId === "taverne" && game.state.hp === 30 && game.state.playerPoisonTurns === 0 && fatalOut.includes("zu stark");
+  return ticked && diedToTaverne;
+})());
+check("Anneliese cures out-of-combat poison via entgiften / talk", (() => {
+  game.state.roomId = "kraeutergarten";
+  game.state.playerPoisonTurns = 2;
+  game.state.hp = 30;
+  game.state.quests.annelieses_kamille = "completed";
+  const cureOut = run("entgiften");
+  return game.state.playerPoisonTurns === 0 && game.state.hp === 35 && cureOut.includes("neutralisiert");
+})());
+check("Active companion excluded from taverne getActiveNpcs & Greta states exact rest price", (() => {
+  game.state.roomId = "taverne";
+  game.state.world.timeOfDay = "tag";
+  game.state.companionId = "mira";
+  const active = game.parserMod.getActiveNpcs(game.data.rooms.taverne);
+  const gretaOut = run("sprich mit greta");
+  const cost = game.parserMod.getRestCost();
+  game.state.companionId = null;
+  return !active.includes("mira") && active.includes("lukas") && gretaOut.includes(`${cost} Gold`);
+})());
+check("Resolved room descriptions update dynamically & aggressive rooms suppress Tippe angreifen & schau works", (() => {
+  game.state.world.roomFlags.mineShortcutOpen = true;
+  game.state.roomId = "dorfausgang";
+  const schauOut = run("schau");
+  game.state.roomId = "turmspitze";
+  game.state.defeatedEnemies = game.state.defeatedEnemies.filter((r) => r !== "turmspitze");
+  const bossRoomOut = run("schau");
+  return schauOut.includes("Abkürzung in die Mine") && bossRoomOut.includes("greift sofort an") && !bossRoomOut.includes("Tippe `angreifen`");
+})());
+
 const ms = (performance.now() - t0).toFixed(1);
 console.log(`Headless regression suite: ${passed}/${passed} checks PASS in ${ms}ms`);

@@ -153,6 +153,7 @@ for (const r of Object.values(rooms)) {
   const isCore = ["dorf", "dorf_gewoelbe", "mine"].includes(r.zone);
   scanTokens(r.name, isCore);
   scanTokens(r.desc, isCore);
+  if (r.resolvedDesc?.text) scanTokens(r.resolvedDesc.text, isCore);
   scanTokens(r.nightDesc, isCore);
   scanTokens(r.shortDesc, isCore);
   for (const ex of Object.values({ ...(r.examine || {}), ...(r.nightExamine || {}) })) {

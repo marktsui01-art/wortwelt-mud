@@ -8958,5 +8958,80 @@
     "lemma": "übergeben (übergibst)",
     "en": "to hand over",
     "simpleDe": "Etwas feierlich oder direkt an jemanden geben."
+  },
+  "entgiften": {
+    "lemma": "entgiften",
+    "en": "to detoxify / cure poison",
+    "simpleDe": "Gift aus dem Körper entfernen und heilen."
+  },
+  "nun": {
+    "lemma": "nun",
+    "en": "now",
+    "simpleDe": "Ab diesem Moment / jetzt."
+  },
+  "stolz": {
+    "lemma": "stolz",
+    "en": "proud / proudly",
+    "simpleDe": "Mit großer Freude über einen Erfolg."
+  },
+  "bieten": {
+    "lemma": "bieten (bietet)",
+    "en": "to offer / provide",
+    "simpleDe": "Eine gute Möglichkeit zur Verfügung stellen."
+  },
+  "außerhalb": {
+    "lemma": "außerhalb",
+    "en": "outside of",
+    "simpleDe": "Nicht drinnen, sondern draußen."
+  },
+  "neutralisieren": {
+    "lemma": "neutralisieren (neutralisiert)",
+    "en": "to neutralize",
+    "simpleDe": "Ein gefährliches Gift unschädlich machen."
+  },
+  "sud": {
+    "lemma": "der Sud",
+    "en": "herbal brew / decoction",
+    "simpleDe": "Ein gekochter Trank aus Heilkräutern."
+  },
+  "bitter": {
+    "lemma": "bitter (bitteren)",
+    "en": "bitter",
+    "simpleDe": "Ein strenger, nicht süßer Geschmack wie bei Kräutern."
+  },
+  "eilen": {
+    "lemma": "eilen (eile)",
+    "en": "to hurry / rush",
+    "simpleDe": "Sehr schnell irgendwohin gehen."
+  },
+  "schritt": {
+    "lemma": "der Schritt, -e",
+    "en": "step",
+    "simpleDe": "Jedes Mal, wenn man weitergeht."
+  },
+  "abgeklungen": {
+    "lemma": "abklingen (abgeklungen)",
+    "en": "subsided / worn off",
+    "simpleDe": "Wenn ein Schmerz oder Gift wieder vorbei ist."
+  },
+  "unterwegs": {
+    "lemma": "unterwegs",
+    "en": "on the way",
+    "simpleDe": "Während man von einem Ort zum anderen reist."
+  },
+  "zusammenbrechen": {
+    "lemma": "zusammenbrechen (brichst ... zusammen)",
+    "en": "to collapse",
+    "simpleDe": "Vor Schwäche hinfallen."
+  },
+  "geschwächt": {
+    "lemma": "geschwächt",
+    "en": "weakened",
+    "simpleDe": "Ohne volle Kraft."
+  },
+  "abkürzung": {
+    "lemma": "die Abkürzung, -en",
+    "en": "shortcut",
+    "simpleDe": "Ein viel kürzerer Weg ans Ziel."
   }
 }

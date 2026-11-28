@@ -93,7 +93,7 @@
       "afterText": "Bleib wachsam bei den Spinnen in der Mine—ihr Gift brennt lange."
     },
     "topics": {
-      "gift": "Wenn dich eine Höhlenspinne vergiftet, verlierst du jede Runde Kraft. Ein `gegengift` stoppt das Gift sofort."
+      "gift": "Gift brennt auch außerhalb des Kampfes bei jedem Schritt weiter (-4 HP)! Ein `gegengift` heilt dich sofort—oder komm zu mir in den Kräutergarten (`entgiften`)."
     }
   },
   "jonas": {

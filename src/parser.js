@@ -127,10 +127,8 @@ export function isRoomItemAvailable(room, itemId) {
 
 export function getActiveNpcs(room) {
   if (!room) return [];
-  if (state.world.timeOfDay === "nacht" && Array.isArray(room.nightNpcs)) {
-    return room.nightNpcs;
-  }
-  return room.npcs || [];
+  const list = state.world.timeOfDay === "nacht" && Array.isArray(room.nightNpcs) ? room.nightNpcs : room.npcs || [];
+  return state.companionId ? list.filter((id) => id !== state.companionId) : list;
 }
 
 export function getActiveExamine(room) {
@@ -198,7 +196,12 @@ export function describeRoom(full = false) {
     if (room.dark || (room.nightDark && isNight)) {
       log("🔥 Dein Licht wirft einen warmen Schein über den Weg.", "log-system");
     }
-    const baseDesc = isNight && room.nightDesc ? room.nightDesc : room.desc;
+    const baseDesc =
+      room.resolvedDesc && state.world.roomFlags[room.resolvedDesc.flag]
+        ? room.resolvedDesc.text
+        : isNight && room.nightDesc
+          ? room.nightDesc
+          : room.desc;
     const text = !full && seenThisPhase && room.shortDesc ? room.shortDesc : baseDesc;
     log(text, "log-room");
   }
@@ -255,6 +258,8 @@ export function describeRoom(full = false) {
       log(`⚠️ ${enemy.name} lauert hier—knurrt aber respektvoll und wagt bei deiner Stärke keinen sofortigen Angriff.`, "log-warn");
     } else if (effAggro === "territorial") {
       log(`⚠️ Gefahr (territorial): ${enemy.name} lauert hier und bewacht sein Revier (\`angreifen\` oder Vorräte anrühren)!`, "log-warn");
+    } else if (effAggro === "aggressive") {
+      log(`⚠️ Gefahr: ${enemy.name} lauert hier und greift sofort an!`, "log-warn");
     } else {
       log(`⚠️ Gefahr: ${enemy.name} lauert hier! Tippe \`angreifen\`, um den Kampf zu beginnen.`, "log-warn");
     }
@@ -388,7 +393,7 @@ export function parseCommand(rawInput) {
 
   const room = data.rooms[state.roomId];
 
-  if (["schauen", "look", "look around", "umsehen", "l"].includes(folded)) {
+  if (["schau", "schauen", "look", "look around", "umsehen", "l"].includes(folded)) {
     track("command", { raw: trimmed, kind: "look" });
     describeRoom(true);
     return;
@@ -878,9 +883,22 @@ export function parseCommand(rawInput) {
     return;
   }
 
+  if (folded === "entgiften" || folded === "heilen" || folded === "heilung") {
+    if (state.roomId !== "kraeutergarten") {
+      log("Kräuterfrau Anneliese kann dich im Kräutergarten (nordöstlich vom Dorfplatz) entgiften.", "log-warn");
+      return;
+    }
+    if (!state.playerPoisonTurns) {
+      log("Du bist zum Glück nicht vergiftet!", "log-system");
+      return;
+    }
+    curePoisonWithAnneliese();
+    return;
+  }
+
   if (folded.startsWith("sprich ") || folded.startsWith("rede ")) {
     const whoRaw = folded.replace(/^(sprich|rede)\s+(mit\s+)?/, "");
-    const activeNpcs = getActiveNpcs(room);
+    const activeNpcs = [...getActiveNpcs(room), ...(state.companionId ? [state.companionId] : [])];
     const npcId = activeNpcs.find((id) => {
       const npc = data.npcs[id];
       const comp = data.companions[id];
@@ -1058,13 +1076,17 @@ export function parseCommand(rawInput) {
 
   if (folded.startsWith("rekrutiere ")) {
     const who = folded.replace(/^rekrutiere\s+/, "");
-    if (!getActiveNpcs(room).includes(who) || !data.companions[who]) {
-      log("Diese Person kannst du hier nicht rekrutieren. Besuche die Taverne!", "log-warn");
+    if (!data.companions[who]) {
+      log("Diese Person kannst du nicht rekrutieren. Besuche die Taverne!", "log-warn");
       return;
     }
     const comp = data.companions[who];
     if (state.companionId === who) {
       log(`${comp.name} begleitet dich bereits!`, "log-system");
+      return;
+    }
+    if (!getActiveNpcs(room).includes(who)) {
+      log("Diese Person ist gerade nicht hier. Besuche die Taverne!", "log-warn");
       return;
     }
     if (comp.unlockFavor && !state.world.roomFlags[comp.unlockFavor.flag]) {
@@ -1228,7 +1250,7 @@ export function parseCommand(rawInput) {
   }
 
   // Bare NPC or companion name in current room -> talk to them
-  const directNpcId = getActiveNpcs(room).find((id) => {
+  const directNpcId = [...getActiveNpcs(room), ...(state.companionId ? [state.companionId] : [])].find((id) => {
     const npc = data.npcs[id];
     const comp = data.companions[id];
     const name = npc?.name || comp?.name || id;
@@ -1250,9 +1272,9 @@ export function parseCommand(rawInput) {
 }
 
 const KNOWN_COMMANDS = [
-  "schauen", "untersuchen", "sprich mit", "frag", "brett", "auftrag", "nimm",
+  "schauen", "schau", "untersuchen", "sprich mit", "frag", "brett", "auftrag", "nimm",
   "oeffne", "essen", "kaufen", "laden", "rueste", "ueben", "tippen", "abschreiben",
-  "schreiben", "typeracer", "ruhen", "beten", "warten",
+  "schreiben", "typeracer", "ruhen", "beten", "warten", "entgiften",
   "rekrutiere", "entlasse", "angreifen", "trinken", "gegengift", "schleifoel", "kraeutertee",
   "inventar", "aufgaben", "spielstand", "speichern", "fortsetzen", "hilfe"
 ];
@@ -1287,6 +1309,20 @@ function suggestCommand(folded) {
   return best;
 }
 
+function curePoisonWithAnneliese() {
+  if (!state.playerPoisonTurns) return false;
+  const free = state.quests?.annelieses_kamille === "completed" || state.gold < 10;
+  const cost = free ? 0 : 10;
+  if (cost > 0) state.gold -= cost;
+  state.playerPoisonTurns = 0;
+  state.hp = Math.min(state.maxHp, state.hp + 5);
+  const feeMsg = cost > 0 ? ` (${cost} Gold für die Kräuter)` : " (kostenlos als Dank für deine Hilfe)";
+  log(`🌿 Kräuterfrau Anneliese reicht dir sofort einen bitteren Sud: „Trink schnell! Das Gift ist neutralisiert“ (+5 HP${feeMsg}).`, "log-success");
+  saveState();
+  renderHud();
+  return true;
+}
+
 function handleNpcTalk(npcId) {
   onBountyNpcTalk(npcId);
   const npc = data.npcs[npcId];
@@ -1313,6 +1349,10 @@ function handleNpcTalk(npcId) {
       }
     }
     return;
+  }
+
+  if (npcId === "anneliese" && state.playerPoisonTurns > 0) {
+    curePoisonWithAnneliese();
   }
 
   if (npcId === "konrad") {
@@ -1403,6 +1443,10 @@ function handleNpcTalk(npcId) {
     log(`💬 ${npc.name}: „${npc.greeting}“`, "log-room");
   }
 
+  if (npcId === "greta") {
+    log(`🛏️ Aktueller Preis für Zimmer und warmes Essen: **${getRestCost()} Gold** (mit \`ruhen\`).`, "log-system");
+  }
+
   if (npc.topics && Object.keys(npc.topics).length) {
     const topicList = Object.keys(npc.topics).map((t) => `\`frag ${npc.name.toLowerCase()} nach ${t}\``).join(", ");
     log(`Themen: ${topicList}`, "log-system");
@@ -1465,6 +1509,23 @@ export function move(dir) {
   }
 
   track("room_enter", { from: fromId, to: nextId, dir });
+  if (state.playerPoisonTurns > 0) {
+    state.playerPoisonTurns -= 1;
+    state.hp -= 4;
+    if (state.hp <= 0) {
+      state.hp = Math.ceil(state.maxHp * 0.5);
+      state.playerPoisonTurns = 0;
+      state.roomId = "taverne";
+      state.lastRoomId = "taverne";
+      log("☠️ Das Gift war zu stark! Du brichst unterwegs zusammen und wachst geschwächt in der Taverne wieder auf.", "log-danger");
+      saveState();
+      describeRoom();
+      renderHud();
+      return;
+    }
+    const suffix = state.playerPoisonTurns > 0 ? `noch ${state.playerPoisonTurns} Schritt(e)` : "abgeklungen";
+    log(`☠️ Das Gift brennt bei jedem Schritt (-4 HP, ${suffix})! Nutze \`gegengift\` oder eile zu Kräuterfrau Anneliese.`, "log-danger");
+  }
   saveState();
   describeRoom();
 

@@ -110,9 +110,9 @@
     },
     {
       "prompt": "Verb: Otto ___ frisches Brot (backen).",
-      "options": ["backt", "bäckt", "backen"],
-      "answer": "bäckt",
-      "explain": "Traditionell mit Umlaut bei er/sie/es: Otto bäckt."
+      "options": ["backt", "backst", "backen"],
+      "answer": "backt",
+      "explain": "Bei er/sie/es endet das Verb auf -t: Otto backt (auch 'bäckt' gilt traditionell als korrekt)."
     },
     {
       "prompt": "Präposition: Ich spreche ___ der Händlerin.",

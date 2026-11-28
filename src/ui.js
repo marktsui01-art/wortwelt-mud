@@ -456,6 +456,9 @@ function renderChips() {
   if (room.healingSpring && state.springUsedPhase !== `${state.world.dayCount}:${state.world.timeOfDay}`) {
     addChip("Quelle trinken", "quelle trinken");
   }
+  if (room.id === "kraeutergarten" && state.playerPoisonTurns > 0) {
+    addChip("Entgiften (Anneliese)", "entgiften");
+  }
   if (room.lever && !state.world.roomFlags[room.lever.flag]) addChip("Hebel ziehen", "hebel ziehen");
   if (room.barrelSwitch && !state.world.roomFlags[room.barrelSwitch.flag]) addChip("Fass drehen", "fass drehen");
   if (room.gateSwitch && !state.world.roomFlags[room.gateSwitch.flag]) addChip("Tor öffnen", "tor öffnen");
