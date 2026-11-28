@@ -2,7 +2,7 @@
   "greta": {
     "id": "greta",
     "name": "Wirtin Greta",
-    "greeting": "Setz dich ans Feuer! In meiner Taverne kannst du jederzeit `ruhen`, bis deine Kraft zurückkehrt, oder mit `warten` auf den Abend warten.",
+    "greeting": "Setz dich ans Feuer! Gegen faires Gold für Zimmer und warmes Essen kannst du hier jederzeit `ruhen`, bis deine Kraft voll zurückkehrt—oder kostenlos `warten`.",
     "topics": {
       "dorf": "Unser Dorf hat jetzt viel zu entdecken: Im Westen stehen Rathaus und Bücherei, im Norden liegt die alte Kapelle und im Süden beginnt der Südwald.",
       "taverne": "Manchmal hört man nachts Gerüchte über einen alten Weinkeller hier unten—aber die Falltür ist seit Jahren fest verschlossen."
@@ -71,7 +71,7 @@
       "afterText": "Eine gut geschärfte Waffe öffnet selbst den härtesten Panzer."
     },
     "topics": {
-      "waffen": "Die Zwillingsdolche sind schnell, der Streithammer bricht Schilde, und der Runenstab nutzt Eis und Feuer."
+      "waffen": "Meine vier Kampfstile öffnen verschiedene Taktiken (`blocken`/`kontern`, `ausweichen`/`vergiften`, `betäuben`/`zerschmettern`, `einfrieren`/`entzünden`), und mit Eisenerz, Glimmererz oder Runensplittern schmiede ich dir echte Durchschlagskraft dazu!"
     }
   },
   "anneliese": {

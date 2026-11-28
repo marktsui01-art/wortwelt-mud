@@ -8438,5 +8438,140 @@
     "lemma": "hastig",
     "en": "hastily / hurriedly",
     "simpleDe": "Sehr schnell und in Eile."
+  },
+  "kräutertee": {
+    "lemma": "der Kräutertee, -s",
+    "en": "herbal tea",
+    "simpleDe": "Ein heißer, heilender Tee aus Kräutern."
+  },
+  "eisenerz": {
+    "lemma": "das Eisenerz, -e",
+    "en": "iron ore",
+    "simpleDe": "Rohes Metallgestein für den Schmied."
+  },
+  "schleiföl": {
+    "lemma": "das Schleiföl",
+    "en": "honing oil / sharpening oil",
+    "simpleDe": "Öl zum Pflegen und Schärfen einer Klinge."
+  },
+  "runensplitter": {
+    "lemma": "der Runensplitter, - (Runensplittern)",
+    "en": "rune shard",
+    "simpleDe": "Ein kleines, leuchtendes Stück eines alten Runensteins."
+  },
+  "zimmer": {
+    "lemma": "das Zimmer, -",
+    "en": "room (inn lodging)",
+    "simpleDe": "Ein Raum mit Bett zum Übernachten."
+  },
+  "erholung": {
+    "lemma": "die Erholung",
+    "en": "rest / recovery",
+    "simpleDe": "Pause, um wieder ganz fit und stark zu werden."
+  },
+  "beten": {
+    "lemma": "beten (gebetet)",
+    "en": "to pray",
+    "simpleDe": "Ein stilles Gebet in der Kapelle sprechen."
+  },
+  "stufenweise": {
+    "lemma": "stufenweise",
+    "en": "step by step / in tiers",
+    "simpleDe": "Schritt für Schritt, eine Stufe nach der anderen."
+  },
+  "fair": {
+    "lemma": "fair (faires)",
+    "en": "fair / reasonable",
+    "simpleDe": "Gerecht und zu einem passenden Preis."
+  },
+  "vier": {
+    "lemma": "vier",
+    "en": "four",
+    "simpleDe": "Die Zahl 4."
+  },
+  "durchschlagskraft": {
+    "lemma": "die Durchschlagskraft",
+    "en": "striking power / punch",
+    "simpleDe": "Die Stärke, mit der ein Schlag trifft."
+  },
+  "magisch": {
+    "lemma": "magisch (magischer)",
+    "en": "magical",
+    "simpleDe": "Mit geheimer Zauberkraft verbunden."
+  },
+  "splitter": {
+    "lemma": "der Splitter, -",
+    "en": "shard / splinter",
+    "simpleDe": "Ein kleines abgebrochenes Stück Stein oder Glas."
+  },
+  "ölen": {
+    "lemma": "ölen (ölt / ölst)",
+    "en": "to oil / polish",
+    "simpleDe": "Etwas mit Öl einreiben und pflegen."
+  },
+  "benutzen": {
+    "lemma": "benutzen (benutze)",
+    "en": "to use",
+    "simpleDe": "Einen Gegenstand anwenden."
+  },
+  "beruhigend": {
+    "lemma": "beruhigend (beruhigender)",
+    "en": "soothing / calming",
+    "simpleDe": "Was den Körper und Geist ruhig macht."
+  },
+  "tee": {
+    "lemma": "der Tee, -s",
+    "en": "tea",
+    "simpleDe": "Ein warmes Getränk aus heißen Blättern."
+  },
+  "übernachtung": {
+    "lemma": "die Übernachtung, -en",
+    "en": "overnight stay",
+    "simpleDe": "Eine Nacht im Gasthaus schlafen."
+  },
+  "geschliffen": {
+    "lemma": "geschliffen (geschliffene)",
+    "en": "sharpened / honed",
+    "simpleDe": "Frisch geschärft für den Kampf."
+  },
+  "glänzen": {
+    "lemma": "glänzen (glänzt)",
+    "en": "to gleam / shine",
+    "simpleDe": "Hell schimmern."
+  },
+  "sorgfältig": {
+    "lemma": "sorgfältig",
+    "en": "carefully / thoroughly",
+    "simpleDe": "Sehr genau und ordentlich."
+  },
+  "einrasten": {
+    "lemma": "einrasten (eingerastet)",
+    "en": "to lock / click into place",
+    "simpleDe": "Fest an seinem Platz einhaken."
+  },
+  "freischalten": {
+    "lemma": "freischalten (freigeschaltet)",
+    "en": "to unlock",
+    "simpleDe": "Eine neue Funktion oder Fähigkeit nutzbar machen."
+  },
+  "übungsziel": {
+    "lemma": "das Übungsziel, -e",
+    "en": "training target / dummy",
+    "simpleDe": "Ein Ziel zum Üben von Angriffen."
+  },
+  "geraten": {
+    "lemma": "geraten (gerät)",
+    "en": "to get into (e.g. in Raserei geraten)",
+    "simpleDe": "Plötzlich in einen Zustand kommen."
+  },
+  "zerbrechen": {
+    "lemma": "zerbrechen (zerbricht)",
+    "en": "to shatter / break",
+    "simpleDe": "In kleine Stücke zerschlagen."
+  },
+  "wiederherstellen": {
+    "lemma": "wiederherstellen (wiederhergestellt)",
+    "en": "to restore",
+    "simpleDe": "Wieder ganz heil oder voll machen."
   }
 }

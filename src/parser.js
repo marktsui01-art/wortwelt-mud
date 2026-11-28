@@ -27,6 +27,10 @@ import {
 const RESPAWN_MOVES = 16;
 const PHASE_LENGTH_MOVES = 24;
 
+export function getRestCost() {
+  return 35 + 5 * (state.level - 1);
+}
+
 function getPronoun(item) {
   if (item.gender === "f") return "sie";
   if (item.gender === "n") return "es";
@@ -54,6 +58,13 @@ function getQuestSummary(q) {
 function getNpcStatusTag(npcId) {
   const npc = data.npcs[npcId];
   if (!npc?.quest) return "";
+  if (
+    npcId === "konrad" &&
+    ((state.inventory.includes("eisenerz") && !state.world.roomFlags?.forgeTier1) ||
+      (state.inventory.includes("runensplitter") && !state.world.roomFlags?.forgeTier3))
+  ) {
+    return " ✅";
+  }
   const q = npc.quest;
   const status = state.quests[q.id];
   if (status === "completed") return "";
@@ -536,15 +547,40 @@ export function parseCommand(rawInput) {
     return;
   }
 
-  if (folded === "ruhen" || folded === "rest") {
-    if (!room.safeRest) {
-      log("Du kannst dich nur in der Taverne oder der alten Kapelle sicher ausruhen.", "log-warn");
+  if (folded === "ruhen" || folded === "rest" || folded === "beten" || folded === "gebet") {
+    if (room.chapelBlessing) {
+      const pk = currentPhaseKey();
+      if (state.chapelUsedPhase === pk) {
+        log("Du hast in dieser Tageszeit schon still gebetet. Für volle Erholung besuche die Taverne.", "log-system");
+        return;
+      }
+      state.chapelUsedPhase = pk;
+      state.hp = Math.min(state.maxHp, state.hp + 15);
+      state.stamina = Math.min(state.maxStamina, state.stamina + 1);
+      log("🙏 Ein stilles Gebet schenkt dir neuen Mut (+15 HP, +1 Ausdauer). Für volle Erholung ruhst du gegen Gold in der Taverne.", "log-success");
+      saveState();
+      renderHud();
       return;
     }
+    if (!room.safeRest) {
+      log("Du kannst dich nur in der Taverne voll ausruhen (oder in der Kapelle kurz `beten`).", "log-warn");
+      return;
+    }
+    const cost = getRestCost();
+    if (state.gold < cost) {
+      log(
+        `🛏️ Eine Übernachtung mit warmem Essen kostet ${cost} Gold (aktuell: ${state.gold} Gold). Tipp: Bei Clara (\`üben\`), am \`anschlagbrett\` oder an der \`bachquelle\` sammelst du Gold und Kraft!`,
+        "log-warn"
+      );
+      return;
+    }
+    const hpHealed = Math.max(0, state.maxHp - state.hp);
+    state.gold -= cost;
     state.hp = state.maxHp;
     state.stamina = state.maxStamina;
     state.playerPoisonTurns = 0;
-    log("Du ruhst dich in Ruhe aus. HP, Ausdauer und Zustand sind wieder voll hergestellt!", "log-success");
+    track("inn_rest", { cost, hpHealed, level: state.level });
+    log(`🛏️ Du zahlst ${cost} Gold für Zimmer und warmes Essen. HP, Ausdauer und Zustand sind wieder voll hergestellt!`, "log-success");
     saveState();
     renderHud();
     return;
@@ -1110,6 +1146,35 @@ export function parseCommand(rawInput) {
     return;
   }
 
+  if (folded === "schleifoel" || folded === "benutze schleifoel" || folded === "oelen" || folded === "waffe oelen") {
+    const idx = state.inventory.indexOf("schleifoel");
+    if (idx === -1) {
+      log("Du hast kein Schleiföl dabei.", "log-warn");
+      return;
+    }
+    state.inventory.splice(idx, 1);
+    state.nextCombatAtkBonus = 2;
+    log("🛢️ Du ölst deine Waffe sorgfältig (+2 Angriff im nächsten Kampf).", "log-success");
+    saveState();
+    renderHud();
+    return;
+  }
+
+  if (folded === "kraeutertee" || folded === "trinke kraeutertee" || folded === "benutze kraeutertee" || folded === "tee") {
+    const idx = state.inventory.indexOf("kraeutertee");
+    if (idx === -1) {
+      log("Du hast keinen Kräutertee dabei.", "log-warn");
+      return;
+    }
+    state.inventory.splice(idx, 1);
+    state.hp = Math.min(state.maxHp, state.hp + 15);
+    state.stamina = Math.min(state.maxStamina, state.stamina + 2);
+    log("🍵 Du trinkst einen heißen Kräutertee (+15 HP, +2 Ausdauer).", "log-success");
+    saveState();
+    renderHud();
+    return;
+  }
+
   if (folded.startsWith("essen ") || folded.startsWith("iss ") || folded.startsWith("benutze ") || ["apfelkuchen", "brezel"].includes(folded)) {
     const target = folded.replace(/^(essen|iss|benutze)\s+/, "");
     const foodId = ["apfelkuchen", "brezel"].find((id) =>
@@ -1158,9 +1223,9 @@ export function parseCommand(rawInput) {
 
 const KNOWN_COMMANDS = [
   "schauen", "untersuchen", "sprich mit", "frag", "brett", "auftrag", "nimm",
-  "oeffne", "essen", "kaufen", "laden", "rueste", "ueben", "ruhen", "warten",
-  "rekrutiere", "entlasse", "angreifen", "trinken", "gegengift", "inventar",
-  "aufgaben", "spielstand", "speichern", "fortsetzen", "hilfe"
+  "oeffne", "essen", "kaufen", "laden", "rueste", "ueben", "ruhen", "beten", "warten",
+  "rekrutiere", "entlasse", "angreifen", "trinken", "gegengift", "schleifoel", "kraeutertee",
+  "inventar", "aufgaben", "spielstand", "speichern", "fortsetzen", "hilfe"
 ];
 
 function editDistance(a, b) {
@@ -1221,6 +1286,36 @@ function handleNpcTalk(npcId) {
     return;
   }
 
+  if (npcId === "konrad") {
+    const forgeTiers = [
+      { itemId: "eisenerz", flag: "forgeTier1", bonus: 2, gold: 30, xp: 35, line: "Aus diesem Eisenerz aus dem Gewölbe schmiede ich dir +2 Angriff dauerhaft dazu!" },
+      { itemId: "runensplitter", flag: "forgeTier3", bonus: 3, gold: 60, xp: 65, line: "Blauer Runensplitter! *Kling!* Deine Klinge gewinnt +3 Angriff dauerhaft dazu!" }
+    ];
+    let forgedAny = false;
+    for (const ft of forgeTiers) {
+      const idx = state.inventory.indexOf(ft.itemId);
+      if (idx !== -1 && !state.world.roomFlags[ft.flag]) {
+        state.inventory.splice(idx, 1);
+        state.world.roomFlags[ft.flag] = true;
+        state.bonusAtk = (state.bonusAtk || 0) + ft.bonus;
+        state.gold += ft.gold;
+        log(`🔨 Du übergibst **${data.items[ft.itemId]?.name || ft.itemId}** an Konrad.`, "log-system");
+        log(`💬 Schmied Konrad: „${ft.line} Hier noch ${ft.gold} Gold Lohn!“`, "log-success");
+        const gained = addXp(ft.xp);
+        if (gained > 0) {
+          log(`✨ LEVEL UP! Du bist jetzt Level ${state.level} (Max HP: ${state.maxHp}, Ausdauer: ${state.maxStamina}).`, "log-success");
+        }
+        track("quest_update", { questId: `konrad_${ft.flag}`, status: "completed" });
+        forgedAny = true;
+      }
+    }
+    if (forgedAny) {
+      saveState();
+      renderHud();
+      if (!state.inventory.includes("glimmererz")) return;
+    }
+  }
+
   const q = npc.quest;
   if (q) {
     const status = state.quests[q.id];
@@ -1244,6 +1339,7 @@ function handleNpcTalk(npcId) {
       if (q.rewardBonusAtk) {
         state.bonusAtk = (state.bonusAtk || 0) + q.rewardBonusAtk;
         state.world.roomFlags.weaponSharpened = true;
+        if (q.id === "konrads_erz") state.world.roomFlags.forgeTier2 = true;
       }
       if (q.setFlags) {
         for (const fl of q.setFlags) state.world.roomFlags[fl] = true;

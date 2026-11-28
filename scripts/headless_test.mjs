@@ -551,6 +551,57 @@ check("Aggressive ambush gives 1.5x Turn-1 reading grace & safe retreat on flieh
   check("Overleveled (+3) player intimidates non-boss aggressive mob to territorial", noAmbush, diag);
 }
 
+// 7e. T4 Economy A+D: sidegrade weapons, 3-tier Konrad forging, paid tavern ruhen, chapel limit, prep consumables
+check("Sidegrade weapon ATKs are flattened to 8/9/10/10", (() => {
+  const it = game.data.items;
+  return it.schwert_schild.atk === 8 && it.zwillingsdolche.atk === 9 && it.streithammer.atk === 10 && it.runenstab.atk === 10;
+})());
+check("Paid tavern ruhen deducts cost and rejects insufficient gold cleanly", (() => {
+  game.state.roomId = "taverne";
+  game.state.level = 2;
+  const cost = game.parserMod.getRestCost(); // 40g
+  game.state.gold = 10;
+  game.state.hp = 20;
+  const lowOut = run("ruhen");
+  game.state.gold = 100;
+  const okOut = run("ruhen");
+  return lowOut.includes(`${cost} Gold`) && game.state.gold === 100 - cost && game.state.hp === game.state.maxHp && okOut.includes("Zimmer und warmes Essen");
+})());
+check("Kapelle prayer grants +15 HP once per phase (no full free rest)", (() => {
+  game.state.roomId = "kapelle";
+  game.state.chapelUsedPhase = null;
+  game.state.hp = 20;
+  const p1 = run("beten");
+  const hpAfter1 = game.state.hp;
+  const p2 = run("ruhen");
+  return hpAfter1 === 35 && p1.includes("+15 HP") && p2.includes("schon still gebetet");
+})());
+check("Konrad 3-tier forging grants +2/+3 bonusAtk and legacy weaponSharpened migrates to forgeTier2", (() => {
+  game.state.roomId = "schmiede";
+  const b0 = game.state.bonusAtk || 0;
+  game.state.inventory.push("eisenerz", "runensplitter");
+  game.state.world.roomFlags.forgeTier1 = false;
+  game.state.world.roomFlags.forgeTier3 = false;
+  run("sprich mit konrad");
+  const forgedOk = game.state.bonusAtk === b0 + 5 && game.state.world.roomFlags.forgeTier1 && game.state.world.roomFlags.forgeTier3;
+  const legacyRes = game.importSaveJson(JSON.stringify({ roomId: "marktplatz", world: { roomFlags: { weaponSharpened: true } } }));
+  return forgedOk && legacyRes.ok && game.state.world.roomFlags.forgeTier2 === true;
+})());
+check("Schleiföl boosts combat ATK once and Kräutertee restores +15 HP / +2 Ausdauer", (() => {
+  game.state.roomId = "marktplatz";
+  game.state.inventory.push("schleifoel", "kraeutertee");
+  game.state.hp = 20;
+  game.state.stamina = 1;
+  run("trinke kräutertee");
+  const teaOk = game.state.hp === 35 && game.state.stamina === 3;
+  run("benutze schleiföl");
+  const oilArmed = game.state.nextCombatAtkBonus === 2;
+  game.startCombat("waldratte");
+  const oilActive = game.state.combat.combatBonusAtk === 2 && game.state.nextCombatAtkBonus === 0;
+  run("fliehen");
+  return teaOk && oilArmed && oilActive;
+})());
+
 // 8. Log & telemetry integrity
 const badUndef = logs.filter((l) => /\bundefined\b|\bNaN\b/.test(l.text));
 check("Zero undefined/NaN in logs", badUndef.length === 0);

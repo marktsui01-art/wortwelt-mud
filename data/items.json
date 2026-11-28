@@ -35,7 +35,7 @@
     "bind": "unlock",
     "gender": "f",
     "style": "Tempo / Gift",
-    "atk": 11,
+    "atk": 9,
     "price": 60,
     "desc": "Schneller Stil. Schaltet `ausweichen` und `vergiften` frei.",
     "abilities": [
@@ -62,7 +62,7 @@
     "bind": "unlock",
     "gender": "m",
     "style": "Schwer / Kontrolle",
-    "atk": 14,
+    "atk": 10,
     "price": 110,
     "desc": "Wuchtiger Stil. Schaltet `betäuben` und `zerschmettern` frei.",
     "abilities": [
@@ -89,7 +89,7 @@
     "bind": "unlock",
     "gender": "m",
     "style": "Magie / Taktik",
-    "atk": 13,
+    "atk": 10,
     "price": 150,
     "desc": "Taktischer Stil. Schaltet `einfrieren` und `entzünden` frei.",
     "abilities": [
@@ -278,5 +278,44 @@
     "maxHpBonus": 12,
     "price": 0,
     "desc": "Ein gesegnetes Bronze-Amulett des Dorfes (+12 Max HP)."
+  },
+  "eisenerz": {
+    "id": "eisenerz",
+    "name": "Gutes Eisenerz",
+    "type": "quest",
+    "bind": "soulbound",
+    "gender": "n",
+    "price": 0,
+    "desc": "Hartes Eisenerz aus dem Alten Gewölbe für Schmied Konrad (+2 Angriff dauerhaft)."
+  },
+  "runensplitter": {
+    "id": "runensplitter",
+    "name": "Blauer Runensplitter",
+    "type": "quest",
+    "bind": "soulbound",
+    "gender": "m",
+    "price": 0,
+    "desc": "Ein magischer Splitter aus dem Steinturm für Schmied Konrad (+3 Angriff dauerhaft)."
+  },
+  "schleifoel": {
+    "id": "schleifoel",
+    "name": "Schleiföl",
+    "type": "consumable",
+    "bind": "tradeable",
+    "gender": "n",
+    "atkBonus": 2,
+    "price": 25,
+    "desc": "Ölt deine Waffe für den nächsten Kampf (+2 Angriff für 1 Kampf, `benutze schleiföl`)."
+  },
+  "kraeutertee": {
+    "id": "kraeutertee",
+    "name": "Kräutertee",
+    "type": "consumable",
+    "bind": "tradeable",
+    "gender": "m",
+    "heal": 15,
+    "stamina": 2,
+    "price": 18,
+    "desc": "Beruhigender heißer Tee. Gibt +15 HP und +2 Ausdauer (`trinke kräutertee`)."
   }
 }

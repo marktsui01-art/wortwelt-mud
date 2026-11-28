@@ -1,7 +1,7 @@
 import { state, data, saveState, hasLight } from "./state.js";
 import { track } from "./telemetry.js";
 import { pauseCombatTimer } from "./combat.js";
-import { getEffectiveEnemyId, getEffectiveAggro, getActiveNpcs, getActiveExamine, isRoomConditionMet, isRoomItemAvailable } from "./parser.js";
+import { getEffectiveEnemyId, getEffectiveAggro, getActiveNpcs, getActiveExamine, isRoomConditionMet, isRoomItemAvailable, getRestCost } from "./parser.js";
 
 const el = {
   log: () => document.getElementById("log"),
@@ -420,6 +420,7 @@ function renderChips() {
     if (state.inventory.some((id) => id === "gegengift" || id === "gegenden_gift")) addChip("Gegengift", "gegengift", "combat");
     if (state.inventory.includes("apfelkuchen")) addChip("Apfelkuchen (+20 HP)", "apfelkuchen", "combat");
     if (state.inventory.includes("brezel")) addChip("Brezel (+10 HP/+1 Ausd.)", "brezel", "combat");
+    if (state.inventory.includes("kraeutertee")) addChip("Kräutertee (+15 HP/+2 Ausd.)", "kraeutertee", "combat");
     if (state.companionId && state.companionCooldown === 0) {
       const comp = data.companions[state.companionId];
       const exhausted =
@@ -446,7 +447,10 @@ function renderChips() {
   if (room.id === "marktplatz") addChip("Anschlagbrett", "brett");
   if (room.trainer) addChip("Üben (Gold)", "üben");
   if (room.shop) addChip("Laden", "laden");
-  if (room.safeRest) addChip("Ruhen", "ruhen");
+  if (room.safeRest) addChip(`Ruhen (${getRestCost()}g)`, "ruhen");
+  if (room.chapelBlessing && state.chapelUsedPhase !== `${state.world.dayCount}:${state.world.timeOfDay}`) {
+    addChip("Beten (+15 HP)", "beten");
+  }
   if (room.safeWait || room.safeRest) addChip("Warten (Tag/Nacht)", "warten");
   if (room.healingSpring && state.springUsedPhase !== `${state.world.dayCount}:${state.world.timeOfDay}`) {
     addChip("Quelle trinken", "quelle trinken");

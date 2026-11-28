@@ -56,7 +56,10 @@ function createDefaultRoomFlags() {
     miraUnlocked: false,
     clueChronikRead: false,
     wildschweinCleared: false,
-    nebelwolfCleared: false
+    nebelwolfCleared: false,
+    forgeTier1: false,
+    forgeTier2: false,
+    forgeTier3: false
   };
 }
 
@@ -91,6 +94,7 @@ export function createInitialState() {
     xp: 0,
     gold: 25,
     bonusAtk: 0,
+    nextCombatAtkBonus: 0,
     playerPoisonTurns: 0,
     combatSpeed: "relaxed",
     weaponId: "schwert_schild",
@@ -102,6 +106,7 @@ export function createInitialState() {
     defeatedEnemies: [],
     takenItems: {},
     springUsedPhase: null,
+    chapelUsedPhase: null,
     chimeSequence: [],
     companionId: null,
     companionStance: "defensive",
@@ -171,6 +176,12 @@ function normalizeLoadedState(parsed) {
   }
   if (merged.companionId === "mira") {
     merged.world.roomFlags.miraUnlocked = true;
+  }
+  if (merged.world.roomFlags.weaponSharpened && !merged.world.roomFlags.forgeTier2) {
+    merged.world.roomFlags.forgeTier2 = true;
+  }
+  if (typeof merged.nextCombatAtkBonus !== "number") {
+    merged.nextCombatAtkBonus = 0;
   }
 
   if (Object.keys(data.rooms).length > 0 && !data.rooms[merged.roomId]) {

@@ -159,10 +159,10 @@
     "zone": "dorf",
     "x": 1,
     "y": 1,
-    "safeRest": true,
+    "chapelBlessing": true,
     "safeWait": true,
     "desc": "Buntes Licht fällt durch schmale Fenster auf stille Holzbänke. Küster Anton kümmert sich hier um die alten Schriften. Im Norden führt eine Treppe in den Glockenturm, im Osten liegt der Kräutergarten.",
-    "shortDesc": "Du bist in der stillen Kapelle (`ruhen` / `warten`).",
+    "shortDesc": "Du bist in der stillen Kapelle (`beten` / `warten`).",
     "exits": {
       "n": "glockenturm",
       "s": "westgasse",
@@ -222,7 +222,7 @@
       "o": "marktstand"
     },
     "shopName": "Ottos Bäckerei — Gebäck",
-    "shop": ["apfelkuchen", "brezel"],
+    "shop": ["apfelkuchen", "brezel", "kraeutertee"],
     "items": [],
     "npcs": ["otto"],
     "examine": {
@@ -250,7 +250,7 @@
       "o": "dorfweg"
     },
     "shopName": "Konrads Schmiede — Waffen, Licht & Tränke",
-    "shop": ["zwillingsdolche", "streithammer", "runenstab", "heiltrank", "gegengift", "laterne"],
+    "shop": ["zwillingsdolche", "streithammer", "runenstab", "heiltrank", "gegengift", "schleifoel", "laterne"],
     "items": [],
     "npcs": ["konrad"],
     "examine": {
@@ -260,7 +260,7 @@
       },
       "wetzstein": {
         "label": "Wetzstein",
-        "text": "Ein feinkörniger Schleifstein. Mit hartem Glimmererz kann Konrad hier Waffen dauerhaft schärfen."
+        "text": "Ein feinkörniger Schleifstein. Mit Eisenerz, Glimmererz oder Runensplittern schmiedet Konrad hier deine Waffe stufenweise stärker."
       }
     },
     "enemy": null
@@ -924,7 +924,7 @@
       "s": "schatzkammer_dorf"
     },
     "blocksExits": ["s"],
-    "items": [],
+    "items": ["eisenerz"],
     "npcs": [],
     "examine": {
       "spuren": {
@@ -1274,7 +1274,7 @@
       "o": "wendeltreppe"
     },
     "blocksExits": ["o"],
-    "items": ["heiltrank"],
+    "items": ["heiltrank", "runensplitter"],
     "npcs": [],
     "examine": {
       "runen": {

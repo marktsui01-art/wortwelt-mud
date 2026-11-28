@@ -220,9 +220,14 @@ export function startCombat(enemyId, opts = {}) {
     turn1Grace: opts.trigger === "aggressive",
     potionsUsed: 0,
     startHp: state.hp,
+    combatBonusAtk: state.nextCombatAtkBonus || 0,
     turns: 0
   };
+  state.nextCombatAtkBonus = 0;
   log(`⚔️ Kampf begonnen gegen ${tpl.name} (${tpl.maxHp} HP)!`, "log-danger");
+  if (state.combat.combatBonusAtk > 0) {
+    log(`🛢️ Deine geschliffene Waffe glänzt scharf (+${state.combat.combatBonusAtk} Angriff in diesem Kampf)!`, "log-success");
+  }
   if (isDarkWithoutLight()) {
     log("🌑 Es ist stockdunkel ohne Licht! (-2 eigener Schaden, +3 gegnerischer Schaden)", "log-warn");
   }
@@ -410,6 +415,22 @@ export function applyPlayerCommand(rawVerb) {
     return true;
   }
 
+  if (verb === "kraeutertee" || verb === "trinke kraeutertee" || verb === "benutze kraeutertee" || verb === "tee") {
+    if (!consumeFoodInCombat("kraeutertee")) {
+      log("Du hast keinen Kräutertee dabei.", "log-warn");
+      return true;
+    }
+    stopCombatTimer();
+    c.lastDodged = false;
+    c.lastBlocked = false;
+    c.wasConsecutiveBlock = false;
+    c.playerAttackedThisTurn = false;
+    c.potionsUsed = (c.potionsUsed || 0) + 1;
+    track("combat_action", { enemyId: c.enemyId, action: "kraeutertee", responseMs });
+    resolveEnemyTurn();
+    return true;
+  }
+
   if (verb === "angreifen" || verb === "attack" || verb === "schlagen" || verb === "schlag" || verb === "hauen") {
     stopCombatTimer();
     c.lastDodged = false;
@@ -417,7 +438,7 @@ export function applyPlayerCommand(rawVerb) {
     c.wasConsecutiveBlock = false;
     c.playerAttackedThisTurn = true;
     const darkPenalty = isDarkWithoutLight() ? 2 : 0;
-    let dmg = Math.max(1, weapon.atk + state.level + (state.bonusAtk || 0) - darkPenalty);
+    let dmg = Math.max(1, weapon.atk + state.level + (state.bonusAtk || 0) + (c.combatBonusAtk || 0) - darkPenalty);
     if (c.shielded) {
       dmg = Math.max(2, Math.floor(dmg * 0.35));
       log(`Dein Angriff trifft ${c.name}, aber der Schild dämpft den Schaden (${dmg} Schaden — brich Schilde mit Fähigkeiten/Konter!).`, "log-system");
@@ -476,7 +497,7 @@ export const handleCombatAction = applyPlayerCommand;
 function executePlayerAbility(ab, weapon) {
   const c = state.combat;
   const darkPenalty = isDarkWithoutLight() ? 2 : 0;
-  const atkPower = weapon.atk + (state.bonusAtk || 0);
+  const atkPower = weapon.atk + (state.bonusAtk || 0) + (c.combatBonusAtk || 0);
   const countered = isCounterVerb(c.telegraph, ab.cmd);
 
   switch (ab.effect) {
