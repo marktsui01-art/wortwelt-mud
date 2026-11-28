@@ -57,7 +57,7 @@
       "waldlichtung": {
         "topic": "wildschwein",
         "label": "Wildschwein",
-        "answer": "Lukas warnt dich: „Wenn das Wildschwein die Stoßzähne senkt, weichst du schnell aus oder fängst den Stoß mit `blocken` ab!“"
+        "answer": "Lukas warnt dich: „Wenn das Wildschwein die Stoßzähne senkt, durchbricht es jeden Schild—du musst schnell `ausweichen`, es `betäuben` oder `einfrieren`!“"
       },
       "weinkeller": {
         "topic": "fass",
@@ -87,7 +87,7 @@
         "topic": "minentroll",
         "label": "Minentroll",
         "when": { "enemyAlive": true },
-        "answer": "Lukas flüstert: „Der Troll ist langsam, aber seine Keule bricht Knochen. Wenn er weit ausholt, musst du unbedingt `blocken` oder `ausweichen`!“"
+        "answer": "Lukas flüstert: „Der Troll ist langsam, aber seine Keule durchschlägt jeden Schild! Wenn er ausholt, musst du schnell `ausweichen`, ihn `betäuben` oder `einfrieren`!“"
       }
     }
   },
@@ -170,7 +170,7 @@
         "topic": "steingolem",
         "label": "Steingolem",
         "when": { "enemyAliveIn": "turmspitze" },
-        "answer": "Mira analysiert die Runen: „Der Steingolem hat zwei gefährliche Muster: Bei seinem Erdbeben musst du `blocken` oder `ausweichen`—eine Betäubung prallt an ihm ab! Wenn er seine Haut verhärtet, hilft `zerschmettern` oder `entzünden`.“"
+        "answer": "Mira analysiert die Runen: „Der Steingolem hat zwei gefährliche Muster: Bei seinem Erdbeben hilft kein Schild—du musst `ausweichen` oder `einfrieren` (eine Betäubung prallt ab!). Wenn er seine Haut verhärtet, hilft `zerschmettern` oder `entzünden`.“"
       }
     }
   }

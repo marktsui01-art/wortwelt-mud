@@ -207,6 +207,7 @@ function trackCombatEnd(c, outcome) {
 export function startCombat(enemyId, opts = {}) {
   const tpl = data.enemies[enemyId];
   if (!tpl) return;
+  state.pendingPrompt = null;
   state.combat = {
     enemyId,
     name: tpl.name,
@@ -288,7 +289,8 @@ function consumeFoodInCombat(foodId) {
   const parts = [];
   if (item.heal) parts.push(`+${item.heal} HP`);
   if (item.stamina) parts.push(`+${item.stamina} Ausdauer`);
-  log(`Du isst ${item.name} (${parts.join(", ")}).`, "log-success");
+  const verbWord = foodId === "kraeutertee" ? "trinkst" : "isst";
+  log(`Du ${verbWord} ${item.name} (${parts.join(", ")}).`, "log-success");
   return true;
 }
 
@@ -498,7 +500,8 @@ export function applyPlayerCommand(rawVerb) {
     }
     c.playerAttackedThisTurn = !["block", "dodge"].includes(ability.effect);
     const hadTelegraph = !!c.telegraph;
-    const countered = hadTelegraph && isCounterVerb(c.telegraph, ability.cmd);
+    const ccBlocked = (ability.effect === "stun" || ability.effect === "freeze") && c.ccImmune > 0;
+    const countered = hadTelegraph && !ccBlocked && isCounterVerb(c.telegraph, ability.cmd);
     executePlayerAbility(ability, weapon);
     track("combat_action", {
       enemyId: c.enemyId,

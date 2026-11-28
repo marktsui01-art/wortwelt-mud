@@ -1298,7 +1298,7 @@
     "zone": "turm",
     "x": 1,
     "y": 0,
-    "desc": "Die steilen Steinstufen winden sich nach oben. Durch schmale Fenster pfeift der Wind. Auf einer Inschrift steht: „Wer den schweren Schlag des Golems nicht blockt oder ihm nicht ausweicht, fällt.“ Nach Osten liegt die Turmspitze.",
+    "desc": "Die steilen Steinstufen winden sich nach oben. Durch schmale Fenster pfeift der Wind. Auf einer Inschrift steht: „Wer dem Erdbeben des Golems nicht ausweicht oder es nicht einfriert, fällt.“ Nach Osten liegt die Turmspitze.",
     "exits": {
       "w": "bibliothek",
       "o": "turmspitze"
@@ -1308,7 +1308,7 @@
     "examine": {
       "inschrift": {
         "label": "Inschrift",
-        "text": "In den Stein gemeißelt: „Bei seinem Erdbeben hilft `blocken` oder `ausweichen`—verhärtet der Golem seinen Stein, brich ihn mit `zerschmettern` oder `entzünden`!“"
+        "text": "In den Stein gemeißelt: „Bei seinem Erdbeben hilft kein Schild—nutze `ausweichen` oder `einfrieren`! Verhärtet der Golem seinen Stein, brich ihn mit `zerschmettern` oder `entzünden`!“"
       }
     },
     "enemy": null

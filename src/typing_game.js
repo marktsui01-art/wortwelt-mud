@@ -267,6 +267,11 @@ export function handleTypingCommand(rawInput, { elapsedMs } = {}) {
     return true;
   }
 
+  if (!trimmed) {
+    log("Tippe zuerst den angezeigten Satz ab (oder 'abbrechen').", "log-warn");
+    return true;
+  }
+
   const phrase = tg.queue[tg.index];
   const usedMs =
     typeof elapsedMs === "number"
@@ -429,6 +434,7 @@ function renderTypingGame() {
   const input = document.createElement("input");
   input.id = "typing-input";
   input.type = "text";
+  input.maxLength = Math.max(240, phrase.text.length * 2 + 40);
   input.autocomplete = "off";
   input.autocapitalize = "off";
   input.spellcheck = false;

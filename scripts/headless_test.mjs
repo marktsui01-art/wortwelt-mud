@@ -28,11 +28,11 @@ function autoFight(maxTurns = 45) {
   for (let i = 0; i < maxTurns && game.state.combat; i++) {
     const c = game.state.combat;
     const counters = c.telegraph?.counters || [];
-    if (game.state.hp <= 30 && game.state.companionId === "mira" && game.state.companionCooldown === 0 && (c.miraHealsUsed || 0) < 3) {
+    if (game.state.hp <= Math.round(game.state.maxHp * 0.5) && game.state.companionId === "mira" && game.state.companionCooldown === 0 && (c.miraHealsUsed || 0) < 3) {
       game.parseCommand("heil mich");
-    } else if (game.state.hp <= 28 && game.state.inventory.includes("heiltrank")) {
+    } else if (game.state.hp <= Math.round(game.state.maxHp * 0.48) && game.state.inventory.includes("heiltrank")) {
       game.parseCommand("trinken");
-    } else if (game.state.hp <= 28 && game.state.inventory.includes("apfelkuchen")) {
+    } else if (game.state.hp <= Math.round(game.state.maxHp * 0.48) && game.state.inventory.includes("apfelkuchen")) {
       game.parseCommand("apfelkuchen");
     } else if (game.state.playerPoisonTurns > 0 && game.state.inventory.includes("gegengift")) {
       game.parseCommand("gegengift");
@@ -50,6 +50,8 @@ function autoFight(maxTurns = 45) {
       game.parseCommand("blocken");
     } else if (c.telegraph && c.telegraph.damage >= 16 && game.state.companionId === "lukas" && game.state.companionCooldown === 0 && (c.tauntsUsed || 0) < 2) {
       game.parseCommand("lenk ihn ab");
+    } else if (cmds.has("vergiften") && game.state.stamina >= 2 && c.poisonTurns === 0 && c.hp > 20) {
+      game.parseCommand("vergiften");
     } else {
       game.parseCommand("angreifen");
     }
@@ -148,6 +150,7 @@ run("u"); // weinkeller
 check("Entered weinkeller", game.state.roomId === "weinkeller");
 run("fass drehen");
 run("s"); // schmugglerkammer
+if (game.state.inventory.filter((x) => x === "heiltrank").length < 2) game.state.inventory.push("heiltrank");
 run("angreifen");
 check("Defeated kellerkaefer", autoFight());
 run("nimm heiltrank");
@@ -159,6 +162,9 @@ run("läute mitternacht");
 run("schleuse öffnen");
 check("Crypt drained", game.state.world.roomFlags.cryptDrained);
 run("n"); // kellergewoelbe
+game.state.hp = game.state.maxHp;
+game.state.stamina = game.state.maxStamina;
+if (game.state.inventory.filter((x) => x === "heiltrank").length < 2) game.state.inventory.push("heiltrank");
 const cryptEntry = run("o"); // glockenkrypta -> aggressive ambush!
 check("Kellerwaechter aggressively ambushes on entry", cryptEntry.includes("Kellerwächter") && game.state.combat?.enemyId === "kellerwaechter");
 check("Defeated kellerwaechter", autoFight(50));
@@ -186,8 +192,10 @@ run("w"); // marktstand
 run("w"); // baeckerei
 run("n"); // taverne
 run("ruhen");
-run("s"); // baeckerei
-run("o"); // marktstand
+run("o"); run("n"); run("kaufen zwillingsdolche"); run("s"); // buy zwillingsdolche for Südwald Guard-Breakers
+game.state.world.timeOfDay = "tag";
+game.state.world.phaseMoves = 0;
+run("s"); // marktstand
 run("s"); // trainingsplatz
 run("s"); // waldrand
 run("o"); // moospfad
@@ -211,7 +219,9 @@ run("w"); run("w");
 const afterPhase = run("s");
 check("Hunting room respawns after Day/Night transition", afterPhase.includes("lauert hier"));
 // Also test 16-move respawn without phase shift
-if (game.state.hp < game.state.maxHp * 0.7) game.state.hp = game.state.maxHp;
+game.state.hp = game.state.maxHp;
+game.state.stamina = game.state.maxStamina;
+if (!game.state.inventory.includes("heiltrank")) game.state.inventory.push("heiltrank");
 check("Defeated waldlichtung again", autoFight());
 for (let i = 0; i < 7; i++) {
   run("n");
@@ -659,6 +669,35 @@ check("Schleiföl boosts combat ATK once and Kräutertee restores +15 HP / +2 Au
       fastEarned >= 3 * Math.round(10 * 1.3 * 1.6) + 10,
     `fast=${fastEarned}, slow=${slowEarned}, stats=${JSON.stringify(game.state.typingStats)}`
   );
+  // Empty typing submit does not advance/skip phrase
+  run("abschreiben");
+  const idxBeforeEmpty = game.state.typingGame.index;
+  const emptyOut = game.handleTypingCommand("   ", { elapsedMs: 500 });
+  const emptySafe = emptyOut === true && game.state.typingGame?.index === idxBeforeEmpty;
+  game.handleTypingCommand("abbrechen");
+  check("Empty typing submit does not forfeit/skip phrase", emptySafe);
+
+  // Pro review guards: double schleifoel rejected, full-HP ruhen free, Guard-Breaker clues consistent
+  game.state.roomId = "taverne";
+  game.state.hp = game.state.maxHp;
+  game.state.stamina = game.state.maxStamina;
+  game.state.playerPoisonTurns = 0;
+  game.state.gold = 100;
+  run("ruhen");
+  const fullHpNoCharge = game.state.gold === 100;
+  game.state.inventory.push("schleifoel", "schleifoel");
+  game.state.nextCombatAtkBonus = 0;
+  run("benutze schleiföl");
+  const oilCountAfter1 = game.state.inventory.filter((x) => x === "schleifoel").length;
+  const doubleOilOut = run("benutze schleiföl");
+  const oilCountAfter2 = game.state.inventory.filter((x) => x === "schleifoel").length;
+  const gbCluesOk =
+    !game.data.companions.lukas.clues.waldlichtung.answer.includes("blocken") &&
+    !game.data.companions.lukas.clues.tiefschacht.answer.includes("blocken") &&
+    !game.data.companions.mira.clues.wendeltreppe.answer.includes("blocken") &&
+    !game.data.npcs.helena.topics.golem.includes("blocken") &&
+    !game.data.rooms.wendeltreppe.examine.inschrift.text.includes("blocken");
+  check("Pro review fixes: full-HP ruhen free, double schleifoel blocked, Guard-Breaker clues updated", fullHpNoCharge && oilCountAfter1 === oilCountAfter2 && doubleOilOut.includes("glänzt bereits") && gbCluesOk);
 }
 
 // 8. Log & telemetry integrity

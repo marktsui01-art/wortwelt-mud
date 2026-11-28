@@ -115,9 +115,9 @@ def analyze(path: pathlib.Path) -> dict:
                     if d.get("countered"):
                         telegraph_hits += 1
             elif etype == "combat_end":
-                outcome = d.get("outcome", "unknown")
+                outcome = str(d.get("outcome") or "unknown")
                 combat_outcomes[outcome] += 1
-                eid = d.get("enemyId", "unknown")
+                eid = str(d.get("enemyId") or "unknown")
                 st = enemy_stats.setdefault(
                     eid,
                     {"win": 0, "defeat": 0, "flee": 0, "turns": [], "hpLeft": [], "maxHp": [], "hpLostPct": []},
@@ -219,7 +219,9 @@ def analyze(path: pathlib.Path) -> dict:
             obs_t = (sum(st["turns"]) / len(st["turns"])) if st["turns"] else None
             obs_loss = (sum(st["hpLostPct"]) / len(st["hpLostPct"])) if st["hpLostPct"] else None
             if not band:
-                print(f"  {eid.ljust(17)} | avgT={obs_t:.1f} | avgHpLost={'n/a' if obs_loss is None else f'{obs_loss:.1f}%'} | NO SPEC BAND")
+                obs_t_str = f"{obs_t:.1f}t" if obs_t is not None else "n/a"
+                obs_loss_str = "n/a" if obs_loss is None else f"{obs_loss:.1f}%"
+                print(f"  {eid.ljust(17)} | avgT={obs_t_str} | avgHpLost={obs_loss_str} | NO SPEC BAND")
                 continue
             t_min, t_max = band["turns"]
             h_min, h_max = band["hpLoss"]

@@ -578,8 +578,16 @@ export function parseCommand(rawInput) {
       renderHud();
       return;
     }
+    if (folded === "beten" || folded === "gebet") {
+      log("Zum stillen Gebet besuche die Alte Kapelle im Norden des Dorfes.", "log-warn");
+      return;
+    }
     if (!room.safeRest) {
       log("Du kannst dich nur in der Taverne voll ausruhen (oder in der Kapelle kurz `beten`).", "log-warn");
+      return;
+    }
+    if (state.hp >= state.maxHp && state.stamina >= state.maxStamina && state.playerPoisonTurns === 0) {
+      log("Du bist bereits vollständig erholt und brauchst kein Zimmer zu bezahlen.", "log-system");
       return;
     }
     const cost = getRestCost();
@@ -1163,6 +1171,10 @@ export function parseCommand(rawInput) {
   }
 
   if (folded === "schleifoel" || folded === "benutze schleifoel" || folded === "oelen" || folded === "waffe oelen") {
+    if ((state.nextCombatAtkBonus || 0) >= 2) {
+      log("Deine Waffe glänzt bereits vor Schleiföl (+2 Angriff für den nächsten Kampf).", "log-system");
+      return;
+    }
     const idx = state.inventory.indexOf("schleifoel");
     if (idx === -1) {
       log("Du hast kein Schleiföl dabei.", "log-warn");

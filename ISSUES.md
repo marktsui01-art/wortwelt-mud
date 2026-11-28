@@ -65,6 +65,23 @@
 
 ---
 
+## Balance, Aggro, Economy A+D & TypeRacer (`T1`–`T6`)
+
+- [x] **#32 Combat anti-cheese & companion guardrails (`T1`)** (`src/combat.js`, `src/ui.js`)
+  Added consecutive `blocken` fatigue, normal-attack chip damage, `1`-turn `counterWindow`, post-stun `ccImmune`, Lukas `2`-taunt & Mira `3`-heal caps, action-linked `aggressive` assist, proportional `defensive` stance, and `50%` defeat respawn.
+- [x] **#33 Enemy rebalance, tactical-punish `★` roster & farmable rematches (`T2`)** (`data/enemies.json`, `src/bounty.js`, `src/parser.js`, `src/state.js`)
+  Added `targetLevel` and Guard-Breaker telegraphs across enemies, raised Zone-1 attrition, and added farmable `alter_keiler`, `alpha_nebelwolf`, and repeatable mid/late bounty contracts.
+- [x] **#34 3-tier aggro & learner fairness safeguards (`T3`)** (`data/enemies.json`, `src/parser.js`, `src/combat.js`, `src/state.js`, `src/ui.js`)
+  Added `passive` / `territorial` / `aggressive` aggro with safe `fliehen` retreat to `lastRoomId`, `1.5×` Turn-1 reading grace, adjacent exit signposting, and `+3` level intimidation.
+- [x] **#35 Economy A+D, sidegrade weapons, 3-tier forging & paid inn (`T4`)** (`data/items.json`, `data/rooms.json`, `data/npcs.json`, `src/state.js`, `src/parser.js`, `src/combat.js`)
+  Flattened weapon base ATK (`8/9/10/10`), added 3 Konrad forging tiers (`eisenerz`, `glimmererz`, `runensplitter`), priced tavern `ruhen` at `35g + 5g*(level-1)`, scoped `kapelle` to once-per-phase prayer, and added `schleifoel` / `kraeutertee`.
+- [x] **#36 4-persona balance harness, enriched telemetry & calibration (`T5`)** (`scripts/balance_sweep.mjs`, `src/combat.js`, `scripts/analyze_telemetry.py`)
+  Implemented `naive_masher`, `cheese_bot`, `tactical_player`, and `progression_audit` (0 hard failures), enriched `combat_end` telemetry, and added Calibration Delta checks.
+- [x] **#37 German TypeRacer mini-game (`tippen` / `abschreiben`, `T6`)** (`src/typing_game.js`, `data/typing_decks.json`, `src/main.js`, `src/parser.js`, `src/ui.js`, `styles.css`)
+  Added CEFR phrase typing stations (`dorf`, `mine`, `turm`) with seamless `ae/oe/ue/ss` equivalence, WPM × Accuracy gold scaling, personal-best bonuses, telemetry, and live DOM highlights.
+
+---
+
 ## Future / Deferred Backlog
 
 - [ ] **#16 Build Zone 4: *Die hohe Zitadelle* (B1+/B2)** (`data/*.json`, `AGENTS.md`)
