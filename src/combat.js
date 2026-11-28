@@ -182,6 +182,28 @@ export function syncCombatSpeedTimer() {
   startTurnTimer();
 }
 
+function trackCombatEnd(c, outcome) {
+  const hpLeft = outcome === "defeat" ? 0 : Math.max(0, state.hp);
+  const startHp = typeof c.startHp === "number" ? c.startHp : state.maxHp;
+  const hpLostPct =
+    state.maxHp > 0
+      ? Math.max(0, Math.round(((startHp - hpLeft) / state.maxHp) * 100))
+      : 0;
+  track("combat_end", {
+    enemyId: c.enemyId,
+    outcome,
+    turns: c.turns,
+    hpLeft,
+    maxHp: state.maxHp,
+    hpLostPct,
+    weaponId: state.weaponId,
+    companionId: state.companionId || null,
+    level: state.level,
+    potionsUsed: c.potionsUsed || 0,
+    aggroTrigger: c.aggroTrigger || "manual"
+  });
+}
+
 export function startCombat(enemyId, opts = {}) {
   const tpl = data.enemies[enemyId];
   if (!tpl) return;
@@ -326,7 +348,7 @@ export function applyPlayerCommand(rawVerb) {
       state.lastRoomId !== state.roomId &&
       data.rooms[state.lastRoomId];
     log("Du ziehst dich vorsichtig aus dem Kampf zurück.", "log-system");
-    track("combat_end", { enemyId: c.enemyId, outcome: "flee", turns: c.turns });
+    trackCombatEnd(c, "flee");
     state.combat = null;
     if (shouldRetreat) {
       state.roomId = state.lastRoomId;
@@ -723,7 +745,7 @@ export function resolveEnemyTurn() {
 
   if (state.hp <= 0) {
     stopCombatTimer();
-    track("combat_end", { enemyId: c.enemyId, outcome: "defeat", turns: c.turns });
+    trackCombatEnd(c, "defeat");
     state.hp = Math.ceil(state.maxHp * 0.5);
     state.playerPoisonTurns = 0;
     state.roomId = "taverne";
@@ -745,7 +767,7 @@ function winCombat() {
   stopCombatTimer();
   const c = state.combat;
   const room = data.rooms[state.roomId];
-  track("combat_end", { enemyId: c.enemyId, outcome: "win", turns: c.turns });
+  trackCombatEnd(c, "win");
 
   const soloMult = !state.companionId ? 1.2 : 1.0;
   const goldGain = Math.round(c.gold * soloMult);

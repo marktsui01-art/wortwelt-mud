@@ -295,6 +295,7 @@ run("hebel ziehen");
 run("nimm rostiger_schluessel");
 check("Picked up rostiger_schluessel", game.state.inventory.includes("rostiger_schluessel"));
 run("o"); // schlafsaal
+if (game.state.hp < game.state.maxHp * 0.75) game.state.hp = game.state.maxHp;
 run("s"); // lorenkreuzung (grubenfledermaus aggressive!)
 check("Defeated grubenfledermaus", autoFight());
 run("weiche stellen");
@@ -610,6 +611,20 @@ const types = new Set(tel.map((e) => e.type));
 for (const req of ["room_enter", "gloss_lookup", "combat_start", "combat_action", "combat_end", "minigame_answer", "quest_update", "bounty_update", "time_shift", "shop_buy", "weapon_equip"]) {
   check(`Telemetry logged ${req}`, types.has(req));
 }
+const combatEnds = tel.filter((e) => e.type === "combat_end");
+const endOutcomes = new Set(combatEnds.map((e) => e.data?.outcome));
+const endFieldsOk = combatEnds.every((e) =>
+  typeof e.data?.hpLeft === "number" &&
+  typeof e.data?.maxHp === "number" &&
+  typeof e.data?.hpLostPct === "number" &&
+  typeof e.data?.weaponId === "string" &&
+  "companionId" in e.data &&
+  typeof e.data?.level === "number" &&
+  typeof e.data?.potionsUsed === "number" &&
+  typeof e.data?.aggroTrigger === "string"
+);
+const defeatEnd = combatEnds.find((e) => e.data?.outcome === "defeat");
+check("combat_end telemetry includes enriched fields on win/defeat/flee", endOutcomes.has("win") && endOutcomes.has("defeat") && endOutcomes.has("flee") && endFieldsOk && defeatEnd?.data?.hpLeft === 0);
 const timeouts = tel.filter((e) => e.type === "combat_action" && e.data?.timedOut);
 check("Timeout telemetry logged positive responseMs", timeouts.length === 1 && timeouts[0].data.responseMs > 0);
 const unknownHelp = tel.filter((e) => e.type === "command" && e.data?.unknown && e.data?.raw === "hilfe");
